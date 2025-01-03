@@ -1,7 +1,5 @@
-import "./App.css";
-
 function App() {
-  return <div className="App">h</div>;
+  return <div className="text-red-900 font-extrabold">h</div>;
 }
 
 export default App;
