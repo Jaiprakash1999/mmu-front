@@ -1,0 +1,31 @@
+import { faPlus } from "@fortawesome/free-solid-svg-icons";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import React from "react";
+
+const TertiaryButton = ({
+  buttonName = "Button Add",
+  onClick = () => {},
+  showIcon = false,
+  icon = faPlus,
+  disabled = false,
+  width = "w-full",
+  paddingX = "px-4",
+  className = "flex border disabled:bg-[#F9FAFB] items-center justify-center bg-white border-[#C6C7C9] item-center py-2 rounded-lg text-sm text-[#1F2A37]",
+}) => {
+  return (
+    <button
+      onClick={onClick}
+      disabled={disabled}
+      className={`${className} ${width} ${paddingX}`}
+    >
+      {showIcon && (
+        <span className="me-4">
+          <FontAwesomeIcon icon={icon} />
+        </span>
+      )}
+      {buttonName}
+    </button>
+  );
+};
+
+export default TertiaryButton;
