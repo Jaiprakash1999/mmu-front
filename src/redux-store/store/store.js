@@ -15,6 +15,7 @@ import patientRecordSlice from "../slice/patientRecordSlice";
 import checkInDrawerSlice from "../slice/checkInDrawerSlice";
 import globalSearchSlice from "../slice/globalSearchSlice";
 import profilePhotoUploadSlice from "../slice/profilePhotoUplaodSlice";
+import activeNavbarSlice from "../slice/activeNavbarSlice";
 
 export const store = configureStore({
   reducer: {
@@ -34,5 +35,6 @@ export const store = configureStore({
     dashboardDrawer: checkInDrawerSlice,
     globalSearch: globalSearchSlice,
     profilePhotoUploaded: profilePhotoUploadSlice,
+    activeNavbar: activeNavbarSlice,
   },
 });
