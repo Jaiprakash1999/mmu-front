@@ -12,9 +12,6 @@ const useGetAllMedicines = () => {
       setAllMedicines(res.data);
     } catch (error) {
       console.error(error, "error");
-      toast.error("Oops somthing went wrong", {
-        position: "top-center",
-      });
     }
     setIsMedicineLoading(false);
   }, []);

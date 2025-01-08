@@ -118,13 +118,7 @@ const useUpdateDoctorData = () => {
         headers: { Authorization: token },
       });
     } catch (error) {
-      toast.error(
-        error?.response?.data?.message || "Oops somthing went wrong !",
-        {
-          className: "w-max",
-          position: "top-center",
-        }
-      );
+      console.log(error, "error");
     }
     setIsAddOffice(false);
   };
@@ -142,13 +136,7 @@ const useUpdateDoctorData = () => {
         }
       );
     } catch (error) {
-      toast.error(
-        error?.response?.data?.message || "Oops somthing went wrong !",
-        {
-          className: "w-max",
-          position: "top-center",
-        }
-      );
+      console.log(error, "error");
     }
     setIsDeleteOffice(false);
   };
@@ -160,13 +148,7 @@ const useUpdateDoctorData = () => {
         headers: { Authorization: token },
       });
     } catch (error) {
-      toast.error(
-        error?.response?.data?.message || "Oops somthing went wrong !",
-        {
-          className: "w-max",
-          position: "top-center",
-        }
-      );
+      console.log(error, "error");
     }
     setIsAddAward(false);
   };
@@ -184,13 +166,7 @@ const useUpdateDoctorData = () => {
         }
       );
     } catch (error) {
-      toast.error(
-        error?.response?.data?.message || "Oops somthing went wrong !",
-        {
-          className: "w-max",
-          position: "top-center",
-        }
-      );
+      console.log(error, "error");
     }
     setIsDeleteAward(false);
   };

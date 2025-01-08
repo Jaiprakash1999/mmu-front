@@ -2,7 +2,6 @@ import axios from "axios";
 import { useCallback, useContext, useMemo, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { setPatientVisitList } from "../../../../../../redux-store/slice/patientVisitList";
-import { toast } from "react-toastify";
 import { filterListContext } from "../HIPdashboard";
 
 const useGetAllVisit = () => {
@@ -48,7 +47,6 @@ const useGetAllVisit = () => {
       });
       dispatch(setPatientVisitList(res.data));
     } catch (error) {
-      toast.error("Oops somthing went wrong !", error);
       console.log(error, "error");
       dispatch(setPatientVisitList([]));
     }

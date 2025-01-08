@@ -2,15 +2,11 @@ import React, { useState } from "react";
 import HIPdashboard from "../hip/dashboard/visit-list/HIPdashboard";
 import CreateAppointment from "../hip/dashboard/create-appointment/CreateAppointment";
 import { useDispatch, useSelector } from "react-redux";
-import { setDashboardDrawer } from "../../../redux-store/slice/checkInDrawerSlice";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faUserPlus } from "@fortawesome/free-solid-svg-icons";
 import AddNewPatientWithoutAbha from "../hip/dashboard/add-new-patient-options/skip-abha/AddNewPatientWithoutAbha";
-import CreateAbhaAddress from "../hip/dashboard/create-abha-address/CreateAbhaAddress";
-// import CreateABHAnumber from "../hip/dashboard/create-abha-number/CreateABHAnumber";
-import AddNewPatient from "../hip/dashboard/add-new-patient-options/with-abha/AddNewPatient";
 import Tooltip from "../../common-components/Tooltip";
-import CreateABHAnumberOptions from "../hip/dashboard/create-abha-number/CreateABHAnumberOptions";
+import { faUserPlus } from "@fortawesome/free-solid-svg-icons";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { setDashboardDrawer } from "../../../redux-store/slice/checkInDrawerSlice";
 
 const Content = () => {
   const dashboardDrawer = useSelector((state) => state.dashboardDrawer);
@@ -45,6 +41,16 @@ const Content = () => {
   };
 
   return (
+    // <div className="flex w-full border border-t-0 justify-between">
+    //   <div className="w-full border-r">
+    //     <HIPdashboard />
+    //   </div>
+    //   <div className={dashboardDrawer.addPatient ? "w-[34%]" : "w-0"}>
+    //     {dashboardDrawer.addPatient ? (
+    //       <AddNewPatientWithoutAbha setPatient={setPatient} />
+    //     ) : null}
+    //   </div>
+    // </div>
     <div className="flex w-full border border-t-0 justify-between">
       <div className="w-[96%] border-r">
         <HIPdashboard />
@@ -122,26 +128,9 @@ const Content = () => {
         )}
         {dashboardDrawer.userDrawer ? (
           <div className="border-l w-full">
-            <AddNewPatient setPatient={setPatient} />
-          </div>
-        ) : null}
-        {dashboardDrawer.skipABHA ? (
-          <div className="border-l w-full">
             <AddNewPatientWithoutAbha setPatient={setPatient} />
           </div>
         ) : null}
-        {dashboardDrawer.createABHAbyAadhaar && (
-          <div className="border-l w-full">
-            {/* <CreateABHAnumber setPatient={setPatient} /> */}
-            <CreateABHAnumberOptions setPatient={setPatient} />
-          </div>
-        )}
-
-        {dashboardDrawer.createABHAaddress && (
-          <div className="border-l w-full">
-            <CreateAbhaAddress />
-          </div>
-        )}
       </div>
     </div>
   );

@@ -1,6 +1,5 @@
 import axios from "axios";
 import { useCallback, useEffect, useState } from "react";
-import { toast } from "react-toastify";
 
 const useGetAllTemplate = () => {
   const [allTemplate, setAllTemplate] = useState([]);
@@ -19,9 +18,6 @@ const useGetAllTemplate = () => {
       setIsTemplateLoading(false);
     } catch (error) {
       console.error(error, "error");
-      toast.error("Oops somthing went wrong", {
-        position: "top-center",
-      });
       setIsTemplateLoading(false);
     }
   }, []);

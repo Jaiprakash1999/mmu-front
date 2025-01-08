@@ -37,7 +37,6 @@ const useEndVisit = ({ onClose = () => {} }) => {
         navigate("/welcome");
       }, 1000);
     } catch (error) {
-      // toast.error("Oops somthing went wrong ! ", error);
       console.error(error, "error");
     }
     setIsEndVisitLoading(false);

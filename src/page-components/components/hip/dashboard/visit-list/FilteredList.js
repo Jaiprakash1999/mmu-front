@@ -1,25 +1,27 @@
-import { faEllipsisVertical } from "@fortawesome/free-solid-svg-icons";
 import React, { useEffect, useState } from "react";
-import Dropdown from "../../../../common-components/Dropdown";
-import { VIEW_MORE_OPTIONS } from "../../../../constants/Constant";
+import { FaEllipsisVertical } from "react-icons/fa6";
 import CancellAppointment from "./CancellAppointment";
 import { useNavigate } from "react-router-dom";
 import ListLoader from "../../../../common-components/ListLoader";
 import { startCase } from "../../../../utils/startCase";
 import { ToastContainer } from "react-toastify";
-import cretePrescIcon from "../../../../../images/createPrescription.svg";
 import useGetAllVisit from "./hooks/useGetAllVisit";
 
 const STATUS_COLOR_MAPPING = {
-  UPCOMING: "bg-[#DEF7EC] text-[#03543F]",
-  COMPLETED: "bg-[#EDEBFE] text-[#5521B5]",
-  CANCELLED: "bg-#FDE8E8 text-[#9B1C1C]",
-  INQUEUE: "bg-[#FDF6B2] text-[#723B13]",
+  Upcoming: "bg-[#E1EFFE] text-[#1F5084]",
+  Completed: "bg-[#DEF7EC] text-[#03543F]",
+  Cancelled: "bg-[#FDE8E8] text-[#9B1C1C]",
+  "No Show": "bg-[#FDE8E8] text-[#9B1C1C]",
+  Inprocess: "bg-[#FDF6B2] text-[#723B13]",
 };
 const FilteredList = ({ patientVisitList = [] }) => {
   const [selctedValue, setSelectedValue] = useState("");
 
   const navigate = useNavigate();
+
+  const handleRoute = () => {
+    navigate("/doctor");
+  };
 
   const { isPatientVisitLoading, getAllPatientVisit, params } =
     useGetAllVisit();
@@ -28,99 +30,106 @@ const FilteredList = ({ patientVisitList = [] }) => {
     getAllPatientVisit();
   }, [params, getAllPatientVisit]);
 
-  const onSelect = (option, id) => {
-    setSelectedValue(option.value);
-    // setSelectedVisitId(id);
-    navigate(option.value === "view_details" && "/patientProfile", {
-      state: { visitId: id },
-    });
-    console.log(option, "option");
-  };
-
   return (
-    <div className="w-full">
+    <div className="w-full h-screen overflow-y-scroll">
       <ToastContainer />
-      <div className="flex w-full uppercase bg-[#F9FAFB] py-3 ps-3 text-sm font-medium text-gray-800">
-        <div className="w-[14%]">Token No.</div>
-        <div className="w-[16%]">Name</div>
-        <div className="w-[16%]">ABHA ID / PARCHAA ID</div>
-        <div className="w-[16%]">Visit type</div>
-        <div className="w-[14%]">Visit Status</div>
-        <div className="w-[20%]">Actions</div>
-        <div className="w-[4%]"></div>
+      <div className="border border-t-0 border-r-0 border-l-0">
+        <div className="flex w-full items-center uppercase bg-[#F9FAFB] text-sm font-medium text-gray-800">
+          <div className="w-[10%] ps-2 flex items-center py-3  border-[#B6B6B6] ">
+            Token No.
+          </div>
+          <div className="w-[10%] flex items-center py-3  border-[#B6B6B6] ">
+            Parchaa ID
+          </div>
+          <div className="w-[18%] py-3  items-center border-[#B6B6B6] ">
+            Name
+          </div>
+          <div className="w-[7%] py-3  items-center border-[#B6B6B6] ">
+            Gender
+          </div>
+          <div className="w-[5%] py-3  flex items-center border-[#B6B6B6] ">
+            Age
+          </div>
+          <div className="w-[15%] py-3  flex items-center border-[#B6B6B6] ">
+            Chief COMPlAINT
+          </div>
+          <div className="w-[20%] py-3  flex items-center border-[#B6B6B6] ">
+            Tags
+          </div>
+          <div className="w-[10%] flex items-center border-[#B6B6B6]  py-3 ">
+            visit Status
+          </div>
+          <div className="w-[5%] py-3 "></div>
+        </div>
       </div>
       {isPatientVisitLoading ? (
         <ListLoader />
       ) : (
         <>
           {patientVisitList.length > 0 ? (
-            (patientVisitList || []).map((item) => {
+            (patientVisitList || []).map((item, index) => {
               const {
-                visitId,
+                parchaaId,
                 name,
-                visitType,
-                abhaId,
-                mrno,
+                chiefComplaint,
+                gender,
+                age,
                 visitStatus,
                 tokenNumber,
+                tags,
               } = item || {};
               return (
                 <div
-                  key={visitId}
-                  className="w-full border-b  py-3 ps-3  text-sm text-gray-700"
+                  key={index}
+                  onClick={handleRoute}
+                  className="flex  cursor-pointer border-b border-[#E7F4FF]"
                 >
-                  <div className="flex w-full" key={visitId}>
-                    <div className="w-[14%]">{tokenNumber}</div>
-                    <div
-                      className="w-[16%]"
-                      // onClick={() =>
-                      //   navigate("/patientProfile", {
-                      //     state: { visitId: visitId },
-                      //   })
-                      // }
+                  <div className="w-[10%] ps-2 items-center flex flex-shrink-0 flex-wrap py-3  border-[#B6B6B6] ">
+                    {tokenNumber}
+                  </div>
+                  <div className="w-[10%] items-center flex flex-shrink-0 flex-wrap py-3  border-[#B6B6B6] ">
+                    {parchaaId}{" "}
+                  </div>
+                  <div className="w-[18%] items-center flex  flex-shrink-0 flex-wrap gap-1  py-3  border-[#B6B6B6] ">
+                    {name}
+                  </div>
+                  <div className="w-[7%] items-center flex py-3  border-[#B6B6B6] ">
+                    {gender}
+                  </div>
+
+                  <div className="w-[5%] items-center py-3  flex flex-wrap flex-shrink-0 border-[#B6B6B6] ">
+                    {age}
+                  </div>
+                  <div className="w-[15%] items-center flex-wrap flex-shrink-0 flex py-3  border-[#B6B6B6] ">
+                    {chiefComplaint}
+                  </div>
+                  <div className="w-[20%] items-center flex flex-wrap gap-1 py-3  border-[#B6B6B6] ">
+                    {tags.map((tagName, index) => {
+                      return (
+                        <div key={index} className="">
+                          {tagName}
+                          {index === tags.length - 1 ? null : ","}
+                        </div>
+                      );
+                    })}
+                  </div>
+                  <div className="w-[10%] flex flex-shrink-0 items-center py-3  border-[#B6B6B6] ">
+                    <span
+                      className={`${STATUS_COLOR_MAPPING[visitStatus]} px-2 py-1 rounded-lg`}
                     >
-                      {startCase(name)}
-                    </div>
-                    <div className="w-[16%]">{abhaId || `PAR${mrno}`}</div>
-                    <div className="w-[16%]">
-                      {visitType === "INPERSON" ? "In-Person" : visitType}
-                    </div>
-                    <div className="w-[14%]">
-                      <span
-                        className={`${STATUS_COLOR_MAPPING[visitStatus]} px-2 py-1 rounded-lg`}
-                      >
-                        {startCase(visitStatus)}
-                      </span>
-                    </div>
-                    <div className="w-[20%]">
-                      <button
-                        onClick={() =>
-                          navigate("/doctor", {
-                            state: { visitId: visitId },
-                          })
-                        }
-                        className="bg-[#4C6AF7] disabled:bg-[#E5E7EB] disabled:border-[#E5E7EA] disabled:text-[#1F2A37] gap-2 flex items-center text-white px-2 py-1 rounded-md"
-                      >
-                        <img src={cretePrescIcon} alt="cretePrescIcon" />
-                        Create Prescription
-                      </button>
-                    </div>
-                    <div className="w-[4%]">
-                      <Dropdown
-                        onSelect={onSelect}
-                        options={VIEW_MORE_OPTIONS}
-                        icon={faEllipsisVertical}
-                        id={visitId}
-                      />
-                    </div>
+                      {startCase(visitStatus)}
+                    </span>
+                  </div>
+                  <div className="w-[5%] flex justify-center items-center">
+                    <button>
+                      <FaEllipsisVertical />
+                    </button>
                   </div>
                 </div>
               );
             })
           ) : (
-            <div className="flex justify-center p-2 text-red-600">
-              Oops no results found !
-            </div>
+            <div className="flex p-2 text-red-600">Oops no results found !</div>
           )}
         </>
       )}

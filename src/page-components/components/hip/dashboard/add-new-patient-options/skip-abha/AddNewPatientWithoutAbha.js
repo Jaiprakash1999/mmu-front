@@ -19,9 +19,6 @@ import {
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import useAddPatientWithoutAbha from "./hooks/useAddPatientWithoutAbha";
 import closeCross from "../../../../../../images/close_cross.svg";
-import { setUploadProfilePhoto } from "../../../../../../redux-store/slice/profilePhotoUplaodSlice";
-import { toast, ToastContainer } from "react-toastify";
-import axios from "axios";
 import Webcam from "react-webcam";
 import MultiSelectWithSearch from "../../../../../common-components/MultiSelectWithSearch";
 import SearchSelectFromAPI from "../../../../../common-components/SearchSelectFromAPI";
@@ -43,45 +40,38 @@ const calculateAgeFromDob = (dob) => {
 
 const AddNewPatientWithoutAbha = ({ setPatient = () => {} }) => {
   const dispatch = useDispatch();
+  const globalSearch = useSelector((state) => state.globalSearch);
   const [patientInfo, setPatientInfo] = useState({
     name: "",
+    profilePhoto: null,
     phoneNumber: "",
     age: "",
     dob: "",
-    // addressLine: "",
-    // district: "",
-    // city: "",
-    // pincode: "",
     email: "",
     gender: "",
-    // referBy: "",
-    // referByPhone: "",
     bloodGroup: "",
     addressList: [
       {
         primaryAddress: true,
-        address: "",
-        district: "",
-        state: "",
-        pincode: "",
-        city: "",
-        tehsil: "",
+        address: globalSearch?.display_name,
+        district: globalSearch?.address?.state_district,
+        state: globalSearch?.address?.state,
+        pincode: globalSearch?.address?.postcode,
+        tehsil: globalSearch?.address?.county,
+        city: globalSearch?.address?.suburb || globalSearch?.address?.town,
       },
     ],
-    location: { latitude: null, longitude: null },
+    location: { latitude: globalSearch?.lat, longitude: globalSearch?.lon },
   });
 
   const fileInputRef = useRef(null);
-  const profilePhotoUploaded = useSelector(
-    (state) => state.profilePhotoUploaded
-  );
 
   const handleImageUpload = (event) => {
     const file = event.target.files[0];
     if (file) {
       const reader = new FileReader();
       reader.onloadend = () => {
-        dispatch(setUploadProfilePhoto(reader.result));
+        setPatientInfo((prev) => ({ ...prev, imageSrc: reader.result }));
       };
       reader.readAsDataURL(file);
     }
@@ -128,17 +118,7 @@ const AddNewPatientWithoutAbha = ({ setPatient = () => {} }) => {
   };
 
   const isFormValid = () => {
-    const requiredFields = [
-      "name",
-      "phoneNumber",
-      "age",
-      "dob",
-      // "addressLine",
-      // "city",
-      // "pincode",
-      "gender",
-      "bloodGroup",
-    ];
+    const requiredFields = ["name", "age", "dob", "gender"];
     return requiredFields.every((field) => patientInfo[field] !== "");
   };
   const { onAddNew, isAddPatientLoading } = useAddPatientWithoutAbha({
@@ -153,7 +133,7 @@ const AddNewPatientWithoutAbha = ({ setPatient = () => {} }) => {
   const onClose = () => {
     dispatch(
       setDashboardDrawer({
-        cuserDrawer: false,
+        userDrawer: false,
         checkInDrawer: false,
         skipABHA: false,
       })
@@ -170,71 +150,19 @@ const AddNewPatientWithoutAbha = ({ setPatient = () => {} }) => {
 
   const capture = useCallback(() => {
     if (webcamRef.current) {
-      const imageSr = webcamRef.current.getScreenshot();
-      dispatch(setUploadProfilePhoto(imageSr));
+      const imageSrc = webcamRef.current.getScreenshot();
+      setPatientInfo((prev) => ({ ...prev, profilePhoto: imageSrc }));
       setWebcamOpen(false); // Close webcam after capturing the image
     }
   }, [webcamRef]);
+
   console.log(patientInfo, "patientInfo");
-
-  const fetchLocation = () => {
-    if ("geolocation" in navigator) {
-      console.log("Geolocation supported.");
-      navigator.geolocation.getCurrentPosition(
-        (position) => {
-          const { latitude, longitude } = position.coords;
-
-          setPatientInfo((prev) => ({
-            ...prev,
-            location: { latitude: latitude, longitude: longitude },
-          }));
-          console.log("location fetched successfully"); // Clear any previous errors
-          toast.success("location fetched successfully !", latitude, longitude);
-        },
-        (err) => {
-          console.log(`Error fetching location: ${err.message}`);
-        },
-        {
-          enableHighAccuracy: true, // Use high-accuracy mode (if available)
-          timeout: 10000, // Timeout after 10 seconds
-          maximumAge: 0, // Do not use cached position
-        }
-      );
-    } else {
-      console.log("Geolocation is not supported by your browser.");
-    }
-  };
-
-  const fetchAddressFromCoordinates = async (latitude, longitude) => {
-    try {
-      const resp = await axios.get(
-        `https://nominatim.openstreetmap.org/reverse?lat=${latitude}&lon=${longitude}&format=json`
-      );
-      console.log(resp.data, "address from coerdinates");
-      setPatientInfo((prev) => ({
-        ...prev,
-        addressList: [
-          {
-            address: resp.data.display_name,
-            district: resp.data.address.state_district,
-            state: resp.data.address.state,
-            pincode: resp.data.address.postcode,
-            tehsil: resp.data.address.county,
-            city: resp.data.address.suburb || resp.data.address.town,
-          },
-        ],
-      }));
-    } catch (error) {
-      console.log("Failed to fetch address:", error);
-    }
-  };
 
   return (
     <div className="mx-3 py-2">
-      <ToastContainer />
       <div className="flex justify-between">
         <h1 className="text-[#6B7280] text-base uppercase font-medium">
-          <button onClick={fetchLocation}>Add Patient </button>
+          Add Patient
         </h1>
 
         <button onClick={() => onClose()} className="text-[#6B7280]">
@@ -242,21 +170,7 @@ const AddNewPatientWithoutAbha = ({ setPatient = () => {} }) => {
         </button>
       </div>
 
-      {/* <h1 className="text-sm mt-3 text-[#9CA3AF]">
-        <button
-          onClick={() =>
-            fetchAddressFromCoordinates(
-              patientInfo.location.latitude,
-              patientInfo.location.longitude
-            )
-          }
-        >
-          Register Patient
-        </button>
-      </h1> */}
-
       <div className="flex relative flex-col items-center justify-center">
-        {/* Clickable area to upload and preview the image */}
         <div className=" w-20 h-20 rounded-full border border-gray-300 flex items-center justify-center overflow-hidden">
           {isWebcamOpen && (
             <Webcam
@@ -266,14 +180,14 @@ const AddNewPatientWithoutAbha = ({ setPatient = () => {} }) => {
               className=" object-cover rounded-full w-20 h-20"
             />
           )}
-          {profilePhotoUploaded && !isWebcamOpen && (
+          {patientInfo.profilePhoto && !isWebcamOpen && (
             <img
-              src={profilePhotoUploaded}
+              src={patientInfo.profilePhoto}
               alt="Profile Preview"
               className="w-full h-full object-cover"
             />
           )}
-          {!isWebcamOpen && !profilePhotoUploaded && (
+          {!isWebcamOpen && !patientInfo.profilePhoto && (
             <FontAwesomeIcon icon={faCircleUser} size="5x" color="#2323" />
           )}
         </div>
@@ -304,7 +218,7 @@ const AddNewPatientWithoutAbha = ({ setPatient = () => {} }) => {
         </button>
       </div>
 
-      <div className="flex mt-1 text-sm text-[#2D2E33] flex-col">
+      <div className="flex mt-2 text-sm text-[#2D2E33] flex-col">
         <label className="mb-1">Patient Name*</label>
         <input
           type="text"
@@ -359,6 +273,20 @@ const AddNewPatientWithoutAbha = ({ setPatient = () => {} }) => {
         </div>
       </div>
 
+      <div className="flex text-sm text-[#2D2E33] mb-2 flex-col">
+        <label className="mb-1">Mobile Number*</label>
+        <input
+          type="text" // Use type="text" for desktop users
+          id="phoneNumber"
+          className="border bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
+          name="phoneNumber"
+          value={patientInfo.phoneNumber}
+          onChange={handleChange}
+          placeholder="Enter your mobile number"
+          maxLength={10} // Set maximum length to 10 characters
+        />
+      </div>
+
       <div className="text-sm text-[#2D2E33] flex-col">
         <label className="mb-1">Blood Group*</label>
         <Select
@@ -390,7 +318,6 @@ const AddNewPatientWithoutAbha = ({ setPatient = () => {} }) => {
       </div>
       <div className="flex flex-col">
         <label className="text-sm mb-0.5 text-[#111928]">Tags</label>
-
         <MultiSelectWithSearch
           options={TAGS}
           multiple={true}
@@ -415,21 +342,7 @@ const AddNewPatientWithoutAbha = ({ setPatient = () => {} }) => {
         />
       </div>
 
-      <div className="flex text-sm text-[#2D2E33] flex-col">
-        <label className="mb-1">Mobile Number*</label>
-        <input
-          type="text" // Use type="text" for desktop users
-          id="phoneNumber"
-          className="border bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
-          name="phoneNumber"
-          value={patientInfo.phoneNumber}
-          onChange={handleChange}
-          placeholder="Enter your mobile number"
-          maxLength={10} // Set maximum length to 10 characters
-        />
-      </div>
-
-      <div className="text-sm text-[#2D2E33] flex my-2 flex-col">
+      <div className="text-sm text-[#2D2E33] flex mb-2 flex-col">
         <label className="mb-1">Address*</label>
         <textarea
           type="text"

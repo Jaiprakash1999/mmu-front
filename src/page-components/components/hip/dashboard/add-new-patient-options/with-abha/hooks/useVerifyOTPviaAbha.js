@@ -74,7 +74,6 @@ const useVerifyOTPviaAbha = ({
         setActiveRegisterState("abha_card");
       }
     } catch (error) {
-      toast.error("Oops somthing went wrong !");
       console.error("Error:", error);
     }
     setIsOTPverifyViaAbhaLoading(false);

@@ -5,8 +5,12 @@ import { faFilter } from "@fortawesome/free-solid-svg-icons";
 import { filterListContext } from "./HIPdashboard";
 import AppliedFilters from "./AppliedFilters";
 import FilterModal from "./FilterModal";
+import PrimaryButton from "../../../../common-components/Buttons/PrimaryButton";
+import { setDashboardDrawer } from "../../../../../redux-store/slice/checkInDrawerSlice";
+import { useDispatch } from "react-redux";
 
 const HIPdashboardHeader = () => {
+  const dispatch = useDispatch();
   const filterState = useContext(filterListContext);
   const {
     selectedFilters,
@@ -24,6 +28,20 @@ const HIPdashboardHeader = () => {
     department = [],
     serviceType = [],
   } = selectedFilters || {};
+
+  const onAddPatient = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    dispatch(
+      setDashboardDrawer({
+        checkInDrawer: false,
+        userDrawer: true,
+        skipABHA: false,
+        createABHAbyAadhaar: false,
+        createABHAaddress: false,
+      })
+    );
+  };
 
   return (
     <div className="flex w-full items-center justify-between">
@@ -50,19 +68,30 @@ const HIPdashboardHeader = () => {
           </div>
         ) : null}
       </div>
-      <div className="flex ms-2 gap-3">
-        <div>
-          <TertiaryButton
-            buttonName="Filters"
-            icon={faFilter}
-            showIcon
-            onClick={() => setIsFilterModalOpen((prev) => !prev)}
-          />
-          {isFilterModalOpen && (
-            <div className="" ref={modalRef}>
-              <FilterModal />
-            </div>
-          )}
+      <div className="flex w-[30%] justify-end ">
+        <div className="flex ms-2 gap-3">
+          <div>
+            <TertiaryButton
+              buttonName="Filters"
+              icon={faFilter}
+              showIcon
+              onClick={() => setIsFilterModalOpen((prev) => !prev)}
+            />
+            {isFilterModalOpen && (
+              <div className="" ref={modalRef}>
+                <FilterModal />
+              </div>
+            )}
+          </div>
+          <div className="w-full">
+            <PrimaryButton
+              onClick={(e) => {
+                onAddPatient(e);
+              }}
+              showIcon={true}
+              buttonName="Add Patient"
+            />
+          </div>
         </div>
       </div>
     </div>

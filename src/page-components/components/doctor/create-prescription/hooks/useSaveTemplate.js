@@ -32,9 +32,6 @@ const useSaveTemplate = () => {
         dispatch(setIsSaveTemplate(false));
       }, 2000);
     } catch (error) {
-      toast.error("Oops somthing went wrong", {
-        position: "top-center",
-      });
       console.error(error, "error");
     }
     setIsSaveTemplateLoading(false);

@@ -42,9 +42,6 @@ const useCheckIn = ({
         position: "top-center",
       });
     } catch (error) {
-      toast.error("Oops somthing went wrong !" || error, {
-        position: "top-center",
-      });
       console.error(error, "error");
     }
     setIsCheckInLoading(false);

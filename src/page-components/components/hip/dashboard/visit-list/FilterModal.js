@@ -1,16 +1,8 @@
 import React, { memo, useContext } from "react";
 import MultiSelect from "../../../../common-components/MultiSelect";
-import {
-  DEPARTMENT,
-  SERVICE_TYPE,
-  TAGS,
-  VISIT_STATUS,
-  VISIT_TYPE,
-} from "../../../../constants/Constant";
+import { GENDER, TAGS, VISIT_STATUS } from "../../../../constants/Constant";
 import { faAngleDown, faAngleUp } from "@fortawesome/free-solid-svg-icons";
 import { filterListContext } from "./HIPdashboard";
-// import { filterListContext } from "../../hip/dashboard/HIPdashboard";
-
 const FilterModal = () => {
   const filterState = useContext(filterListContext);
   const {
@@ -36,11 +28,11 @@ const FilterModal = () => {
           </button>
         </div>
         <div className="flex items-center py-3 w-full">
-          <div className="w-[30%] text-[#000000] font-normal">Visit Type</div>
+          <div className="w-[30%] text-[#000000] font-normal">Gender</div>
           <div className="w-[70%]">
             <MultiSelect
               upIcon={faAngleUp}
-              options={VISIT_TYPE}
+              options={GENDER}
               labelKey="label"
               name="visitType"
               valueKey="value"
@@ -53,7 +45,7 @@ const FilterModal = () => {
             />
           </div>
         </div>
-        <div className="flex items-center pb-3 w-full">
+        {/* <div className="flex items-center pb-3 w-full">
           <div className="w-[30%] text-[#000000] font-normal">Service Type</div>
           <div className="w-[70%]">
             <MultiSelect
@@ -88,7 +80,7 @@ const FilterModal = () => {
               multiple
             />
           </div>
-        </div>
+        </div> */}
         <div className="flex items-center pb-3 w-full">
           <div className="w-[30%] text-[#000000] font-normal">Visit Status</div>
           <div className="w-[70%]">

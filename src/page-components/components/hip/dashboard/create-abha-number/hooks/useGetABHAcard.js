@@ -38,7 +38,6 @@ const useGetABHAcard = ({ id }) => {
       setIsAbhaCardDataLoading(false);
     } catch (error) {
       console.error(error, "error");
-      toast.error("Oops somthing went wrong !");
       setIsAbhaCardDataLoading(false);
     }
   };

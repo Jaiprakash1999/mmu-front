@@ -4,6 +4,7 @@ import HIPdashboardHeader from "./HIPdashboardHeader";
 import Pagination from "../../../../common-components/Pagination";
 import { useSelector } from "react-redux";
 import FilteredList from "./FilteredList";
+import { APPOINTMENT_LIST } from "./dummyData";
 export const filterListContext = createContext();
 
 const HIPdashboard = () => {
@@ -72,16 +73,16 @@ const HIPdashboard = () => {
         modalRef,
       }}
     >
-      <div className="text-sm w-full">
+      <div className="text-sm h-screen overflow-y-scroll relative w-full">
         <div className="w-full border-b px-3 py-2">
           <HIPdashboardHeader />
         </div>
         <div className="w-full">
-          <FilteredList patientVisitList={patientVisitList} />
+          <FilteredList patientVisitList={APPOINTMENT_LIST} />
         </div>
-        <div className="py-3 my-2 px-3">
+        <div className="py-3 px-3 shadow border-t absolute  w-full bg-white">
           <Pagination
-            totalRecords={allPatientVisit.length}
+            totalRecords={APPOINTMENT_LIST.length}
             countsPerPage={10}
             currentPage={currentPage}
             setCurrentPage={setCurrentPage}

@@ -20,9 +20,7 @@ const useResetPassword = ({ formData, setIsLogin, setIsResetPassword }) => {
       setIsLogin(true);
       setIsResetPassword(false);
     } catch (error) {
-      toast.error("Oops somthing went wrong", {
-        position: "top-center",
-      });
+      console.log(error, "error");
     }
     setIsResetLoading(false);
   };

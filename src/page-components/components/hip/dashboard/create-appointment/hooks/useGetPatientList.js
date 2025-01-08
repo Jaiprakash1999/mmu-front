@@ -22,7 +22,6 @@ const useGetPatientList = () => {
       });
       setPatientList(res.data);
     } catch (error) {
-      // toast.error("Oops somthing went wrong !", error);
       console.error(error, "error");
     }
     setIsPatientListLoading(false);
