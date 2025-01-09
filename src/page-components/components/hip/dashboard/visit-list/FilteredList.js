@@ -6,9 +6,10 @@ import ListLoader from "../../../../common-components/ListLoader";
 import { startCase } from "../../../../utils/startCase";
 import { ToastContainer } from "react-toastify";
 import useGetAllVisit from "./hooks/useGetAllVisit";
+import { firstLetterCapital } from "../../../../utils/firstLetterCapital";
 
 const STATUS_COLOR_MAPPING = {
-  Upcoming: "bg-[#E1EFFE] text-[#1F5084]",
+  UPCOMING: "bg-[#E1EFFE] text-[#1F5084]",
   Completed: "bg-[#DEF7EC] text-[#03543F]",
   Cancelled: "bg-[#FDE8E8] text-[#9B1C1C]",
   "No Show": "bg-[#FDE8E8] text-[#9B1C1C]",
@@ -69,7 +70,6 @@ const FilteredList = ({ patientVisitList = [] }) => {
           {patientVisitList.length > 0 ? (
             (patientVisitList || []).map((item, index) => {
               const {
-                parchaaId,
                 name,
                 chiefComplaint,
                 gender,
@@ -77,6 +77,7 @@ const FilteredList = ({ patientVisitList = [] }) => {
                 visitStatus,
                 tokenNumber,
                 tags,
+                mrNo,
               } = item || {};
               return (
                 <div
@@ -88,7 +89,7 @@ const FilteredList = ({ patientVisitList = [] }) => {
                     {tokenNumber}
                   </div>
                   <div className="w-[10%] items-center flex flex-shrink-0 flex-wrap py-3  border-[#B6B6B6] ">
-                    {parchaaId}{" "}
+                    {mrNo}{" "}
                   </div>
                   <div className="w-[18%] items-center flex  flex-shrink-0 flex-wrap gap-1  py-3  border-[#B6B6B6] ">
                     {name}
@@ -101,13 +102,13 @@ const FilteredList = ({ patientVisitList = [] }) => {
                     {age}
                   </div>
                   <div className="w-[15%] items-center flex-wrap flex-shrink-0 flex py-3  border-[#B6B6B6] ">
-                    {chiefComplaint}
+                    {firstLetterCapital(chiefComplaint)}
                   </div>
                   <div className="w-[20%] items-center flex flex-wrap gap-1 py-3  border-[#B6B6B6] ">
                     {tags.map((tagName, index) => {
                       return (
                         <div key={index} className="">
-                          {tagName}
+                          {firstLetterCapital(tagName)}
                           {index === tags.length - 1 ? null : ","}
                         </div>
                       );

@@ -36,7 +36,7 @@ const SearchAndSelect = ({
   const handleOptionClick = (item) => {
     setInputValue(item?.name);
     onSelect(item);
-    onChange({ target: { name: name, value: item.mrNo } });
+    onChange({ target: { name: name, value: item } });
     setIsOpen(false);
   };
 
@@ -95,7 +95,7 @@ const SearchAndSelect = ({
   }, [query, getPatientList, isOnClear]);
 
   useEffect(() => {
-    onChange({ target: { name: name, value: defaultOptions.mrNo } });
+    onChange({ target: { name: name, value: defaultOptions } });
     setInputValue(defaultOptions.name);
     // eslint-disable-next-line
   }, [defaultOptions]);
@@ -145,7 +145,7 @@ const SearchAndSelect = ({
             </div>
           ) : patientList?.length > 0 ? (
             patientList.reverse().map((item, index) => {
-              const { name, age, gender, abhaId, phoneNumber } = item || {};
+              const { name, age, thumbnail, address, gender } = item || {};
               return (
                 <div
                   key={index}
@@ -158,7 +158,17 @@ const SearchAndSelect = ({
                      selectedIndex === index ? "bg-[#E4FFFB]" : ""
                    }`}
                 >
-                  <Avatar name={name} size="30" round={true} />
+                  {thumbnail === undefined ||
+                  thumbnail === "" ||
+                  thumbnail === null ? (
+                    <Avatar name={name} size="30" round={true} />
+                  ) : (
+                    <img
+                      src={`data:image/jpeg;base64,${thumbnail}`}
+                      alt="thumbnail"
+                      className="h-10 w-10 rounded-full"
+                    />
+                  )}
                   <div>
                     <div className="text-[#192739F0] flex hover:text-[#233876] text-xs">
                       <span className="me-1 flex-shrink-0">
@@ -168,19 +178,14 @@ const SearchAndSelect = ({
                       <span className="ms-1"> {age}</span>
                     </div>
                     <div className="text-[#1B2B41B0] hover:text[#006AF5] text-xs">
-                      <span> +91 {phoneNumber}</span>
+                      {address}
                     </div>
-                    {abhaId === null ? null : (
-                      <div className="text-[#233876] bg-[#C3DDFD] my-1 flex justify-center  items-center text-sm px-2 py-1 rounded-3xl">
-                        {abhaId}
-                      </div>
-                    )}
                   </div>
                 </div>
               );
             })
           ) : (
-            <div className="flex justify-center p-2 text-red-600">
+            <div className="flex justify-center p-2">
               Oops no results found !
             </div>
           )}

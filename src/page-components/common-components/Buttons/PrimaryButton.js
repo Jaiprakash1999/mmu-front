@@ -12,7 +12,7 @@ const PrimaryButton = ({
   width = "w-fit",
   paddingX = "px-4",
   paddingY = "py-2",
-  className = "bg-[#4C6AF7] hover:border-[#D8E3FF] disabled:bg-[#F9FAFB] disabled:border-[#C6C7C9] disabled:text-[#A2A3A7] flex justify-center border border-[#4C6AF7] item-center rounded-lg text-sm text-[#FFFFFF]",
+  className = "bg-[#4C6AF7] flex-shrink-0 flex-nowrap hover:border-[#D8E3FF] disabled:bg-[#F9FAFB] disabled:border-[#C6C7C9] disabled:text-[#A2A3A7] flex justify-center border border-[#4C6AF7] item-center rounded-lg text-sm text-[#FFFFFF]",
 }) => {
   return (
     <button

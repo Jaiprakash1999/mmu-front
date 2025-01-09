@@ -1,8 +1,7 @@
 import React, { memo, useState } from "react";
 import PrimaryButton from "../../../../common-components/Buttons/PrimaryButton";
 import Select from "../../../../common-components/Select";
-import { DEPARTMENT, SERVICE_TYPE, TAGS } from "../../../../constants/Constant";
-// import SelectTimeSlotModal from "../SelectTimeSlotModal";
+import { BLOOD_GROUP_OPTIONS, TAGS } from "../../../../constants/Constant";
 import useCheckIn from "./hooks/useCheckIn";
 import useGetPatientList from "./hooks/useGetPatientList";
 import useGetAllCompliants from "../../../doctor/create-prescription/hooks/useGetAllCompliants";
@@ -16,35 +15,39 @@ import {
   faAngleDown,
   faAngleUp,
   faCircleUser,
-  faClock,
   faUser,
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faXmark } from "@fortawesome/free-solid-svg-icons/faXmark";
-import SelectTimeSlotModal from "./SelectTimeSlotModal";
 import closeCross from "../../../../../images/close_cross.svg";
-import { formatDateTime } from "../../../../utils/formatDateTime";
 
 const CreateAppointment = ({ patient = {} }) => {
   const dashboardDrawer = useSelector((state) => state.dashboardDrawer);
   const dispatch = useDispatch();
   const [appointmentData, setAppointmentData] = useState({
-    timeSlot: formatDateTime(new Date()),
-    mrNo: "",
-    serviceType: "",
+    photo: patient.photo,
+    mrNo: patient.mrNo,
     tags: [],
     chiefComplaint: "",
+    bloodGroup: "",
+    mmuUnit: "AIRAWAT",
     visitType: "INPERSON",
-    department: "GENERAL",
-    doctorId: null,
-    appointmentDetails: null,
   });
-  const [timeSlot, setTimeSlot] = useState(false);
+
   const [isOnClear, setIsOnClear] = useState(false);
+  console.log(appointmentData, "appointment");
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setAppointmentData((prev) => ({ ...prev, [name]: value }));
+    if (name === "mrNo") {
+      setAppointmentData((prev) => ({
+        ...prev,
+        mrNo: value.mrNo,
+        photo: value.photo || value.thumbnail,
+      }));
+    } else {
+      setAppointmentData((prev) => ({ ...prev, [name]: value }));
+    }
   };
 
   const isFormValid = () => {
@@ -73,9 +76,7 @@ const CreateAppointment = ({ patient = {} }) => {
     );
   };
 
-  const profilePhotoUploaded = useSelector(
-    (state) => state.profilePhotoUploaded
-  );
+  console.log(patient, "patien");
 
   return (
     <div className="mx-3 my-2">
@@ -87,62 +88,23 @@ const CreateAppointment = ({ patient = {} }) => {
           <img src={closeCross} alt="closeCross" />
         </button>
       </div>
-      <div className="cursor-pointer w-20 h-20 mx-auto mt-2 rounded-full border border-gray-300 flex items-center justify-center overflow-hidden">
-        {profilePhotoUploaded ? (
+      <div className="w-20 h-20 mx-auto mt-5 rounded-full flex items-center justify-center overflow-hidden">
+        {appointmentData.photo === "" ||
+        appointmentData.photo === undefined ||
+        appointmentData.photo === null ? (
+          <FontAwesomeIcon icon={faCircleUser} size="5x" color="#999999" />
+        ) : (
           <img
-            src={profilePhotoUploaded}
+            src={`data:image/jpeg;base64,${appointmentData.photo}`}
             alt="Profile Preview"
             className="w-full h-full object-cover"
           />
-        ) : (
-          <div>
-            <FontAwesomeIcon icon={faCircleUser} size="5x" color="#999999" />
-          </div>
         )}
       </div>
       <div>
         <form className="pb-4">
-          <div className="flex flex-col pb-3 my-2">
-            <label className="text-sm mb-0.5 text-[#111928]">Slot</label>
-            <div className="relative">
-              <div className="absolute left-4 top-2">
-                <FontAwesomeIcon icon={faClock} size="sm" color="#6B7280" />
-              </div>
-              <input
-                name="timeSlot"
-                value={appointmentData.timeSlot}
-                onChange={handleChange}
-                placeholder="Pick up Slot"
-                readOnly
-                onClick={() => {
-                  setTimeSlot(true);
-                }}
-                className="focus:outline-none text-[#2D2E33] font-normal bg-[#F9FAFB] placeholder:font-normal rounded-lg ps-10 border placeholder:text-[#9CA3AF] border-[#D1D5DB] text-sm py-2.5 w-full focus:border-[#2D2E33]"
-              />
-            </div>
-          </div>
-          <div className="flex flex-col pb-3 my-2">
-            <label className="text-sm mb-0.5 text-[#111928]">Department*</label>
-            <Select
-              name="department"
-              options={DEPARTMENT}
-              readOnly
-              upIcon={faAngleUp}
-              downIcon={faAngleDown}
-              openTopPosition="top-2"
-              closeTopPosition="top-2"
-              onChange={handleChange}
-              placeholder="Select"
-              required={true}
-              showIcon={true}
-              isOnClear={isOnClear}
-              // defaultOption={{ label: "General", value: "GENERAL" }}
-              setIsOnClear={setIsOnClear}
-              className="focus:outline-none text-[#2D2E33] font-normal bg-[#F9FAFB] placeholder:font-normal rounded-lg ps-4 pe-2 border placeholder:text-[#9CA3AF] border-[#D1D5DB] text-sm py-2.5 w-full focus:border-[#2D2E33]"
-            />
-          </div>
-          <div className="flex flex-col pb-3 my-2">
-            <label className="text-sm mb-0.5 text-[#111928]">Patient*</label>
+          <div className="flex flex-col my-2">
+            <label className="text-sm mb-1 text-[#111928]">Patient*</label>
             <SearchAndSelect
               prefixIcon={faUser}
               name="mrNo"
@@ -157,28 +119,35 @@ const CreateAppointment = ({ patient = {} }) => {
               className="focus:outline-none text-[#2D2E33] font-normal bg-[#F9FAFB] placeholder:font-normal rounded-lg ps-10 pe-2 border placeholder:text-[#9CA3AF] border-[#D1D5DB] text-sm py-2.5 w-full focus:border-[#2D2E33]"
             />
           </div>
-          <div className="flex flex-col pb-1 my-2">
-            <label className="text-sm mb-0.5 text-[#111928]">
-              Service Type*
-            </label>
-            <Select
-              name="serviceType"
-              options={SERVICE_TYPE}
-              readOnly
-              upIcon={faAngleUp}
-              downIcon={faAngleDown}
-              openTopPosition="top-2"
-              closeTopPosition="top-2"
+
+          <div className="flex text-sm text-[#2D2E33] mb-2 flex-col">
+            <label className="mb-1">MMU Unit*</label>
+            <input
+              type="text"
+              id="mmuUnit"
+              className="border bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
+              name="mmuUnit"
+              value={appointmentData.mmuUnit}
               onChange={handleChange}
-              placeholder="Select"
-              required={true}
-              showIcon={true}
-              isOnClear={isOnClear}
-              setIsOnClear={setIsOnClear}
-              className="focus:outline-none text-[#2D2E33] font-normal bg-[#F9FAFB] placeholder:font-normal rounded-lg ps-4 pe-2 border placeholder:text-[#9CA3AF] border-[#D1D5DB] text-sm py-2.5 w-full focus:border-[#2D2E33]"
+              placeholder="MMU ..."
+              maxLength={10} // Set maximum length to 10 characters
             />
           </div>
-          <div className="flex flex-col pb-1 my-2">
+
+          <div className="text-sm text-[#2D2E33] mb-2 flex-col">
+            <label className="mb-1">Blood Group*</label>
+            <Select
+              options={BLOOD_GROUP_OPTIONS}
+              readOnly
+              name="bloodGroup"
+              isOnClear={isOnClear}
+              value={appointmentData.bloodGroup}
+              onChange={handleChange}
+              setIsOnClear={setIsOnClear}
+              className="focus:outline-none text-[#2D2E33] bg-[#F9FAFB] font-normal rounded-lg ps-4 border placeholder:text-[#9CA3AF] placeholder:font-normal  border-[#D1D5DB] text-sm py-2 w-full focus:border-[#2D2E33]"
+            />
+          </div>
+          <div className="flex flex-col mb-2">
             <label className="text-sm mb-0.5 text-[#111928]">
               Chief Complaints*
             </label>
@@ -193,12 +162,11 @@ const CreateAppointment = ({ patient = {} }) => {
               isOnClear={isOnClear}
               setIsOnClear={setIsOnClear}
               placeholder="Type"
-              className="focus:outline-none text-[#2D2E33] font-normal bg-[#F9FAFB] placeholder:font-normal rounded-lg ps-4 pe-2 border placeholder:text-[#9CA3AF] border-[#D1D5DB] text-sm py-2.5 w-full focus:border-[#2D2E33]"
+              className="focus:outline-none text-[#2D2E33] font-normal bg-[#F9FAFB] placeholder:font-normal rounded-lg ps-4 pe-2 border placeholder:text-[#9CA3AF] border-[#D1D5DB] text-sm py-2 w-full focus:border-[#2D2E33]"
             />
           </div>
-          <div className="flex flex-col my-2 pb-4">
+          <div className="flex mb-10 flex-col">
             <label className="text-sm mb-0.5 text-[#111928]">Tags</label>
-
             <MultiSelectWithSearch
               options={TAGS}
               multiple={true}
@@ -219,10 +187,9 @@ const CreateAppointment = ({ patient = {} }) => {
               defaultOptions={[]}
               openTopPosition="top-2"
               closeTopPosition="top-2"
-              className="focus:outline-none text-[#2D2E33] bg-[#F9FAFB] font-normal rounded-lg ps-4 border placeholder:text-[#9CA3AF] placeholder:font-normal  border-[#D1D5DB] text-sm py-2.5 w-full focus:border-[#2D2E33]"
+              className="focus:outline-none text-[#2D2E33] bg-[#F9FAFB] font-normal rounded-lg ps-4 border placeholder:text-[#9CA3AF] placeholder:font-normal  border-[#D1D5DB] text-sm py-2 w-full focus:border-[#2D2E33]"
             />
           </div>
-
           <PrimaryButton
             disabled={!isFormValid() || isCheckInLoading}
             buttonName="Check-In"
@@ -231,13 +198,6 @@ const CreateAppointment = ({ patient = {} }) => {
             onClick={(e) => onCheckIn(e)}
           />
         </form>
-        {timeSlot ? (
-          <SelectTimeSlotModal
-            timeSlot={timeSlot}
-            setTimeSlot={setTimeSlot}
-            setAppointmentData={setAppointmentData}
-          />
-        ) : null}
       </div>
     </div>
   );

@@ -3,27 +3,18 @@ import { FaCamera, FaCloudUploadAlt } from "react-icons/fa";
 import moment from "moment";
 import { useDispatch, useSelector } from "react-redux";
 import Select from "../../../../../common-components/Select";
-import {
-  BLOOD_GROUP_OPTIONS,
-  GENDER,
-  TAGS,
-} from "../../../../../constants/Constant";
+import { GENDER } from "../../../../../constants/Constant";
 import PrimaryButton from "../../../../../common-components/Buttons/PrimaryButton";
 import { setDashboardDrawer } from "../../../../../../redux-store/slice/checkInDrawerSlice";
 import {
   faAngleDown,
   faAngleUp,
   faCircleUser,
-  faXmark,
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import useAddPatientWithoutAbha from "./hooks/useAddPatientWithoutAbha";
 import closeCross from "../../../../../../images/close_cross.svg";
 import Webcam from "react-webcam";
-import MultiSelectWithSearch from "../../../../../common-components/MultiSelectWithSearch";
-import SearchSelectFromAPI from "../../../../../common-components/SearchSelectFromAPI";
-import useGetAllCompliants from "../../../../doctor/create-prescription/hooks/useGetAllCompliants";
-import { formatArray } from "../../../../../utils/formateArray";
 
 const calculateDobFromAge = (age) => {
   const currentYear = new Date().getFullYear();
@@ -43,25 +34,23 @@ const AddNewPatientWithoutAbha = ({ setPatient = () => {} }) => {
   const globalSearch = useSelector((state) => state.globalSearch);
   const [patientInfo, setPatientInfo] = useState({
     name: "",
-    profilePhoto: null,
+    photo: null,
     phoneNumber: "",
     age: "",
     dob: "",
-    email: "",
+    dateOfBirth: "",
+    monthOfBirth: "",
+    yearOfBirth: "",
     gender: "",
     bloodGroup: "",
-    addressList: [
-      {
-        primaryAddress: true,
-        address: globalSearch?.display_name,
-        district: globalSearch?.address?.state_district,
-        state: globalSearch?.address?.state,
-        pincode: globalSearch?.address?.postcode,
-        tehsil: globalSearch?.address?.county,
-        city: globalSearch?.address?.suburb || globalSearch?.address?.town,
-      },
-    ],
-    location: { latitude: globalSearch?.lat, longitude: globalSearch?.lon },
+    address: globalSearch?.display_name,
+    district: globalSearch?.address?.state_district,
+    state: globalSearch?.address?.state,
+    pincode: globalSearch?.address?.postcode,
+    tehsil: globalSearch?.address?.county,
+    city: globalSearch?.address?.suburb || globalSearch?.address?.town,
+    latitude: globalSearch?.lat,
+    longitude: globalSearch?.lon,
   });
 
   const fileInputRef = useRef(null);
@@ -71,7 +60,10 @@ const AddNewPatientWithoutAbha = ({ setPatient = () => {} }) => {
     if (file) {
       const reader = new FileReader();
       reader.onloadend = () => {
-        setPatientInfo((prev) => ({ ...prev, imageSrc: reader.result }));
+        setPatientInfo((prev) => ({
+          ...prev,
+          photo: reader.result.split(",")[1],
+        }));
       };
       reader.readAsDataURL(file);
     }
@@ -83,42 +75,37 @@ const AddNewPatientWithoutAbha = ({ setPatient = () => {} }) => {
     }
   };
 
-  const handleChange = (e, index) => {
+  const handleChange = (e) => {
     const { name, value } = e.target || {};
-    if (index !== undefined) {
-      const addressLine = [...patientInfo.addressList];
-      addressLine[index] = {
-        ...addressLine[index],
+    if (name === "phoneNumber" || name === "pincode") {
+      const numericValue = value.replace(/\D/g, "");
+      // Limit to maximum 10 characters
+      const maxLengthValue = numericValue.slice(0, 10);
+      setPatientInfo((prev) => ({ ...prev, [name]: maxLengthValue }));
+    } else if (name === "age") {
+      const age = calculateDobFromAge(value);
+      setPatientInfo((prev) => ({
+        ...prev,
+        dob: moment(age).format("yyyy-MM-DD"),
         [name]: value,
-      };
-      setPatientInfo({
-        ...patientInfo,
-        addressList: addressLine,
-      });
+      }));
+    } else if (name === "dob") {
+      const dob = calculateAgeFromDob(value);
+      setPatientInfo((prev) => ({
+        ...prev,
+        age: dob,
+        yearOfBirth: value.substring(0, 4),
+        dateOfBirth: value.substring(8),
+        monthOfBirth: value.substring(5, 7),
+        [name]: value,
+      }));
     } else {
-      if (name === "phoneNumber" || name === "pincode") {
-        const numericValue = value.replace(/\D/g, "");
-        // Limit to maximum 10 characters
-        const maxLengthValue = numericValue.slice(0, 10);
-        setPatientInfo((prev) => ({ ...prev, [name]: maxLengthValue }));
-      } else if (name === "age") {
-        const age = calculateDobFromAge(value);
-        setPatientInfo((prev) => ({
-          ...prev,
-          dob: moment(age).format("yyyy-MM-DD"),
-          [name]: value,
-        }));
-      } else if (name === "dob") {
-        const dob = calculateAgeFromDob(value);
-        setPatientInfo((prev) => ({ ...prev, age: dob, [name]: value }));
-      } else {
-        setPatientInfo((prev) => ({ ...prev, [name]: value }));
-      }
+      setPatientInfo((prev) => ({ ...prev, [name]: value }));
     }
   };
 
   const isFormValid = () => {
-    const requiredFields = ["name", "age", "dob", "gender"];
+    const requiredFields = ["name", "age", "dob", "gender", "address"];
     return requiredFields.every((field) => patientInfo[field] !== "");
   };
   const { onAddNew, isAddPatientLoading } = useAddPatientWithoutAbha({
@@ -126,9 +113,6 @@ const AddNewPatientWithoutAbha = ({ setPatient = () => {} }) => {
     setPatientInfo,
     setPatient,
   });
-
-  const { chiefComplaints, isChiefComplaintsLoading, getAllChiefComplaints } =
-    useGetAllCompliants();
 
   const onClose = () => {
     dispatch(
@@ -141,7 +125,6 @@ const AddNewPatientWithoutAbha = ({ setPatient = () => {} }) => {
   };
 
   const webcamRef = useRef(null);
-  const [isOnClear, setIsOnClear] = useState(false);
   const [isWebcamOpen, setWebcamOpen] = useState(false);
 
   const toggleWebcam = () => {
@@ -151,12 +134,10 @@ const AddNewPatientWithoutAbha = ({ setPatient = () => {} }) => {
   const capture = useCallback(() => {
     if (webcamRef.current) {
       const imageSrc = webcamRef.current.getScreenshot();
-      setPatientInfo((prev) => ({ ...prev, profilePhoto: imageSrc }));
+      setPatientInfo((prev) => ({ ...prev, photo: imageSrc.split(",")[1] }));
       setWebcamOpen(false); // Close webcam after capturing the image
     }
   }, [webcamRef]);
-
-  console.log(patientInfo, "patientInfo");
 
   return (
     <div className="mx-3 py-2">
@@ -170,7 +151,7 @@ const AddNewPatientWithoutAbha = ({ setPatient = () => {} }) => {
         </button>
       </div>
 
-      <div className="flex relative flex-col items-center justify-center">
+      <div className="flex mb-5 relative flex-col items-center justify-center">
         <div className=" w-20 h-20 rounded-full border border-gray-300 flex items-center justify-center overflow-hidden">
           {isWebcamOpen && (
             <Webcam
@@ -180,25 +161,23 @@ const AddNewPatientWithoutAbha = ({ setPatient = () => {} }) => {
               className=" object-cover rounded-full w-20 h-20"
             />
           )}
-          {patientInfo.profilePhoto && !isWebcamOpen && (
+          {patientInfo.photo && !isWebcamOpen && (
             <img
-              src={patientInfo.profilePhoto}
+              src={`data:image/jpeg;base64,${patientInfo.photo}`}
               alt="Profile Preview"
               className="w-full h-full object-cover"
             />
           )}
-          {!isWebcamOpen && !patientInfo.profilePhoto && (
+          {!isWebcamOpen && !patientInfo.photo && (
             <FontAwesomeIcon icon={faCircleUser} size="5x" color="#2323" />
           )}
         </div>
-
-        {/* Hidden file input */}
       </div>
 
-      <div className="flex w-full mt-3 mb-1 justify-between items-center">
+      <div className="flex w-full my-3  justify-between items-center">
         <button
           onClick={isWebcamOpen ? capture : toggleWebcam}
-          className="flex active:animate-bounce gap-2 hover:border-2 w-[45%] h-8 border disabled:bg-[#F9FAFB] items-center justify-center bg-white border-[#C6C7C9] item-center py-2 rounded-lg text-sm text-[#1F2A37]"
+          className="flex active:animate-bounce gap-2 hover:border-2 w-[45%] h-9 border disabled:bg-[#F9FAFB] items-center justify-center bg-white border-[#C6C7C9] item-center rounded-lg text-sm text-[#1F2A37]"
         >
           <FaCamera /> {isWebcamOpen ? "Click Photo" : "Open Camera"}
         </button>
@@ -211,7 +190,7 @@ const AddNewPatientWithoutAbha = ({ setPatient = () => {} }) => {
         />
         <button
           onClick={handleImageClick}
-          className="flex  active:animate-bounce gap-2 w-[45%] hover:border-2 h-8 border disabled:bg-[#F9FAFB] items-center justify-center bg-white border-[#C6C7C9] item-center py-2 rounded-lg text-sm text-[#1F2A37]"
+          className="flex  active:animate-bounce gap-2 w-[45%] hover:border-2 h-9 border disabled:bg-[#F9FAFB] items-center justify-center bg-white border-[#C6C7C9] item-center py-2 rounded-lg text-sm text-[#1F2A37]"
         >
           <FaCloudUploadAlt />
           Upload Photo
@@ -229,7 +208,7 @@ const AddNewPatientWithoutAbha = ({ setPatient = () => {} }) => {
           className="border  bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
         />
       </div>
-      <div className="flex items-center gap-3">
+      <div className="flex items-center mt-1 gap-3">
         <div className="text-sm text-[#2D2E33] w-1/2 py-2 flex flex-col">
           <div className="mb-1">Gender*</div>
           <Select
@@ -273,7 +252,7 @@ const AddNewPatientWithoutAbha = ({ setPatient = () => {} }) => {
         </div>
       </div>
 
-      <div className="flex text-sm text-[#2D2E33] mb-2 flex-col">
+      <div className="flex text-sm text-[#2D2E33] mb-2 mt-1 flex-col">
         <label className="mb-1">Mobile Number*</label>
         <input
           type="text" // Use type="text" for desktop users
@@ -287,67 +266,12 @@ const AddNewPatientWithoutAbha = ({ setPatient = () => {} }) => {
         />
       </div>
 
-      <div className="text-sm text-[#2D2E33] flex-col">
-        <label className="mb-1">Blood Group*</label>
-        <Select
-          options={BLOOD_GROUP_OPTIONS}
-          readOnly
-          name="bloodGroup"
-          value={patientInfo.bloodGroup}
-          onChange={handleChange}
-          className="focus:outline-none text-[#2D2E33] bg-[#F9FAFB] font-normal rounded-lg ps-4 border placeholder:text-[#9CA3AF] placeholder:font-normal  border-[#D1D5DB] text-sm py-2 w-full focus:border-[#2D2E33]"
-        />
-      </div>
-      <div className="flex flex-col my-2">
-        <label className="text-sm mb-0.5 text-[#111928]">
-          Chief Complaints*
-        </label>
-
-        <SearchSelectFromAPI
-          getData={getAllChiefComplaints}
-          options={formatArray(chiefComplaints)}
-          isLoading={isChiefComplaintsLoading}
-          name="chiefComplaint"
-          onChange={handleChange}
-          defaultOptions={{}}
-          isOnClear={isOnClear}
-          setIsOnClear={setIsOnClear}
-          placeholder="Type"
-          className="focus:outline-none text-[#2D2E33] font-normal bg-[#F9FAFB] placeholder:font-normal rounded-lg ps-4 pe-2 border placeholder:text-[#9CA3AF] border-[#D1D5DB] text-sm py-2 w-full focus:border-[#2D2E33]"
-        />
-      </div>
-      <div className="flex flex-col">
-        <label className="text-sm mb-0.5 text-[#111928]">Tags</label>
-        <MultiSelectWithSearch
-          options={TAGS}
-          multiple={true}
-          showIcon={true}
-          readOnly={false}
-          required={false}
-          onChange={handleChange}
-          placeholder="Select"
-          name="tags"
-          labelKey="label"
-          valueKey="value"
-          isOnClear={isOnClear}
-          setIsOnClear={setIsOnClear}
-          showPrefixIcon={false}
-          upIcon={faAngleUp}
-          downIcon={faAngleDown}
-          deleteIcon={faXmark}
-          defaultOptions={[]}
-          openTopPosition="top-2"
-          closeTopPosition="top-2"
-          className="focus:outline-none text-[#2D2E33] bg-[#F9FAFB] font-normal rounded-lg ps-4 border placeholder:text-[#9CA3AF] placeholder:font-normal  border-[#D1D5DB] text-sm py-2 w-full focus:border-[#2D2E33]"
-        />
-      </div>
-
-      <div className="text-sm text-[#2D2E33] flex mb-2 flex-col">
+      <div className="text-sm text-[#2D2E33] flex mt-1 mb-2 flex-col">
         <label className="mb-1">Address*</label>
         <textarea
           type="text"
           name="address"
-          value={patientInfo.addressList[0].address}
+          value={patientInfo.address}
           placeholder="Address"
           rows={3}
           onChange={(e) => handleChange(e, 0)}
@@ -355,7 +279,7 @@ const AddNewPatientWithoutAbha = ({ setPatient = () => {} }) => {
         />
       </div>
 
-      <div className="flex bg-white py-2  gap-3 justify-center">
+      <div className="flex bg-white py-2 mt-5  gap-3 justify-center">
         <PrimaryButton
           onClick={(e) => onAddNew(e)}
           disabled={!isFormValid() || isAddPatientLoading}

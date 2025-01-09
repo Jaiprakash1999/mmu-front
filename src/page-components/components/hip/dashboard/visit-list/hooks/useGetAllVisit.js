@@ -3,6 +3,7 @@ import { useCallback, useContext, useMemo, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { setPatientVisitList } from "../../../../../../redux-store/slice/patientVisitList";
 import { filterListContext } from "../HIPdashboard";
+const { REACT_APP_API_KEY } = process.env || {};
 
 const useGetAllVisit = () => {
   const dispatch = useDispatch();
@@ -38,13 +39,16 @@ const useGetAllVisit = () => {
   const getAllPatientVisit = useCallback(async () => {
     try {
       const token = localStorage.getItem("authToken");
-      const res = await axios.get(`/v2/shizune/token/search`, {
-        params: params,
-        headers: {
-          Authorization: token,
-          "ngrok-skip-browser-warning": "hgs",
-        },
-      });
+      const res = await axios.get(
+        `${REACT_APP_API_KEY}/api/v1/mmu/token/search`,
+        {
+          params: params,
+          headers: {
+            Authorization: `Bearer ${token}`,
+            "ngrok-skip-browser-warning": "hgs",
+          },
+        }
+      );
       dispatch(setPatientVisitList(res.data));
     } catch (error) {
       console.log(error, "error");

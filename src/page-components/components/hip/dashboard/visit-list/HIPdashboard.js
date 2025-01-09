@@ -1,10 +1,8 @@
 import React, { createContext, useEffect, useRef, useState } from "react";
 import HIPdashboardHeader from "./HIPdashboardHeader";
-// import FilteredList from "../FilteredList";
 import Pagination from "../../../../common-components/Pagination";
 import { useSelector } from "react-redux";
 import FilteredList from "./FilteredList";
-import { APPOINTMENT_LIST } from "./dummyData";
 export const filterListContext = createContext();
 
 const HIPdashboard = () => {
@@ -31,9 +29,7 @@ const HIPdashboard = () => {
 
   useEffect(() => {
     const newVisitList = allPatientVisit.filter((item) =>
-      item.name
-        .toLowerCase()
-        .includes(searchInput.toLowerCase() || globalSearch.toLowerCase())
+      item.name.toLowerCase().includes(searchInput.toLowerCase())
     );
     setPatientVisitList(newVisitList);
   }, [globalSearch, searchInput, allPatientVisit]);
@@ -78,11 +74,11 @@ const HIPdashboard = () => {
           <HIPdashboardHeader />
         </div>
         <div className="w-full">
-          <FilteredList patientVisitList={APPOINTMENT_LIST} />
+          <FilteredList patientVisitList={patientVisitList} />
         </div>
         <div className="py-3 px-3 shadow border-t absolute  w-full bg-white">
           <Pagination
-            totalRecords={APPOINTMENT_LIST.length}
+            totalRecords={patientVisitList.length}
             countsPerPage={10}
             currentPage={currentPage}
             setCurrentPage={setCurrentPage}

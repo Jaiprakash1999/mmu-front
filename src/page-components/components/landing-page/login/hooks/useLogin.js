@@ -3,6 +3,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+const { REACT_APP_API_KEY } = process.env || {};
 
 const useLogin = ({ formData }) => {
   const [loginData, setLoginData] = useState({});
@@ -16,7 +17,10 @@ const useLogin = ({ formData }) => {
 
     setIsLoginLoading(true);
     try {
-      const res = await axios.post(`/v2/susanoo/auth/login`, formData);
+      const res = await axios.post(
+        `${REACT_APP_API_KEY}/api/v1/mmu/auth/login`,
+        formData
+      );
       const token = res.data.token;
       localStorage.setItem("authToken", token);
       setLoginData(res.data);

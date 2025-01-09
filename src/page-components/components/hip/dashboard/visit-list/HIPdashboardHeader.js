@@ -43,10 +43,24 @@ const HIPdashboardHeader = () => {
     );
   };
 
+  const onBookAppointment = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    dispatch(
+      setDashboardDrawer({
+        checkInDrawer: true,
+        userDrawer: false,
+        skipABHA: false,
+        createABHAbyAadhaar: false,
+        createABHAaddress: false,
+      })
+    );
+  };
+
   return (
     <div className="flex w-full items-center justify-between">
-      <div className="flex w-[79%] items-center">
-        <div className="w-[40%] me-3">
+      <div className="flex w-1/2 items-center">
+        <div className="w-[50%] me-3">
           <SearchInput
             placeholder="Search ..."
             inputValue={searchInput}
@@ -68,31 +82,34 @@ const HIPdashboardHeader = () => {
           </div>
         ) : null}
       </div>
-      <div className="flex w-[30%] justify-end ">
-        <div className="flex ms-2 gap-3">
-          <div>
-            <TertiaryButton
-              buttonName="Filters"
-              icon={faFilter}
-              showIcon
-              onClick={() => setIsFilterModalOpen((prev) => !prev)}
-            />
-            {isFilterModalOpen && (
-              <div className="" ref={modalRef}>
-                <FilterModal />
-              </div>
-            )}
-          </div>
-          <div className="w-full">
-            <PrimaryButton
-              onClick={(e) => {
-                onAddPatient(e);
-              }}
-              showIcon={true}
-              buttonName="Add Patient"
-            />
-          </div>
+      <div className="flex w-1/2 gap-3 justify-end ">
+        <div>
+          <TertiaryButton
+            buttonName="Filters"
+            icon={faFilter}
+            showIcon
+            onClick={() => setIsFilterModalOpen((prev) => !prev)}
+          />
+          {isFilterModalOpen && (
+            <div className="" ref={modalRef}>
+              <FilterModal />
+            </div>
+          )}
         </div>
+        <PrimaryButton
+          onClick={(e) => {
+            onBookAppointment(e);
+          }}
+          showIcon={true}
+          buttonName="Book Appointment"
+        />
+        <PrimaryButton
+          onClick={(e) => {
+            onAddPatient(e);
+          }}
+          showIcon={true}
+          buttonName="Add Patient"
+        />
       </div>
     </div>
   );

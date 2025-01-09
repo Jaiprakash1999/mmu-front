@@ -3,6 +3,7 @@ import { useState } from "react";
 import { useDispatch } from "react-redux";
 import { toast } from "react-toastify";
 import { setDashboardDrawer } from "../../../../../../../redux-store/slice/checkInDrawerSlice";
+const { REACT_APP_API_KEY } = process.env;
 
 const useAddPatientWithoutAbha = ({
   patientInfo,
@@ -18,11 +19,11 @@ const useAddPatientWithoutAbha = ({
     try {
       const token = localStorage.getItem("authToken");
       const res = await axios.post(
-        `/v2/naruto/patient/register/withoutAbhaId`,
+        `${REACT_APP_API_KEY}/api/v1/mmu/patient/register`,
         patientInfo,
         {
           headers: {
-            Authorization: token,
+            Authorization: `Bearer ${token}`,
             "ngrok-skip-browser-warning": "hgs",
           },
         }
@@ -34,16 +35,9 @@ const useAddPatientWithoutAbha = ({
           name: "",
           phoneNumber: "",
           age: "",
-          dateOfBirth: "",
-          addressLine: "",
-          district: "",
-          city: "",
+          dob: "",
           pincode: "",
-          email: "",
           gender: "",
-          referBy: "",
-          referByPhone: "",
-          bloodGroup: "",
         });
       }, 1000);
       setTimeout(() => {

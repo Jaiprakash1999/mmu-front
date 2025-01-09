@@ -68,23 +68,19 @@ export const VIEW_MORE_OPTIONS = [
 ];
 
 export const TAGS = [
-  // { label: "New Patient", value: "NEWPATIENT" },
+  { label: "Care", value: "CARE" },
   // { label: "Follow Up", value: "FOLLOWUP" },
   {
     label: "Undergoing Procedure",
     value: "UNDERGOINGPROCEDURE",
   },
   {
-    label: "Priority",
-    value: "PRIORITY",
+    label: "Baby delivery",
+    value: "BABYDELIVERY",
   },
   {
     label: "To show report",
     value: "TOSHOWREPORT",
-  },
-  {
-    label: "2nd Opinion",
-    value: "SECONDOPINION",
   },
   {
     label: "Emergency",
@@ -343,9 +339,9 @@ export const MEDICATIONS = [
 ];
 
 export const GENDER = [
-  { label: "Male", value: "MALE" },
-  { label: "Female", value: "FEMALE" },
-  { label: "Others", value: "OTHER" },
+  { label: "Male", value: "M" },
+  { label: "Female", value: "F" },
+  { label: "Others", value: "O" },
 ];
 
 export const DOCTOR_SPECIALIZATION = [

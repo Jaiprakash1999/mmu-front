@@ -3,11 +3,12 @@ import { useState } from "react";
 import { toast } from "react-toastify";
 import useGetAllVisit from "../../visit-list/hooks/useGetAllVisit";
 import "react-toastify/dist/ReactToastify.css";
+const { REACT_APP_API_KEY } = process.env;
 
 const useCheckIn = ({
-  appointmentData,
+  appointmentData = {},
   setAppointmentData = () => {},
-  setIsOnClear,
+  setIsOnClear = () => {},
 }) => {
   const [isCheckInLoading, setIsCheckInLoading] = useState(false);
 
@@ -19,23 +20,31 @@ const useCheckIn = ({
 
     try {
       const token = localStorage.getItem("authToken");
-      await axios.post(`/v2/shizune/visit`, appointmentData, {
-        headers: {
-          Authorization: token,
-          "ngrok-skip-browser-warning": "hgs",
+      await axios.post(
+        `${REACT_APP_API_KEY}/api/v1/mmu/visit`,
+        {
+          mrNo: appointmentData.mrNo,
+          tags: appointmentData.tags,
+          chiefComplaint: appointmentData.chiefComplaint,
+          visitType: appointmentData.visitType,
+          bloodGroup: appointmentData.bloodGroup,
+          mmuUnit: appointmentData.mmuUnit,
         },
-      });
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+            "ngrok-skip-browser-warning": "hgs",
+          },
+        }
+      );
       getAllPatientVisit();
       setAppointmentData({
-        timeSlot: "",
         mrNo: "",
-        serviceType: "",
         tags: [],
         chiefComplaint: "",
         visitType: "INPERSON",
-        department: "GENERAL",
-        doctorId: null,
-        appointmentDetails: null,
+        mmuUnit: "AIRAWAT",
+        bloodGroup: "",
       });
       setIsOnClear(true);
       toast.success("Patient checked in successfully", {

@@ -1,6 +1,7 @@
 import axios from "axios";
 import { useCallback, useState } from "react";
 // import { toast } from "react-toastify";
+const { REACT_APP_API_KEY } = process.env;
 
 const useGetPatientList = () => {
   const [patientList, setPatientList] = useState([]);
@@ -9,17 +10,18 @@ const useGetPatientList = () => {
   const getPatientList = useCallback(async (inputValue) => {
     try {
       const token = localStorage.getItem("authToken");
-      const res = await axios.get(`/v2/naruto/patient/search`, {
-        params: {
-          query: inputValue,
-        },
-        headers: {
-          Authorization: token,
-          // `Bearer ${token}`,
-          // "ngrok-skip-browser-warning": "hgs",
-          "ngrok-skip-browser-warning": "hgs",
-        },
-      });
+      const res = await axios.get(
+        `${REACT_APP_API_KEY}/api/v1/mmu/patient/search`,
+        {
+          params: {
+            query: inputValue,
+          },
+          headers: {
+            Authorization: `Bearer ${token}`,
+            "ngrok-skip-browser-warning": "hgs",
+          },
+        }
+      );
       setPatientList(res.data);
     } catch (error) {
       console.error(error, "error");
