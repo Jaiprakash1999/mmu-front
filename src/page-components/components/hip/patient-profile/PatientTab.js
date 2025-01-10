@@ -1,5 +1,5 @@
 import React, { memo } from "react";
-import patientPhoto from "../../../../images/Avatar.png";
+import patientPhoto from "../../../../images/bell.svg";
 import { faFileShield } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 const { REACT_APP_ABHA_ADDRESS_SUFFIX } = process.env;
