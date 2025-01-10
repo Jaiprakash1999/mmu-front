@@ -7,17 +7,31 @@ import MmuAdmin from "../mmu-admin/MmuAdmin";
 
 const Welcome = () => {
   const activeNavbar = useSelector((state) => state.activeNavbar);
+  const activeDrawer = useSelector((state) => state.dashboardDrawer);
 
   return (
     <div className="w-full h-screen relative">
-      <div className="relative z-50">
+      <div className=" z-40 relative">
         <Header />
       </div>
-      <div className="flex pt-14">
-        <div className="fixed w-fit h-screen shadow">
+      <div className="flex w-full relative pt-14">
+        <div
+          className={`${
+            activeDrawer.checkInDrawer || activeDrawer.userDrawer
+              ? "w-fit"
+              : "w-[15%]"
+          } fixed z-50 h-screen shadow`}
+        >
           <Navbar />
         </div>
-        <div className="w-[95.8%] ml-auto">
+
+        <div
+          className={`${
+            activeDrawer.userDrawer || activeDrawer.checkInDrawer
+              ? "w-[95.8%]"
+              : "w-[85%]"
+          } ml-auto`}
+        >
           {activeNavbar === "location" ? <MmuAdmin /> : <Content />}
         </div>
       </div>

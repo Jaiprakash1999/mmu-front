@@ -6,7 +6,6 @@ export const initialState = {
   skipABHA: false,
   createABHAbyAadhaar: false,
   createABHAaddress: false,
-  addPatient: false,
 };
 
 const checkInDrawerSlice = createSlice({

@@ -9,16 +9,6 @@ const Content = () => {
   const [patient, setPatient] = useState({});
 
   return (
-    // <div className="flex w-full border border-t-0 justify-between">
-    //   <div className="w-full border-r">
-    //     <HIPdashboard />
-    //   </div>
-    //   <div className={dashboardDrawer.addPatient ? "w-[34%]" : "w-0"}>
-    //     {dashboardDrawer.addPatient ? (
-    //       <AddNewPatientWithoutAbha setPatient={setPatient} />
-    //     ) : null}
-    //   </div>
-    // </div>
     <div className="flex w-full border border-t-0 justify-between">
       <div className="w-full border-r">
         <HIPdashboard />

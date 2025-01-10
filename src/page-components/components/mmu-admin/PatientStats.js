@@ -7,7 +7,7 @@ const PatientStats = () => {
     <div>
       <div className="grid grid-cols-3 gap-4">
         <div
-          className="flex h-40 w-52 p-5 flex-shrink-0 flex-col text-center justify-center items-center"
+          className="flex p-5 flex-shrink-0 flex-col text-center justify-center items-center"
           style={{ boxShadow: "0px 0px 5px rgba(0,0,0,0.2)" }}
         >
           <div className="text-[#6C8BFC] font-semibold text-lg mb-3">
@@ -16,7 +16,7 @@ const PatientStats = () => {
           <div className="">No. of Patients due for Follow Up</div>
         </div>
         <div
-          className="flex h-40 w-52 p-5 flex-shrink-0 flex-col text-center  justify-center items-center"
+          className="flex p-5 flex-shrink-0 flex-col text-center  justify-center items-center"
           style={{ boxShadow: "0px 0px 5px rgba(0,0,0,0.2)" }}
         >
           <div className="text-[#6C8BFC] font-semibold text-lg mb-3">
@@ -25,7 +25,7 @@ const PatientStats = () => {
           <div>Patients with scheduled baby deliveries</div>
         </div>
         <div
-          className="flex h-40 w-52 p-5 flex-shrink-0 flex-col text-center justify-center items-center"
+          className="flex p-5 flex-shrink-0 flex-col text-center justify-center items-center"
           style={{ boxShadow: "0px 0px 5px rgba(0,0,0,0.2)" }}
         >
           <div className="text-[#6C8BFC] font-semibold text-lg mb-3">
@@ -36,9 +36,9 @@ const PatientStats = () => {
       </div>
       <div className="flex w-full mt-5">
         <div className="w-[68.5%]">
-          <div className="grid grid-cols-2 w-full">
+          <div className="grid grid-cols-2 w-full gap-4">
             <div
-              className="flex h-40 w-52 p-5 flex-shrink-0 flex-col text-center justify-center items-center"
+              className="flex p-5 flex-shrink-0 flex-col text-center justify-center items-center"
               style={{ boxShadow: "0px 0px 5px rgba(0,0,0,0.2)" }}
             >
               <div className="text-[#6C8BFC] font-semibold text-lg mb-3">
@@ -47,7 +47,7 @@ const PatientStats = () => {
               <div>Patients flagged for tests</div>
             </div>
             <div
-              className="flex h-40 w-52 p-5 flex-shrink-0 flex-col text-center justify-center items-center"
+              className="flex p-5 flex-shrink-0 flex-col text-center justify-center items-center"
               style={{ boxShadow: "0px 0px 5px rgba(0,0,0,0.2)" }}
             >
               <div className="text-[#6C8BFC] font-semibold text-lg mb-3">
@@ -58,7 +58,7 @@ const PatientStats = () => {
           </div>
           <div
             style={{ boxShadow: "0px 0px 5px rgba(0,0,0,0.2)" }}
-            className="mt-5 w-[96%] text-center p-5"
+            className="mt-5 w-full text-center p-5"
           >
             <div className="flex justify-center items-center">
               Gender ratio Breakdown
@@ -86,7 +86,7 @@ const PatientStats = () => {
           </div>
         </div>
         <div
-          className="w-[31.5%]"
+          className="w-[32.8%] ms-4"
           style={{ boxShadow: "0px 0px 5px rgba(0,0,0,0.2)" }}
         >
           <div className="text-[#6C8BFC] text-center font-semibold pt-4 pb-2 text-lg">

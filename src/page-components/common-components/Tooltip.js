@@ -14,6 +14,7 @@ const Tooltip = ({
   maxWidth = 240,
   interactive = true,
   visible,
+  width = "w-fit",
   theme = "custom-blue", // Default theme is now custom-blue
 }) => {
   const formattedContent = Array.isArray(content) ? (
@@ -25,7 +26,7 @@ const Tooltip = ({
       ))}
     </ul>
   ) : (
-    content
+    <div className={`${width}`}> {content}</div>
   );
 
   return (
