@@ -1,0 +1,57 @@
+import React, { useState } from "react";
+import { faAngleRight } from "@fortawesome/free-solid-svg-icons";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import "leaflet/dist/leaflet.css";
+import Filter from "./Filter";
+import AddressMapView from "./AddressMapView";
+import PatientStats from "./PatientStats";
+import PatientUpcomingAppointment from "./PatientUpcomingAppointment";
+
+const MmuAdmin = () => {
+  const [selectedFilter, setSelectedFilter] = useState({
+    state: "",
+    district: "",
+    tehshil: "",
+    timePeriod: "",
+  });
+
+  const handleFilterChange = (e) => {
+    const { name, value } = e.target || {};
+    setSelectedFilter((prev) => ({ ...prev, [name]: value }));
+  };
+
+  return (
+    <div className="text-sm py-3 px-5 text-primary">
+      <Filter handleFilterChange={handleFilterChange} />
+      <div className="text-primary gap-2 mt-4 flex items-center">
+        {selectedFilter.state === "" ? null : (
+          <span>{selectedFilter.state}</span>
+        )}
+        {selectedFilter.district === "" ? null : (
+          <span className="flex gap-2 items-center">
+            <FontAwesomeIcon icon={faAngleRight} /> {selectedFilter.district}
+          </span>
+        )}
+        {selectedFilter.tehshil === "" ? null : (
+          <span className="flex gap-2 items-center">
+            <FontAwesomeIcon icon={faAngleRight} /> {selectedFilter.tehshil}
+          </span>
+        )}
+
+        {selectedFilter.timePeriod === "" ? null : (
+          <span className="flex gap-2 items-center">
+            <FontAwesomeIcon icon={faAngleRight} /> {selectedFilter.timePeriod}
+          </span>
+        )}
+      </div>
+      <div className="grid grid-cols-2 gap-5 my-5">
+        <AddressMapView />
+        <PatientStats />
+      </div>
+      <div className="mb-5 text-base">Record of upcoming Appointments</div>
+      <PatientUpcomingAppointment />
+    </div>
+  );
+};
+
+export default MmuAdmin;

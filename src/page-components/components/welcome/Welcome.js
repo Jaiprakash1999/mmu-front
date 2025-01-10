@@ -1,0 +1,47 @@
+import React from "react";
+import Content from "./Content";
+import Navbar from "../navbar/Navbar";
+import Header from "../hip/header/Header";
+import { useSelector } from "react-redux";
+import MmuAdmin from "../mmu-admin/MmuAdmin";
+import Roster from "../roster/Roster";
+import Communication from "../communication/Communication";
+
+const Welcome = () => {
+  const activeNavbar = useSelector((state) => state.activeNavbar);
+  const activeDrawer = useSelector((state) => state.dashboardDrawer);
+
+  return (
+    <div className="w-full h-screen relative">
+      <div className=" z-40 relative">
+        <Header />
+      </div>
+      <div className="flex w-full relative pt-14">
+        <div
+          className={`${
+            activeDrawer.checkInDrawer || activeDrawer.userDrawer
+              ? "w-fit"
+              : "w-[15%]"
+          } fixed z-50 h-screen shadow`}
+        >
+          <Navbar />
+        </div>
+
+        <div
+          className={`${
+            activeDrawer.userDrawer || activeDrawer.checkInDrawer
+              ? "w-[95.8%]"
+              : "w-[85%]"
+          } ml-auto`}
+        >
+          {activeNavbar === "home" && <Content />}
+          {activeNavbar === "location" && <MmuAdmin />}
+          {activeNavbar === "roster" && <Roster />}
+          {activeNavbar === "message" && <Communication />}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default Welcome;

@@ -1,5 +1,5 @@
 function App() {
-  return <div className="text-red-900 font-extrabold">h</div>;
+  return <div className="text-primary">hi jp</div>;
 }
 
 export default App;
