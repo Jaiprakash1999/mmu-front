@@ -1,9 +1,8 @@
-import React, { useState } from "react";
 import ParchaaLogo from "../../../../images/parchaa.svg";
 import SecondaryButton from "../../../common-components/Buttons/SecondaryButton";
 import ParchaaHip from "../../../../images/parchaaHip.svg";
 import DatePicker from "../../../common-components/DatePicker";
-import Profile from "./Profile";
+// import Profile from "./Profile";
 import { useDispatch, useSelector } from "react-redux";
 import { setPatientVisitDate } from "../../../../redux-store/slice/patientVisitDate";
 import moment from "moment";
@@ -13,7 +12,7 @@ import { fetchLocation } from "./fetchLocation";
 
 const Header = () => {
   const dispatch = useDispatch();
-  const [openProfile, setOpenProfile] = useState(false);
+  // const [openProfile, setOpenProfile] = useState(false);
   const currentDate = useSelector((state) => state.patientVisitDate);
   const globalSearch = useSelector((state) => state.globalSearch);
 
@@ -90,14 +89,14 @@ const Header = () => {
         <div className="flex w-[4%] items-center justify-end">
           <button
             className=" cursor-pointer"
-            onClick={() => {
-              setOpenProfile((prev) => !prev);
-            }}
+            // onClick={() => {
+            //   setOpenProfile((prev) => !prev);
+            // }}
           >
             <img src={ParchaaHip} alt="ParchaaHip" />
           </button>
         </div>
-        <Profile openProfile={openProfile} setOpenProfile={setOpenProfile} />
+        {/* <Profile openProfile={openProfile} setOpenProfile={setOpenProfile} /> */}
       </div>
     </div>
   );

@@ -4,6 +4,8 @@ import Navbar from "../navbar/Navbar";
 import Header from "../hip/header/Header";
 import { useSelector } from "react-redux";
 import MmuAdmin from "../mmu-admin/MmuAdmin";
+import Roster from "../roster/Roster";
+import Communication from "../communication/Communication";
 
 const Welcome = () => {
   const activeNavbar = useSelector((state) => state.activeNavbar);
@@ -32,7 +34,10 @@ const Welcome = () => {
               : "w-[85%]"
           } ml-auto`}
         >
-          {activeNavbar === "location" ? <MmuAdmin /> : <Content />}
+          {activeNavbar === "home" && <Content />}
+          {activeNavbar === "location" && <MmuAdmin />}
+          {activeNavbar === "roster" && <Roster />}
+          {activeNavbar === "message" && <Communication />}
         </div>
       </div>
     </div>
