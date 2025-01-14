@@ -4,8 +4,9 @@ import Navbar from "../navbar/Navbar";
 import Header from "../hip/header/Header";
 import { useSelector } from "react-redux";
 import MmuAdmin from "../mmu-admin/MmuAdmin";
-import Roster from "../roster/Roster";
-import Communication from "../communication/Communication";
+import Roster from "../mmu-staff/roster/Roster";
+import Communication from "../mmu-staff/communication/Communication";
+import RosterHeader from "../mmu-staff/roster/RosterHeader";
 
 const Welcome = () => {
   const activeNavbar = useSelector((state) => state.activeNavbar);
@@ -14,7 +15,8 @@ const Welcome = () => {
   return (
     <div className="w-full h-screen relative">
       <div className=" z-40 relative">
-        <Header />
+        {activeNavbar === "roster" && <RosterHeader />}
+        {activeNavbar === "home" && <Header />}
       </div>
       <div className="flex w-full relative pt-14">
         <div
