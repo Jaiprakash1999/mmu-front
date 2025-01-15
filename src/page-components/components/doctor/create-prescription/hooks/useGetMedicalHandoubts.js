@@ -1,8 +1,8 @@
 import axios from "axios";
 import { useCallback, useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-
 import { setPrescriptionData } from "../../../../../redux-store/slice/prescriptionDataSlice";
+const { REACT_APP_API_KEY } = process.env;
 
 const useGetMedicalHandoubts = () => {
   const [medicalHandoubts, setMedicalHandoubts] = useState([]);
@@ -26,15 +26,19 @@ const useGetMedicalHandoubts = () => {
     try {
       const token = localStorage.getItem("authToken");
       const res = await axios.get(
-        `https://v2.dev-api.parchaa.com/api/user/handouts/getHandouts/${value}`,
+        // `https://v2.dev-api.parchaa.com/api/user/handouts/getHandouts/${value}`,
+        `${REACT_APP_API_KEY}/api/v1/mmu/cortex/getHandoutsByTag`,
         {
-          // params: { query: inputValue },
-          headers: { Authorization: `Bearer ${token}` },
+          params: { tag: value },
+          headers: {
+            Authorization: `Bearer ${token}`,
+            "ngrok-skip-browser-warning": "hgs",
+          },
         }
       );
       setMedicalHandoubts(res.data);
     } catch (error) {
-      // toast.error(error?.response?.data?.message);
+      console.log(error, "error");
     }
     setIsMedicalHandoubts(false);
   }, [diagnosisTag, medicalTags]);
@@ -57,15 +61,19 @@ const useGetMedicalHandoubts = () => {
       try {
         const token = localStorage.getItem("authToken");
         const res = await axios.get(
-          `https://v2.dev-api.parchaa.com/api/user/handouts/searchTags/${value}`,
+          // `https://v2.dev-api.parchaa.com/api/user/handouts/searchTags/${value}`,
+          `${REACT_APP_API_KEY}/api/v1/mmu/cortex/searchTags`,
           {
-            // params: { query: inputValue },
-            headers: { Authorization: `Bearer ${token}` },
+            params: { query: value },
+            headers: {
+              Authorization: `Bearer ${token}`,
+              "ngrok-skip-browser-warning": "hgs",
+            },
           }
         );
         setDiagnosisTag(res.data);
       } catch (error) {
-        // toast.error(error?.response?.data?.message);
+        console.log(error, "error");
       }
       setIsDiagnosisLoading(false);
     },
@@ -76,18 +84,21 @@ const useGetMedicalHandoubts = () => {
     try {
       const token = localStorage.getItem("authToken");
       const res = await axios.get(
-        `https://v2.dev-api.parchaa.com/api/user/handouts/getVeiwUrl/${id}`,
+        `${REACT_APP_API_KEY}/api/v1/mmu/cortex/handout`,
         {
-          // params: { query: inputValue },
-          headers: { Authorization: `Bearer ${token}` },
+          params: { id: id },
+          headers: {
+            Authorization: `Bearer ${token}`,
+            "ngrok-skip-browser-warning": "hgs",
+          },
+          responseType: "blob",
         }
       );
 
-      window.open(res.data, "_blank");
-      // setDiagnosisTag(res.data);
+      const pdfUrl = URL.createObjectURL(res.data);
+      window.open(pdfUrl, "_blank");
     } catch (error) {
       console.log(error, "error");
-      // toast.error(error?.response?.data?.message);
     }
   }, []);
 

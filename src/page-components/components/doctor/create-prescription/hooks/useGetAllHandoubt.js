@@ -1,6 +1,7 @@
 import axios from "axios";
 import { useCallback, useEffect, useState } from "react";
 import { useSelector } from "react-redux";
+const { REACT_APP_API_KEY } = process.env;
 
 const useGetAllHandoubt = () => {
   const [allHandoubts, setAllHandubts] = useState([]);
@@ -11,15 +12,23 @@ const useGetAllHandoubt = () => {
 
   const getAllHandoubts = useCallback(async () => {
     try {
-      setIsAllHandoubtsLoading(true); // Set loading to true before the API call
+      setIsAllHandoubtsLoading(true);
       const token = localStorage.getItem("authToken");
       const res = await axios.get(
-        `https://v2.dev-api.parchaa.com/api/user/handouts/getVeiwUrl/${medicalHandoubts[0]?.id}`,
+        // `https://v2.dev-api.parchaa.com/api/user/handouts/getVeiwUrl/${medicalHandoubts[0]?.id}`,
+        `${REACT_APP_API_KEY}/api/v1/mmu/cortex/handout`,
+
         {
-          headers: { Authorization: `Bearer ${token}` },
+          params: { id: medicalHandoubts[0]?.id },
+          headers: {
+            Authorization: `Bearer ${token}`,
+            "ngrok-skip-browser-warning": "hgs",
+          },
+          responseType: "blob",
         }
       );
-      setAllHandubts(res.data);
+      const pdfUrl = URL.createObjectURL(res.data);
+      setAllHandubts(pdfUrl);
     } catch (error) {
       console.error("Error fetching handouts:", error); // Log the error more clearly
     } finally {
