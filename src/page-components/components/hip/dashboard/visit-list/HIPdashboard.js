@@ -69,7 +69,7 @@ const HIPdashboard = () => {
         modalRef,
       }}
     >
-      <div className="text-sm h-screen overflow-y-scroll relative w-full">
+      <div className="text-sm h-[93vh] overflow-y-scroll relative w-full">
         <div className="w-full border-b px-3 py-2">
           <HIPdashboardHeader />
         </div>

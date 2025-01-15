@@ -2,6 +2,7 @@ import axios from "axios";
 import { useCallback, useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import { toast } from "react-toastify";
+const { REACT_APP_API_KEY } = process.env;
 
 const useGetAllDrug = () => {
   const [drugList, setDrugList] = useState([]);
@@ -15,18 +16,15 @@ const useGetAllDrug = () => {
       setIsDrugListLoading(true);
       const token = localStorage.getItem("authToken");
       try {
-        // const resp = await axios.get(`/v2/scroll/drug/search`, {
         const resp = await axios.get(
-          `/v2/cortex/medications`,
+          `${REACT_APP_API_KEY}/api/v1/mmu/cortex/medications/search`,
           {
             params: {
               query: inputValue,
               diagnosis: diagnosis[0],
             },
             headers: {
-              Authorization: token,
-
-              // `Bearer ${token}`,
+              Authorization: `Bearer ${token}`,
               "ngrok-skip-browser-warning": "hgs",
             },
           }
@@ -40,10 +38,6 @@ const useGetAllDrug = () => {
     },
     [diagnosis]
   );
-
-  useEffect(() => {
-    getAllDrugList();
-  }, [getAllDrugList]);
 
   return {
     isDrugListLoading,

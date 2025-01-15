@@ -7,6 +7,7 @@ import {
   initialState,
   setPrescriptionData,
 } from "../../../../../redux-store/slice/prescriptionDataSlice";
+const { REACT_APP_API_KEY } = process.env;
 
 const useEndVisit = ({ onClose = () => {} }) => {
   const navigate = useNavigate();
@@ -19,14 +20,15 @@ const useEndVisit = ({ onClose = () => {} }) => {
     try {
       const token = localStorage.getItem("authToken");
       await axios.put(
-        `/v2/shizune/token/editStatus/${visitId}/${status}`,
+        `${REACT_APP_API_KEY}/api/v1/mmu/token/editStatus/${visitId}/${status}`,
         {
           status: "COMPLETED",
           id: visitId,
         },
         {
           headers: {
-            Authorization: token,
+            Authorization: `Bearer ${token}`,
+            "ngrok-skip-browser-warning": "hgs",
           },
         }
       );
