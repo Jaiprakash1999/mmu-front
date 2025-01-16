@@ -2,7 +2,7 @@ import React from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCircleUser, faVideo } from "@fortawesome/free-solid-svg-icons";
 import "react-loading-skeleton/dist/skeleton.css";
-import MessageCaption from "../../../../images/message-caption.svg";
+// import MessageCaption from "../../../../images/message-caption.svg";
 import { useSelector } from "react-redux";
 import useGetPatientDetails from "../hooks/useGetPatientDetails";
 import { startCase } from "../../../utils/startCase";
@@ -21,13 +21,13 @@ const PatientDetails = ({
   const patientData = useSelector((state) => state.patientDetails);
 
   const {
-    abhaId,
+    tokenNumber,
     age,
     bloodGroup,
     gender,
     name,
     mrNo,
-    abhaNo = "",
+    chiefComplaint = "",
     profilePhoto,
   } = patientData || {};
 
@@ -40,6 +40,11 @@ const PatientDetails = ({
     temperature,
     weight,
   } = lastWellnessData;
+
+  const onVideoMeet = (e) => {
+    e.preventDefault();
+    window.open("https://meet.google.com/landing?hs=197&authuser=0", "_blank");
+  };
 
   return (
     <div
@@ -65,7 +70,7 @@ const PatientDetails = ({
             </div>
             <div className="flex mb-1 gap-2">
               <span className="text-sm  flex flex-shrink-0 text-[#5E6066]">
-                MR No. :
+                Parchaa ID :
               </span>
               <span className="text-sm text-[#2D2E33]">
                 {isPatientDetailsLoading ? <Skeleton width={30} /> : mrNo}
@@ -73,25 +78,25 @@ const PatientDetails = ({
             </div>
             <div className="flex mb-1 gap-2">
               <span className="text-sm  flex flex-shrink-0 text-[#5E6066]">
-                ABHA No. :
+                Chief Complaint :
               </span>
               <span className="text-sm text-[#2D2E33]">
                 {isPatientDetailsLoading ? (
                   <Skeleton width={30} />
                 ) : (
-                  abhaNo || "-"
+                  chiefComplaint || "-"
                 )}
               </span>
             </div>
             <div className="flex mb-1 gap-2">
               <span className="text-sm flex  flex-shrink-0  text-[#5E6066]">
-                ABHA Address:
+                Token Number :
               </span>
               <span className="text-sm flex  flex-shrink-0 text-[#2D2E33]">
                 {isPatientDetailsLoading ? (
                   <Skeleton width={50} />
                 ) : (
-                  abhaId || "-"
+                  tokenNumber || "-"
                 )}
               </span>
             </div>
@@ -100,12 +105,15 @@ const PatientDetails = ({
 
         <div>
           <div className="flex gap-3 pb-2 item-center">
-            <div className="bg-[#EDEBFE] w-fit h-fit py-1 px-2.5 rounded-lg">
+            <button
+              onClick={onVideoMeet}
+              className="bg-[#EDEBFE] w-fit h-fit py-1 px-2.5 rounded-lg"
+            >
               <FontAwesomeIcon icon={faVideo} color="#9061F9" />
-            </div>
-            <div className="bg-[#E1EFFE] w-fit h-fit py-1 px-2 rounded-lg">
+            </button>
+            {/* <div className="bg-[#E1EFFE] w-fit h-fit py-1 px-2 rounded-lg">
               <img src={MessageCaption} alt="MessageCaption" />
-            </div>
+            </div> */}
           </div>
           <div className="flex mb-1 gap-2">
             <span className="text-sm  text-[#5E6066]">Age:</span>

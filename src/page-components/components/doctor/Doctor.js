@@ -1,20 +1,20 @@
 import React, { useState } from "react";
 import DoctorHeader from "./header/DoctorHeader";
 import PatientDetails from "./patient-details/PatientDetails";
-import PatientMedicalDetails from "./patient-details/PatientMedicalDetails";
+// import PatientMedicalDetails from "./patient-details/PatientMedicalDetails";
 import { useSelector } from "react-redux";
 import PatientDetailInModal from "./patient-details-in-modal/PatientDetailInModal";
 import ReferalModal from "./ReferalModal";
 import Notifications from "./Notifications";
 import DoctorNotesModal from "./side-bar/DoctorNotesModal";
-import PatientHealthRecord from "./patient-details/patient-health-records/PatientHealthRecord";
-import ConsentManager from "./patient-details/consent-manager/ConsentManager";
+// import PatientHealthRecord from "./patient-details/patient-health-records/PatientHealthRecord";
+// import ConsentManager from "./patient-details/consent-manager/ConsentManager";
 import useGetWellnessRecord from "./patient-details/patient-health-records/hooks/useGetWellnessRecord";
 
 const Doctor = () => {
   const [showExpandModal, setShowExpandModal] = useState("");
   const [referalModal, setReferalModal] = useState(false);
-  const [consentModal, setConsentModal] = useState(false);
+  // const [consentModal, setConsentModal] = useState(false);
   const [notifications, setNotifications] = useState(false);
   const isDoctorNotes = useSelector((state) => state.doctorNotes);
   const [activePatientDetailsTab, setActivePatientDetailsTab] =
@@ -44,7 +44,7 @@ const Doctor = () => {
                 isWellDataLoading={isWellDataLoading}
               />
             </div>
-            <div className="w-full mt-44 p-8">
+            {/* <div className="w-full mt-44 p-8">
               {activePatientDetailsTab === "patient_details" && (
                 <PatientMedicalDetails
                   setShowExpandModal={setShowExpandModal}
@@ -59,7 +59,7 @@ const Doctor = () => {
                   setConsentModal={setConsentModal}
                 />
               )}
-            </div>
+            </div> */}
           </div>
         </div>
       </div>
