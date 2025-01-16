@@ -128,7 +128,7 @@ const ReferalModal = ({ referalModal, setReferalModal }) => {
                       <div>{item.hospitalName}</div>
                       <div className="flex mt-1 gap-2">
                         <FontAwesomeIcon icon={faLocationDot} />
-                        {item.fullAddress}{" "}
+                        {item.fullAddress}
                       </div>
                     </div>
                   </div>

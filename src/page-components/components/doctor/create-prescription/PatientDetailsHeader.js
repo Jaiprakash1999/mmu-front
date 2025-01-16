@@ -40,9 +40,10 @@ const PatientDetailsHeader = ({
     name,
     // phoneNo,
     mrNo,
-    visitDate,
+    // visitDate,
     visitId,
     profilePhoto,
+    chiefComplaint,
     tokenNumber,
   } = patientData || {};
 
@@ -104,16 +105,18 @@ const PatientDetailsHeader = ({
           </div> */}
           {abhaId === null ? null : (
             <div className="flex gap-2 text-sm font-light">
-              <div className="text-sm text-[#6B7280]">ABHA ID : </div>{" "}
-              <span className="text-sm text-[#4C6AF7]">{abhaId || "---"}</span>
+              <div className="text-sm text-[#6B7280]">Parchaa ID : </div>{" "}
+              <span className="text-sm text-[#4C6AF7]">{mrNo || "---"}</span>
             </div>
           )}
         </div>
 
         <div className="mx-10 gap-8 flex items-center">
           <div className="text-sm text-[#6B7280]">
-            MR No.
-            <div className="font-medium text-[#1F2A37]">{mrNo || "--"}</div>
+            Chief Complaint
+            <div className="font-medium text-[#1F2A37]">
+              {chiefComplaint || "--"}
+            </div>
           </div>
           <div className="text-sm text-[#6B7280]">
             Token No.
@@ -121,7 +124,7 @@ const PatientDetailsHeader = ({
               {tokenNumber || "--"}
             </div>
           </div>
-          <div className="text-sm text-[#6B7280]">
+          {/* <div className="text-sm text-[#6B7280]">
             Date
             <div className="font-medium text-[#1F2A37]">
               {visitDate || "--"}
@@ -130,7 +133,7 @@ const PatientDetailsHeader = ({
           <div className="text-sm text-[#6B7280]">
             Time
             <div className="font-medium text-[#1F2A37]">--</div>
-          </div>
+          </div> */}
         </div>
       </div>
       <div className="flex justify-end gap-6 me-10">

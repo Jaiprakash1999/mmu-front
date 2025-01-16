@@ -62,30 +62,30 @@ const CreatePrescription = () => {
       </div>
       <div className="flex pt-20 w-full">
         <div
-          className={`${activeTab !== null ? "w-[71%]" : "w-[96%]"} mr-auto"`}
+          className={`${activeTab !== null ? "w-[71%]" : "w-full"} mr-auto"`}
         >
           <PrescriptionDetails />
         </div>
-        {activeTab === "Rx" ? (
+        {/* {activeTab === "Rx" ? (
           <div className="w-[25%] fixed right-14">
             <PastPrescription />
           </div>
-        ) : null}
+        ) : null} */}
 
-        {activeTab === "vital" ? (
+        {/* {activeTab === "vital" ? (
           <div className="w-[25%] fixed right-14">
             <PatientVitals />
           </div>
-        ) : null}
-        {activeTab === "medical-note" ? (
+        ) : null} */}
+        {/* {activeTab === "medical-note" ? (
           <div className="w-[25%] fixed right-14">
             <DoctorNotes />
           </div>
-        ) : null}
+        ) : null} */}
 
-        <div className="fixed ml-auto -mt-4 z-40 h-full right-0">
+        {/* <div className="fixed ml-auto -mt-4 z-40 h-full right-0">
           <DoctorSideBar />
-        </div>
+        </div> */}
       </div>
       {prescriptionTemplate ? (
         <div className="fixed w-1/2 z-50 top-16 right-14 bg-white">
@@ -98,7 +98,7 @@ const CreatePrescription = () => {
       <div
         style={{ boxShadow: "0px 0px 4px rgba(0, 0, 0, 0.1)" }}
         className={`flex bottom-0 text-sm mr-auto justify-between py-2 px-4 items-center bg-white fixed ${
-          activeTab !== null ? "w-[71%]" : "w-[96%]"
+          activeTab !== null ? "w-[71%]" : "w-full"
         }`}
       >
         <button

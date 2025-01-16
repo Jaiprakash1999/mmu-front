@@ -1,7 +1,8 @@
 import axios from "axios";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useState } from "react";
 import { useSelector } from "react-redux";
 import { toast } from "react-toastify";
+const { REACT_APP_API_KEY } = process.env;
 
 const useGetAllInvestigations = () => {
   const [labInvestigations, setLabInvestigations] = useState([]);
@@ -15,12 +16,14 @@ const useGetAllInvestigations = () => {
     async (inputValue = "") => {
       const token = localStorage.getItem("authToken");
       try {
-        // const res = await axios.get(`/v2/cortex/investigations/search`, {
         const res = await axios.get(
-          `/v2/cortex/investigations`,
+          `${REACT_APP_API_KEY}/api/v1/mmu/cortex/investigations/search`,
           {
             params: { query: inputValue, diagnosis: diagnosis[0] },
-            headers: { Authorization: token },
+            headers: {
+              Authorization: `Bearer ${token}`,
+              "ngrok-skip-browser-warning": "hgs",
+            },
           }
         );
         setLabInvestigations(res.data?.investigations);
@@ -34,10 +37,6 @@ const useGetAllInvestigations = () => {
     },
     [diagnosis]
   );
-
-  useEffect(() => {
-    getAllInvestigations();
-  }, [getAllInvestigations]);
 
   return {
     labInvestigations,

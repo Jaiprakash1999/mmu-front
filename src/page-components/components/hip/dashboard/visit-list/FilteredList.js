@@ -20,8 +20,11 @@ const FilteredList = ({ patientVisitList = [] }) => {
 
   const navigate = useNavigate();
 
-  const handleRoute = () => {
-    navigate("/doctor");
+  const handleRoute = (visitId) => {
+    // navigate("/doctor");
+    navigate("/doctor/createPrescription", {
+      state: { visitId: visitId },
+    });
   };
 
   const { isPatientVisitLoading, getAllPatientVisit, params } =
@@ -32,7 +35,7 @@ const FilteredList = ({ patientVisitList = [] }) => {
   }, [params, getAllPatientVisit]);
 
   return (
-    <div className="w-full h-screen overflow-y-scroll">
+    <div className="w-full h-[78.3vh] overflow-y-scroll">
       <ToastContainer />
       <div className="border border-t-0 border-r-0 border-l-0">
         <div className="flex w-full items-center uppercase bg-[#F9FAFB] text-sm font-medium text-gray-800">
@@ -78,11 +81,12 @@ const FilteredList = ({ patientVisitList = [] }) => {
                 tokenNumber,
                 tags,
                 mrNo,
+                visitId,
               } = item || {};
               return (
                 <div
                   key={index}
-                  onClick={handleRoute}
+                  onClick={() => handleRoute(visitId)}
                   className="flex  cursor-pointer border-b border-[#E7F4FF]"
                 >
                   <div className="w-[10%] ps-2 items-center flex flex-shrink-0 flex-wrap py-3  border-[#B6B6B6] ">

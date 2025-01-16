@@ -1,7 +1,7 @@
 import axios from "axios";
 import { useCallback, useEffect, useState } from "react";
 import { useSelector } from "react-redux";
-import { toast } from "react-toastify";
+const { REACT_APP_API_KEY } = process.env;
 
 const useGetAllDiagnosis = () => {
   const [differentialDiagnosis, setDifferentialDiagnosis] = useState([]);
@@ -14,31 +14,24 @@ const useGetAllDiagnosis = () => {
     async (inputValue = "") => {
       const token = localStorage.getItem("authToken");
       try {
-        // const res = await axios.get(`/v2/cortex/diagnosis/search`, {
         const res = await axios.get(
-          `/v2/cortex/diagnosis`,
+          `${REACT_APP_API_KEY}/api/v1/mmu/cortex/diagnosis/search`,
           {
-            params: { query: inputValue, chiefComplaint: chiefComplaint },
+            params: { query: inputValue, symptom: chiefComplaint },
             headers: {
-              Authorization: token,
+              Authorization: `Bearer ${token}`,
+              "ngrok-skip-browser-warning": "hgs",
             },
           }
         );
         setDifferentialDiagnosis(res.data?.diagnosis);
       } catch (error) {
         console.error(error, "error");
-        toast.error(error?.response?.data?.message, {
-          position: "top-center",
-        });
       }
       setIsDiagnoisLoading(false);
     },
     [chiefComplaint]
   );
-
-  useEffect(() => {
-    getAllDiagnosis();
-  }, [getAllDiagnosis]);
 
   return {
     differentialDiagnosis,

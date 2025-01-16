@@ -4,7 +4,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { useLocation } from "react-router-dom";
 import { setPatientDetails } from "../../../../redux-store/slice/patientDetails";
 import { setPrescriptionData } from "../../../../redux-store/slice/prescriptionDataSlice";
-// import { toast } from "react-toastify";
+const { REACT_APP_API_KEY } = process.env;
 
 const useGetPatientDetails = () => {
   const dispatch = useDispatch();
@@ -17,12 +17,12 @@ const useGetPatientDetails = () => {
   const getPatientDetails = useCallback(async () => {
     try {
       const token = localStorage.getItem("authToken");
-      const res = await axios.get(`/v2/shizune/visit`, {
+      const res = await axios.get(`${REACT_APP_API_KEY}/api/v1/mmu/visit`, {
         params: {
           id: visitId,
         },
         headers: {
-          Authorization: token,
+          Authorization: `Bearer ${token}`,
           "ngrok-skip-browser-warning": "hgs",
         },
       });

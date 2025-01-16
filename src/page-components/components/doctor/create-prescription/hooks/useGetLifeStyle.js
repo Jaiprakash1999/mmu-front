@@ -1,7 +1,7 @@
 import axios from "axios";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useState } from "react";
 import { useSelector } from "react-redux";
-import { toast } from "react-toastify";
+const { REACT_APP_API_KEY } = process.env;
 
 const useGetLifeStyle = () => {
   const [lifestyleData, setLifeStyleData] = useState([]);
@@ -16,27 +16,26 @@ const useGetLifeStyle = () => {
       try {
         const token = localStorage.getItem("authToken");
         const res = await axios.get(
-          `/v2/cortex/lifestyles`,
+          `${REACT_APP_API_KEY}/api/v1/mmu/cortex/lifestyle/search`,
           {
             params: {
               diagnosis: diagnosis[0],
               query: inputValue,
             },
-            headers: { Authorization: token },
+            headers: {
+              Authorization: `Bearer ${token}`,
+              "ngrok-skip-browser-warning": "hgs",
+            },
           }
         );
         setLifeStyleData(res.data?.lifestyles);
       } catch (error) {
-        toast.error(error?.response?.data?.message);
+        console.log(error, "error");
       }
       setIsLifeStyleLoading(false);
     },
     [diagnosis]
   );
-
-  useEffect(() => {
-    getLifeStyleData();
-  }, [getLifeStyleData, diagnosis]);
 
   return {
     getLifeStyleData,
