@@ -3,6 +3,7 @@ import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { toast } from "react-toastify";
 import { setIsSaveTemplate } from "../../../../../redux-store/slice/saveTemplateModal";
+const { REACT_APP_API_KEY } = process.env || {};
 
 const useSaveTemplate = () => {
   const dispatch = useDispatch();
@@ -16,11 +17,12 @@ const useSaveTemplate = () => {
     const token = localStorage.getItem("authToken");
     try {
       const res = await axios.post(
-        `/v2/scroll/customTemplate`,
+        `${REACT_APP_API_KEY}/api/v1/mmu/template`,
         prescriptionData,
         {
           headers: {
-            Authorization: token,
+            Authorization: `Bearer ${token}`,
+            "ngrok-skip-browser-warning": "hgs",
           },
         }
       );

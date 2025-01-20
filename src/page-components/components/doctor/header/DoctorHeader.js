@@ -30,7 +30,7 @@ const DoctorHeader = ({
       })
     );
     navigate("/doctor/createPrescription", {
-      state: { visitId: patientData.visitId },
+      state: { id: patientData.id },
     });
   };
 

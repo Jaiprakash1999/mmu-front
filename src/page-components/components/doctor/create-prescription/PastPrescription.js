@@ -18,7 +18,7 @@ const PastPrescription = () => {
   const patientData = useSelector((state) => state.patientDetails);
   const dispatch = useDispatch();
 
-  const { mrNo } = patientData || {};
+  const { id } = patientData || {};
 
   const { isPrescriptionSaving, pastPrescription, onSavePrescription } =
     useSavePrescription({
@@ -26,8 +26,8 @@ const PastPrescription = () => {
     });
 
   useEffect(() => {
-    onSavePrescription(mrNo);
-  }, [mrNo, onSavePrescription]);
+    onSavePrescription(id);
+  }, [id, onSavePrescription]);
 
   return (
     <div

@@ -3,36 +3,28 @@ import digitalMission from "../../../../images/digital-mission.svg";
 import parchaaABDM from "../../../../images/abdm-parchaa.svg";
 import nationalHealthAuthority from "../../../../images/national-health-authority.svg";
 import rightArrow from "../../../../images/arrow-right.svg";
+import ParchaaLogo from "../../../../images/parchaa.svg";
 
 const Home = () => {
   return (
     <div>
-      <div className="flex gap-5 items-center justify-center">
-        <img src={digitalMission} alt="digitalMission" />
-        <img src={parchaaABDM} alt="parchaaABDM" />
+      <div className="flex items-center justify-center text-3xl gap-5">
+        <img src={ParchaaLogo} alt="ParchaaLogo" height={70} width={70} />
+        <span className="text-[#4B6AF5]">parchaa</span>
+        <span className="text-[#14C4D9]">for MMUs</span>
       </div>
-      <div className="text-4xl my-4 font-medium text-[#111928]">
-        Parchaa is now ABDM compliant
-      </div>
-      <div className="text-[#6B7280] my-4 text-base font-normal">
-        Experience flawless healthcare possibilities with Parchaa and
-        <div className="text-[#6B7280] text-base font-normal">
-          Ayushman Bharat Digital Mission (ABDM) seamlessly integrated.
+      <div className="mt-7 text-center text-4xl font-medium">
+        <div className="text-primary mb-5 text-center ">
+          Bringing Healthcare Within
         </div>
+        <div className="">Reach Everywhere</div>
       </div>
-      <div className="flex my-4 justify-center item-center">
+
+      <div className="flex my-10 justify-center item-center">
         <div className="text-lg me-8 font-medium text-[#6B7280]">
           APPROVED BY
         </div>
         <img src={nationalHealthAuthority} alt="nationalHealthAuthority" />
-      </div>
-      <div className="sm:flex sm:my-24 my-8 items-center">
-        <h1 className="text-lg font-normal text-[#6B7280]">
-          Your Data. Your Privacy. You are in Control.
-        </h1>
-        <button className="flex ms-1 items-center gap-2 text-[#1C64F2]">
-          View More <img src={rightArrow} alt="rightArrow" />
-        </button>
       </div>
     </div>
   );

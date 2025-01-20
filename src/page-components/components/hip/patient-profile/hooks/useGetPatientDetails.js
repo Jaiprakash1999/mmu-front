@@ -7,14 +7,14 @@ const useGetPatientDetails = () => {
   const [isPatientDataLoading, setIsPatientDataLoading] = useState(true);
   const stateData = useLocation();
   const { state } = stateData || {};
-  const { visitId } = state || {};
+  const { id } = state || {};
 
   const getPatientDetails = useCallback(async () => {
     try {
       const token = localStorage.getItem("authToken");
       const res = await axios.get(`/v2/shizune/visit`, {
         params: {
-          id: visitId,
+          id: id,
         },
         headers: {
           Authorization: token,
@@ -27,11 +27,11 @@ const useGetPatientDetails = () => {
       console.error(error, "error");
       setIsPatientDataLoading(false);
     }
-  }, [visitId]);
+  }, [id]);
 
   useEffect(() => {
     getPatientDetails();
-  }, [visitId, getPatientDetails]);
+  }, [id, getPatientDetails]);
 
   return {
     patientData,

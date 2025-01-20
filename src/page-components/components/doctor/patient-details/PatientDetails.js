@@ -28,7 +28,7 @@ const PatientDetails = ({
     name,
     mrNo,
     chiefComplaint = "",
-    profilePhoto,
+    thumbnail,
   } = patientData || {};
 
   const lastWellnessData = wellnessData?.[0] || {};
@@ -54,12 +54,12 @@ const PatientDetails = ({
       <div className="flex items-center  gap-16">
         <div className="flex">
           <div className="mx-4">
-            {profilePhoto === undefined ? (
+            {thumbnail === undefined ? (
               <FontAwesomeIcon icon={faCircleUser} size="7x" color="#999999" />
             ) : (
               <img
-                src={profilePhoto}
-                alt="Jp"
+                src={`data:image/jpeg;base64,${thumbnail}`}
+                alt="thumbnail"
                 className=" rounded-full w-28 h-28 object-cover"
               />
             )}

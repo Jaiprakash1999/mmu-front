@@ -44,8 +44,7 @@ const TemplatePreview = () => {
 
   const patientData = useSelector((state) => state.patientDetails);
 
-  const { abhaId, age, mrNo, gender, name, phoneNumber, visitId } =
-    patientData || {};
+  const { age, patientId, gender, name, id } = patientData || {};
 
   const { onSavePrescription, isPrescriptionSaving } = useSavePrescription({
     method: "post",
@@ -53,26 +52,6 @@ const TemplatePreview = () => {
   });
 
   const { allHandoubts, isAllHandoubtsLoading } = useGetAllHandoubt();
-
-  // const { onSaveIntoFHIR, isSaving } = useSaveFhir({ contentRef });
-
-  // const handleDownload = async () => {
-  //   const element = contentRef.current;
-  //   const opt = {
-  //     margin: 6,
-  //     filename: "prescription.pdf",
-  //     image: { type: "jpeg", quality: 1 },
-  //     html2canvas: { scale: 2, useCORS: true },
-  //     jsPDF: {
-  //       orientation: "p",
-  //       unit: "mm",
-  //       format: "a4",
-  //       putOnlyUsedFonts: true,
-  //       floatPrecision: 16, // or "smart", default is 16
-  //     },
-  //   };
-  //   html2pdf().set(opt).from(element).save();
-  // };
 
   return (
     <div className="bg-[#111928] w-full overflow-y-scroll flex flex-col items-center justify-center">
@@ -130,12 +109,6 @@ const TemplatePreview = () => {
                   {firstLetterCapital(gender)}
                 </span>
               </div>
-              {abhaId !== null && (
-                <div>
-                  <span>ABHA Address:</span>
-                  <span className="font-light ms-1">{abhaId || "-"}</span>
-                </div>
-              )}
             </div>
             <div>
               <div>
@@ -150,13 +123,10 @@ const TemplatePreview = () => {
                   {formatTime(new Date())}
                 </span>
               </div>
+
               <div>
-                <span>Phone:</span>
-                <span className="font-light ms-1">{phoneNumber || "-"}</span>
-              </div>
-              <div>
-                <span>MR No.:</span>
-                <span className="font-light ms-1">{mrNo || "-"}</span>
+                <span>Patient Id:</span>
+                <span className="font-light ms-1">{patientId || "-"}</span>
               </div>
             </div>
           </div>
@@ -216,7 +186,9 @@ const TemplatePreview = () => {
                           } items-center`}
                         >
                           <span className="font-medium flex flex-wrap">
-                            {companyLingo === "" || companyLingo === null
+                            {companyLingo === "" ||
+                            companyLingo === null ||
+                            companyLingo === undefined
                               ? drugName
                               : companyLingo}
                           </span>
@@ -329,7 +301,7 @@ const TemplatePreview = () => {
         <button
           onClick={() =>
             navigate("/doctor/createPrescription", {
-              state: { visitId: visitId },
+              state: { id: id },
             })
           }
           className="flex border items-center justify-center bg-white
@@ -341,7 +313,7 @@ const TemplatePreview = () => {
         <button
           disabled={isPrescriptionSaving}
           className="bg-[#1A56DB] disabled:bg-[#E5E7EB] disabled:border-[#E5E7EA] disabled:text-[#1F2A37] flex justify-center border border-[#1A56DB] item-center px-4 py-2 rounded-lg text-sm text-[#FFFFFF]"
-          onClick={() => onSavePrescription(mrNo)}
+          onClick={() => onSavePrescription(id)}
           // onClick={handleDownload}
 
           // onClick={onSaveIntoFHIR}

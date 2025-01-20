@@ -3,7 +3,7 @@ import { useCallback, useState } from "react";
 import { useSelector } from "react-redux";
 import { toast } from "react-toastify";
 import html2pdf from "html2pdf.js";
-import moment from "moment";
+const { REACT_APP_API_KEY } = process.env || {};
 
 const useSavePrescription = ({ method = "post", contentRef }) => {
   const [isPrescriptionSaving, setIsPrescriptionSaving] = useState(false);
@@ -11,61 +11,38 @@ const useSavePrescription = ({ method = "post", contentRef }) => {
   const [pastPrescription, setPastPrescription] = useState([]);
   const patientData = useSelector((state) => state.patientDetails);
 
-  const { chiefComplaint, name } = patientData || {};
+  const { name } = patientData || {};
 
   const onSavePrescription = useCallback(
-    async (mrNo) => {
+    async (id) => {
       setIsPrescriptionSaving(true);
       const token = localStorage.getItem("authToken");
       try {
         const res = await axios[method](
-          `/v2/danzo/prescriptions`,
+          `${REACT_APP_API_KEY}/api/v1/mmu/records/prescription`,
           method === "post"
             ? {
-                mrNo: mrNo,
+                visitId: id,
                 ...prescriptionData,
               }
             : {
                 params: {
-                  mrNo: mrNo,
+                  visitId: id,
                 },
                 headers: {
-                  Authorization: token,
+                  Authorization: `Bearer ${token}`,
                   "ngrok-skip-browser-warning": "hgs",
                 },
               },
           {
             headers: {
-              Authorization: token,
+              Authorization: `Bearer ${token}`,
               "ngrok-skip-browser-warning": "hgs",
             },
           }
         );
-        // const newData = await res.data?.reverse();
-        // setPastPrescription(newData);
+
         if (method === "post") {
-          await axios.post(
-            `/v2/danzo/record/create`,
-            {
-              patientMrNo: mrNo,
-              careContexts: [
-                {
-                  fhirId: res.data.id,
-                  hiType: "Prescription",
-                  display: "Prescription",
-                },
-              ],
-              visitDate: moment(new Date()).format("yyyy-MM-DD"),
-              hospitalName: "Parchaa Healthcare AI",
-              chiefComplaint: chiefComplaint,
-            },
-            {
-              headers: {
-                Authorization: token,
-                "ngrok-skip-browser-warning": "hgs",
-              },
-            }
-          );
           toast.success("Prescription Generated Successfully!", {
             className: "w-max",
             position: "top-center",
@@ -90,15 +67,7 @@ const useSavePrescription = ({ method = "post", contentRef }) => {
         const newData = await res.data?.reverse();
         setPastPrescription(newData);
       } catch (error) {
-        toast.error(
-          // error?.response?.data?.message || "Oops! somthing went wrong !",
-          method === "get"
-            ? { className: "w-max top-20", position: "top-center" }
-            : {
-                className: "w-max",
-                position: "top-center",
-              }
-        );
+        console.log(error, "error");
       }
       setIsPrescriptionSaving(false);
     },

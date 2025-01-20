@@ -12,14 +12,14 @@ const useGetPatientDetails = () => {
   const prescriptionData = useSelector((state) => state.prescriptionData);
   const [isPatientDetailsLoading, setIsPatientDetailsLoading] = useState(true);
   const { state } = stateData || {};
-  const { visitId } = state || {};
+  const { id } = state || {};
 
   const getPatientDetails = useCallback(async () => {
     try {
       const token = localStorage.getItem("authToken");
       const res = await axios.get(`${REACT_APP_API_KEY}/api/v1/mmu/visit`, {
         params: {
-          id: visitId,
+          id: id,
         },
         headers: {
           Authorization: `Bearer ${token}`,
@@ -62,11 +62,11 @@ const useGetPatientDetails = () => {
       setIsPatientDetailsLoading(false);
     }
     // eslint-disable-next-line
-  }, [visitId, dispatch]);
+  }, [id, dispatch]);
 
   useEffect(() => {
     getPatientDetails();
-  }, [visitId, getPatientDetails]);
+  }, [id, getPatientDetails]);
 
   return { isPatientDetailsLoading };
 };

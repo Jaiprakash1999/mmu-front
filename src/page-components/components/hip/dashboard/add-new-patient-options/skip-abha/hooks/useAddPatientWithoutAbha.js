@@ -19,8 +19,24 @@ const useAddPatientWithoutAbha = ({
     try {
       const token = localStorage.getItem("authToken");
       const res = await axios.post(
-        `${REACT_APP_API_KEY}/api/v1/mmu/patient/register`,
-        patientInfo,
+        `${REACT_APP_API_KEY}/api/v1/mmu/patient`,
+        {
+          name: patientInfo?.name,
+          photo: patientInfo.photo,
+          phoneNumber: patientInfo?.phoneNumber,
+          dateOfBirth: +patientInfo?.dateOfBirth,
+          monthOfBirth: +patientInfo?.monthOfBirth,
+          yearOfBirth: +patientInfo?.yearOfBirth,
+          gender: patientInfo?.gender,
+          address: patientInfo?.address,
+          district: patientInfo?.district,
+          state: patientInfo?.state,
+          pincode: patientInfo?.pincode,
+          tehsil: patientInfo?.tehsil,
+          city: patientInfo?.city,
+          latitude: +patientInfo?.latitude,
+          longitude: +patientInfo?.longitude,
+        },
         {
           headers: {
             Authorization: `Bearer ${token}`,

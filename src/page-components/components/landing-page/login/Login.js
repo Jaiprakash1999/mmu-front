@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import parchaaLogo from "../../../../images/parchaa.svg";
+import telananaLogo from "../../../../images/telanagana.svg";
 import "react-toastify/dist/ReactToastify.css";
 import useLogin from "./hooks/useLogin";
 import { ToastContainer } from "react-toastify";
@@ -27,9 +27,8 @@ const Login = ({ setIsLogin = () => {}, setIsResetPassword = () => {} }) => {
   return (
     <div className="sm:w-8/12 w-full">
       <ToastContainer />
-      <div className="flex mb-8">
-        <img src={parchaaLogo} alt="parchaaLogo" />
-        <span className="text-[#4B6AF5] flex items-end">Parchaa</span>
+      <div className="flex justify-center mb-8">
+        <img src={telananaLogo} alt="telananaLogo" />
       </div>
       <div className="mt-8">
         <div className="text-[#111928] font-medium text-3xl">Welcome back</div>

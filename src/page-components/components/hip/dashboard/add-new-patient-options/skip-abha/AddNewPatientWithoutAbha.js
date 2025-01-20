@@ -42,7 +42,6 @@ const AddNewPatientWithoutAbha = ({ setPatient = () => {} }) => {
     monthOfBirth: "",
     yearOfBirth: "",
     gender: "",
-    bloodGroup: "",
     address: globalSearch?.display_name,
     district: globalSearch?.address?.state_district,
     state: globalSearch?.address?.state,

@@ -39,10 +39,11 @@ const PatientDetailsHeader = ({
     gender,
     name,
     // phoneNo,
-    mrNo,
+    // mrNo,
     // visitDate,
-    visitId,
-    profilePhoto,
+    id,
+    patientId,
+    thumbnail,
     chiefComplaint,
     tokenNumber,
   } = patientData || {};
@@ -72,7 +73,7 @@ const PatientDetailsHeader = ({
         <div className="flex justify-center items-center me-10">
           <button
             onClick={() => {
-              navigate("/doctor", { state: { visitId: visitId } });
+              navigate("/doctor", { state: { id: id } });
               dispatch(setPrescriptionData(initialState));
             }}
           >
@@ -80,12 +81,12 @@ const PatientDetailsHeader = ({
           </button>
         </div>
         <div className="ms-4">
-          {profilePhoto === undefined ? (
+          {thumbnail === undefined ? (
             <FontAwesomeIcon icon={faCircleUser} size="4x" color="#999999" />
           ) : (
             <img
-              src={profilePhoto}
-              alt="Jp"
+              src={`data:image/jpeg;base64,${thumbnail}`}
+              alt="thumbnail"
               className=" rounded-full w-16 h-16 object-cover"
             />
           )}
@@ -106,7 +107,9 @@ const PatientDetailsHeader = ({
           {abhaId === null ? null : (
             <div className="flex gap-2 text-sm font-light">
               <div className="text-sm text-[#6B7280]">Parchaa ID : </div>{" "}
-              <span className="text-sm text-[#4C6AF7]">{mrNo || "---"}</span>
+              <span className="text-sm text-[#4C6AF7]">
+                {patientId || "---"}
+              </span>
             </div>
           )}
         </div>

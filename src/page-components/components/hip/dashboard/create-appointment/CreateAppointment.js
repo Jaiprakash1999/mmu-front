@@ -26,11 +26,11 @@ const CreateAppointment = ({ patient = {} }) => {
   const dispatch = useDispatch();
   const [appointmentData, setAppointmentData] = useState({
     photo: patient.photo,
-    mrNo: patient.mrNo,
+    patientId: patient.id,
     tags: [],
     chiefComplaint: "",
     bloodGroup: "",
-    mmuUnit: "AIRAWAT",
+    mmuUnit: "UNIT_A",
     visitType: "INPERSON",
   });
 
@@ -39,10 +39,10 @@ const CreateAppointment = ({ patient = {} }) => {
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-    if (name === "mrNo") {
+    if (name === "patientId") {
       setAppointmentData((prev) => ({
         ...prev,
-        mrNo: value.mrNo,
+        patientId: value.id,
         photo: value.photo || value.thumbnail,
       }));
     } else {
@@ -107,7 +107,7 @@ const CreateAppointment = ({ patient = {} }) => {
             <label className="text-sm mb-1 text-[#111928]">Patient*</label>
             <SearchAndSelect
               prefixIcon={faUser}
-              name="mrNo"
+              name="patientId"
               onChange={handleChange}
               patientList={patientList}
               getPatientList={getPatientList}

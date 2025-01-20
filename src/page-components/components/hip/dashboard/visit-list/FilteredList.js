@@ -10,8 +10,8 @@ import { firstLetterCapital } from "../../../../utils/firstLetterCapital";
 
 const STATUS_COLOR_MAPPING = {
   UPCOMING: "bg-[#E1EFFE] text-[#1F5084]",
-  Completed: "bg-[#DEF7EC] text-[#03543F]",
-  Cancelled: "bg-[#FDE8E8] text-[#9B1C1C]",
+  COMPLETED: "bg-[#DEF7EC] text-[#03543F]",
+  CANCELLED: "bg-[#FDE8E8] text-[#9B1C1C]",
   "No Show": "bg-[#FDE8E8] text-[#9B1C1C]",
   Inprocess: "bg-[#FDF6B2] text-[#723B13]",
 };
@@ -20,10 +20,10 @@ const FilteredList = ({ patientVisitList = [] }) => {
 
   const navigate = useNavigate();
 
-  const handleRoute = (visitId) => {
+  const handleRoute = (id) => {
     // navigate("/doctor");
-    navigate("/doctor/createPrescription", {
-      state: { visitId: visitId },
+    navigate("/doctor", {
+      state: { id: id },
     });
   };
 
@@ -42,19 +42,17 @@ const FilteredList = ({ patientVisitList = [] }) => {
           <div className="w-[10%] ps-2 flex items-center py-3  border-[#B6B6B6] ">
             Token No.
           </div>
-          <div className="w-[10%] flex items-center py-3  border-[#B6B6B6] ">
-            Parchaa ID
-          </div>
-          <div className="w-[18%] py-3  items-center border-[#B6B6B6] ">
+
+          <div className="w-[20%] py-3  items-center border-[#B6B6B6] ">
             Name
           </div>
-          <div className="w-[7%] py-3  items-center border-[#B6B6B6] ">
+          <div className="w-[8%] py-3  items-center border-[#B6B6B6] ">
             Gender
           </div>
-          <div className="w-[5%] py-3  flex items-center border-[#B6B6B6] ">
+          <div className="w-[7%] py-3  flex items-center border-[#B6B6B6] ">
             Age
           </div>
-          <div className="w-[15%] py-3  flex items-center border-[#B6B6B6] ">
+          <div className="w-[20%] py-3  flex items-center border-[#B6B6B6] ">
             Chief COMPlAINT
           </div>
           <div className="w-[20%] py-3  flex items-center border-[#B6B6B6] ">
@@ -80,32 +78,29 @@ const FilteredList = ({ patientVisitList = [] }) => {
                 visitStatus,
                 tokenNumber,
                 tags,
-                mrNo,
-                visitId,
+                id,
               } = item || {};
               return (
                 <div
                   key={index}
-                  onClick={() => handleRoute(visitId)}
+                  onClick={() => handleRoute(id)}
                   className="flex  cursor-pointer border-b border-[#E7F4FF]"
                 >
                   <div className="w-[10%] ps-2 items-center flex flex-shrink-0 flex-wrap py-3  border-[#B6B6B6] ">
                     {tokenNumber}
                   </div>
-                  <div className="w-[10%] items-center flex flex-shrink-0 flex-wrap py-3  border-[#B6B6B6] ">
-                    {mrNo}{" "}
-                  </div>
-                  <div className="w-[18%] items-center flex  flex-shrink-0 flex-wrap gap-1  py-3  border-[#B6B6B6] ">
+
+                  <div className="w-[20%] items-center flex  flex-shrink-0 flex-wrap gap-1  py-3  border-[#B6B6B6] ">
                     {name}
                   </div>
-                  <div className="w-[7%] items-center flex py-3  border-[#B6B6B6] ">
+                  <div className="w-[8%] items-center flex py-3  border-[#B6B6B6] ">
                     {gender}
                   </div>
 
-                  <div className="w-[5%] items-center py-3  flex flex-wrap flex-shrink-0 border-[#B6B6B6] ">
+                  <div className="w-[7%] items-center py-3  flex flex-wrap flex-shrink-0 border-[#B6B6B6] ">
                     {age}
                   </div>
-                  <div className="w-[15%] items-center flex-wrap flex-shrink-0 flex py-3  border-[#B6B6B6] ">
+                  <div className="w-[20%] items-center flex-wrap flex-shrink-0 flex py-3  border-[#B6B6B6] ">
                     {firstLetterCapital(chiefComplaint)}
                   </div>
                   <div className="w-[20%] items-center flex flex-wrap gap-1 py-3  border-[#B6B6B6] ">
