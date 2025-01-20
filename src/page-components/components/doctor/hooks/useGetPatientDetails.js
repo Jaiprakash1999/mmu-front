@@ -27,28 +27,6 @@ const useGetPatientDetails = () => {
         },
       });
       dispatch(setPatientDetails(res.data));
-      if (res.data.abhaId !== null) {
-        const profilePhoto = await axios.get(
-          `/v2/naruto/patient/profilePhoto/${res.data.mrNo}`,
-          {
-            headers: {
-              Authorization: token,
-              "ngrok-skip-browser-warning": "hgs",
-            },
-            responseType: "blob",
-          }
-        );
-
-        dispatch(
-          setPatientDetails({
-            ...res.data,
-            profilePhoto:
-              profilePhoto.data?.size === 0
-                ? undefined
-                : URL.createObjectURL(profilePhoto.data),
-          })
-        );
-      }
       dispatch(
         setPrescriptionData({
           ...prescriptionData,
@@ -57,7 +35,6 @@ const useGetPatientDetails = () => {
       );
       setIsPatientDetailsLoading(false);
     } catch (error) {
-      // toast.error("Oops somthing went error", error);
       console.error(error, "error");
       setIsPatientDetailsLoading(false);
     }
