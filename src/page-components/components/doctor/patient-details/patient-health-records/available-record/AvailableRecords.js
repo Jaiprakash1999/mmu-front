@@ -93,33 +93,17 @@ const AvailableRecords = ({
         style={{ boxShadow: "0px 0px 4px rgba(0, 0, 0, 0.1)" }}
       >
         <div className="flex justify-between mb-4">
-          <div className="text-[#2D2E33] font-medium mb-2">
-            Hospital Records
-          </div>
+          <div className="text-[#2D2E33] font-medium mb-2">Health Records</div>
           <div className="flex gap-5 items-center">
             {isLinkingStatusLoading ? (
               <Skeleton width={160} height={36} />
             ) : (
               <>
-                {/* <SecondaryButton
-                  buttonName="Create Record"
+                <SecondaryButton
+                  buttonName="Filters"
                   width="min-w-36"
                   onClick={() => setIsCreateRecordModal(true)}
-                /> */}
-                {linkingStatus?.status === "ACTIVE" ? (
-                  <SecondaryButton
-                    buttonName="Link Documents"
-                    onClick={onLinkRecord}
-                    disabled={isRecordLinking}
-                  />
-                ) : (
-                  <SecondaryButton
-                    width="min-w-36"
-                    buttonName="Generate Token"
-                    onClick={onGenerateToken}
-                    disabled={isLinkingToken}
-                  />
-                )}
+                />
               </>
             )}
             <div>
@@ -143,12 +127,12 @@ const AvailableRecords = ({
             </div>
           </div>
         </div>
-        <div className="font-medium justify-between bg-[#ECECED]  py-3 rounded px-5 flex ">
-          <h1>Reference Name</h1>
-          <div className="flex w-1/5 justify-between">
-            <h1>Link Status</h1>
-            <h1>No. of Documents</h1>
-          </div>
+        <div className="bg-[#ECECED]  py-3 rounded px-5 grid grid-cols-5">
+          <div>Record Type</div>
+          <div>S.NO.</div>
+          <div>Record Name</div>
+          <div>Created BY</div>
+          <div>Created ON</div>
         </div>
         <div>
           {(availableRecordData || []).map((item, index) => {

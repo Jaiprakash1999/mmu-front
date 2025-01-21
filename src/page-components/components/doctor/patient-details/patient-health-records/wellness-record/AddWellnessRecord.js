@@ -17,11 +17,10 @@ const AddWellnessRecord = ({
     weight: "",
     temperature: "",
     pulseRate: "",
-    breathRate: "",
-    systolicPressure: "",
-    diagnosticPressure: "",
-    doYouSmoke: "",
-    sleepingHours: "",
+    bloodPressure: "",
+    lungs: "",
+    respiratoryRate: "",
+    spo2: "",
   });
 
   const handleWellnessChange = (e) => {
@@ -35,19 +34,16 @@ const AddWellnessRecord = ({
       weight: "",
       temperature: "",
       pulseRate: "",
-      breathRate: "",
-      systolicPressure: "",
-      diagnosticPressure: "",
-      doYouSmoke: "",
-      sleepingHours: "",
+      bloodPressure: "",
+      lungs: "",
+      respiratoryRate: "",
+      spo2: "",
     });
   };
 
   const { isAddingWellness, onSubmittingWellness } = useAddWellnessRecord({
     wellnessRecordInfo,
     getWellnessRecord,
-    setActiveHealthTab,
-    getAvailableRecord,
   });
 
   return (
@@ -63,7 +59,7 @@ const AddWellnessRecord = ({
             New Wellness Record
           </h1>
           <div className="flex py-4">
-            <div className="w-8/12">
+            <div className="w-full">
               <div className="mb-5">
                 <h1 className="font-medium bg-[#ECECED] py-1 rounded ps-4">
                   Vitals
@@ -122,92 +118,62 @@ const AddWellnessRecord = ({
                     </div>
                   </div>
                   <div className="my-2 w-1/4">
-                    <div className="text-[#5E6066] mb-2.5">Breath Rate</div>
+                    <div className="text-[#5E6066] mb-2.5">
+                      Respiratory Rate
+                    </div>
                     <div>
                       <input
                         type="text"
-                        name="breathRate"
-                        value={wellnessRecordInfo.breathRate}
+                        name="respiratoryRate"
+                        value={wellnessRecordInfo.respiratoryRate}
                         onChange={handleWellnessChange}
                         className="pb-1 placeholder:text-[#C6C7C9] text-[#2D2E33] focus:outline-none border-b"
                         placeholder="Breath Rate"
                       />
                     </div>
                   </div>
-                </div>
-              </div>
-              <div className="mb-5">
-                <h1 className="font-medium bg-[#ECECED] py-1 rounded ps-4">
-                  Blood Pressure
-                </h1>
-                <div className="flex mt-2 ps-4 gap-5 flex-wrap">
                   <div className="my-2 w-1/4">
-                    <div className="text-[#5E6066] mb-2.5">
-                      Systolic Pressure
-                    </div>
+                    <div className="text-[#5E6066] mb-2.5">Blood Pressure</div>
                     <div>
                       <input
                         type="text"
-                        name="systolicPressure"
+                        name="bloodPressure"
+                        value={wellnessRecordInfo.bloodPressure}
                         onChange={handleWellnessChange}
-                        value={wellnessRecordInfo.systolicPressure}
                         className="pb-1 placeholder:text-[#C6C7C9] text-[#2D2E33] focus:outline-none border-b"
-                        placeholder="Sys. Pressure"
+                        placeholder="Blood Pressure ..."
                       />
                     </div>
                   </div>
                   <div className="my-2 w-1/4">
-                    <div className="text-[#5E6066] mb-2.5">
-                      Diastolic Pressure
-                    </div>
+                    <div className="text-[#5E6066] mb-2.5">SPO2</div>
                     <div>
                       <input
                         type="text"
-                        name="diagnosticPressure"
-                        value={wellnessRecordInfo.diagnosticPressure}
+                        name="spo2"
+                        value={wellnessRecordInfo.spo2}
                         onChange={handleWellnessChange}
-                        placeholder="Dia. Pressure"
                         className="pb-1 placeholder:text-[#C6C7C9] text-[#2D2E33] focus:outline-none border-b"
-                      />
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div>
-                <h1 className="font-medium bg-[#ECECED] py-1 rounded ps-4">
-                  Life Style
-                </h1>
-                <div className="flex mt-2 ps-4 gap-5 flex-wrap">
-                  <div className="my-2 w-1/4">
-                    <div className="text-[#5E6066] mb-2.5">Do you Smoke?</div>
-                    <div>
-                      <input
-                        type="text"
-                        name="doYouSmoke"
-                        value={wellnessRecordInfo.doYouSmoke}
-                        onChange={handleWellnessChange}
-                        placeholder="type"
-                        className="pb-1 placeholder:text-[#C6C7C9] text-[#2D2E33] focus:outline-none border-b"
+                        placeholder="Breath Rate"
                       />
                     </div>
                   </div>
                   <div className="my-2 w-1/4">
-                    <div className="text-[#5E6066] mb-2.5">
-                      How many hours you sleep?
-                    </div>
+                    <div className="text-[#5E6066] mb-2.5">Lungs</div>
                     <div>
                       <input
                         type="text"
-                        name="sleepingHours"
-                        value={wellnessRecordInfo.sleepingHours}
+                        name="lungs"
+                        value={wellnessRecordInfo.lungs}
                         onChange={handleWellnessChange}
                         className="pb-1 placeholder:text-[#C6C7C9] text-[#2D2E33] focus:outline-none border-b"
-                        placeholder="No. of hours"
+                        placeholder="Lungs "
                       />
                     </div>
                   </div>
                 </div>
               </div>
+
               <div className="flex gap-5 justify-end">
                 <TertiaryButton
                   buttonName="Reset"
@@ -221,28 +187,6 @@ const AddWellnessRecord = ({
                   disabled={isAddingWellness}
                 />
               </div>
-            </div>
-            <div className="text-[#7F8185] flex flex-col items-center w-[10%] justify-center">
-              <div className="flex flex-col items-center">
-                <div className="border-l h-56"></div>
-                <div>or</div>
-                <div className="border-l h-56"></div>
-              </div>
-            </div>
-            <div className="border-dashed h-fit border gap-3 flex flex-col rounded-lg py-6 px-12 bg-[#F9FAFB] border-[#C6C7C9] justify-center items-center">
-              <div className="flex gap-2 justify-center flex-col">
-                <img
-                  src={FileUpload}
-                  alt="FileUpload"
-                  className="h-12 w-12 mx-auto"
-                />
-                <h1 className="text-[#2D2E33] text-sm">
-                  Drag & Drop File to Upload
-                </h1>
-                <h1 className="text-[#7F8185] mx-auto">.png/ .jpg/ .pdf</h1>
-              </div>
-              <div>or</div>
-              <SecondaryButton buttonName="Browse Files" />
             </div>
           </div>
         </div>

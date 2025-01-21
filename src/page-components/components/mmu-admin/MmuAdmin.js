@@ -6,6 +6,7 @@ import Filter from "./Filter";
 import AddressMapView from "./AddressMapView";
 import PatientStats from "./PatientStats";
 import PatientUpcomingAppointment from "./PatientUpcomingAppointment";
+import useGetVisitKPI from "./hooks/useGetVisitKPI";
 
 const MmuAdmin = () => {
   const [selectedFilter, setSelectedFilter] = useState({
@@ -19,7 +20,9 @@ const MmuAdmin = () => {
     const { name, value } = e.target || {};
     setSelectedFilter((prev) => ({ ...prev, [name]: value }));
   };
-
+  const { isVisitKPIloading, visitKPIdata } = useGetVisitKPI({
+    selectedFilter,
+  });
   return (
     <div className="text-sm py-3 px-5 text-primary">
       <Filter handleFilterChange={handleFilterChange} />
@@ -45,11 +48,20 @@ const MmuAdmin = () => {
         )}
       </div>
       <div className="grid grid-cols-2 gap-5 my-5">
-        <AddressMapView />
-        <PatientStats />
+        <AddressMapView
+          visitKPIdata={visitKPIdata}
+          isVisitKPIloading={isVisitKPIloading}
+        />
+        <PatientStats
+          visitKPIdata={visitKPIdata}
+          isVisitKPIloading={isVisitKPIloading}
+        />
       </div>
       <div className="mb-5 text-base">Record of upcoming Appointments</div>
-      <PatientUpcomingAppointment />
+      <PatientUpcomingAppointment
+        visitKPIdata={visitKPIdata}
+        isVisitKPIloading={isVisitKPIloading}
+      />
     </div>
   );
 };

@@ -52,7 +52,7 @@ const PatientHealthRecord = ({ getWellnessRecord = () => {} }) => {
         setCareContextsId={setCareContextsId}
       />
 
-      <RequestedRecord />
+      {/* <RequestedRecord /> */}
 
       {SubmitRecordComponent ? (
         <SubmitRecordComponent

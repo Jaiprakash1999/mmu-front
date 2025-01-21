@@ -3,6 +3,7 @@ import { useCallback, useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+const { REACT_APP_API_KEY } = process.env;
 
 const getFormatedData = async (availableRecords = []) => {
   const finalResult = [];
@@ -28,7 +29,7 @@ const getFormatedData = async (availableRecords = []) => {
 
 const useGetAvailableRecord = ({ careContextsId = [] }) => {
   const patientData = useSelector((state) => state.patientDetails);
-  const { mrNo, abhaId } = patientData || {};
+  const { patientId, abhaId } = patientData || {};
 
   const [availableRecordData, setAvailableRecordData] = useState([]);
   const [isRecordLoading, setIsRecordLoading] = useState(false);
@@ -38,55 +39,33 @@ const useGetAvailableRecord = ({ careContextsId = [] }) => {
     setIsRecordLoading(true);
     try {
       const token = localStorage.getItem("authToken");
-      const res = await axios.get(`/v2/danzo/record/getAll/${mrNo}`, {
-        headers: {
-          Authorization: token,
-          "ngrok-skip-browser-warning": "hgs",
-        },
-      });
+      const res = await axios.get(
+        `${REACT_APP_API_KEY}/api/v1/mmu/records/prescription`,
+        {
+          params: {
+            patientId,
+          },
+          headers: {
+            Authorization: `Bearer ${token}`,
+            "ngrok-skip-browser-warning": "hgs",
+          },
+        }
+      );
       const result = await getFormatedData(res.data);
       setAvailableRecordData(result);
     } catch (error) {
       toast.error(error?.response?.data?.message);
     }
     setIsRecordLoading(false);
-  }, [mrNo]);
-
-  const onLinkRecord = async () => {
-    setIsRecordLinking(true);
-    try {
-      const token = localStorage.getItem("authToken");
-      const res = await axios.post(
-        `/v2/danzo/m2/linkCareContext/link`,
-        {
-          abhaNumber: "",
-          abhaAddress: abhaId,
-          careContextsId: careContextsId,
-          mrNo: mrNo,
-        },
-        {
-          headers: {
-            Authorization: token,
-            "ngrok-skip-browser-warning": "hgs",
-          },
-        }
-      );
-      getAvailableRecord();
-      console.log(res, "res");
-    } catch (error) {
-      toast.error(error?.response?.data?.message);
-    }
-    setIsRecordLinking(false);
-  };
+  }, [patientId]);
 
   useEffect(() => {
     getAvailableRecord();
-  }, [mrNo, getAvailableRecord]);
+  }, [patientId, getAvailableRecord]);
 
   return {
     availableRecordData,
     isRecordLoading,
-    onLinkRecord,
     isRecordLinking,
     getAvailableRecord,
   };

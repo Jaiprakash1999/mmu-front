@@ -3,27 +3,25 @@ import moment from "moment";
 import { useState } from "react";
 import { useSelector } from "react-redux";
 import { toast } from "react-toastify";
+const { REACT_APP_API_KEY } = process.env;
 
 const useAddWellnessRecord = ({
   wellnessRecordInfo = {},
   getWellnessRecord = () => {},
-  setActiveHealthTab = () => {},
-  getAvailableRecord = () => {},
 }) => {
   const [isAddingWellness, setIsAddingWellness] = useState(false);
   const patientData = useSelector((state) => state.patientDetails);
-  const { mrNo, chiefComplaint } = patientData || {};
+  const { id, patientId } = patientData || {};
 
   const {
     height = "",
     weight = "",
     temperature = "",
     pulseRate = "",
-    breathRate = "",
-    systolicPressure = "",
-    diagnosticPressure = "",
-    doYouSmoke = "",
-    sleepingHours = "",
+    bloodPressure = "",
+    lungs = "",
+    respiratoryRate = "",
+    spo2 = "",
   } = wellnessRecordInfo || {};
 
   const onSubmittingWellness = async () => {
@@ -31,55 +29,30 @@ const useAddWellnessRecord = ({
     try {
       const token = localStorage.getItem("authToken");
       const res = await axios.post(
-        `/v2/danzo/wellness-records`,
+        `${REACT_APP_API_KEY}/api/v1/mmu/records/vital`,
         {
-          mrNo: mrNo,
+          visitId: id,
+          patient: patientId,
           height: height,
           weight: weight,
+          lungs: lungs,
           temperature: temperature,
-          breathRate: breathRate,
-          systolicPressure: systolicPressure,
-          diastolicPressure: diagnosticPressure,
-          doYouSmoke: doYouSmoke,
-          hoursOfSleep: sleepingHours,
+          spo2: spo2,
+          bloodPressure: bloodPressure,
+          respiratoryRate: respiratoryRate,
           pulseRate: pulseRate,
         },
         {
           headers: {
-            Authorization: token,
+            Authorization: `Bearer ${token}`,
             "ngrok-skip-browser-warning": "hgs",
           },
         }
       );
-
-      await axios.post(
-        `/v2/danzo/record/create`,
-        {
-          patientMrNo: mrNo,
-          careContexts: [
-            {
-              fhirId: res.data.id,
-              hiType: "WellnessRecord",
-              display: "Wellness Record",
-            },
-          ],
-          visitDate: moment(new Date()).format("yyyy-MM-DD"),
-          hospitalName: "Parchaa Healthcare AI",
-          chiefComplaint: chiefComplaint,
-        },
-        {
-          headers: {
-            Authorization: token,
-            "ngrok-skip-browser-warning": "hgs",
-          },
-        }
-      );
-
+      console.log(res.data);
       toast.success("Wellness record is submitted successfully !");
       setTimeout(() => {
         getWellnessRecord();
-        getAvailableRecord();
-        setActiveHealthTab("");
       }, 1000);
     } catch (error) {
       toast.error(error?.response?.data?.message);

@@ -14,7 +14,11 @@ const useCheckIn = ({
   const [isCheckInLoading, setIsCheckInLoading] = useState(false);
   const globalSearch = useSelector((state) => state.globalSearch);
 
-  const { lat, lon } = globalSearch || {};
+  const { lat, lon, address } = globalSearch || {};
+  const { state, suburb, town, state_district, county, postcode } =
+    address || {};
+
+  console.log(globalSearch, "global;");
 
   const { getAllPatientVisit } = useGetAllVisit();
   const onCheckIn = async (e) => {
@@ -36,6 +40,12 @@ const useCheckIn = ({
           mmuUnit: appointmentData?.mmuUnit,
           latitude: +lat,
           longitude: +lon,
+
+          district: state_district,
+          pincode: postcode,
+          tehsil: county,
+          state: state,
+          city: suburb || town,
         },
         {
           headers: {

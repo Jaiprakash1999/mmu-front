@@ -6,7 +6,7 @@ const ActivePatientTab = ({
 }) => {
   return (
     <div className="flex font-medium text-sm">
-      <button
+      {/* <button
         className={`${
           activePatientDetailsTab === "patient_details"
             ? "text-[#4C6AF7] border-b-2 border-[#6C8BFC]"
@@ -15,7 +15,7 @@ const ActivePatientTab = ({
         onClick={() => setActivePatientDetailsTab("patient_details")}
       >
         Patient's Details
-      </button>
+      </button> */}
       <button
         className={`${
           activePatientDetailsTab === "health_records"

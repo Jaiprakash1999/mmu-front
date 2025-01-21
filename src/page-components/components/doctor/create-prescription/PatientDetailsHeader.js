@@ -106,7 +106,7 @@ const PatientDetailsHeader = ({
           </div> */}
           {abhaId === null ? null : (
             <div className="flex gap-2 text-sm font-light">
-              <div className="text-sm text-[#6B7280]">Parchaa ID : </div>{" "}
+              <div className="text-sm text-[#6B7280]">Patient ID : </div>
               <span className="text-sm text-[#4C6AF7]">
                 {patientId || "---"}
               </span>

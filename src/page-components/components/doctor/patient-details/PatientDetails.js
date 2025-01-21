@@ -26,7 +26,7 @@ const PatientDetails = ({
     bloodGroup,
     gender,
     name,
-    mrNo,
+    patientId,
     chiefComplaint = "",
     thumbnail,
   } = patientData || {};
@@ -70,10 +70,10 @@ const PatientDetails = ({
             </div>
             <div className="flex mb-1 gap-2">
               <span className="text-sm  flex flex-shrink-0 text-[#5E6066]">
-                Parchaa ID :
+                Patient ID :
               </span>
               <span className="text-sm text-[#2D2E33]">
-                {isPatientDetailsLoading ? <Skeleton width={30} /> : mrNo}
+                {isPatientDetailsLoading ? <Skeleton width={30} /> : patientId}
               </span>
             </div>
             <div className="flex mb-1 gap-2">
