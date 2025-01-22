@@ -13,17 +13,17 @@ const useEndVisit = ({ onClose = () => {} }) => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const [isEndVisitLoading, setIsEndVisitLoading] = useState(false);
-  const visitId = useSelector((state) => state.patientDetails.visitId);
+  const id = useSelector((state) => state.patientDetails.id);
+
   const onEndVisit = async (e, status) => {
     e.preventDefault();
     setIsEndVisitLoading(true);
     try {
       const token = localStorage.getItem("authToken");
       await axios.put(
-        `${REACT_APP_API_KEY}/api/v1/mmu/token/editStatus/${visitId}/${status}`,
+        `${REACT_APP_API_KEY}/api/v1/mmu/visit/editStatus/${id}`,
         {
-          status: "COMPLETED",
-          id: visitId,
+          visitStatus: "COMPLETED",
         },
         {
           headers: {

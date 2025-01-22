@@ -15,9 +15,6 @@ import {
 } from "../../../../redux-store/slice/prescriptionDataSlice";
 import { setIsSaveTemplate } from "../../../../redux-store/slice/saveTemplateModal";
 import DoctorSideBar from "../side-bar/DoctorSideBar";
-import PatientVitals from "../side-bar/PatientVitals";
-import DoctorNotes from "../side-bar/DoctorNotes";
-import DoctorNotesModal from "../side-bar/DoctorNotesModal";
 
 const CreatePrescription = () => {
   const navigate = useNavigate();
@@ -27,7 +24,6 @@ const CreatePrescription = () => {
   const dispatch = useDispatch();
 
   const activeTab = useSelector((state) => state.activeDoctorTab.activeTab);
-  const isDoctorNotes = useSelector((state) => state.doctorNotes);
   const prescriptionData = useSelector((state) => state.prescriptionData);
   const { rxList = [] } = prescriptionData || {};
 
@@ -62,30 +58,19 @@ const CreatePrescription = () => {
       </div>
       <div className="flex pt-20 w-full">
         <div
-          className={`${activeTab !== null ? "w-[71%]" : "w-full"} mr-auto"`}
+          className={`${activeTab !== null ? "w-[71%]" : "w-[96%]"} mr-auto"`}
         >
           <PrescriptionDetails />
         </div>
-        {/* {activeTab === "Rx" ? (
+        {activeTab === "Rx" ? (
           <div className="w-[25%] fixed right-14">
             <PastPrescription />
           </div>
-        ) : null} */}
+        ) : null}
 
-        {/* {activeTab === "vital" ? (
-          <div className="w-[25%] fixed right-14">
-            <PatientVitals />
-          </div>
-        ) : null} */}
-        {/* {activeTab === "medical-note" ? (
-          <div className="w-[25%] fixed right-14">
-            <DoctorNotes />
-          </div>
-        ) : null} */}
-
-        {/* <div className="fixed ml-auto -mt-4 z-40 h-full right-0">
+        <div className="fixed ml-auto -mt-4 z-40 h-full right-0">
           <DoctorSideBar />
-        </div> */}
+        </div>
       </div>
       {prescriptionTemplate ? (
         <div className="fixed w-1/2 z-50 top-16 right-14 bg-white">
@@ -98,7 +83,7 @@ const CreatePrescription = () => {
       <div
         style={{ boxShadow: "0px 0px 4px rgba(0, 0, 0, 0.1)" }}
         className={`flex bottom-0 text-sm mr-auto justify-between py-2 px-4 items-center bg-white fixed ${
-          activeTab !== null ? "w-[71%]" : "w-full"
+          activeTab !== null ? "w-[71%]" : "w-[96%]"
         }`}
       >
         <button
@@ -149,11 +134,7 @@ const CreatePrescription = () => {
         </button>
       </div>
       {isSaveTemplate ? <SaveTemplate /> : null}
-      {isDoctorNotes ? (
-        <div>
-          <DoctorNotesModal />
-        </div>
-      ) : null}
+
       {isEndVisit ? (
         <EndVisit showModal={isEndVisit} onClose={() => setIsEndVisit(false)} />
       ) : null}

@@ -71,30 +71,6 @@ const SearchAndSelectDrug = ({
     setIsOpen(false);
   };
 
-  // const handleKeyDown = (e) => {
-  //   if (e.key === "Enter" && allowPressEnter) {
-  //     const value = startCase(e.target.value);
-  //     setInputValue(value);
-  //     setSelectedItem({ label: value, lingo: null });
-  //     // onChange({ target: { name: name, value: startCase(label) } });
-  //     const updatedMedication = [...prescriptionData.rxList];
-
-  //     updatedMedication[currentIndex] = {
-  //       ...updatedMedication[currentIndex],
-  //       drugName: value,
-  //       companyLingo: null,
-  //     };
-  //     dispatch(
-  //       setPrescriptionData({
-  //         ...prescriptionData,
-  //         rxList: updatedMedication,
-  //       })
-  //     );
-
-  //     setIsOpen(false);
-  //   }
-  // };
-
   const handleKeyDown = (e) => {
     if (e.key === "ArrowDown") {
       e.preventDefault(); // Prevent default scrolling behavior
@@ -150,7 +126,9 @@ const SearchAndSelectDrug = ({
       defaultOptions.lingo !== undefined
     ) {
       const newValue =
-        defaultOptions.lingo === null || defaultOptions.lingo === ""
+        defaultOptions.lingo === null ||
+        defaultOptions.lingo === "" ||
+        defaultOptions.lingo === undefined
           ? startCase(defaultOptions.label)
           : startCase(defaultOptions.lingo);
       setInputValue(newValue);

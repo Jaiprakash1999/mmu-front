@@ -12,14 +12,14 @@ const useGetPatientDetails = () => {
   const prescriptionData = useSelector((state) => state.prescriptionData);
   const [isPatientDetailsLoading, setIsPatientDetailsLoading] = useState(true);
   const { state } = stateData || {};
-  const { visitId } = state || {};
+  const { id } = state || {};
 
   const getPatientDetails = useCallback(async () => {
     try {
       const token = localStorage.getItem("authToken");
       const res = await axios.get(`${REACT_APP_API_KEY}/api/v1/mmu/visit`, {
         params: {
-          id: visitId,
+          id: id,
         },
         headers: {
           Authorization: `Bearer ${token}`,
@@ -27,28 +27,6 @@ const useGetPatientDetails = () => {
         },
       });
       dispatch(setPatientDetails(res.data));
-      if (res.data.abhaId !== null) {
-        const profilePhoto = await axios.get(
-          `/v2/naruto/patient/profilePhoto/${res.data.mrNo}`,
-          {
-            headers: {
-              Authorization: token,
-              "ngrok-skip-browser-warning": "hgs",
-            },
-            responseType: "blob",
-          }
-        );
-
-        dispatch(
-          setPatientDetails({
-            ...res.data,
-            profilePhoto:
-              profilePhoto.data?.size === 0
-                ? undefined
-                : URL.createObjectURL(profilePhoto.data),
-          })
-        );
-      }
       dispatch(
         setPrescriptionData({
           ...prescriptionData,
@@ -57,16 +35,15 @@ const useGetPatientDetails = () => {
       );
       setIsPatientDetailsLoading(false);
     } catch (error) {
-      // toast.error("Oops somthing went error", error);
       console.error(error, "error");
       setIsPatientDetailsLoading(false);
     }
     // eslint-disable-next-line
-  }, [visitId, dispatch]);
+  }, [id, dispatch]);
 
   useEffect(() => {
     getPatientDetails();
-  }, [visitId, getPatientDetails]);
+  }, [id, getPatientDetails]);
 
   return { isPatientDetailsLoading };
 };

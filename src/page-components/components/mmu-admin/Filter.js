@@ -1,8 +1,12 @@
 import { faAngleDown, faAngleUp } from "@fortawesome/free-solid-svg-icons";
 import React from "react";
 import Select from "../../common-components/Select";
+import useGetStateDistTehsil from "./hooks/useGetStateDistTehsil";
+import { formatArray } from "../../utils/formateArray";
 
 const Filter = ({ handleFilterChange = () => {} }) => {
+  const { state, district, tehsil } = useGetStateDistTehsil();
+
   return (
     <div className="flex justify-between">
       <div className="grid grid-cols-3 gap-x-5 w-[60%] ">
@@ -11,7 +15,7 @@ const Filter = ({ handleFilterChange = () => {} }) => {
           <div>
             <Select
               name="state"
-              options={[{ label: "Telangana", value: "Telangana" }]}
+              options={formatArray(state)}
               upIcon={faAngleUp}
               downIcon={faAngleDown}
               openTopPosition="top-1.5"
@@ -26,7 +30,7 @@ const Filter = ({ handleFilterChange = () => {} }) => {
           <div>
             <Select
               name="district"
-              options={[{ label: "Jagtial", value: "Jagtial" }]}
+              options={formatArray(district)}
               upIcon={faAngleUp}
               downIcon={faAngleDown}
               openTopPosition="top-1.5"
@@ -41,7 +45,7 @@ const Filter = ({ handleFilterChange = () => {} }) => {
           <div>
             <Select
               name="tehshil"
-              options={[{ label: "Raikal", value: "Raikal" }]}
+              options={formatArray(tehsil)}
               upIcon={faAngleUp}
               downIcon={faAngleDown}
               onChange={handleFilterChange}

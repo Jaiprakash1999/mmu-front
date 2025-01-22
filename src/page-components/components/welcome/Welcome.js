@@ -7,16 +7,17 @@ import MmuAdmin from "../mmu-admin/MmuAdmin";
 import Roster from "../mmu-staff/roster/Roster";
 import Communication from "../mmu-staff/communication/Communication";
 import RosterHeader from "../mmu-staff/roster/RosterHeader";
+import MMUheader from "../mmu-admin/MMUheader";
 
 const Welcome = () => {
   const activeNavbar = useSelector((state) => state.activeNavbar);
   const activeDrawer = useSelector((state) => state.dashboardDrawer);
-
   return (
     <div className="w-full h-screen relative">
       <div className=" z-40 relative">
         {activeNavbar === "roster" && <RosterHeader />}
         {activeNavbar === "home" && <Header />}
+        {activeNavbar === "location" && <MMUheader />}
       </div>
       <div className="flex w-full relative pt-14">
         <div

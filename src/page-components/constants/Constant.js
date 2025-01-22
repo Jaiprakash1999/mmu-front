@@ -339,9 +339,9 @@ export const MEDICATIONS = [
 ];
 
 export const GENDER = [
-  { label: "Male", value: "M" },
-  { label: "Female", value: "F" },
-  { label: "Others", value: "O" },
+  { label: "Male", value: "Male" },
+  { label: "Female", value: "Female" },
+  { label: "Others", value: "Other" },
 ];
 
 export const DOCTOR_SPECIALIZATION = [

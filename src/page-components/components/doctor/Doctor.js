@@ -18,7 +18,7 @@ const Doctor = () => {
   const [notifications, setNotifications] = useState(false);
   const isDoctorNotes = useSelector((state) => state.doctorNotes);
   const [activePatientDetailsTab, setActivePatientDetailsTab] =
-    useState("patient_details");
+    useState("health_records");
   const { wellnessData, isWellDataLoading, getWellnessRecord } =
     useGetWellnessRecord();
 
@@ -45,30 +45,30 @@ const Doctor = () => {
               />
             </div>
             <div className="w-full mt-44 p-8">
-              {activePatientDetailsTab === "patient_details" && (
+              {/* {activePatientDetailsTab === "patient_details" && (
                 <PatientMedicalDetails
                   setShowExpandModal={setShowExpandModal}
                 />
-              )}
+              )} */}
               {activePatientDetailsTab === "health_records" && (
                 <PatientHealthRecord getWellnessRecord={getWellnessRecord} />
               )}
-              {activePatientDetailsTab === "consent_manager" && (
+              {/* {activePatientDetailsTab === "consent_manager" && (
                 <ConsentManager
                   consentModal={consentModal}
                   setConsentModal={setConsentModal}
                 />
-              )}
+              )} */}
             </div>
           </div>
         </div>
       </div>
-      {showExpandModal !== "" ? (
+      {/* {showExpandModal !== "" ? (
         <PatientDetailInModal
           showExpandModal={showExpandModal}
           setShowExpandModal={setShowExpandModal}
         />
-      ) : null}
+      ) : null} */}
       {referalModal ? (
         <ReferalModal
           referalModal={referalModal}

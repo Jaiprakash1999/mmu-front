@@ -40,7 +40,7 @@ const useGetAllVisit = () => {
     try {
       const token = localStorage.getItem("authToken");
       const res = await axios.get(
-        `${REACT_APP_API_KEY}/api/v1/mmu/token/search`,
+        `${REACT_APP_API_KEY}/api/v1/mmu/visit/search`,
         {
           params: params,
           headers: {

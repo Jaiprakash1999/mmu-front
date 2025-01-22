@@ -1,0 +1,62 @@
+import axios from "axios";
+import moment from "moment";
+import { useState } from "react";
+import { toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+import { findDate } from "../../../utils/findDate";
+const { REACT_APP_API_KEY } = process.env;
+
+const useBookFollowUp = () => {
+  const [isCheckInLoading, setIsCheckInLoading] = useState(false);
+
+  const onCheckIn = async (appointments) => {
+    setIsCheckInLoading(true);
+    const daysToAdd = parseInt(appointments.followUpDate.split(" ")?.[0]);
+    const futureDate = findDate(daysToAdd);
+    const followUpDate = moment(futureDate).format("yyyy-MM-DD");
+
+    try {
+      const token = localStorage.getItem("authToken");
+      await axios.post(
+        `${REACT_APP_API_KEY}/api/v1/mmu/visit`,
+        {
+          patientId: appointments?.patientId,
+          doctorId: null,
+          chiefComplaint: appointments?.chiefComplaint,
+          visitType: "FOLLOWUP",
+          visitDate: followUpDate,
+          tags: appointments?.tags,
+          mmuUnit: appointments?.mmuUnit,
+          latitude: appointments?.latitude,
+          longitude: appointments?.longitude,
+
+          district: appointments?.district,
+          pincode: appointments?.pincode,
+          tehsil: appointments?.tehsil,
+          state: appointments?.state,
+          city: appointments?.city,
+        },
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+            "ngrok-skip-browser-warning": "hgs",
+          },
+        }
+      );
+
+      toast.success("Patient Added for Follow UP", {
+        position: "top-center",
+      });
+    } catch (error) {
+      console.error(error, "error");
+    }
+    setIsCheckInLoading(false);
+  };
+
+  return {
+    isCheckInLoading,
+    onCheckIn,
+  };
+};
+
+export default useBookFollowUp;
