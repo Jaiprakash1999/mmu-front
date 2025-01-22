@@ -5,54 +5,68 @@ import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 const { REACT_APP_API_KEY } = process.env;
 
-const getFormatedData = async (availableRecords = []) => {
-  const finalResult = [];
-  availableRecords.forEach((item) => {
-    const { careContexts } = item || {};
-    let formatedCareContexts = {};
-    for (let care of careContexts) {
-      if (formatedCareContexts[care.type] !== undefined) {
-        formatedCareContexts[care.type].push(care);
-      } else {
-        formatedCareContexts[care.type] = [care];
-      }
-    }
-    const updatedItem = {
-      ...item,
-      careContexts: formatedCareContexts,
-      noOfDocument: careContexts.length,
-    };
-    finalResult.push(updatedItem);
-  });
-  return finalResult;
-};
+// const getFormatedData = async (availableRecords = []) => {
+//   const finalResult = [];
+//   availableRecords.forEach((item) => {
+//     const { careContexts } = item || {};
+//     let formatedCareContexts = {};
+//     for (let care of careContexts) {
+//       if (formatedCareContexts[care.type] !== undefined) {
+//         formatedCareContexts[care.type].push(care);
+//       } else {
+//         formatedCareContexts[care.type] = [care];
+//       }
+//     }
+//     const updatedItem = {
+//       ...item,
+//       careContexts: formatedCareContexts,
+//       noOfDocument: careContexts.length,
+//     };
+//     finalResult.push(updatedItem);
+//   });
+//   return finalResult;
+// };
 
-const useGetAvailableRecord = ({ careContextsId = [] }) => {
+const useGetAvailableRecord = () => {
   const patientData = useSelector((state) => state.patientDetails);
-  const { patientId, abhaId } = patientData || {};
+  const { patientId, id } = patientData || {};
 
-  const [availableRecordData, setAvailableRecordData] = useState([]);
+  const [prescriptionData, setPrescriptionData] = useState([]);
+  const [vitalData, setVitalData] = useState([]);
+
   const [isRecordLoading, setIsRecordLoading] = useState(false);
-  const [isRecordLinking, setIsRecordLinking] = useState(false);
 
   const getAvailableRecord = useCallback(async () => {
+    const vitalAPI = `${REACT_APP_API_KEY}/api/v1/mmu/records/vital`;
+    const prescriptionAPI = `${REACT_APP_API_KEY}/api/v1/mmu/records/prescription`;
+
     setIsRecordLoading(true);
     try {
       const token = localStorage.getItem("authToken");
-      const res = await axios.get(
-        `${REACT_APP_API_KEY}/api/v1/mmu/records/prescription`,
-        {
+      const [vitalResponse, prescriptionResponse] = await Promise.all([
+        axios.get(vitalAPI, {
           params: {
-            patientId,
+            patientId: patientId,
+            // visitId: id,
           },
           headers: {
             Authorization: `Bearer ${token}`,
             "ngrok-skip-browser-warning": "hgs",
           },
-        }
-      );
-      const result = await getFormatedData(res.data);
-      setAvailableRecordData(result);
+        }),
+        axios.get(prescriptionAPI, {
+          params: {
+            patientId: patientId,
+            // visitId: id,
+          },
+          headers: {
+            Authorization: `Bearer ${token}`,
+            "ngrok-skip-browser-warning": "hgs",
+          },
+        }),
+      ]);
+      setPrescriptionData(prescriptionResponse.data);
+      setVitalData(vitalResponse.data);
     } catch (error) {
       toast.error(error?.response?.data?.message);
     }
@@ -60,13 +74,15 @@ const useGetAvailableRecord = ({ careContextsId = [] }) => {
   }, [patientId]);
 
   useEffect(() => {
-    getAvailableRecord();
+    if (patientId !== undefined) {
+      getAvailableRecord();
+    }
   }, [patientId, getAvailableRecord]);
 
   return {
-    availableRecordData,
+    prescriptionData,
+    vitalData,
     isRecordLoading,
-    isRecordLinking,
     getAvailableRecord,
   };
 };

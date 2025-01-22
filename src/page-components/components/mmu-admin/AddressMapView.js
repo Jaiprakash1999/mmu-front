@@ -59,7 +59,7 @@ const AddressMapView = ({ visitKPIdata = [] }) => {
   //     longitude: 77.194,
   //   },
   // ];
-
+  const defaultCenter = [0, 0];
   return (
     <div
       className="bg-white z-0"
@@ -67,23 +67,24 @@ const AddressMapView = ({ visitKPIdata = [] }) => {
     >
       {/* Map */}
       <MapContainer
-        center={[visitKPIdata[0].latitude, visitKPIdata[0].longitude]}
+        center={
+          visitKPIdata.length > 0
+            ? [visitKPIdata[0].latitude, visitKPIdata[0].longitude]
+            : defaultCenter
+        }
         zoom={13}
         style={{ height: "100%", width: "100%" }} // Ensure the map has a defined size
       >
-        {/* TileLayer is used to load and display tile layers on the map */}
         <TileLayer
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
           attribution='&copy; <a href="http://osm.org/copyright">OpenStreetMap</a> contributors'
         />
 
-        {/* Add a marker at the map's center */}
-
         {visitKPIdata.map((item, index) => (
-          <Marker key={index} position={[item.latitude, item.longitude]}>
+          <Marker key={index} position={[item?.latitude, item?.longitude]}>
             <Popup>
-              Latitude: {item.latitude.toFixed(5)}, Longitude:
-              {item.longitude.toFixed(5)}
+              Latitude: {item?.latitude?.toFixed(5)}, Longitude:
+              {item?.longitude?.toFixed(5)}
             </Popup>
           </Marker>
         ))}

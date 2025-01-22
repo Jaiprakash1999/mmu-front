@@ -20,7 +20,7 @@ const MmuAdmin = () => {
     const { name, value } = e.target || {};
     setSelectedFilter((prev) => ({ ...prev, [name]: value }));
   };
-  const { isVisitKPIloading, visitKPIdata } = useGetVisitKPI({
+  const { isVisitKPIloading, visitKPIdata=[] } = useGetVisitKPI({
     selectedFilter,
   });
   return (

@@ -344,6 +344,13 @@ export const GENDER = [
   { label: "Others", value: "Other" },
 ];
 
+export const LUNGS_OPTION = [
+  "Crepts",
+  "Wheeze",
+  "Bilateral Air Entry",
+  "Clear",
+];
+
 export const DOCTOR_SPECIALIZATION = [
   "Cardiology",
   "Dermatology",

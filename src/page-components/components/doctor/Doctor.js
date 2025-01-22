@@ -83,11 +83,11 @@ const Doctor = () => {
           />
         </div>
       ) : null}
-      {isDoctorNotes ? (
+      {/* {isDoctorNotes ? (
         <div>
           <DoctorNotesModal />
         </div>
-      ) : null}
+      ) : null} */}
     </div>
   );
 };

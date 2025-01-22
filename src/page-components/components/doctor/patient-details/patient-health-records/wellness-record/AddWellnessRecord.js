@@ -1,10 +1,12 @@
 import React, { useState } from "react";
-import SecondaryButton from "../../../../../common-components/Buttons/SecondaryButton";
-import FileUpload from "../../../../../../images/file_upload.svg";
 import TertiaryButton from "../../../../../common-components/Buttons/TertiaryButton";
 import PrimaryButton from "../../../../../common-components/Buttons/PrimaryButton";
 import Modal from "../../../../../common-components/Modal";
 import useAddWellnessRecord from "../hooks/useAddWellnessRecord";
+import Select from "../../../../../common-components/Select";
+import { LUNGS_OPTION } from "../../../../../constants/Constant";
+import { formatArray } from "../../../../../utils/formateArray";
+import { faAngleDown, faAngleUp } from "@fortawesome/free-solid-svg-icons";
 
 const AddWellnessRecord = ({
   activeHealthTab,
@@ -21,6 +23,7 @@ const AddWellnessRecord = ({
     lungs: "",
     respiratoryRate: "",
     spo2: "",
+    heartRate: "",
   });
 
   const handleWellnessChange = (e) => {
@@ -38,6 +41,7 @@ const AddWellnessRecord = ({
       lungs: "",
       respiratoryRate: "",
       spo2: "",
+      heartRate: "",
     });
   };
 
@@ -49,125 +53,187 @@ const AddWellnessRecord = ({
   return (
     <div className="text-sm text-[#2D2E33">
       <Modal
-        showModal={activeHealthTab === "wellness_record" ? true : false}
+        showModal={activeHealthTab === "vitals_record" ? true : false}
         onClose={() => setActiveHealthTab("")}
         modalHeight="min-h-1/2"
-        modalWidth="w-[90%]"
+        modalWidth="w-[80%]"
       >
         <div className="py-4 px-6">
-          <h1 className="text-[#2D2E33 text-base  font-medium">
-            New Wellness Record
+          <h1 className="text-[#2D2E33 text-base fle text-center  font-medium">
+            Vitals Form
           </h1>
           <div className="flex py-4">
             <div className="w-full">
               <div className="mb-5">
-                <h1 className="font-medium bg-[#ECECED] py-1 rounded ps-4">
-                  Vitals
-                </h1>
-                <div className="flex ps-4 mt-2 justify-between flex-wrap">
-                  <div className="my-2 w-1/4">
+                <div className="grid grid-cols-3 gap-x-5 mt-2 justify-between flex-wrap">
+                  <div className="my-2">
                     <div className="text-[#5E6066] mb-2.5">Height</div>
-                    <div>
+                    <div className="flex">
                       <input
                         type="text"
                         name="height"
                         value={wellnessRecordInfo.height}
                         onChange={handleWellnessChange}
-                        className="pb-1 placeholder:text-[#C6C7C9] text-[#2D2E33] focus:outline-none border-b"
                         placeholder="Height"
+                        className="border border-r-0 rounded-r-none w-full bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
+                      />
+                      <input
+                        className="border w-12 border-l-0 rounded-l-none bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
+                        type="text"
+                        disabled
+                        value="cm"
                       />
                     </div>
                   </div>
-                  <div className="my-2 w-1/4">
+                  <div className="my-2">
                     <div className="text-[#5E6066] mb-2.5">Weight</div>
-                    <div>
+                    <div className="flex">
                       <input
                         name="weight"
                         value={wellnessRecordInfo.weight}
                         onChange={handleWellnessChange}
                         type="text"
-                        className="pb-1 placeholder:text-[#C6C7C9] text-[#2D2E33] focus:outline-none border-b"
                         placeholder="Weight"
+                        className="border border-r-0 rounded-r-none w-full bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
+                      />
+                      <input
+                        className="border w-12 border-l-0 rounded-l-none bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
+                        type="text"
+                        value="Kg"
+                        readOnly
                       />
                     </div>
                   </div>
-                  <div className="my-2 w-1/4">
+                  <div className="my-2">
                     <div className="text-[#5E6066] mb-2.5">Temperature</div>
-                    <div>
+                    <div className="flex">
                       <input
                         type="text"
                         name="temperature"
-                        className="pb-1 placeholder:text-[#C6C7C9] text-[#2D2E33] focus:outline-none border-b"
                         placeholder="Temperature"
                         onChange={handleWellnessChange}
                         value={wellnessRecordInfo.temperature}
+                        className="border border-r-0 rounded-r-none w-full bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
+                      />
+                      <input
+                        className="border w-10 border-l-0 rounded-l-none bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
+                        type="text"
+                        disabled
+                        value="C"
                       />
                     </div>
                   </div>
-                  <div className="my-2 w-1/4">
+                  <div className="my-2">
+                    <div className="text-[#5E6066] mb-2.5">Heart Rate</div>
+                    <div className="flex">
+                      <input
+                        type="text"
+                        name="heartRate"
+                        value={wellnessRecordInfo.heartRate}
+                        onChange={handleWellnessChange}
+                        placeholder="Heart Rate"
+                        className="border border-r-0 rounded-r-none w-full bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
+                      />
+                      <input
+                        className="border w-14 border-l-0 rounded-l-none bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
+                        type="text"
+                        disabled
+                        value="bpm"
+                      />
+                    </div>
+                  </div>
+                  <div className="my-2">
                     <div className="text-[#5E6066] mb-2.5">Pulse Rate</div>
-                    <div>
+                    <div className="flex">
                       <input
                         type="text"
                         name="pulseRate"
                         value={wellnessRecordInfo.pulseRate}
                         onChange={handleWellnessChange}
-                        className="pb-1 placeholder:text-[#C6C7C9] text-[#2D2E33] focus:outline-none border-b"
                         placeholder="Pulse Rate"
+                        className="border border-r-0 rounded-r-none w-full bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
+                      />
+                      <input
+                        className="border w-14 border-l-0 rounded-l-none bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
+                        type="text"
+                        disabled
+                        value="bpm"
                       />
                     </div>
                   </div>
-                  <div className="my-2 w-1/4">
+                  <div className="my-2">
                     <div className="text-[#5E6066] mb-2.5">
                       Respiratory Rate
                     </div>
-                    <div>
+                    <div className="flex">
                       <input
                         type="text"
                         name="respiratoryRate"
                         value={wellnessRecordInfo.respiratoryRate}
                         onChange={handleWellnessChange}
-                        className="pb-1 placeholder:text-[#C6C7C9] text-[#2D2E33] focus:outline-none border-b"
-                        placeholder="Breath Rate"
+                        placeholder="Respiratory Rate"
+                        className="border border-r-0 rounded-r-none w-full bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
+                      />
+                      <input
+                        className="border w-14 border-l-0 rounded-l-none bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
+                        type="text"
+                        disabled
+                        value="bpm"
                       />
                     </div>
                   </div>
-                  <div className="my-2 w-1/4">
+                  <div className="my-2">
                     <div className="text-[#5E6066] mb-2.5">Blood Pressure</div>
-                    <div>
+                    <div className="flex">
                       <input
                         type="text"
                         name="bloodPressure"
                         value={wellnessRecordInfo.bloodPressure}
                         onChange={handleWellnessChange}
-                        className="pb-1 placeholder:text-[#C6C7C9] text-[#2D2E33] focus:outline-none border-b"
                         placeholder="Blood Pressure ..."
+                        className="border border-r-0 rounded-r-none w-full bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
+                      />
+                      <input
+                        className="border w-20 border-l-0 rounded-l-none bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
+                        type="text"
+                        disabled
+                        value="mmHg"
                       />
                     </div>
                   </div>
-                  <div className="my-2 w-1/4">
+                  <div className="my-2">
                     <div className="text-[#5E6066] mb-2.5">SPO2</div>
-                    <div>
+                    <div className="flex">
                       <input
                         type="text"
                         name="spo2"
                         value={wellnessRecordInfo.spo2}
                         onChange={handleWellnessChange}
-                        className="pb-1 placeholder:text-[#C6C7C9] text-[#2D2E33] focus:outline-none border-b"
-                        placeholder="Breath Rate"
+                        placeholder="SPO2 "
+                        className="border border-r-0 rounded-r-none w-full bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
+                      />
+                      <input
+                        className="border w-10 border-l-0 rounded-l-none bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
+                        type="text"
+                        disabled
+                        value="%"
                       />
                     </div>
                   </div>
-                  <div className="my-2 w-1/4">
+                  <div className="my-2">
                     <div className="text-[#5E6066] mb-2.5">Lungs</div>
-                    <div>
-                      <input
-                        type="text"
+                    <div className="flex">
+                      <Select
+                        options={formatArray(LUNGS_OPTION)}
                         name="lungs"
-                        value={wellnessRecordInfo.lungs}
+                        openTopPosition="top-2"
+                        closeTopPosition="top-2"
                         onChange={handleWellnessChange}
-                        className="pb-1 placeholder:text-[#C6C7C9] text-[#2D2E33] focus:outline-none border-b"
                         placeholder="Lungs "
+                        upIcon={faAngleUp}
+                        readOnly
+                        downIcon={faAngleDown}
+                        className="border  w-full bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
                       />
                     </div>
                   </div>
