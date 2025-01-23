@@ -6,11 +6,18 @@ const { REACT_APP_API_KEY } = process.env;
 const useGetPatientListOfMMUhead = () => {
   const [patientList, setPatientList] = useState(PATIENT_LIST);
   const [isPatientListLoading, setIsPatientListLoading] = useState(false);
+  const token = localStorage.getItem("authToken");
 
-  const getPatientList = useCallback(async () => {
+  const getPatientList = useCallback(async (headId) => {
     setIsPatientListLoading(true);
     try {
-      await axios.get(`${REACT_APP_API_KEY}/`);
+      await axios.get(`${REACT_APP_API_KEY}/api/v1/mmu/visit/search`, {
+        params: { mmuHead: headId },
+        headers: {
+          Authorization: `Bearer ${token}`,
+          "ngrok-skip-browser-warning": "hgs",
+        },
+      });
       setPatientList(PATIENT_LIST);
     } catch (error) {
       console.log(error, "error");
@@ -19,13 +26,10 @@ const useGetPatientListOfMMUhead = () => {
     }
   }, []);
 
-  useEffect(() => {
-    getPatientList();
-  }, [getPatientList]);
-
   return {
     patientList,
     isPatientListLoading,
+    getPatientList,
   };
 };
 

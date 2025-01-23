@@ -1,9 +1,27 @@
 import useGetMmuStaffList from "./hooks/useGetMmuStaffList";
 import ListLoader from "../../../common-components/ListLoader";
 import PrimaryButton from "../../../common-components/Buttons/PrimaryButton";
+import { useDispatch } from "react-redux";
+import { setActiveNavbarTab } from "../../../../redux-store/slice/activeNavbarSlice";
+import useGetPatientListOfMMUhead from "./hooks/useGetPatientListOfMMUhead";
+import { setSelectedUser } from "../../../../redux-store/slice/selectedUserSlice";
 
 const MMUstaffList = ({ setActiveComponent }) => {
   const { mmuStaff, isMmuStaffLoading } = useGetMmuStaffList();
+  const { getPatientList } = useGetPatientListOfMMUhead();
+  const dispatch = useDispatch();
+
+  const onPatientList = (userId) => {
+    getPatientList(1);
+    setActiveComponent("patient_list");
+  };
+
+  const onMessage = (user) => {
+    dispatch(setSelectedUser(user));
+    dispatch(setActiveNavbarTab("message"));
+  };
+
+  console.log(mmuStaff, "mu");
 
   return (
     <div className="p-5">
@@ -34,13 +52,13 @@ const MMUstaffList = ({ setActiveComponent }) => {
                   <div className="p-2">
                     <PrimaryButton
                       buttonName="Patients List"
-                      onClick={() => setActiveComponent("patient_list")}
+                      onClick={() => onPatientList(userId)}
                     />
                   </div>
                   <div className="p-2">
                     <PrimaryButton
                       buttonName="Message"
-                      onClick={() => setActiveComponent("communication")}
+                      onClick={() => onMessage(item)}
                     />
                   </div>
                 </div>

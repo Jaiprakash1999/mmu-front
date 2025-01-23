@@ -7,11 +7,23 @@ const useGetMmuStaffList = () => {
   const [mmuStaff, setMmuStaff] = useState(MMU_STAFF);
   const [isMmuStaffLoading, setIsMmuStaffLoading] = useState(false);
 
+  const token = localStorage.getItem("authToken");
+
   const getMMUstaffList = useCallback(async () => {
     setIsMmuStaffLoading(true);
     try {
-      await axios.get(`${REACT_APP_API_KEY}/`);
-      setMmuStaff(MMU_STAFF);
+      const res = await axios.get(
+        `${REACT_APP_API_KEY}/api/v1/mmu/auth/user/getAll`,
+        {
+          params: {},
+          headers: {
+            Authorization: `Bearer ${token}`,
+            "ngrok-skip-browser-warning": "hgs",
+          },
+        }
+      );
+      console.log(res.data, "users");
+      setMmuStaff(res.data);
     } catch (error) {
       console.log(error, "error");
     } finally {
