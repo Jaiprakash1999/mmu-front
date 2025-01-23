@@ -1,6 +1,5 @@
 import React, { useState } from "react";
-import AvailableRecords from "./available-record/AvailableRecords";
-import RequestedRecord from "./available-record/requested-record/RequestedRecord";
+// import AvailableRecords from "./available-record/AvailableRecords";
 import AddWellnessRecord from "./wellness-record/AddWellnessRecord";
 import AddHealthDocument from "./health-document/AddHealthDocument";
 import AddImmunisationRecord from "./immunisation/AddImmunisationRecord";
@@ -8,12 +7,18 @@ import AddOPconsultation from "./op-consultation/AddOPconsultation";
 import AddDiagnosticReport from "./diagnostic-report/AddDiagnosticReport";
 import AddDischargeSummary from "./discharge-summary/AddDischargeSummary";
 import useGetAvailableRecord from "../patient-health-records/hooks/useGetAvailableRecord";
+import WellnessRecords from "./wellness-record/WellnessRecords";
+import PrescriptionRecord from "./prescription/PrescriptionRecord";
+import Skeleton from "react-loading-skeleton";
+import HealthRecordButton from "./HealthRecordButton";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faAngleDown, faAngleUp } from "@fortawesome/free-solid-svg-icons";
 
 const PatientHealthRecord = ({ getWellnessRecord = () => {} }) => {
-  const [careContextsId, setCareContextsId] = useState([]);
+  const [isCareDropDown, setIsCareDropDown] = useState(false);
   const [activeHealthTab, setActiveHealthTab] = useState("");
   const MODAL_COMPONENT_MAPPING = {
-    wellness_record: AddWellnessRecord,
+    vitals_record: AddWellnessRecord,
     health_document: AddHealthDocument,
     add_immunisation_record: AddImmunisationRecord,
     op_consultation: AddOPconsultation,
@@ -22,7 +27,7 @@ const PatientHealthRecord = ({ getWellnessRecord = () => {} }) => {
   };
 
   const MODAL_COMPONENT_PROPS_MAPPING = {
-    wellness_record: { getWellnessRecord },
+    vitals_record: { getWellnessRecord },
   };
 
   const SubmitRecordComponent =
@@ -31,37 +36,73 @@ const PatientHealthRecord = ({ getWellnessRecord = () => {} }) => {
   const submitRecordComponentProps =
     MODAL_COMPONENT_PROPS_MAPPING[activeHealthTab] || null;
 
-  const {
-    availableRecordData,
-    isRecordLoading,
-    onLinkRecord,
-    isRecordLinking,
-    getAvailableRecord,
-  } = useGetAvailableRecord({ careContextsId });
+  const { prescriptionData, vitalData, isRecordLoading, getAvailableRecord } =
+    useGetAvailableRecord();
 
   return (
     <div>
-      <AvailableRecords
+      <div className="flex mb-3 justify-between items-center">
+        <div className="text-[#2D2E33] font-medium">Health Records</div>
+        <div className="flex gap-5 items-center">
+          <div>
+            <button
+              onClick={() => setIsCareDropDown((prev) => !prev)}
+              className="active:bg-[#1C64F2] px-4 w-48 gap-3 h-10 disabled:border-[#C6C7C9] flex items-center hover:border-2 hover:border-[#4C6AF7] border justify-center disabled:border disabled:bg-[#F9FAFB] disabled:text-[#A2A3A7]  border-[#4C6AF7] item-center py-2 rounded-lg text-sm text-[#4C6AF7]"
+            >
+              <span> Add New Document</span>
+              <span>
+                <FontAwesomeIcon
+                  icon={isCareDropDown ? faAngleUp : faAngleDown}
+                />
+              </span>
+            </button>
+
+            {isCareDropDown && (
+              <div className="absolute">
+                <HealthRecordButton setActiveHealthTab={setActiveHealthTab} />
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+      <div className="bg-[#F9FAFB] text-[#697789] py-3 rounded px-5 grid grid-cols-5">
+        <div>Record Type</div>
+        <div>S.NO.</div>
+        <div>Record Name</div>
+        <div>Created BY</div>
+        <div>Created ON</div>
+      </div>
+      <div className="text-sm">
+        <div>
+          {isRecordLoading ? (
+            <Skeleton width={100} />
+          ) : (
+            <div>
+              <WellnessRecords WellnessRecord={vitalData} />
+              <PrescriptionRecord Prescription={prescriptionData} />
+            </div>
+          )}
+        </div>
+        {/* <AvailableRecords
         setActiveHealthTab={setActiveHealthTab}
         availableRecordData={availableRecordData}
         isRecordLoading={isRecordLoading}
-        onLinkRecord={onLinkRecord}
-        isRecordLinking={isRecordLinking}
         getAvailableRecord={getAvailableRecord}
         careContextsId={careContextsId}
         setCareContextsId={setCareContextsId}
-      />
+      /> */}
 
-      {/* <RequestedRecord /> */}
+        {/* <RequestedRecord /> */}
 
-      {SubmitRecordComponent ? (
-        <SubmitRecordComponent
-          activeHealthTab={activeHealthTab}
-          setActiveHealthTab={setActiveHealthTab}
-          getAvailableRecord={getAvailableRecord}
-          {...submitRecordComponentProps}
-        />
-      ) : null}
+        {SubmitRecordComponent ? (
+          <SubmitRecordComponent
+            activeHealthTab={activeHealthTab}
+            setActiveHealthTab={setActiveHealthTab}
+            getAvailableRecord={getAvailableRecord}
+            {...submitRecordComponentProps}
+          />
+        ) : null}
+      </div>
     </div>
   );
 };

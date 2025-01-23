@@ -1,6 +1,7 @@
 import React from "react";
+import UserList from "./UserList";
 
-const CommunicationSidebar = () => {
+const CommunicationSidebar = ({ mmuStaff = [], isMmuStaffLoading = false }) => {
   return (
     <div
       style={{ boxShadow: "0px 0px 4px rgba(0,0,0,0.2)" }}
@@ -8,14 +9,13 @@ const CommunicationSidebar = () => {
     >
       <div className="p-5">
         <div className="text-sm">
-          <div className="bg-[#D8E3FF] p-2 mb-2 rounded">Messages</div>
+          <UserList mmuStaff={mmuStaff} isMmuStaffLoading={isMmuStaffLoading} />
           <div className="bg-[#D8E3FF] p-2 mb-2 rounded">
             Notifications Inbox
           </div>
           <div className="bg-[#D8E3FF] p-2 mb-2 rounded">
             Sent Notifications
           </div>
-          <div className="bg-[#D8E3FF] p-2 mb-2 rounded">Drafts</div>
         </div>
       </div>
     </div>

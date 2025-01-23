@@ -27,7 +27,8 @@ const useSavePrescription = ({ method = "post", contentRef }) => {
               }
             : {
                 params: {
-                  visitId: id,
+                  // visitId: id,
+                  patientId: id,
                 },
                 headers: {
                   Authorization: `Bearer ${token}`,

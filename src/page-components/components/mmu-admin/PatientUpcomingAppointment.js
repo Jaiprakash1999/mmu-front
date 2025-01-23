@@ -58,7 +58,7 @@ const PatientUpcomingAppointment = ({
         {isVisitKPIloading ? (
           <ListLoader />
         ) : (
-          visitKPIdata?.map((appointments, index) => {
+          visitKPIdata?.map((appointments) => {
             const {
               id,
               patientId,
@@ -71,7 +71,7 @@ const PatientUpcomingAppointment = ({
               name,
               visitType,
             } = appointments || {};
-            const daysToAdd = parseInt(followUpDate.split(" ")?.[0]);
+            const daysToAdd = parseInt(followUpDate?.split(" ")?.[0]);
             const futureDate = findDate(daysToAdd);
             const followUp = moment(futureDate).format("DD-MM-yyyy");
 

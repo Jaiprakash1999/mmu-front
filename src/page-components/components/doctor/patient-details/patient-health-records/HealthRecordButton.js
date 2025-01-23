@@ -10,45 +10,31 @@ const HealthRecordButton = ({ setActiveHealthTab = () => {} }) => {
       <div className="text-[#2D2E33] font-medium mb-2">Add New Record:</div>
       <div className="flex flex-col gap-2">
         <SecondaryButton
-          onClick={() => setActiveHealthTab("wellness_record")}
+          onClick={() => setActiveHealthTab("vitals_record")}
           width="min-w-40"
           showIcon
-          buttonName="Wellness Record"
+          buttonName="Vitals Form"
           paddingX=""
         />
         <SecondaryButton
           width="min-w-40"
-          onClick={() => setActiveHealthTab("health_document")}
+          onClick={() => setActiveHealthTab("mpc_card")}
           showIcon
-          buttonName="Health Document"
+          buttonName="MCP Card"
           paddingX=""
         />
         <SecondaryButton
-          onClick={() => setActiveHealthTab("add_immunisation_record")}
+          onClick={() => setActiveHealthTab("anc_card")}
           showIcon
-          buttonName="Immunisation"
-          width="min-w-36"
-          paddingX=""
-        />
-        <SecondaryButton
-          showIcon
-          onClick={() => setActiveHealthTab("op_consultation")}
-          buttonName="OP Consultation"
+          buttonName="ANC Card"
           width="min-w-40"
           paddingX=""
         />
         <SecondaryButton
           showIcon
-          buttonName="Diagnostic Report"
-          onClick={() => setActiveHealthTab("diagnostic_report")}
+          onClick={() => setActiveHealthTab("prescription")}
+          buttonName="Prescription"
           width="min-w-40"
-          paddingX=""
-        />
-        <SecondaryButton
-          showIcon
-          buttonName="Discharge Summary"
-          onClick={() => setActiveHealthTab("discharge_summary")}
-          width="min-w-44"
           paddingX=""
         />
       </div>
