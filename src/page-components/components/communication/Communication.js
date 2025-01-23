@@ -11,7 +11,7 @@ const Communication = () => {
   return (
     <div className="p-5">
       <div className="flex w-full relative">
-        <div className="fixed w-[20%]">
+        <div className="fixed w-[23%]">
           <CommunicationSidebar
             mmuStaff={mmuStaff}
             isMmuStaffLoading={isMmuStaffLoading}

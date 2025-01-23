@@ -9,9 +9,7 @@ const UserList = ({ mmuStaff, isMmuStaffLoading }) => {
 
   return (
     <div style={{ boxShadow: "0px 0px 4px rgba(0,0,0,0.4)" }} className="mb-2">
-      <div className="bg-[#D8E3FF] p-2 mb-2 rounded rounded-t-none ">
-        Messages
-      </div>
+      <div className="bg-[#D8E3FF] p-2 mb-2  rounded-t-none ">Messages</div>
       {isMmuStaffLoading ? (
         <ListLoader />
       ) : (

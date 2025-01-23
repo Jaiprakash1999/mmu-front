@@ -12,7 +12,7 @@ const MMUstaffList = ({ setActiveComponent }) => {
   const dispatch = useDispatch();
 
   const onPatientList = (userId) => {
-    getPatientList(1);
+    getPatientList(userId);
     setActiveComponent("patient_list");
   };
 
@@ -39,20 +39,20 @@ const MMUstaffList = ({ setActiveComponent }) => {
             <ListLoader />
           ) : (
             mmuStaff.map((item, index) => {
-              const { userId, mmuNo, mmuHead, mobileNumber } = item || {};
+              const { id, name, headId, mobileNumber } = item || {};
               return (
                 <div
                   key={index}
                   className="grid hover:bg-[#F9FAFF] grid-cols-6 border-b last:border-b-0 items-center"
                 >
-                  <div className="p-2">{userId}</div>
-                  <div className="p-2">{mmuNo}</div>
-                  <div className="p-2">{mmuHead}</div>
+                  <div className="p-2">{id}</div>
+                  <div className="p-2">{headId}</div>
+                  <div className="p-2">{name}</div>
                   <div className="p-2">{mobileNumber} </div>
                   <div className="p-2">
                     <PrimaryButton
                       buttonName="Patients List"
-                      onClick={() => onPatientList(userId)}
+                      onClick={() => onPatientList(headId)}
                     />
                   </div>
                   <div className="p-2">

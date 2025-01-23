@@ -1,11 +1,12 @@
 import { faCircleUser } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import React, { useRef, useState } from "react";
+import React, { useRef, useState, useEffect } from "react";
 import { IoMdSend } from "react-icons/io";
 import { FiPaperclip } from "react-icons/fi";
 import useSendMessage from "./hooks/useSendMessage";
 import { useSelector } from "react-redux";
 import ListLoader from "../../common-components/ListLoader";
+import { formatTime } from "../../utils/formatDateTime";
 
 const MessageBox = () => {
   const [inputMessage, setInputMessage] = useState({
@@ -14,11 +15,9 @@ const MessageBox = () => {
   });
 
   const selectedUser = useSelector((state) => state.selectedUser);
-
-  console.log(selectedUser, "selecteduser");
-  const [enteredInputMessage, setEnteredInputMessage] = useState({});
-
   const fileInputRef = useRef(null);
+  const { onAddMessage, isMessageLoading, isMessageSending, messageList } =
+    useSendMessage({ setInputMessage });
 
   const handleChange = (e) => {
     const { name, value, type, files } = e.target || {};
@@ -35,46 +34,86 @@ const MessageBox = () => {
   const handlePaperClip = () => {
     fileInputRef.current.click();
   };
-  const { onAddMessage, isMessageLoading, isMessageSending, messageList } =
-    useSendMessage({ setInputMessage });
 
   const onSend = (e) => {
     e.preventDefault();
     onAddMessage(inputMessage);
+    setInputMessage({ message: "", document: [] }); // Clear input after sending
   };
+
+  const handleKeyDown = (e) => {
+    if (e.key === "Enter" && !e.shiftKey) {
+      onSend(e);
+    }
+  };
+
+  // Scroll to the bottom of the message list when new messages arrive
+  useEffect(() => {
+    const messageContainer = document.getElementById("message-container");
+    if (messageContainer) {
+      messageContainer.scrollTop = messageContainer.scrollHeight;
+    }
+  }, [messageList]);
 
   return (
     <div
-      className="w-full  h-[84vh] overflow-y-scroll relative p-5"
-      style={{ boxShadow: "0px 0px 3px rgba(0,0,0,0.3)" }}
+      style={{ boxShadow: "0px 0px 4px rgba(0,0,0,0.2)" }}
+      className=" h-[90vh] w-[57%] fixed flex flex-col"
     >
-      <div className="flex items-center rounded-lg bg-[#D8E3FF] p-2">
+      <div className="flex items-center bg-[#D8E3FF] p-2">
         <FontAwesomeIcon icon={faCircleUser} color="#2323" size="3x" />
         <h4 className="ms-2">{selectedUser?.name || "--"}</h4>
       </div>
 
-      <div className="mb-4">
+      <div
+        id="message-container"
+        className="flex-grow text-sm overflow-y-auto p-4"
+      >
         {isMessageLoading ? (
           <ListLoader />
         ) : (
           messageList.map((item, index) => {
+            const { sent, messege, createdAt } = item || {};
             return (
-              <div key={index}>
-                <div>{item.messege}</div>
+              <div
+                key={index}
+                className={`flex ${
+                  sent ? "justify-end" : "justify-start"
+                } my-2`}
+              >
+                <div
+                  className={`${
+                    sent === true
+                      ? "bg-[#F9FAFB] text-primary"
+                      : "bg-[#4C6AF7] text-[#ffffff]"
+                  } rounded-md px-2 py-1  w-fit`}
+                >
+                  <div>{messege}</div>
+                  <div
+                    className={` ${
+                      sent === true ? "text-[#BCC8FF]" : "text-[#E6E6E6]"
+                    } flex text-xs  justify-end`}
+                  >
+                    {formatTime(createdAt)}
+                  </div>
+                </div>
               </div>
             );
           })
         )}
       </div>
-      <div className="flex w-full pe-9 mb-5 items-center absolute bottom-0">
-        <div className="w-full items-center flex relative">
+
+      <div className="flex items-center p-2 border-t border-gray-300">
+        <div className="w-full flex relative">
           <textarea
             name="message"
+            value={inputMessage.message}
             className="border text-sm p-2 outline-none w-full rounded-lg"
             placeholder="Type Text here "
             onChange={handleChange}
+            onKeyDown={handleKeyDown}
           />
-          <div className=" absolute right-2 ">
+          <div className="absolute right-2 bottom-3">
             <button onClick={handlePaperClip}>
               <FiPaperclip />
             </button>
@@ -89,9 +128,7 @@ const MessageBox = () => {
         </div>
         <div className="ms-2">
           <button
-            onClick={(e) => {
-              onSend(e);
-            }}
+            onClick={onSend}
             disabled={isMessageSending}
             className="bg-[#4C6AF7] p-3 flex-shrink-0 flex-nowrap hover:border-[#D8E3FF] disabled:bg-[#F9FAFB] disabled:border-[#C6C7C9] disabled:text-[#A2A3A7] flex justify-center border border-[#4C6AF7] item-center rounded-lg text-sm text-[#FFFFFF]"
           >
