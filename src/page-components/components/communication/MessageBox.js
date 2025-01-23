@@ -112,7 +112,7 @@ const MessageBox = () => {
       </div>
 
       <div className="flex items-center p-2 border-t border-gray-300">
-        <div className="w-full flex relative">
+        <div className="w-full flex flex-col relative">
           <textarea
             name="message"
             value={inputMessage.message}
@@ -133,7 +133,7 @@ const MessageBox = () => {
             className="hidden"
             onChange={handleChange}
           />
-          <div className=" flex flex-wrap absolute bottom-1 left-3">
+          <div className=" flex flex-wrap  bottom-1 left-3">
             {inputMessage.document.map((item, index) => {
               const { name } = item || {};
 
