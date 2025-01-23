@@ -1,4 +1,4 @@
-import { faCircleUser } from "@fortawesome/free-solid-svg-icons";
+import { faCircleUser, faXmark } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import React, { useRef, useState, useEffect } from "react";
 import { IoMdSend } from "react-icons/io";
@@ -7,6 +7,7 @@ import useSendMessage from "./hooks/useSendMessage";
 import { useSelector } from "react-redux";
 import ListLoader from "../../common-components/ListLoader";
 import { formatTime } from "../../utils/formatDateTime";
+import Document from "../../../images/pdfShowIcon.svg";
 
 const MessageBox = () => {
   const [inputMessage, setInputMessage] = useState({
@@ -45,6 +46,13 @@ const MessageBox = () => {
     if (e.key === "Enter" && !e.shiftKey) {
       onSend(e);
     }
+  };
+
+  const removeFile = (fileToRemove) => {
+    setInputMessage((prev) => ({
+      ...prev,
+      document: prev.document.filter((file) => file !== fileToRemove),
+    }));
   };
 
   // Scroll to the bottom of the message list when new messages arrive
@@ -108,7 +116,7 @@ const MessageBox = () => {
           <textarea
             name="message"
             value={inputMessage.message}
-            className="border text-sm p-2 outline-none w-full rounded-lg"
+            className="border text-sm p-2 bg-[#D8E3FF] text-primary outline-none w-full rounded-lg"
             placeholder="Type Text here "
             onChange={handleChange}
             onKeyDown={handleKeyDown}
@@ -125,6 +133,27 @@ const MessageBox = () => {
             className="hidden"
             onChange={handleChange}
           />
+          <div className=" flex flex-wrap absolute bottom-1 left-3">
+            {inputMessage.document.map((item, index) => {
+              const { name } = item || {};
+
+              return (
+                <div
+                  key={index}
+                  className="text-[#4C6AF7] gap-2 flex items-center m-1 bg-white text-sm px-2 py-1 rounded"
+                >
+                  <img src={Document} alt="Document" height={20} width={20} />
+                  {name}
+                  <button
+                    className="bg-[#F1C7C8] px-2 py-1 rounded-full"
+                    onClick={() => removeFile(item)}
+                  >
+                    <FontAwesomeIcon icon={faXmark} color="#3F3F3F" />
+                  </button>
+                </div>
+              );
+            })}
+          </div>
         </div>
         <div className="ms-2">
           <button
