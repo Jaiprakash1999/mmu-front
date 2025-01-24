@@ -1,10 +1,13 @@
 import React from "react";
 import UserList from "./UserList";
+import bell from "../../../images/bell_grey.svg";
+import activeBell from "../../../images/blue_bell.svg";
 
 const CommunicationSidebar = ({
   setActiveSideBar = () => {},
   mmuStaff = [],
   isMmuStaffLoading = false,
+  activeSideBar,
 }) => {
   return (
     <div
@@ -13,6 +16,25 @@ const CommunicationSidebar = ({
     >
       <div className="p-5">
         <div className="text-sm">
+          <div
+            className={`${
+              activeSideBar === "notifications"
+                ? "bg-[#E7EBFF] text-[#4C6AF7]"
+                : "text-secondary"
+            } p-3 mb-2 rounded-md`}
+          >
+            <button
+              className="flex items-center gap-2"
+              onClick={() => setActiveSideBar("notifications")}
+            >
+              <img
+                src={activeSideBar === "notifications" ? activeBell : bell}
+                alt="bell"
+              />{" "}
+              Notifications
+            </button>
+          </div>
+          <hr className=" border-[#D8E3FF] my-3"></hr>
           <button
             className="w-full text-start"
             onClick={() => setActiveSideBar("user_list")}
@@ -22,14 +44,6 @@ const CommunicationSidebar = ({
               isMmuStaffLoading={isMmuStaffLoading}
             />
           </button>
-          <div className="bg-[#D8E3FF] p-2 mb-2 rounded">
-            <button onClick={() => setActiveSideBar("notifications")}>
-              Notifications Inbox
-            </button>
-          </div>
-          <div className="bg-[#D8E3FF] p-2 mb-2 rounded">
-            Sent Notifications
-          </div>
         </div>
       </div>
     </div>

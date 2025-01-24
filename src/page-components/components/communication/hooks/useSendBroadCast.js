@@ -1,8 +1,14 @@
 import axios from "axios";
 import { useState } from "react";
+import { toast } from "react-toastify";
 const { REACT_APP_API_KEY } = process.env || {};
 
-const useSendBroadCast = ({ selectUser = {}, notificationInfo = {} }) => {
+const useSendBroadCast = ({
+  selectUser = {},
+  notificationInfo = {},
+  getNotifications = () => {},
+  setSelectedNotifications = () => {},
+}) => {
   const [isBroadCastLoading, setIsBroadCastLoading] = useState(false);
   const token = localStorage.getItem("authToken");
 
@@ -18,9 +24,9 @@ const useSendBroadCast = ({ selectUser = {}, notificationInfo = {} }) => {
             selectUser.mmuHead && selectUser.mmuStaff
               ? null
               : selectUser.mmuHead
-              ? "head"
+              ? "MMUHEAD"
               : selectUser.mmuStaff
-              ? "staff"
+              ? "MMUSTAFF"
               : null,
         },
         {
@@ -30,6 +36,11 @@ const useSendBroadCast = ({ selectUser = {}, notificationInfo = {} }) => {
           },
         }
       );
+      toast.success("Message sent successfully !");
+      getNotifications();
+      setTimeout(() => {
+        setSelectedNotifications(null);
+      }, 1000);
     } catch (error) {
       console.log(error, "error");
     } finally {

@@ -36,6 +36,7 @@ const useGetNotifications = () => {
   return {
     isNotificationsLoading,
     notifications,
+    getNotifications,
   };
 };
 

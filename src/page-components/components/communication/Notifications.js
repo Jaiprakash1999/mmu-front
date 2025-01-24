@@ -4,6 +4,8 @@ import useGetNotifications from "./hooks/useGetNotifications";
 import ListLoader from "../../common-components/ListLoader";
 import SelectedNotifications from "./SelectedNotifications";
 import GenerateNotifications from "./GenerateNotifications";
+import { ToastContainer } from "react-toastify";
+import { formatDateTime, formatTime } from "../../utils/formatDateTime";
 
 const all_notifications = [
   {
@@ -59,11 +61,19 @@ const all_notifications = [
 ];
 
 const Notifications = () => {
-  const { isNotificationsLoading, notifications } = useGetNotifications();
+  const { isNotificationsLoading, notifications, getNotifications } =
+    useGetNotifications();
   const [selectedNotifications, setSelectedNotifications] = useState(null);
+  const [selectedBroadCast, setSelectedBroadCast] = useState({});
+
+  const selectedItem = (item) => {
+    setSelectedBroadCast(item);
+    setSelectedNotifications("selected_notifications");
+  };
 
   return (
-    <div>
+    <div className="text-primary text-sm">
+      <ToastContainer />
       {selectedNotifications === null && (
         <div>
           <div className="flex justify-end">
@@ -85,19 +95,23 @@ const Notifications = () => {
               <ListLoader />
             ) : (
               <div>
-                {all_notifications.length > 0 ? (
-                  all_notifications.map((item) => {
-                    const { receivers, createdAt, subject } = item || {};
+                {notifications.length > 0 ? (
+                  notifications.map((item) => {
+                    const { recivers, createdAt, subject } = item || {};
                     return (
                       <div
-                        onClick={() =>
-                          setSelectedNotifications("selected_notifications")
-                        }
+                        onClick={() => selectedItem(item)}
                         className="grid border-b last:border-b-0 grid-cols-3"
                       >
-                        <div className="p-2 ">{receivers}</div>
+                        <div className="p-2 ">
+                          {recivers === "ALL" && "MMU STAFF, MMU HEAD"}
+                          {recivers === "MMUHEAD" && "MMU HEAD"}
+                          {recivers === "MMUSTAFF" && "MMU STAFF"}
+                        </div>
                         <div className="p-2">{subject}</div>
-                        <div className=" p-2">{createdAt}</div>
+                        <div className=" p-2">
+                          {formatDateTime(createdAt)} | {formatTime(createdAt)}
+                        </div>
                       </div>
                     );
                   })
@@ -112,6 +126,7 @@ const Notifications = () => {
       {selectedNotifications === "selected_notifications" ? (
         <SelectedNotifications
           selectedNotifications={selectedNotifications}
+          selectedBroadCast={selectedBroadCast}
           setSelectedNotifications={setSelectedNotifications}
         />
       ) : null}
@@ -119,6 +134,7 @@ const Notifications = () => {
       {selectedNotifications === "generate_notifications" ? (
         <GenerateNotifications
           setSelectedNotifications={setSelectedNotifications}
+          getNotifications={getNotifications}
         />
       ) : null}
     </div>

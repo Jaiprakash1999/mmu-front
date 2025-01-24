@@ -66,11 +66,11 @@ const MessageBox = () => {
   return (
     <div
       style={{ boxShadow: "0px 0px 4px rgba(0,0,0,0.2)" }}
-      className=" h-[90vh] w-[67%] fixed flex flex-col"
+      className=" h-[90vh] w-[67%] overflow-y-scroll fixed flex flex-col"
     >
-      <div className="flex items-center bg-[#D8E3FF] p-2">
+      <div className="flex items-center bg-[#E7EBFF] p-2">
         <FontAwesomeIcon icon={faCircleUser} color="#2323" size="3x" />
-        <h4 className="ms-2">{selectedUser?.name || "--"}</h4>
+        <h4 className="ms-2 text-[#4C6AF7]">{selectedUser?.name || "--"}</h4>
       </div>
 
       <div
@@ -116,7 +116,7 @@ const MessageBox = () => {
           <textarea
             name="message"
             value={inputMessage.message}
-            className="border text-sm p-2 bg-[#D8E3FF] text-primary outline-none w-full rounded-lg"
+            className="border text-sm p-2 bg-[#E7EBFF] text-primary outline-none w-full rounded-lg"
             placeholder="Type Text here "
             onChange={handleChange}
             onKeyDown={handleKeyDown}
@@ -159,7 +159,7 @@ const MessageBox = () => {
           <button
             onClick={onSend}
             disabled={isMessageSending}
-            className="bg-[#4C6AF7] p-3 flex-shrink-0 flex-nowrap hover:border-[#D8E3FF] disabled:bg-[#F9FAFB] disabled:border-[#C6C7C9] disabled:text-[#A2A3A7] flex justify-center border border-[#4C6AF7] item-center rounded-lg text-sm text-[#FFFFFF]"
+            className="bg-[#4C6AF7] p-3 flex-shrink-0 flex-nowrap hover:border-[#E7EBFF] disabled:bg-[#F9FAFB] disabled:border-[#C6C7C9] disabled:text-[#A2A3A7] flex justify-center border border-[#4C6AF7] item-center rounded-lg text-sm text-[#FFFFFF]"
           >
             <IoMdSend color="white" className="h-7 w-7" />
           </button>

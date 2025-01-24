@@ -18,6 +18,7 @@ const Communication = () => {
             mmuStaff={mmuStaff}
             isMmuStaffLoading={isMmuStaffLoading}
             setActiveSideBar={setActiveSideBar}
+            activeSideBar={activeSideBar}
           />
         </div>
         <div className="ml-auto w-[73%]">

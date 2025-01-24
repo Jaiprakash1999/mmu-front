@@ -6,7 +6,10 @@ import SecondaryButton from "../../common-components/Buttons/SecondaryButton";
 import FileUpload from "../../../images/file_upload.svg";
 import useSendBroadCast from "./hooks/useSendBroadCast";
 
-const GenerateNotifications = ({ setSelectedNotifications = () => {} }) => {
+const GenerateNotifications = ({
+  setSelectedNotifications = () => {},
+  getNotifications = () => {},
+}) => {
   const [notificationInfo, setNotificationInfo] = useState({
     subject: "",
     message: "",
@@ -32,6 +35,8 @@ const GenerateNotifications = ({ setSelectedNotifications = () => {} }) => {
   const { onSendBroadCast, isBroadCastLoading } = useSendBroadCast({
     selectUser,
     notificationInfo,
+    getNotifications,
+    setSelectedNotifications,
   });
 
   return (
@@ -68,12 +73,13 @@ const GenerateNotifications = ({ setSelectedNotifications = () => {} }) => {
             />
           </div>
           <div className="flex mt-5 gap-5 justify-end">
-            <TertiaryButton
+            <PrimaryButton
               buttonName="Send"
               width="w-1/6"
               onClick={onSendBroadCast}
+              disabled={isBroadCastLoading}
             />
-            <PrimaryButton buttonName="Clear" width="w-1/6" />
+            <TertiaryButton buttonName="Clear" width="w-1/6" />
           </div>
         </div>
         <div className="h-[60vh] border-r bg-black"></div>
