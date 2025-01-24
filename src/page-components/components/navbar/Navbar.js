@@ -20,7 +20,9 @@ const Navbar = () => {
 
   return (
     <div>
-      {activeDrawer.userDrawer || activeDrawer.checkInDrawer ? (
+      {activeDrawer.userDrawer ||
+      activeDrawer.checkInDrawer ||
+      activeNavbar !== "home" ? (
         <ul>
           <li
             onClick={() => handleActiveNavbar("home")}

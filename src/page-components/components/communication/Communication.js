@@ -3,10 +3,12 @@ import React, { useState } from "react";
 import CommunicationSidebar from "./CommunicationSidebar";
 import MessageBox from "./MessageBox";
 import useGetMmuStaffList from "../mmu-staff/roster/hooks/useGetMmuStaffList";
+import GenerateNotifications from "./GenerateNotifications";
+import Notifications from "./Notifications";
 
 const Communication = () => {
   const { mmuStaff, isMmuStaffLoading } = useGetMmuStaffList();
-  const [activeSideBar, setActiveSideBar] = useState("");
+  const [activeSideBar, setActiveSideBar] = useState("user_list");
 
   return (
     <div className="p-5">
@@ -15,10 +17,15 @@ const Communication = () => {
           <CommunicationSidebar
             mmuStaff={mmuStaff}
             isMmuStaffLoading={isMmuStaffLoading}
+            setActiveSideBar={setActiveSideBar}
           />
         </div>
-        <div className="ml-auto w-[70%]">
-          <MessageBox />
+        <div className="ml-auto w-[73%]">
+          {activeSideBar === "user_list" && <MessageBox />}
+          {activeSideBar === "generate_notifications" && (
+            <GenerateNotifications setActiveSideBar={setActiveSideBar} />
+          )}
+          {activeSideBar === "notifications" && <Notifications />}
         </div>
       </div>
     </div>

@@ -66,7 +66,7 @@ const MessageBox = () => {
   return (
     <div
       style={{ boxShadow: "0px 0px 4px rgba(0,0,0,0.2)" }}
-      className=" h-[90vh] w-[57%] fixed flex flex-col"
+      className=" h-[90vh] w-[67%] fixed flex flex-col"
     >
       <div className="flex items-center bg-[#D8E3FF] p-2">
         <FontAwesomeIcon icon={faCircleUser} color="#2323" size="3x" />
