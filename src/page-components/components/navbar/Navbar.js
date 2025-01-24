@@ -9,6 +9,7 @@ import Tooltip from "../../common-components/Tooltip";
 import { useDispatch, useSelector } from "react-redux";
 import { setActiveNavbarTab } from "../../../redux-store/slice/activeNavbarSlice";
 import { BsChatDotsFill } from "react-icons/bs";
+import { useTranslation } from "react-i18next";
 
 const Navbar = () => {
   const activeNavbar = useSelector((state) => state.activeNavbar);
@@ -18,9 +19,17 @@ const Navbar = () => {
     dispatch(setActiveNavbarTab(value));
   };
 
+  const { t, i18n } = useTranslation();
+
+  const changeLanguage = (language) => {
+    i18n.changeLanguage(language);
+  };
+
   return (
     <div>
-      {activeDrawer.userDrawer || activeDrawer.checkInDrawer ? (
+      {activeDrawer.userDrawer ||
+      activeDrawer.checkInDrawer ||
+      activeNavbar !== "home" ? (
         <ul>
           <li
             onClick={() => handleActiveNavbar("home")}
@@ -93,7 +102,7 @@ const Navbar = () => {
               icon={faHouse}
               color={activeNavbar === "home" ? "#1A56DB" : "#6B7280"}
             />
-            Home
+            {t("Home")}
           </li>
           <li
             onClick={() => handleActiveNavbar("roster")}
@@ -108,7 +117,7 @@ const Navbar = () => {
               icon={faUserGroup}
               color={activeNavbar === "roster" ? "#1A56DB" : "#6B7280"}
             />
-            Roster
+            {t("Roster")}
           </li>
           <li
             onClick={() => handleActiveNavbar("location")}
@@ -123,7 +132,7 @@ const Navbar = () => {
               icon={faLocationDot}
               color={activeNavbar === "location" ? "#1A56DB" : "#6B7280"}
             />
-            Geo-Visit Analytics
+            {t("Geo-Visit Analytics")}
           </li>
           <li
             onClick={() => handleActiveNavbar("message")}
@@ -137,8 +146,22 @@ const Navbar = () => {
               className="w-5 h-5 me-3"
               color={activeNavbar === "message" ? "#1A56DB" : "#6B7280"}
             />
-            Communication
+            {t("Communication")}
           </li>
+          <div className="flex gap-4">
+            <button
+              className="border p-2 m-2"
+              onClick={() => changeLanguage("en")}
+            >
+              English
+            </button>
+            <button
+              className="border m-2 p-2"
+              onClick={() => changeLanguage("te")}
+            >
+              తెలుగు
+            </button>
+          </div>
         </ul>
       )}
     </div>

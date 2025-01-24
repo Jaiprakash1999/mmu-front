@@ -8,8 +8,10 @@ import FilterModal from "./FilterModal";
 import PrimaryButton from "../../../../common-components/Buttons/PrimaryButton";
 import { setDashboardDrawer } from "../../../../../redux-store/slice/checkInDrawerSlice";
 import { useDispatch } from "react-redux";
+import { useTranslation } from "react-i18next";
 
 const HIPdashboardHeader = () => {
+  const { t } = useTranslation();
   const dispatch = useDispatch();
   const filterState = useContext(filterListContext);
   const {
@@ -62,7 +64,7 @@ const HIPdashboardHeader = () => {
       <div className="flex w-1/2 items-center">
         <div className="w-[50%] me-3">
           <SearchInput
-            placeholder="Search ..."
+            placeholder={`${t("Search")} ...`}
             inputValue={searchInput}
             onChange={handleInputChange}
           />
@@ -85,7 +87,7 @@ const HIPdashboardHeader = () => {
       <div className="flex w-1/2 gap-3 justify-end ">
         <div>
           <TertiaryButton
-            buttonName="Filters"
+            buttonName={t("Filters")}
             icon={faFilter}
             showIcon
             onClick={() => setIsFilterModalOpen((prev) => !prev)}
@@ -101,14 +103,14 @@ const HIPdashboardHeader = () => {
             onBookAppointment(e);
           }}
           showIcon={true}
-          buttonName="Book Appointment"
+          buttonName={t("Book Appointment")}
         />
         <PrimaryButton
           onClick={(e) => {
             onAddPatient(e);
           }}
           showIcon={true}
-          buttonName="Add Patient"
+          buttonName={t("Add Patient")}
         />
       </div>
     </div>

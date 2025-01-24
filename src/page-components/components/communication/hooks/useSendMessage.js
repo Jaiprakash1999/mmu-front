@@ -9,7 +9,7 @@ const useSendMessage = ({ setInputMessage = () => {} }) => {
   const [isMessageSending, seIsMesageSending] = useState(false);
 
   const selectedUser = useSelector((state) => state.selectedUser);
-  console.log(selectedUser.id, "sele");
+
   const { id } = selectedUser || {};
   const token = localStorage.getItem("authToken");
 
@@ -29,7 +29,7 @@ const useSendMessage = ({ setInputMessage = () => {} }) => {
     } finally {
       setIsMessageLoading(false);
     }
-  }, []);
+  }, [id]);
 
   const onAddMessage = async (inputMessage) => {
     seIsMesageSending(true);

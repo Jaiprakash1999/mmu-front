@@ -2,16 +2,18 @@ import React from "react";
 import ListLoader from "../../common-components/ListLoader";
 import { useDispatch, useSelector } from "react-redux";
 import { setSelectedUser } from "../../../redux-store/slice/selectedUserSlice";
+import gray_user from "../../../images/gray_user.svg";
+import blue_user from "../../../images/blue_user.svg";
+import { useTranslation } from "react-i18next";
 
 const UserList = ({ mmuStaff, isMmuStaffLoading }) => {
   const dispatch = useDispatch();
   const selectedUser = useSelector((state) => state.selectedUser);
+  const { t } = useTranslation();
 
   return (
-    <div style={{ boxShadow: "0px 0px 4px rgba(0,0,0,0.4)" }} className="mb-2">
-      <div className="bg-[#D8E3FF] p-2 mb-2 rounded rounded-t-none ">
-        Messages
-      </div>
+    <div className="mb-2">
+      <div className="mb-2  rounded-t-none ">{t("Messages")}</div>
       {isMmuStaffLoading ? (
         <ListLoader />
       ) : (
@@ -22,10 +24,18 @@ const UserList = ({ mmuStaff, isMmuStaffLoading }) => {
               <div
                 key={id}
                 onClick={() => dispatch(setSelectedUser(staff))}
-                className={`px-2 py-1 border-b last:border-none ${
-                  id === selectedUser?.id ? "bg-[#4C6AF7] text-white" : ""
+                className={`px-2 py-2 my-1 flex items-center gap-3 rounded-md ${
+                  id === selectedUser?.id
+                    ? "bg-[#E7EBFF] text-[#4C6AF7]"
+                    : "text-secondary"
                 }`}
               >
+                <img
+                  src={id === selectedUser?.id ? blue_user : gray_user}
+                  alt="user"
+                  height={24}
+                  width={24}
+                />
                 {name}
               </div>
             );

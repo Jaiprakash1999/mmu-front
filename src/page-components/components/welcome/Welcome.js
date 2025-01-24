@@ -25,7 +25,9 @@ const Welcome = () => {
       <div className="flex w-full relative pt-14">
         <div
           className={`${
-            activeDrawer.checkInDrawer || activeDrawer.userDrawer
+            activeDrawer.checkInDrawer ||
+            activeDrawer.userDrawer ||
+            activeNavbar !== "home"
               ? "w-fit"
               : "w-[15%]"
           } fixed z-50 h-screen shadow`}
@@ -35,7 +37,9 @@ const Welcome = () => {
 
         <div
           className={`${
-            activeDrawer.userDrawer || activeDrawer.checkInDrawer
+            activeDrawer.userDrawer ||
+            activeDrawer.checkInDrawer ||
+            activeNavbar !== "home"
               ? "w-[95.8%]"
               : "w-[85%]"
           } ml-auto`}

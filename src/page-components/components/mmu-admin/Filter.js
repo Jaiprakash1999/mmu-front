@@ -3,15 +3,17 @@ import React from "react";
 import Select from "../../common-components/Select";
 import useGetStateDistTehsil from "./hooks/useGetStateDistTehsil";
 import { formatArray } from "../../utils/formateArray";
+import { useTranslation } from "react-i18next";
 
 const Filter = ({ handleFilterChange = () => {} }) => {
+  const { t } = useTranslation();
   const { state, district, tehsil } = useGetStateDistTehsil();
 
   return (
     <div className="flex justify-between">
       <div className="grid grid-cols-3 gap-x-5 w-[60%] ">
         <div>
-          <div className="mb-1">State</div>
+          <div className="mb-1">{t("State")}</div>
           <div>
             <Select
               name="state"
@@ -26,7 +28,7 @@ const Filter = ({ handleFilterChange = () => {} }) => {
           </div>
         </div>
         <div>
-          <div className="mb-1">District</div>
+          <div className="mb-1">{t("District")}</div>
           <div>
             <Select
               name="district"
@@ -41,7 +43,7 @@ const Filter = ({ handleFilterChange = () => {} }) => {
           </div>
         </div>
         <div>
-          <div className="mb-1">Tehsil</div>
+          <div className="mb-1">{t("Tehsil")}</div>
           <div>
             <Select
               name="tehshil"
@@ -57,7 +59,7 @@ const Filter = ({ handleFilterChange = () => {} }) => {
         </div>
       </div>
       <div className="w-[20%]">
-        <div className="mb-1">Time Period</div>
+        <div className="mb-1">{t("Time Period")}</div>
         <div>
           <Select
             options={[
