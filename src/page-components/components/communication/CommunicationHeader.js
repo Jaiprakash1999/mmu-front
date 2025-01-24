@@ -1,10 +1,12 @@
+import { useTranslation } from "react-i18next";
 import ParchaaLogo from "../../../images/parchaa.svg";
 import ParchaaHip from "../../../images/parchaaHip.svg";
 // import Profile from "./Profile";
 // import { useDispatch } from "react-redux";
-import SearchInput from "../../common-components/SearchInput";
+// import SearchInput from "../../common-components/SearchInput";
 
 const CommunicationHeader = () => {
+  const { t } = useTranslation();
   // const dispatch = useDispatch();
   // const [openProfile, setOpenProfile] = useState(false);
 
@@ -13,12 +15,14 @@ const CommunicationHeader = () => {
       <div className="flex relative  justify-between mx-4 items-center">
         <div className="flex items-center">
           <img src={ParchaaLogo} alt="parcha-logo" />
-          <div className="text-primary mx-5">Messaging & Notifications</div>
+          <div className="text-primary mx-5">
+            {t("Messaging & Notifications")}
+          </div>
         </div>
 
-        <div className="w-[40%]">
+        {/* <div className="w-[40%]">
           <SearchInput />
-        </div>
+        </div> */}
         <div className="flex items-center justify-end">
           <button
             className=" cursor-pointer"

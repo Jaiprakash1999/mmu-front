@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-// import backArrow from "../../../../images/back_arrow.svg";
 import CommunicationSidebar from "./CommunicationSidebar";
 import MessageBox from "./MessageBox";
 import useGetMmuStaffList from "../mmu-staff/roster/hooks/useGetMmuStaffList";

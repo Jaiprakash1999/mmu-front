@@ -1,6 +1,5 @@
 import React, { memo, useState } from "react";
 import PrimaryButton from "../../../../common-components/Buttons/PrimaryButton";
-import Select from "../../../../common-components/Select";
 import { BLOOD_GROUP_OPTIONS, TAGS } from "../../../../constants/Constant";
 import useCheckIn from "./hooks/useCheckIn";
 import useGetPatientList from "./hooks/useGetPatientList";
@@ -20,8 +19,11 @@ import {
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faXmark } from "@fortawesome/free-solid-svg-icons/faXmark";
 import closeCross from "../../../../../images/close_cross.svg";
+import { useTranslation } from "react-i18next";
+import Select from "../../../../common-components/Select";
 
 const CreateAppointment = ({ patient = {} }) => {
+  const { t } = useTranslation();
   const dashboardDrawer = useSelector((state) => state.dashboardDrawer);
   const dispatch = useDispatch();
   const [appointmentData, setAppointmentData] = useState({
@@ -29,13 +31,12 @@ const CreateAppointment = ({ patient = {} }) => {
     patientId: patient.id,
     tags: [],
     chiefComplaint: "",
-    bloodGroup: "",
+    bloodGroup: patient.bloodGroup,
     mmuUnit: "UNIT_A",
     visitType: "INPERSON",
   });
 
   const [isOnClear, setIsOnClear] = useState(false);
-  console.log(appointmentData, "appointment");
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -76,13 +77,11 @@ const CreateAppointment = ({ patient = {} }) => {
     );
   };
 
-  console.log(patient, "patien");
-
   return (
     <div className="mx-3 my-2">
       <div className="flex justify-between">
         <h1 className="text-[#6B7280] text-base uppercase font-medium">
-          New Appointment
+          {t("New Appointment")}
         </h1>
         <button onClick={() => onCloseDrawer()} className="text-[#6B7280]">
           <img src={closeCross} alt="closeCross" />
@@ -104,7 +103,9 @@ const CreateAppointment = ({ patient = {} }) => {
       <div>
         <form className="pb-4">
           <div className="flex flex-col my-2">
-            <label className="text-sm mb-1 text-[#111928]">Patient*</label>
+            <label className="text-sm mb-1 text-[#111928]">
+              {t("Patient")}*
+            </label>
             <SearchAndSelect
               prefixIcon={faUser}
               name="patientId"
@@ -115,13 +116,13 @@ const CreateAppointment = ({ patient = {} }) => {
               setIsOnClear={setIsOnClear}
               isPatientListLoading={isPatientListLoading}
               defaultOptions={patient}
-              placeholder="Select Patient"
+              placeholder={t("Select Patient")}
               className="focus:outline-none text-[#2D2E33] font-normal bg-[#F9FAFB] placeholder:font-normal rounded-lg ps-10 pe-2 border placeholder:text-[#9CA3AF] border-[#D1D5DB] text-sm py-2.5 w-full focus:border-[#2D2E33]"
             />
           </div>
 
           <div className="flex text-sm text-[#2D2E33] mb-2 flex-col">
-            <label className="mb-1">MMU Unit*</label>
+            <label className="mb-1">{t("MMU Unit")}*</label>
             <input
               type="text"
               id="mmuUnit"
@@ -149,7 +150,7 @@ const CreateAppointment = ({ patient = {} }) => {
           </div>
           <div className="flex flex-col mb-2">
             <label className="text-sm mb-0.5 text-[#111928]">
-              Chief Complaints*
+              {t("Chief Complaints")}*
             </label>
 
             <SearchSelectFromAPI
@@ -161,12 +162,12 @@ const CreateAppointment = ({ patient = {} }) => {
               defaultOptions={{}}
               isOnClear={isOnClear}
               setIsOnClear={setIsOnClear}
-              placeholder="Type"
+              placeholder={t("Type")}
               className="focus:outline-none text-[#2D2E33] font-normal bg-[#F9FAFB] placeholder:font-normal rounded-lg ps-4 pe-2 border placeholder:text-[#9CA3AF] border-[#D1D5DB] text-sm py-2 w-full focus:border-[#2D2E33]"
             />
           </div>
           <div className="flex mb-10 flex-col">
-            <label className="text-sm mb-0.5 text-[#111928]">Tags</label>
+            <label className="text-sm mb-0.5 text-[#111928]">{t("Tags")}</label>
             <MultiSelectWithSearch
               options={TAGS}
               multiple={true}
@@ -174,7 +175,7 @@ const CreateAppointment = ({ patient = {} }) => {
               readOnly={false}
               required={false}
               onChange={handleChange}
-              placeholder="Select"
+              placeholder={t("Select")}
               name="tags"
               labelKey="label"
               valueKey="value"
@@ -192,7 +193,7 @@ const CreateAppointment = ({ patient = {} }) => {
           </div>
           <PrimaryButton
             disabled={!isFormValid() || isCheckInLoading}
-            buttonName="Check-In"
+            buttonName={t("Check-In")}
             width="w-full"
             type="button"
             onClick={(e) => onCheckIn(e)}

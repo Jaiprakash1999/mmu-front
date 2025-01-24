@@ -8,8 +8,10 @@ import { useSelector } from "react-redux";
 import ListLoader from "../../common-components/ListLoader";
 import { formatTime } from "../../utils/formatDateTime";
 import Document from "../../../images/pdfShowIcon.svg";
+import { useTranslation } from "react-i18next";
 
 const MessageBox = () => {
+  const { t } = useTranslation();
   const [inputMessage, setInputMessage] = useState({
     message: "",
     document: [],
@@ -117,7 +119,7 @@ const MessageBox = () => {
             name="message"
             value={inputMessage.message}
             className="border text-sm p-2 bg-[#E7EBFF] text-primary outline-none w-full rounded-lg"
-            placeholder="Type Text here "
+            placeholder={t("Type Text here")}
             onChange={handleChange}
             onKeyDown={handleKeyDown}
           />

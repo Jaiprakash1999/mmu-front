@@ -5,11 +5,13 @@ import TertiaryButton from "../../common-components/Buttons/TertiaryButton";
 import SecondaryButton from "../../common-components/Buttons/SecondaryButton";
 import FileUpload from "../../../images/file_upload.svg";
 import useSendBroadCast from "./hooks/useSendBroadCast";
+import { useTranslation } from "react-i18next";
 
 const GenerateNotifications = ({
   setSelectedNotifications = () => {},
   getNotifications = () => {},
 }) => {
+  const { t } = useTranslation();
   const [notificationInfo, setNotificationInfo] = useState({
     subject: "",
     message: "",
@@ -50,10 +52,10 @@ const GenerateNotifications = ({
             <button onClick={() => setSelectedNotifications(null)}>
               <img src={backArrow} alt="backArrow" />
             </button>
-            <div>Generate a Notification</div>
+            <div>{t("Generate a Notifications")}</div>
           </div>
           <div className="mt-4">
-            <div className="mb-2 font-medium">Subject</div>
+            <div className="mb-2 font-medium">{t("Subject")}</div>
             <input
               type="text"
               value={notificationInfo.subject}
@@ -63,7 +65,7 @@ const GenerateNotifications = ({
             />
           </div>
           <div className="mt-4">
-            <div className="mb-2 font-medium">Body</div>
+            <div className="mb-2 font-medium">{t("Body")}</div>
             <textarea
               type="text"
               name="message"
@@ -74,18 +76,18 @@ const GenerateNotifications = ({
           </div>
           <div className="flex mt-5 gap-5 justify-end">
             <PrimaryButton
-              buttonName="Send"
+              buttonName={t("Send")}
               width="w-1/6"
               onClick={onSendBroadCast}
               disabled={isBroadCastLoading}
             />
-            <TertiaryButton buttonName="Clear" width="w-1/6" />
+            <TertiaryButton buttonName={t("Clear")} width="w-1/6" />
           </div>
         </div>
         <div className="h-[60vh] border-r bg-black"></div>
         <div className="w-[35%]">
           <div className="bg-[#ECECED] w-full px-3 rounded py-1">
-            Select receivers
+            {t("Select receivers")}
           </div>
           <div className="m-2">
             <div className="flex items-center gap-2">
@@ -94,7 +96,7 @@ const GenerateNotifications = ({
                 name="mmuHead"
                 onChange={(e) => handleCheckbox(e)}
               />
-              <div>MMU Heads</div>
+              <div>{t("MMU Heads")}</div>
             </div>
             <div className="flex mt-1 items-center gap-2">
               <input
@@ -102,7 +104,7 @@ const GenerateNotifications = ({
                 name="mmuStaff"
                 onChange={(e) => handleCheckbox(e)}
               />
-              <div>MMU Staff</div>
+              <div>{t("MMU Staff")}</div>
             </div>
           </div>
           <div className="flex justify-center">
@@ -113,12 +115,12 @@ const GenerateNotifications = ({
                   alt="FileUpload"
                   className="h-12 w-12 mx-auto"
                 />
-                <h1 className="text-[#2D2E33] text-sm">
+                {/* <h1 className="text-[#2D2E33] text-sm">
                   Drag & Drop File to Upload
-                </h1>
+                </h1> */}
               </div>
-              <div>or</div>
-              <SecondaryButton buttonName="Browse Files" />
+              {/* <div>or</div> */}
+              <SecondaryButton buttonName={t("Browse Files")} />
             </div>
           </div>
         </div>

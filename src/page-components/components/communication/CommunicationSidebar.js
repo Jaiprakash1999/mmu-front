@@ -2,6 +2,7 @@ import React from "react";
 import UserList from "./UserList";
 import bell from "../../../images/bell_grey.svg";
 import activeBell from "../../../images/blue_bell.svg";
+import { useTranslation } from "react-i18next";
 
 const CommunicationSidebar = ({
   setActiveSideBar = () => {},
@@ -9,6 +10,7 @@ const CommunicationSidebar = ({
   isMmuStaffLoading = false,
   activeSideBar,
 }) => {
+  const { t } = useTranslation();
   return (
     <div
       style={{ boxShadow: "0px 0px 2px rgba(0,0,0,0.4)" }}
@@ -31,7 +33,7 @@ const CommunicationSidebar = ({
                 src={activeSideBar === "notifications" ? activeBell : bell}
                 alt="bell"
               />{" "}
-              Notifications
+              {t("Notifications")}
             </button>
           </div>
           <hr className=" border-[#D8E3FF] my-3"></hr>

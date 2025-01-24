@@ -4,14 +4,16 @@ import { useDispatch, useSelector } from "react-redux";
 import { setSelectedUser } from "../../../redux-store/slice/selectedUserSlice";
 import gray_user from "../../../images/gray_user.svg";
 import blue_user from "../../../images/blue_user.svg";
+import { useTranslation } from "react-i18next";
 
 const UserList = ({ mmuStaff, isMmuStaffLoading }) => {
   const dispatch = useDispatch();
   const selectedUser = useSelector((state) => state.selectedUser);
+  const { t } = useTranslation();
 
   return (
     <div className="mb-2">
-      <div className="mb-2  rounded-t-none ">Messages</div>
+      <div className="mb-2  rounded-t-none ">{t("Messages")}</div>
       {isMmuStaffLoading ? (
         <ListLoader />
       ) : (

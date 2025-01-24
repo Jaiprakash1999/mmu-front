@@ -22,6 +22,7 @@ const useAddPatientWithoutAbha = ({
         `${REACT_APP_API_KEY}/api/v1/mmu/patient`,
         {
           name: patientInfo?.name,
+          bloodGroup: patientInfo?.bloodGroup,
           photo: patientInfo.photo,
           phoneNumber: patientInfo?.phoneNumber,
           dateOfBirth: +patientInfo?.dateOfBirth,

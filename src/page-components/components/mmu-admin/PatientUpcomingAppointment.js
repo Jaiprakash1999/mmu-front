@@ -8,15 +8,16 @@ import { firstLetterCapital } from "../../utils/firstLetterCapital";
 import useBookFollowUp from "./hooks/useBookFollowUp";
 import { findDate } from "../../utils/findDate";
 import moment from "moment";
+import { useTranslation } from "react-i18next";
 // import { upcomingAppointments } from "./dummyData";
 
 const PatientUpcomingAppointment = ({
   visitKPIdata = [],
   isVisitKPIloading = false,
 }) => {
+  const { t } = useTranslation();
   const [isAccordian, setIsAccordian] = useState([]);
   const [currentPage, setCurrentPage] = useState(1);
-  console.log(visitKPIdata, "visitKPI DATA");
 
   const handleMultipleAccordian = async (id) => {
     const newIsAccordian = [...isAccordian];
@@ -38,22 +39,24 @@ const PatientUpcomingAppointment = ({
       <div className="border">
         <div className="grid grid-cols-6 items-center uppercase bg-[#F9FAFB] text-sm font-medium text-gray-800">
           <div className=" justify-center px-2 items-center py-3 border-[#B6B6B6] border-r">
-            Patient ID
+            {t("Patient ID")}
           </div>
           <div className=" justify-center px-2 items-center py-3 border-[#B6B6B6] border-r">
-            Patient Name
+            {t("Patient Name")}
           </div>
           <div className="justify-center px-2 items-center py-3 border-[#B6B6B6] border-r">
-            MMU{" "}
+            {t("MMU")}
           </div>
           <div className="py-3 px-2  justify-center border-[#B6B6B6] border-r">
-            Chief COMPlAINT
+            {t("Chief COMPlAINT")}
           </div>
 
           <div className=" justify-center px-2 py-3 border-[#B6B6B6] border-r">
-            Appointment Date
+            {t("Appointment Date")}
           </div>
-          <div className="justify-center px-2 py-3">Add to Appointment</div>
+          <div className="justify-center px-2 py-3">
+            {t("Add to Appointment")}
+          </div>
         </div>
         {isVisitKPIloading ? (
           <ListLoader />

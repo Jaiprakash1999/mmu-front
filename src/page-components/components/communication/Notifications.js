@@ -6,6 +6,7 @@ import SelectedNotifications from "./SelectedNotifications";
 import GenerateNotifications from "./GenerateNotifications";
 import { ToastContainer } from "react-toastify";
 import { formatDateTime, formatTime } from "../../utils/formatDateTime";
+import { useTranslation } from "react-i18next";
 
 const all_notifications = [
   {
@@ -63,6 +64,7 @@ const all_notifications = [
 const Notifications = () => {
   const { isNotificationsLoading, notifications, getNotifications } =
     useGetNotifications();
+  const { t } = useTranslation();
   const [selectedNotifications, setSelectedNotifications] = useState(null);
   const [selectedBroadCast, setSelectedBroadCast] = useState({});
 
@@ -78,7 +80,7 @@ const Notifications = () => {
         <div>
           <div className="flex justify-end">
             <PrimaryButton
-              buttonName="Generate Notifications"
+              buttonName={t("Generate Notifications")}
               onClick={() => setSelectedNotifications("generate_notifications")}
             />
           </div>
@@ -87,9 +89,13 @@ const Notifications = () => {
             style={{ boxShadow: "0px 0px 4px rgba(0,0,0,0.3)" }}
           >
             <div className="bg-[#D8E3FF] mt-5 rounded rounded-b-none  grid grid-cols-3">
-              <div className="border-r p-2 border-[#96B3FF]">Receivers</div>
-              <div className="border-r p-2 border-[#96B3FF]">Subject</div>
-              <div className=" p-2">Date</div>
+              <div className="border-r p-2 border-[#96B3FF]">
+                {t("Receivers")}
+              </div>
+              <div className="border-r p-2 border-[#96B3FF]">
+                {t("Subject")}
+              </div>
+              <div className=" p-2">{t("Date")}</div>
             </div>
             {isNotificationsLoading ? (
               <ListLoader />

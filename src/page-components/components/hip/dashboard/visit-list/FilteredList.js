@@ -7,6 +7,7 @@ import { startCase } from "../../../../utils/startCase";
 import { ToastContainer } from "react-toastify";
 import useGetAllVisit from "./hooks/useGetAllVisit";
 import { firstLetterCapital } from "../../../../utils/firstLetterCapital";
+import { useTranslation } from "react-i18next";
 
 const STATUS_COLOR_MAPPING = {
   UPCOMING: "bg-[#E1EFFE] text-[#1F5084]",
@@ -16,6 +17,7 @@ const STATUS_COLOR_MAPPING = {
   Inprocess: "bg-[#FDF6B2] text-[#723B13]",
 };
 const FilteredList = ({ patientVisitList = [] }) => {
+  const { t } = useTranslation();
   const [selctedValue, setSelectedValue] = useState("");
 
   const navigate = useNavigate();
@@ -40,26 +42,26 @@ const FilteredList = ({ patientVisitList = [] }) => {
       <div className="border border-t-0 border-r-0 border-l-0">
         <div className="flex w-full items-center uppercase bg-[#F9FAFB] text-sm font-medium text-gray-800">
           <div className="w-[10%] ps-2 flex items-center py-3  border-[#B6B6B6] ">
-            Token No.
+            {t("Token NO.")}
           </div>
 
           <div className="w-[20%] py-3  items-center border-[#B6B6B6] ">
-            Name
+            {t("NAME")}
           </div>
           <div className="w-[8%] py-3  items-center border-[#B6B6B6] ">
-            Gender
+            {t("GENDER")}
           </div>
           <div className="w-[7%] py-3  flex items-center border-[#B6B6B6] ">
-            Age
+            {t("AGE")}
           </div>
           <div className="w-[20%] py-3  flex items-center border-[#B6B6B6] ">
-            Chief COMPlAINT
+            {t("Chief COMPLAINT")}
           </div>
           <div className="w-[20%] py-3  flex items-center border-[#B6B6B6] ">
-            Tags
+            {t("TAGS")}
           </div>
           <div className="w-[10%] flex items-center border-[#B6B6B6]  py-3 ">
-            visit Status
+            {t("VISIT STATUS")}
           </div>
           <div className="w-[5%] py-3 "></div>
         </div>
