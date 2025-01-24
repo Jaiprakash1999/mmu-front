@@ -4,6 +4,7 @@ import {
   faHouse,
   faUserGroup,
   faLocationDot,
+  faGear,
 } from "@fortawesome/free-solid-svg-icons";
 import Tooltip from "../../common-components/Tooltip";
 import { useDispatch, useSelector } from "react-redux";
@@ -19,11 +20,7 @@ const Navbar = () => {
     dispatch(setActiveNavbarTab(value));
   };
 
-  const { t, i18n } = useTranslation();
-
-  const changeLanguage = (language) => {
-    i18n.changeLanguage(language);
-  };
+  const { t } = useTranslation();
 
   return (
     <div>
@@ -83,6 +80,19 @@ const Navbar = () => {
             <Tooltip content="Communication" placement="left">
               <BsChatDotsFill
                 color={activeNavbar === "message" ? "#1A56DB" : "#6B7280"}
+              />
+            </Tooltip>
+          </li>
+          <li
+            onClick={() => handleActiveNavbar("setting")}
+            className={`m-3 p-2 items-center flex justify-center rounded-lg ${
+              activeNavbar === "setting" ? "bg-[#E1EFFE]" : ""
+            }`}
+          >
+            <Tooltip content="Setting" placement="left">
+              <FontAwesomeIcon
+                icon={faGear}
+                color={activeNavbar === "setting" ? "#1A56DB" : "#6B7280"}
               />
             </Tooltip>
           </li>
@@ -148,20 +158,21 @@ const Navbar = () => {
             />
             {t("Communication")}
           </li>
-          <div className="flex gap-4">
-            <button
-              className="border p-2 m-2"
-              onClick={() => changeLanguage("en")}
-            >
-              English
-            </button>
-            <button
-              className="border m-2 p-2"
-              onClick={() => changeLanguage("te")}
-            >
-              తెలుగు
-            </button>
-          </div>
+          <li
+            onClick={() => handleActiveNavbar("setting")}
+            className={`m-3 pe-2 ps-3 py-2 flex items-center rounded-lg ${
+              activeNavbar === "setting"
+                ? "bg-[#E1EFFE] text-[#4C6AF7]"
+                : "text-[#6B7280]"
+            }`}
+          >
+            <FontAwesomeIcon
+              icon={faGear}
+              className="w-5 h-5 me-3"
+              color={activeNavbar === "setting" ? "#1A56DB" : "#6B7280"}
+            />
+            {t("Setting")}
+          </li>
         </ul>
       )}
     </div>
