@@ -9,6 +9,7 @@ import { startCase } from "../../../utils/startCase";
 import Skeleton from "react-loading-skeleton";
 import ActivePatientTab from "./ActivePatientTab";
 import VitalIcon from "../../../../images/Vital.svg";
+import { firstLetterCapital } from "../../../utils/firstLetterCapital";
 
 const PatientDetails = ({
   activePatientDetailsTab = "",
@@ -27,18 +28,24 @@ const PatientDetails = ({
     gender,
     name,
     patientId,
-    chiefComplaint = "",
+    chiefComplaint = [],
     thumbnail,
   } = patientData || {};
 
   const lastWellnessData = wellnessData?.[0] || {};
+
+  console.log(wellnessData, "wel");
+
   const {
-    diastolicPressure,
-    systolicPressure,
-    breathRate,
-    height,
-    temperature,
-    weight,
+    bloodPressure,
+    heartRateInBpm,
+    heightInCm,
+    lungs,
+    pulseRateInBpm,
+    respiratoryRateInBpm,
+    spo2InPercent,
+    tempratureInCelcius,
+    weightInKg,
   } = lastWellnessData;
 
   const onVideoMeet = (e) => {
@@ -51,7 +58,7 @@ const PatientDetails = ({
       className="mt-4 px-6 pt-4 w-full bg-white"
       style={{ boxShadow: "0px 0px 4px rgba(0, 0, 0, 0.1)" }}
     >
-      <div className="flex items-center  gap-16">
+      <div className="flex items-center">
         <div className="flex">
           <div className="mx-4">
             {thumbnail === undefined ? (
@@ -84,7 +91,16 @@ const PatientDetails = ({
                 {isPatientDetailsLoading ? (
                   <Skeleton width={30} />
                 ) : (
-                  chiefComplaint || "-"
+                  <div className="items-center flex  border-[#B6B6B6] ">
+                    {chiefComplaint.map((item, index) => {
+                      return (
+                        <div key={index} className="me-1">
+                          {firstLetterCapital(item)}
+                          {index === chiefComplaint.length - 1 ? null : ","}
+                        </div>
+                      );
+                    })}
+                  </div>
                 )}
               </span>
             </div>
@@ -103,7 +119,7 @@ const PatientDetails = ({
           </div>
         </div>
 
-        <div>
+        <div className="mx-5">
           <div className="flex gap-3 pb-2 item-center">
             <button
               onClick={onVideoMeet}
@@ -116,14 +132,14 @@ const PatientDetails = ({
             </div> */}
           </div>
           <div className="flex mb-1 gap-2">
-            <span className="text-sm  text-[#5E6066]">Age:</span>
+            <span className="text-sm   text-[#5E6066]">Age:</span>
             <span className="text-sm flex gap-1 text-[#2D2E33]">
               {isPatientDetailsLoading ? <Skeleton width={20} /> : age} Years
               Old
             </span>
           </div>
           <div className="flex mb-1 gap-2">
-            <span className="text-sm  text-[#5E6066]">Sex:</span>
+            <span className="text-sm   text-[#5E6066]">Sex:</span>
             <span className="text-sm text-[#2D2E33]">
               {isPatientDetailsLoading ? (
                 <Skeleton width={50} />
@@ -145,75 +161,116 @@ const PatientDetails = ({
             </span>
           </div>
         </div>
-        <div>
+        <div className="w-1/2">
           <div className="flex gap-1 pb-4 items-center">
             <h1 className="text-[#2D2E33] text-sm font-medium">
               Current Vital
             </h1>
             <img src={VitalIcon} alt="vital" />
           </div>
-          <div className="flex gap-16">
+          <div className="grid gap-2 grid-cols-3">
             <div>
-              <div className="flex mb-1 gap-2">
-                <span className="text-sm  text-[#5E6066]">Temperature:</span>
-                <span className="text-sm text-[#2D2E33]">
+              <div className="grid grid-cols-2 mb-1 items-center gap-2">
+                <span className="text-sm   text-[#5E6066]">Temperature:</span>
+                <span className="text-sm bg-[#EBFAFF] rounded-sm text-primary  text-center">
                   {isWellDataLoading ? (
                     <Skeleton width={50} />
                   ) : (
-                    temperature || "--"
+                    tempratureInCelcius || "--"
                   )}
+                  <span> C</span>
                 </span>
               </div>
-              <div className="flex mb-1 gap-2">
-                <span className="text-sm  text-[#5E6066]">Pulse:</span>
-                <span className="text-sm text-[#2D2E33]">
+
+              <div className="grid grid-cols-2 mb-1 gap-2">
+                <span className="text-sm   text-[#5E6066]">
+                  Blood Pressure:
+                </span>
+                <span className="text-sm bg-[#EBFAFF] rounded-sm text-primary  text-center">
                   {isWellDataLoading ? (
                     <Skeleton width={50} />
                   ) : (
-                    breathRate || "--"
+                    bloodPressure || "--"
                   )}
+                  <span> mmHg</span>
                 </span>
               </div>
-              <div className="flex mb-1 gap-2">
-                <span className="text-sm  text-[#5E6066]">Blood Pressure:</span>
-                <span className="text-sm text-[#2D2E33]">
-                  {isWellDataLoading ? (
-                    <Skeleton width={50} />
-                  ) : (
-                    <>
-                      {systolicPressure === undefined
-                        ? "--"
-                        : `${systolicPressure}/${diastolicPressure}` || "--"}
-                    </>
-                  )}
+              <div className="grid grid-cols-2 mb-1 gap-2">
+                <span className="text-sm   text-[#5E6066]">Lungs:</span>
+                <span className="text-sm bg-[#EBFAFF] rounded-sm text-primary  text-center">
+                  {isWellDataLoading ? <Skeleton width={50} /> : lungs || "--"}
                 </span>
               </div>
             </div>
             <div>
-              <div className="flex mb-1 gap-2">
-                <span className="text-sm  text-[#5E6066]">Weight:</span>
-                <span className="text-sm text-[#2D2E33]">
-                  {isWellDataLoading ? <Skeleton width={50} /> : weight || "--"}
-                </span>
-              </div>
-              <div className="flex mb-1 gap-2">
-                <span className="text-sm  text-[#5E6066]">BMI:</span>
-                <span className="text-sm text-[#2D2E33]">
+              <div className="grid grid-cols-2 mb-1 gap-2">
+                <span className="text-sm   text-[#5E6066]">Weight:</span>
+                <span className="text-sm bg-[#EBFAFF] rounded-sm text-primary  text-center">
                   {isWellDataLoading ? (
                     <Skeleton width={50} />
                   ) : (
-                    (
-                      weight?.replace(/\D/g, "") /
-                      ((height?.replace(/\D/g, "") / 100) *
-                        (height?.replace(/\D/g, "") / 100))
-                    ).toFixed(2) || "--"
+                    weightInKg || "--"
                   )}
+                  <span> Kg</span>
                 </span>
               </div>
-              <div className="flex mb-1 gap-2">
-                <span className="text-sm  text-[#5E6066]">Height:</span>
-                <span className="text-sm text-[#2D2E33]">
-                  {isWellDataLoading ? <Skeleton width={50} /> : height || "--"}
+              <div className="grid grid-cols-2 mb-1 gap-2">
+                <span className="text-sm   text-[#5E6066]">SPO2:</span>
+                <span className="text-sm bg-[#EBFAFF] rounded-sm text-primary  text-center">
+                  {isWellDataLoading ? (
+                    <Skeleton width={50} />
+                  ) : (
+                    spo2InPercent || "--"
+                  )}
+                  <span> %</span>
+                </span>
+              </div>
+              <div className="grid grid-cols-2 mb-1 gap-2">
+                <span className="text-sm   text-[#5E6066]">Height:</span>
+                <span className="text-sm bg-[#EBFAFF] rounded-sm text-primary  text-center">
+                  {isWellDataLoading ? (
+                    <Skeleton width={50} />
+                  ) : (
+                    heightInCm || "--"
+                  )}
+                  <span> cm</span>
+                </span>
+              </div>
+            </div>
+            <div>
+              <div className="grid grid-cols-2 mb-1">
+                <span className="text-sm   text-[#5E6066]">
+                  Respiratory Rate:
+                </span>
+                <span className="text-sm bg-[#EBFAFF] rounded-sm text-center text-primary">
+                  {isWellDataLoading ? (
+                    <Skeleton width={50} />
+                  ) : (
+                    respiratoryRateInBpm || "--"
+                  )}
+                  <span> bpm</span>
+                </span>
+              </div>
+              <div className="grid grid-cols-2 mb-1 gap-2">
+                <span className="text-sm   text-[#5E6066]">Heart Rate:</span>
+                <span className="text-sm bg-[#EBFAFF] rounded-sm text-primary  text-center">
+                  {isWellDataLoading ? (
+                    <Skeleton width={50} />
+                  ) : (
+                    heartRateInBpm || "--"
+                  )}
+                  <span> bpm</span>
+                </span>
+              </div>
+              <div className="grid grid-cols-2 mb-1 gap-2">
+                <span className="text-sm   text-[#5E6066]">Pulse Rate:</span>
+                <span className="text-sm bg-[#EBFAFF] rounded-sm text-primary  text-center">
+                  {isWellDataLoading ? (
+                    <Skeleton width={50} />
+                  ) : (
+                    pulseRateInBpm || "--"
+                  )}
+                  <span> bpm</span>
                 </span>
               </div>
             </div>

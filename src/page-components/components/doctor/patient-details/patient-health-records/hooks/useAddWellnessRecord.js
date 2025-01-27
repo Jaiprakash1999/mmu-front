@@ -14,14 +14,15 @@ const useAddWellnessRecord = ({
   const { id, patientId } = patientData || {};
 
   const {
-    height = "",
-    weight = "",
-    temperature = "",
-    pulseRate = "",
-    bloodPressure = "",
-    lungs = "",
-    respiratoryRate = "",
-    spo2 = "",
+    height,
+    weight,
+    temperature,
+    pulseRate,
+    bloodPressure,
+    lungs,
+    respiratoryRate,
+    spo2,
+    heartRate,
   } = wellnessRecordInfo || {};
 
   const onSubmittingWellness = async () => {
@@ -32,15 +33,15 @@ const useAddWellnessRecord = ({
         `${REACT_APP_API_KEY}/api/v1/mmu/records/vital`,
         {
           visitId: id,
-          patient: patientId,
-          height: height,
-          weight: weight,
+          weightInKg: +weight,
+          heightInCm: +height,
+          heartRateInBpm: +heartRate,
           lungs: lungs,
-          temperature: temperature,
-          spo2: spo2,
+          tempratureInCelcuis: +temperature,
           bloodPressure: bloodPressure,
-          respiratoryRate: respiratoryRate,
-          pulseRate: pulseRate,
+          spo2InPercent: +spo2,
+          respiratoryRateInBpm: +respiratoryRate,
+          pulseRateInBpm: +pulseRate,
         },
         {
           headers: {
@@ -49,8 +50,8 @@ const useAddWellnessRecord = ({
           },
         }
       );
-      console.log(res.data);
-      toast.success("Wellness record is submitted successfully !");
+
+      toast.success("Vital record is submitted successfully !");
       setTimeout(() => {
         getWellnessRecord();
       }, 1000);
