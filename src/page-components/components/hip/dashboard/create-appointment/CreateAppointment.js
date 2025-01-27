@@ -51,11 +51,6 @@ const CreateAppointment = ({ patient = {} }) => {
     }
   };
 
-  const isFormValid = () => {
-    const requiredFields = ["patientMRNo", "chiefComplaint", "serviceType"];
-    return requiredFields.every((field) => appointmentData[field] !== "");
-  };
-
   const { chiefComplaints, isChiefComplaintsLoading, getAllChiefComplaints } =
     useGetAllCompliants();
 
@@ -193,7 +188,11 @@ const CreateAppointment = ({ patient = {} }) => {
             />
           </div>
           <PrimaryButton
-            disabled={!isFormValid() || isCheckInLoading}
+            disabled={
+              appointmentData?.patientId === "" ||
+              appointmentData?.chiefComplaint.length === 0 ||
+              isCheckInLoading
+            }
             buttonName={t("Check-In")}
             width="w-full"
             type="button"

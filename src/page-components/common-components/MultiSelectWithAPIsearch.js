@@ -53,24 +53,13 @@ const MultiSelectWithAPIsearch = ({
     setIsOpen(false);
   };
 
-  const handleRemoveOption = (optionToRemove) => {
+  const handleRemoveOption = (optionToRemove, e) => {
+    e.preventDefault();
     const updatedOptions = selectedOptions.filter(
       (option) => option.value !== optionToRemove.value
     );
     setSelectedOptions(updatedOptions);
   };
-
-  // const handleKeyDown = (e) => {
-  //   if (e.key === "Enter" && allowPressEnter) {
-  //     const newOption = {
-  //       label: startCase(e.target.value),
-  //       value: startCase(e.target.value),
-  //     };
-  //     setSelectedOptions([newOption, ...selectedOptions]);
-  //     setInputValue("");
-  //     setIsOpen(false);
-  //   }
-  // };
 
   const handleKeyDown = (e) => {
     if (e.key === "ArrowDown") {
@@ -239,7 +228,7 @@ const MultiSelectWithAPIsearch = ({
               </div>
               <button
                 className="border px-1 rounded border-[#E7F4FF]"
-                onClick={() => handleRemoveOption(option)}
+                onClick={(e) => handleRemoveOption(option, e)}
               >
                 <FontAwesomeIcon
                   icon={faTrashCan}

@@ -5,8 +5,10 @@ import { useDispatch } from "react-redux";
 import { setActiveNavbarTab } from "../../../../redux-store/slice/activeNavbarSlice";
 import useGetPatientListOfMMUhead from "./hooks/useGetPatientListOfMMUhead";
 import { setSelectedUser } from "../../../../redux-store/slice/selectedUserSlice";
+import { useTranslation } from "react-i18next";
 
-const MMUstaffList = ({ setActiveComponent }) => {
+const MMUstaffList = ({ setActiveComponent = () => {} }) => {
+  const { t } = useTranslation();
   const { mmuStaff, isMmuStaffLoading } = useGetMmuStaffList();
   const { getPatientList } = useGetPatientListOfMMUhead();
   const dispatch = useDispatch();
@@ -21,18 +23,22 @@ const MMUstaffList = ({ setActiveComponent }) => {
     dispatch(setActiveNavbarTab("message"));
   };
 
-  console.log(mmuStaff, "mu");
-
   return (
     <div className="p-5">
       <div className="border">
         <div className="grid border-b uppercase items-center grid-cols-6 bg-[#F9FAFB] text-[#6B7280]">
-          <div className="border-r p-2 border-[#D7D7D7]">USER ID</div>
-          <div className="border-r p-2 border-[#D7D7D7]">MMU Details</div>
-          <div className="border-r p-2 border-[#D7D7D7]">MMU HEAD</div>
-          <div className="border-r p-2 border-[#D7D7D7]">MOBILE NUMBER</div>
-          <div className="border-r p-2 border-[#D7D7D7]">ACCESS LIST</div>
-          <div className="p-2">COMMUNICATE</div>
+          <div className="border-r p-2 border-[#D7D7D7]">{t("USER ID")}</div>
+          <div className="border-r p-2 border-[#D7D7D7]">
+            {t("MMU Details")}
+          </div>
+          <div className="border-r p-2 border-[#D7D7D7]">{t("MMU HEAD")}</div>
+          <div className="border-r p-2 border-[#D7D7D7]">
+            {t("MOBILE NUMBER")}
+          </div>
+          <div className="border-r p-2 border-[#D7D7D7]">
+            {t("ACCESS LIST")}
+          </div>
+          <div className="p-2">{t("COMMUNICATE")}</div>
         </div>
         <div>
           {isMmuStaffLoading ? (

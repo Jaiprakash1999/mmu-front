@@ -56,9 +56,9 @@ const useCheckIn = ({
       );
       getAllPatientVisit();
       setAppointmentData({
-        mrNo: "",
+        patientId: "",
         tags: [],
-        chiefComplaint: "",
+        chiefComplaint: [],
         visitType: "INPERSON",
         mmuUnit: "AIRAWAT",
         bloodGroup: "",

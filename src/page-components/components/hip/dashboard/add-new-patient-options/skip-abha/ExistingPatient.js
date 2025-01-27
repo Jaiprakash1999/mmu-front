@@ -89,7 +89,6 @@ const ExistingPatient = ({
             <div className="flex bg-white py-2 mt-5  gap-3 justify-center">
               <PrimaryButton
                 onClick={(e) => onAddNew(e, true)}
-                // disabled={!isFormValid() || isAddPatientLoading}
                 type="submit"
                 buttonName={t("Add as a New Patient")}
                 className="bg-[#4C6AF7] hover:border-[#D8E3FF] disabled:bg-[#F9FAFB] disabled:border-[#C6C7C9] disabled:text-[#A2A3A7] flex justify-center border border-[#1A56DB] item-center px-6 py-2 rounded-lg text-sm text-[#FFFFFF]"

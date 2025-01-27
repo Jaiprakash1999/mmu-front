@@ -4,10 +4,12 @@ import ListLoader from "../../../common-components/ListLoader";
 import backArrow from "../../../../images/back_arrow.svg";
 import Pagination from "../../../common-components/Pagination";
 import RenderTooltipComponent from "../../../common-components/RenderTooltipComponent";
+import { useTranslation } from "react-i18next";
 
 const PatientListOfMMUhead = ({ setActiveComponent = () => {} }) => {
   const { patientList, isPatientListLoading } = useGetPatientListOfMMUhead();
   const [currentPage, setCurrentPage] = useState(1);
+  const { t } = useTranslation();
 
   return (
     <div>
@@ -16,26 +18,34 @@ const PatientListOfMMUhead = ({ setActiveComponent = () => {} }) => {
           <button onClick={() => setActiveComponent("staff")}>
             <img src={backArrow} alt="backArrow" />
           </button>
-          <h1 className="ms-5">Patient List</h1>
+          <h1 className="ms-5">{t("Patient List")}</h1>
         </div>
         <div className="flex items-center mb-5">
           <div className="flex items-center">
-            <div>MMU Details : </div>
-            <div className="ms-2">MMU-1</div>
+            <div>{t("MMU Details")} : </div>
+            <div className="ms-2">{t("MMU-1")}</div>
           </div>
           <div className="flex ms-10 items-center">
-            <div>MMU Head : </div>
+            <div>{t("MMU Head")} : </div>
             <div className="ms-2">Ravi Mehta</div>
           </div>
         </div>
         <div className="border mb-16">
           <div className="grid border-b uppercase items-center grid-cols-6 bg-[#F9FAFB] text-[#6B7280]">
-            <div className="border-r p-2 border-[#D7D7D7]">Patient ID</div>
-            <div className="border-r p-2 border-[#D7D7D7]">patients Name</div>
-            <div className="border-r p-2 border-[#D7D7D7]">Address</div>
-            <div className="border-r p-2 border-[#D7D7D7]">MOBILE NUMBER</div>
-            <div className="border-r p-2 border-[#D7D7D7]">Chief Complaint</div>
-            <div className="p-2">follow up date</div>
+            <div className="border-r p-2 border-[#D7D7D7]">
+              {t("Patient ID")}
+            </div>
+            <div className="border-r p-2 border-[#D7D7D7]">
+              {t("Patients Name")}
+            </div>
+            <div className="border-r p-2 border-[#D7D7D7]">{t("Address")}</div>
+            <div className="border-r p-2 border-[#D7D7D7]">
+              {t("MOBILE NUMBER")}
+            </div>
+            <div className="border-r p-2 border-[#D7D7D7]">
+              {t("Chief Complaint")}
+            </div>
+            <div className="p-2">{t("Follow up date")}</div>
           </div>
           <div>
             {isPatientListLoading ? (

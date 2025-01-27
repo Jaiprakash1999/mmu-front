@@ -68,9 +68,20 @@
   "Tehsil": "తాలూకా",
   "Time Period": "కాల వ్యవధి",
   "Record of upcoming Appointments": "రాబోయే నియామకాల నమోదు",
-  "Patient ID": "రోగి ఐడి",
   "Chief COMPlAINT": "ప్రధాన ఫిర్యాదు",
   "MMU": "ఎంఎంయూ",
   "Appointment Date": "నియామక తేదీ",
-  "Add to Appointment": "నియామకానికి చేర్చండి"
+  "Add to Appointment": "నియామకానికి చేర్చండి",
+  "USER ID": "వినియోగదారుడు ఐడి",
+  "MMU Details": "ఎమ్మ్యుయూ వివరాలు",
+  "MMU HEAD": "ఎమ్మ్యుయూ హెడ్",
+  "MOBILE NUMBER": "మొబైల్ నంబర్",
+  "ACCESS LIST": "యాక్సెస్ జాబితా",
+  "COMMUNICATE": "మాట్లాడండి",
+  "Patients List": "రోగుల జాబితా",
+  "Message": "సందేశం",
+  "Patient ID": "రోగి ఐడి",
+  "Patients Name": "రోగి పేరు",
+  "Chief Complaint": "ముఖ్య ఫిర్యాదు",
+  "Follow up date": "ఫాలో అప్ తేదీ"
 }
