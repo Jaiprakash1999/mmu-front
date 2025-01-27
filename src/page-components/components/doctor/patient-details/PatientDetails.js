@@ -161,118 +161,112 @@ const PatientDetails = ({
             </span>
           </div>
         </div>
-        <div className="w-1/2">
+        <div className="w-1/2 ms-4">
           <div className="flex gap-1 pb-4 items-center">
             <h1 className="text-[#2D2E33] text-sm font-medium">
               Current Vital
             </h1>
             <img src={VitalIcon} alt="vital" />
           </div>
-          <div className="grid gap-2 grid-cols-3">
-            <div>
-              <div className="grid grid-cols-2 mb-1 items-center gap-2">
-                <span className="text-sm   text-[#5E6066]">Temperature:</span>
-                <span className="text-sm bg-[#EBFAFF] rounded-sm text-primary  text-center">
-                  {isWellDataLoading ? (
-                    <Skeleton width={50} />
-                  ) : (
-                    tempratureInCelcius || "--"
-                  )}
-                  <span> C</span>
-                </span>
-              </div>
+          <div className="grid gap-x-3 grid-cols-3">
+            <div className="grid grid-cols-2 mb-1 items-center gap-2">
+              <span className="text-sm   text-[#5E6066]">Temperature:</span>
+              <span className="text-sm bg-[#EBFAFF] py-0.5 rounded-sm text-primary  text-center">
+                {isWellDataLoading ? (
+                  <Skeleton width={50} />
+                ) : (
+                  tempratureInCelcius || "--"
+                )}
+                <span> C</span>
+              </span>
+            </div>
 
-              <div className="grid grid-cols-2 mb-1 gap-2">
-                <span className="text-sm   text-[#5E6066]">
-                  Blood Pressure:
-                </span>
-                <span className="text-sm bg-[#EBFAFF] rounded-sm text-primary  text-center">
-                  {isWellDataLoading ? (
-                    <Skeleton width={50} />
-                  ) : (
-                    bloodPressure || "--"
-                  )}
-                  <span> mmHg</span>
-                </span>
-              </div>
-              <div className="grid grid-cols-2 mb-1 gap-2">
-                <span className="text-sm   text-[#5E6066]">Lungs:</span>
-                <span className="text-sm bg-[#EBFAFF] rounded-sm text-primary  text-center">
-                  {isWellDataLoading ? <Skeleton width={50} /> : lungs || "--"}
-                </span>
-              </div>
+            <div className="grid grid-cols-2 mb-1 gap-2">
+              <span className="text-sm   text-[#5E6066]">Blood Pressure:</span>
+              <span className="text-sm bg-[#EBFAFF] py-0.5 rounded-sm text-primary  text-center">
+                {isWellDataLoading ? (
+                  <Skeleton width={50} />
+                ) : (
+                  bloodPressure || "--"
+                )}
+                <span> mmHg</span>
+              </span>
             </div>
-            <div>
-              <div className="grid grid-cols-2 mb-1 gap-2">
-                <span className="text-sm   text-[#5E6066]">Weight:</span>
-                <span className="text-sm bg-[#EBFAFF] rounded-sm text-primary  text-center">
-                  {isWellDataLoading ? (
-                    <Skeleton width={50} />
-                  ) : (
-                    weightInKg || "--"
-                  )}
-                  <span> Kg</span>
-                </span>
-              </div>
-              <div className="grid grid-cols-2 mb-1 gap-2">
-                <span className="text-sm   text-[#5E6066]">SPO2:</span>
-                <span className="text-sm bg-[#EBFAFF] rounded-sm text-primary  text-center">
-                  {isWellDataLoading ? (
-                    <Skeleton width={50} />
-                  ) : (
-                    spo2InPercent || "--"
-                  )}
-                  <span> %</span>
-                </span>
-              </div>
-              <div className="grid grid-cols-2 mb-1 gap-2">
-                <span className="text-sm   text-[#5E6066]">Height:</span>
-                <span className="text-sm bg-[#EBFAFF] rounded-sm text-primary  text-center">
-                  {isWellDataLoading ? (
-                    <Skeleton width={50} />
-                  ) : (
-                    heightInCm || "--"
-                  )}
-                  <span> cm</span>
-                </span>
-              </div>
+            <div className="grid grid-cols-2 mb-1 gap-2">
+              <span className="text-sm   text-[#5E6066]">Lungs:</span>
+              <span className="text-sm bg-[#EBFAFF] py-0.5 rounded-sm text-primary  text-center">
+                {isWellDataLoading ? <Skeleton width={50} /> : lungs || "--"}
+              </span>
             </div>
-            <div>
-              <div className="grid grid-cols-2 mb-1">
-                <span className="text-sm   text-[#5E6066]">
-                  Respiratory Rate:
-                </span>
-                <span className="text-sm bg-[#EBFAFF] rounded-sm text-center text-primary">
-                  {isWellDataLoading ? (
-                    <Skeleton width={50} />
-                  ) : (
-                    respiratoryRateInBpm || "--"
-                  )}
-                  <span> bpm</span>
-                </span>
-              </div>
-              <div className="grid grid-cols-2 mb-1 gap-2">
-                <span className="text-sm   text-[#5E6066]">Heart Rate:</span>
-                <span className="text-sm bg-[#EBFAFF] rounded-sm text-primary  text-center">
-                  {isWellDataLoading ? (
-                    <Skeleton width={50} />
-                  ) : (
-                    heartRateInBpm || "--"
-                  )}
-                  <span> bpm</span>
-                </span>
-              </div>
-              <div className="grid grid-cols-2 mb-1 gap-2">
-                <span className="text-sm   text-[#5E6066]">Pulse Rate:</span>
-                <span className="text-sm bg-[#EBFAFF] rounded-sm text-primary  text-center">
-                  {isWellDataLoading ? (
-                    <Skeleton width={50} />
-                  ) : (
-                    pulseRateInBpm || "--"
-                  )}
-                  <span> bpm</span>
-                </span>
-              </div>
+
+            <div className="grid grid-cols-2 mb-1 gap-2">
+              <span className="text-sm   text-[#5E6066]">Weight:</span>
+              <span className="text-sm bg-[#EBFAFF] py-0.5 rounded-sm text-primary  text-center">
+                {isWellDataLoading ? (
+                  <Skeleton width={50} />
+                ) : (
+                  weightInKg || "--"
+                )}
+                <span> Kg</span>
+              </span>
+            </div>
+            <div className="grid grid-cols-2 mb-1 gap-2">
+              <span className="text-sm   text-[#5E6066]">SPO2:</span>
+              <span className="text-sm bg-[#EBFAFF] py-0.5 rounded-sm text-primary  text-center">
+                {isWellDataLoading ? (
+                  <Skeleton width={50} />
+                ) : (
+                  spo2InPercent || "--"
+                )}
+                <span> %</span>
+              </span>
+            </div>
+            <div className="grid grid-cols-2 mb-1 gap-2">
+              <span className="text-sm   text-[#5E6066]">Height:</span>
+              <span className="text-sm bg-[#EBFAFF] py-0.5 rounded-sm text-primary  text-center">
+                {isWellDataLoading ? (
+                  <Skeleton width={50} />
+                ) : (
+                  heightInCm || "--"
+                )}
+                <span> cm</span>
+              </span>
+            </div>
+
+            <div className="grid grid-cols-2 mb-1">
+              <span className="text-sm   text-[#5E6066]">
+                Respiratory Rate:
+              </span>
+              <span className="text-sm bg-[#EBFAFF] py-0.5 rounded-sm text-center text-primary">
+                {isWellDataLoading ? (
+                  <Skeleton width={50} />
+                ) : (
+                  respiratoryRateInBpm || "--"
+                )}
+                <span> bpm</span>
+              </span>
+            </div>
+            <div className="grid grid-cols-2 mb-1 gap-2">
+              <span className="text-sm   text-[#5E6066]">Heart Rate:</span>
+              <span className="text-sm bg-[#EBFAFF] py-0.5 rounded-sm text-primary  text-center">
+                {isWellDataLoading ? (
+                  <Skeleton width={50} />
+                ) : (
+                  heartRateInBpm || "--"
+                )}
+                <span> bpm</span>
+              </span>
+            </div>
+            <div className="grid grid-cols-2 mb-1 gap-2">
+              <span className="text-sm   text-[#5E6066]">Pulse Rate:</span>
+              <span className="text-sm bg-[#EBFAFF] py-0.5 rounded-sm text-primary  text-center">
+                {isWellDataLoading ? (
+                  <Skeleton width={50} />
+                ) : (
+                  pulseRateInBpm || "--"
+                )}
+                <span> bpm</span>
+              </span>
             </div>
           </div>
         </div>
