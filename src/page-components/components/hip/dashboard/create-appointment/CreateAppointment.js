@@ -1,6 +1,6 @@
 import React, { memo, useState } from "react";
 import PrimaryButton from "../../../../common-components/Buttons/PrimaryButton";
-import { BLOOD_GROUP_OPTIONS, TAGS } from "../../../../constants/Constant";
+import { TAGS } from "../../../../constants/Constant";
 import useCheckIn from "./hooks/useCheckIn";
 import useGetPatientList from "./hooks/useGetPatientList";
 import useGetAllCompliants from "../../../doctor/create-prescription/hooks/useGetAllCompliants";
@@ -8,7 +8,7 @@ import { formatArray } from "../../../../utils/formateArray";
 import SearchAndSelect from "../../../../common-components/SearchAndSelect";
 import { useDispatch, useSelector } from "react-redux";
 import { setDashboardDrawer } from "../../../../../redux-store/slice/checkInDrawerSlice";
-import SearchSelectFromAPI from "../../../../common-components/SearchSelectFromAPI";
+// import SearchSelectFromAPI from "../../../../common-components/SearchSelectFromAPI";
 import MultiSelectWithSearch from "../../../../common-components/MultiSelectWithSearch";
 import {
   faAngleDown,
@@ -20,7 +20,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faXmark } from "@fortawesome/free-solid-svg-icons/faXmark";
 import closeCross from "../../../../../images/close_cross.svg";
 import { useTranslation } from "react-i18next";
-import Select from "../../../../common-components/Select";
+import MultiSelectWithAPIsearch from "../../../../common-components/MultiSelectWithAPIsearch";
 
 const CreateAppointment = ({ patient = {} }) => {
   const { t } = useTranslation();
@@ -30,7 +30,7 @@ const CreateAppointment = ({ patient = {} }) => {
     photo: patient.photo,
     patientId: patient.id,
     tags: [],
-    chiefComplaint: "",
+    chiefComplaint: [],
     bloodGroup: patient.bloodGroup,
     mmuUnit: "UNIT_A",
     visitType: "INPERSON",
@@ -76,6 +76,8 @@ const CreateAppointment = ({ patient = {} }) => {
       })
     );
   };
+
+  console.log(appointmentData, "appointme");
 
   return (
     <div className="mx-3 my-2">
@@ -135,24 +137,11 @@ const CreateAppointment = ({ patient = {} }) => {
             />
           </div>
 
-          <div className="text-sm text-[#2D2E33] mb-2 flex-col">
-            <label className="mb-1">Blood Group*</label>
-            <Select
-              options={BLOOD_GROUP_OPTIONS}
-              readOnly
-              name="bloodGroup"
-              isOnClear={isOnClear}
-              value={appointmentData.bloodGroup}
-              onChange={handleChange}
-              setIsOnClear={setIsOnClear}
-              className="focus:outline-none text-[#2D2E33] bg-[#F9FAFB] font-normal rounded-lg ps-4 border placeholder:text-[#9CA3AF] placeholder:font-normal  border-[#D1D5DB] text-sm py-2 w-full focus:border-[#2D2E33]"
-            />
-          </div>
           <div className="flex flex-col mb-2">
-            <label className="text-sm mb-0.5 text-[#111928]">
+            <label className="text-sm mb-1 text-[#111928]">
               {t("Chief Complaints")}*
             </label>
-
+            {/* 
             <SearchSelectFromAPI
               getData={getAllChiefComplaints}
               options={formatArray(chiefComplaints)}
@@ -163,6 +152,18 @@ const CreateAppointment = ({ patient = {} }) => {
               isOnClear={isOnClear}
               setIsOnClear={setIsOnClear}
               placeholder={t("Type")}
+              className="focus:outline-none text-[#2D2E33] font-normal bg-[#F9FAFB] placeholder:font-normal rounded-lg ps-4 pe-2 border placeholder:text-[#9CA3AF] border-[#D1D5DB] text-sm py-2 w-full focus:border-[#2D2E33]"
+            /> */}
+
+            <MultiSelectWithAPIsearch
+              getData={getAllChiefComplaints}
+              options={formatArray(chiefComplaints)}
+              isLoading={isChiefComplaintsLoading}
+              name="chiefComplaint"
+              onChange={handleChange}
+              multiple
+              textColor="#5E6066"
+              defaultOptions={formatArray(appointmentData.chiefComplaint)}
               className="focus:outline-none text-[#2D2E33] font-normal bg-[#F9FAFB] placeholder:font-normal rounded-lg ps-4 pe-2 border placeholder:text-[#9CA3AF] border-[#D1D5DB] text-sm py-2 w-full focus:border-[#2D2E33]"
             />
           </div>

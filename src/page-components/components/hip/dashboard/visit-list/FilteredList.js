@@ -74,7 +74,7 @@ const FilteredList = ({ patientVisitList = [] }) => {
             (patientVisitList || []).map((item, index) => {
               const {
                 name,
-                chiefComplaint,
+                chiefComplaint = [],
                 gender,
                 age,
                 visitStatus,
@@ -103,7 +103,14 @@ const FilteredList = ({ patientVisitList = [] }) => {
                     {age}
                   </div>
                   <div className="w-[20%] items-center flex-wrap flex-shrink-0 flex py-3  border-[#B6B6B6] ">
-                    {firstLetterCapital(chiefComplaint)}
+                    {chiefComplaint.map((item, index) => {
+                      return (
+                        <div key={index} className="me-1">
+                          {firstLetterCapital(item)}
+                          {index === chiefComplaint.length - 1 ? null : ","}
+                        </div>
+                      );
+                    })}
                   </div>
                   <div className="w-[20%] items-center flex flex-wrap gap-1 py-3  border-[#B6B6B6] ">
                     {tags.map((tagName, index) => {

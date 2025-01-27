@@ -1,5 +1,5 @@
 export const formatArray = (options = []) => {
-  const newOptions = options.map((option) => ({
+  const newOptions = options?.map((option) => ({
     label: option,
     value: option,
   }));

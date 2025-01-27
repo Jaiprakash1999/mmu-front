@@ -112,7 +112,7 @@ const CreatePrescription = () => {
             <img src={Eye} alt="Eye" />
             Preview with Header
           </button>
-          <button
+          {/* <button
             onClick={() => {
               navigate("/templatePreview", { state: { withHeader: false } });
             }}
@@ -121,7 +121,7 @@ const CreatePrescription = () => {
           >
             <img src={Eye} alt="Eye" />
             Preview without Header
-          </button>
+          </button> */}
         </div>
         <button
           onClick={() => {

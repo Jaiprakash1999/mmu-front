@@ -16,6 +16,7 @@ import useAddPatientWithoutAbha from "./hooks/useAddPatientWithoutAbha";
 import closeCross from "../../../../../../images/close_cross.svg";
 import Webcam from "react-webcam";
 import { useTranslation } from "react-i18next";
+import ExistingPatient from "./ExistingPatient";
 
 const calculateDobFromAge = (age) => {
   const currentYear = new Date().getFullYear();
@@ -31,6 +32,7 @@ const calculateAgeFromDob = (dob) => {
 };
 
 const AddNewPatientWithoutAbha = ({ setPatient = () => {} }) => {
+  const [showExistingPatientModal, setExistingPatientModal] = useState(false);
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const globalSearch = useSelector((state) => state.globalSearch);
@@ -110,11 +112,13 @@ const AddNewPatientWithoutAbha = ({ setPatient = () => {} }) => {
     const requiredFields = ["name", "age", "dob", "gender", "address"];
     return requiredFields.every((field) => patientInfo[field] !== "");
   };
-  const { onAddNew, isAddPatientLoading } = useAddPatientWithoutAbha({
-    patientInfo,
-    setPatientInfo,
-    setPatient,
-  });
+  const { onAddNew, isAddPatientLoading, existingPatientList } =
+    useAddPatientWithoutAbha({
+      patientInfo,
+      setPatientInfo,
+      setPatient,
+      setExistingPatientModal,
+    });
 
   const onClose = () => {
     dispatch(
@@ -301,6 +305,15 @@ const AddNewPatientWithoutAbha = ({ setPatient = () => {} }) => {
           className="bg-[#4C6AF7] hover:border-[#D8E3FF] disabled:bg-[#F9FAFB] disabled:border-[#C6C7C9] disabled:text-[#A2A3A7] flex justify-center border border-[#1A56DB] item-center px-6 py-2 rounded-lg text-sm text-[#FFFFFF]"
         />
       </div>
+      {showExistingPatientModal ? (
+        <ExistingPatient
+          showExistingPatientModal={showExistingPatientModal}
+          setExistingPatientModal={setExistingPatientModal}
+          existingPatientList={existingPatientList}
+          setPatient={setPatient}
+          onAddNew={onAddNew}
+        />
+      ) : null}
     </div>
   );
 };
