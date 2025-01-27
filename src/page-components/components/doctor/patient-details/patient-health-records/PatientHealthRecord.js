@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-// import AvailableRecords from "./available-record/AvailableRecords";
 import AddWellnessRecord from "./wellness-record/AddWellnessRecord";
 import AddHealthDocument from "./health-document/AddHealthDocument";
 import AddImmunisationRecord from "./immunisation/AddImmunisationRecord";
@@ -14,9 +13,16 @@ import HealthRecordButton from "./HealthRecordButton";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faAngleDown, faAngleUp } from "@fortawesome/free-solid-svg-icons";
 
-const PatientHealthRecord = ({ getWellnessRecord = () => {} }) => {
+const PatientHealthRecord = ({
+  getWellnessRecord = () => {},
+  wellnessData = [],
+  isWellDataLoading = false,
+}) => {
   const [isCareDropDown, setIsCareDropDown] = useState(false);
   const [activeHealthTab, setActiveHealthTab] = useState("");
+  const [selectedRecord, setSelectedRecord] = useState({});
+  const [isEditable, setIsEditable] = useState(true);
+
   const MODAL_COMPONENT_MAPPING = {
     vitals_record: AddWellnessRecord,
     health_document: AddHealthDocument,
@@ -38,6 +44,12 @@ const PatientHealthRecord = ({ getWellnessRecord = () => {} }) => {
 
   const { prescriptionData, vitalData, isRecordLoading, getAvailableRecord } =
     useGetAvailableRecord();
+
+  const handleSelectedData = (selectedData, recordName) => {
+    setSelectedRecord(selectedData);
+    setActiveHealthTab(recordName);
+    setIsEditable(false);
+  };
 
   return (
     <div>
@@ -78,27 +90,24 @@ const PatientHealthRecord = ({ getWellnessRecord = () => {} }) => {
             <Skeleton width={100} />
           ) : (
             <div>
-              <WellnessRecords WellnessRecord={vitalData} />
+              <WellnessRecords
+                vitalData={wellnessData}
+                isWellDataLoading={isWellDataLoading}
+                handleSelectedData={handleSelectedData}
+              />
               <PrescriptionRecord Prescription={prescriptionData} />
             </div>
           )}
         </div>
-        {/* <AvailableRecords
-        setActiveHealthTab={setActiveHealthTab}
-        availableRecordData={availableRecordData}
-        isRecordLoading={isRecordLoading}
-        getAvailableRecord={getAvailableRecord}
-        careContextsId={careContextsId}
-        setCareContextsId={setCareContextsId}
-      /> */}
-
-        {/* <RequestedRecord /> */}
 
         {SubmitRecordComponent ? (
           <SubmitRecordComponent
             activeHealthTab={activeHealthTab}
             setActiveHealthTab={setActiveHealthTab}
-            getAvailableRecord={getAvailableRecord}
+            selectedRecord={selectedRecord}
+            setSelectedRecord={setSelectedRecord}
+            isEditable={isEditable}
+            setIsEditable={setIsEditable}
             {...submitRecordComponentProps}
           />
         ) : null}

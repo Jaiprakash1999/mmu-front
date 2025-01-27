@@ -51,7 +51,11 @@ const Doctor = () => {
                 />
               )} */}
               {activePatientDetailsTab === "health_records" && (
-                <PatientHealthRecord getWellnessRecord={getWellnessRecord} />
+                <PatientHealthRecord
+                  wellnessData={wellnessData}
+                  getWellnessRecord={getWellnessRecord}
+                  isWellDataLoading={isWellDataLoading}
+                />
               )}
               {/* {activePatientDetailsTab === "consent_manager" && (
                 <ConsentManager

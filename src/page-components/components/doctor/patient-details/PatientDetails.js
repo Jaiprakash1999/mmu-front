@@ -34,8 +34,6 @@ const PatientDetails = ({
 
   const lastWellnessData = wellnessData?.[0] || {};
 
-  console.log(wellnessData, "wel");
-
   const {
     bloodPressure,
     heartRateInBpm,
@@ -47,11 +45,6 @@ const PatientDetails = ({
     tempratureInCelcius,
     weightInKg,
   } = lastWellnessData;
-
-  const onVideoMeet = (e) => {
-    e.preventDefault();
-    window.open("https://meet.google.com/landing?hs=197&authuser=0", "_blank");
-  };
 
   return (
     <div
@@ -72,7 +65,7 @@ const PatientDetails = ({
             )}
           </div>
           <div className="ms-6">
-            <div className="font-medium text-xl pb-4 text-[#2D2E33]">
+            <div className="font-medium text-xl pb-2 text-[#2D2E33]">
               {isPatientDetailsLoading ? <Skeleton /> : name}
             </div>
             <div className="flex mb-1 gap-2">
@@ -120,17 +113,6 @@ const PatientDetails = ({
         </div>
 
         <div className="mx-5">
-          <div className="flex gap-3 pb-2 item-center">
-            <button
-              onClick={onVideoMeet}
-              className="bg-[#EDEBFE] w-fit h-fit py-1 px-2.5 rounded-lg"
-            >
-              <FontAwesomeIcon icon={faVideo} color="#9061F9" />
-            </button>
-            {/* <div className="bg-[#E1EFFE] w-fit h-fit py-1 px-2 rounded-lg">
-              <img src={MessageCaption} alt="MessageCaption" />
-            </div> */}
-          </div>
           <div className="flex mb-1 gap-2">
             <span className="text-sm   text-[#5E6066]">Age:</span>
             <span className="text-sm flex gap-1 text-[#2D2E33]">

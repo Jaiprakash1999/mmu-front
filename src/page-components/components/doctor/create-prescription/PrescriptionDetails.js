@@ -186,16 +186,15 @@ const PrescriptionDetails = () => {
           Chief Complaint
         </div>
         <div className="pt-4">
-          <SearchSelectFromAPI
+          <MultiSelectWithAPIsearch
             getData={getAllChiefComplaints}
             options={formatArray(chiefComplaints)}
             isLoading={isChiefComplaintsLoading}
             name="chiefComplaint"
             onChange={handleInputChange}
-            defaultOptions={{
-              label: startCase(prescriptionData.chiefComplaint),
-              value: prescriptionData.chiefComplaint,
-            }}
+            multiple
+            textColor="#5E6066"
+            defaultOptions={formatArray(prescriptionData.chiefComplaint)}
             className="focus:outline-none rounded-lg ps-2 pe-2 border placeholder:text-[#9CA3AF] border-[#D1D5DB] text-sm py-2 w-full focus:border-[#2D2E33]"
           />
         </div>

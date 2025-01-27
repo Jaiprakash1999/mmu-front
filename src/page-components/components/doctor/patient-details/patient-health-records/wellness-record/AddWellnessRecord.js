@@ -9,21 +9,36 @@ import { formatArray } from "../../../../../utils/formateArray";
 import { faAngleDown, faAngleUp } from "@fortawesome/free-solid-svg-icons";
 
 const AddWellnessRecord = ({
-  activeHealthTab,
+  activeHealthTab = "",
   setActiveHealthTab = () => {},
-  getWellnessRecord,
-  getAvailableRecord,
+  getWellnessRecord = () => {},
+  selectedRecord = {},
+  setSelectedRecord = () => {},
+  isEditable = true,
+  setIsEditable = () => {},
 }) => {
+  const {
+    bloodPressure,
+    heartRateInBpm,
+    heightInCm,
+    lungs,
+    pulseRateInBpm,
+    respiratoryRateInBpm,
+    spo2InPercent,
+    tempratureInCelcius,
+    weightInKg,
+  } = selectedRecord || {};
+
   const [wellnessRecordInfo, setWellnessRecordInfo] = useState({
-    height: "",
-    weight: "",
-    temperature: "",
-    pulseRate: "",
-    bloodPressure: "",
-    lungs: "",
-    respiratoryRate: "",
-    spo2: "",
-    heartRate: "",
+    height: heightInCm,
+    weight: weightInKg,
+    temperature: tempratureInCelcius,
+    pulseRate: pulseRateInBpm,
+    bloodPressure: bloodPressure,
+    lungs: lungs,
+    respiratoryRate: respiratoryRateInBpm,
+    spo2: spo2InPercent,
+    heartRate: heartRateInBpm,
   });
 
   const handleWellnessChange = (e) => {
@@ -50,11 +65,17 @@ const AddWellnessRecord = ({
     getWellnessRecord,
   });
 
+  const handleClose = () => {
+    setActiveHealthTab("");
+    setSelectedRecord({});
+    setIsEditable(true);
+  };
+
   return (
     <div className="text-sm text-[#2D2E33">
       <Modal
         showModal={activeHealthTab === "vitals_record" ? true : false}
-        onClose={() => setActiveHealthTab("")}
+        onClose={handleClose}
         modalHeight="min-h-1/2"
         modalWidth="w-[80%]"
       >
@@ -70,6 +91,7 @@ const AddWellnessRecord = ({
                     <div className="text-[#5E6066] mb-2.5">Height</div>
                     <div className="flex">
                       <input
+                        disabled={!isEditable}
                         type="text"
                         name="height"
                         value={wellnessRecordInfo.height}
@@ -89,6 +111,7 @@ const AddWellnessRecord = ({
                     <div className="text-[#5E6066] mb-2.5">Weight</div>
                     <div className="flex">
                       <input
+                        disabled={!isEditable}
                         name="weight"
                         value={wellnessRecordInfo.weight}
                         onChange={handleWellnessChange}
@@ -108,6 +131,7 @@ const AddWellnessRecord = ({
                     <div className="text-[#5E6066] mb-2.5">Temperature</div>
                     <div className="flex">
                       <input
+                        disabled={!isEditable}
                         type="text"
                         name="temperature"
                         placeholder="Temperature"
@@ -127,6 +151,7 @@ const AddWellnessRecord = ({
                     <div className="text-[#5E6066] mb-2.5">Heart Rate</div>
                     <div className="flex">
                       <input
+                        disabled={!isEditable}
                         type="text"
                         name="heartRate"
                         value={wellnessRecordInfo.heartRate}
@@ -146,6 +171,7 @@ const AddWellnessRecord = ({
                     <div className="text-[#5E6066] mb-2.5">Pulse Rate</div>
                     <div className="flex">
                       <input
+                        disabled={!isEditable}
                         type="text"
                         name="pulseRate"
                         value={wellnessRecordInfo.pulseRate}
@@ -167,6 +193,7 @@ const AddWellnessRecord = ({
                     </div>
                     <div className="flex">
                       <input
+                        disabled={!isEditable}
                         type="text"
                         name="respiratoryRate"
                         value={wellnessRecordInfo.respiratoryRate}
@@ -186,6 +213,7 @@ const AddWellnessRecord = ({
                     <div className="text-[#5E6066] mb-2.5">Blood Pressure</div>
                     <div className="flex">
                       <input
+                        disabled={!isEditable}
                         type="text"
                         name="bloodPressure"
                         value={wellnessRecordInfo.bloodPressure}
@@ -205,6 +233,7 @@ const AddWellnessRecord = ({
                     <div className="text-[#5E6066] mb-2.5">SPO2</div>
                     <div className="flex">
                       <input
+                        disabled={!isEditable}
                         type="text"
                         name="spo2"
                         value={wellnessRecordInfo.spo2}
@@ -226,12 +255,14 @@ const AddWellnessRecord = ({
                       <Select
                         options={formatArray(LUNGS_OPTION)}
                         name="lungs"
+                        disabled={!isEditable}
                         openTopPosition="top-2"
                         closeTopPosition="top-2"
                         onChange={handleWellnessChange}
                         placeholder="Lungs "
                         upIcon={faAngleUp}
                         readOnly
+                        defaultOption={{ label: lungs, value: lungs }}
                         downIcon={faAngleDown}
                         className="border  w-full bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
                       />
@@ -239,20 +270,21 @@ const AddWellnessRecord = ({
                   </div>
                 </div>
               </div>
-
-              <div className="flex gap-5 justify-end">
-                <TertiaryButton
-                  buttonName="Reset"
-                  width="w-fit"
-                  onClick={onReset}
-                />
-                <PrimaryButton
-                  buttonName="Submit"
-                  width="w-fit"
-                  onClick={onSubmittingWellness}
-                  disabled={isAddingWellness}
-                />
-              </div>
+              {isEditable ? (
+                <div className="flex gap-5 justify-end">
+                  <TertiaryButton
+                    buttonName="Reset"
+                    width="w-fit"
+                    onClick={onReset}
+                  />
+                  <PrimaryButton
+                    buttonName="Submit"
+                    width="w-fit"
+                    onClick={onSubmittingWellness}
+                    disabled={isAddingWellness}
+                  />
+                </div>
+              ) : null}
             </div>
           </div>
         </div>
