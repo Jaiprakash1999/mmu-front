@@ -1,5 +1,4 @@
 import axios from "axios";
-import moment from "moment";
 import { useState } from "react";
 import { useSelector } from "react-redux";
 import { toast } from "react-toastify";
@@ -8,10 +7,11 @@ const { REACT_APP_API_KEY } = process.env;
 const useAddWellnessRecord = ({
   wellnessRecordInfo = {},
   getWellnessRecord = () => {},
+  setActiveHealthTab = () => {},
 }) => {
   const [isAddingWellness, setIsAddingWellness] = useState(false);
   const patientData = useSelector((state) => state.patientDetails);
-  const { id, patientId } = patientData || {};
+  const { id } = patientData || {};
 
   const {
     height,
@@ -29,7 +29,7 @@ const useAddWellnessRecord = ({
     setIsAddingWellness(true);
     try {
       const token = localStorage.getItem("authToken");
-      const res = await axios.post(
+      await axios.post(
         `${REACT_APP_API_KEY}/api/v1/mmu/records/vital`,
         {
           visitId: id,
@@ -52,8 +52,9 @@ const useAddWellnessRecord = ({
       );
 
       toast.success("Vital record is submitted successfully !");
+      getWellnessRecord();
       setTimeout(() => {
-        getWellnessRecord();
+        setActiveHealthTab("");
       }, 1000);
     } catch (error) {
       toast.error(error?.response?.data?.message);

@@ -30,13 +30,13 @@ const HealthRecordButton = ({ setActiveHealthTab = () => {} }) => {
           width="min-w-40"
           paddingX=""
         />
-        <SecondaryButton
+        {/* <SecondaryButton
           showIcon
-          onClick={() => setActiveHealthTab("prescription")}
-          buttonName="Prescription"
+          onClick={() => setActiveHealthTab("create_prescription")}
+          buttonName="Create Prescription"
           width="min-w-40"
           paddingX=""
-        />
+        /> */}
       </div>
     </div>
   );

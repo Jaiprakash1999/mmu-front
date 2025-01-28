@@ -11,11 +11,11 @@ const useSendMessage = ({ setInputMessage = () => {} }) => {
   const selectedUser = useSelector((state) => state.selectedUser);
 
   const { id } = selectedUser || {};
-  const token = localStorage.getItem("authToken");
 
   const getMessageList = useCallback(async () => {
     setIsMessageLoading(true);
     try {
+      const token = localStorage.getItem("authToken");
       const res = await axios.get(`${REACT_APP_API_KEY}/api/v1/mmu/chat`, {
         params: { userId: id },
         headers: {
@@ -34,6 +34,7 @@ const useSendMessage = ({ setInputMessage = () => {} }) => {
   const onAddMessage = async (inputMessage) => {
     seIsMesageSending(true);
     try {
+      const token = localStorage.getItem("authToken");
       const res = await axios.post(
         `${REACT_APP_API_KEY}/api/v1/mmu/chat`,
         {

@@ -63,6 +63,7 @@ const AddWellnessRecord = ({
   const { isAddingWellness, onSubmittingWellness } = useAddWellnessRecord({
     wellnessRecordInfo,
     getWellnessRecord,
+    setActiveHealthTab,
   });
 
   const handleClose = () => {
@@ -262,7 +263,10 @@ const AddWellnessRecord = ({
                         placeholder="Lungs "
                         upIcon={faAngleUp}
                         readOnly
-                        defaultOption={{ label: lungs, value: lungs }}
+                        defaultOption={{
+                          label: wellnessRecordInfo?.lungs,
+                          value: wellnessRecordInfo?.lungs,
+                        }}
                         downIcon={faAngleDown}
                         className="border  w-full bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
                       />

@@ -1,8 +1,5 @@
 import React from "react";
-import digitalMission from "../../../../images/digital-mission.svg";
-import parchaaABDM from "../../../../images/abdm-parchaa.svg";
 import nationalHealthAuthority from "../../../../images/national-health-authority.svg";
-import rightArrow from "../../../../images/arrow-right.svg";
 import ParchaaLogo from "../../../../images/parchaa.svg";
 
 const Home = () => {

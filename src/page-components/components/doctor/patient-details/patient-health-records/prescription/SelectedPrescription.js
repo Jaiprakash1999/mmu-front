@@ -18,17 +18,13 @@ const SelectedPrescription = ({
 }) => {
   const {
     chiefComplaint,
-    createdBy,
     cretedAt,
     diagnosis,
     followUp,
-    id,
     instructions,
     labInvestigations,
     lifeStyleRecommendations,
     rxList = [],
-    signature,
-    stamp,
   } = selectedRecord || {};
 
   const handleClose = () => {
@@ -46,9 +42,9 @@ const SelectedPrescription = ({
         modalWidth="w-[70%]"
       >
         <div className="bg-white mt-4  mb-20 px-6">
-          <div className="flex justify-between w-[75%]">
+          <div className="flex justify-between w-[58%]">
             <img src={backArrow} alt="backArrow" />
-            <div> (Prescription Record)</div>
+            <div>{`prescription.${moment(cretedAt).format("DD.MM.YYYY")}`}</div>
           </div>
           <div className="p-2  mt-5 flex bg-[#ECECED] rounded">
             <div className="w-1/2">Prescription</div>

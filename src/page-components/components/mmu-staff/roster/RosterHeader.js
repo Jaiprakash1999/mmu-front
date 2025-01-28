@@ -1,13 +1,13 @@
 import ParchaaLogo from "../../../../images/parchaa.svg";
 import ParchaaHip from "../../../../images/parchaaHip.svg";
 // import Profile from "./Profile";
-import { useDispatch } from "react-redux";
+// import { useDispatch } from "react-redux";
 
 import SearchInput from "../../../common-components/SearchInput";
 import TertiaryButton from "../../../common-components/Buttons/TertiaryButton";
 
 const RosterHeader = () => {
-  const dispatch = useDispatch();
+  // const dispatch = useDispatch();
   // const [openProfile, setOpenProfile] = useState(false);
 
   return (

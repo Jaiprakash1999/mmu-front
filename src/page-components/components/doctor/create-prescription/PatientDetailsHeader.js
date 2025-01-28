@@ -34,7 +34,6 @@ const PatientDetailsHeader = ({
   const dispatch = useDispatch();
 
   const {
-    abhaId,
     age,
     gender,
     name,

@@ -6,11 +6,11 @@ const { REACT_APP_API_KEY } = process.env;
 const useGetPatientListOfMMUhead = () => {
   const [patientList, setPatientList] = useState([]);
   const [isPatientListLoading, setIsPatientListLoading] = useState(false);
-  const token = localStorage.getItem("authToken");
 
   const getPatientList = useCallback(async (headId) => {
     setIsPatientListLoading(true);
     try {
+      const token = localStorage.getItem("authToken");
       const res = await axios.get(
         `${REACT_APP_API_KEY}/api/v1/mmu/visit/search`,
         {

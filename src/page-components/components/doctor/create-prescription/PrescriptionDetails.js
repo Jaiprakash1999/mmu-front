@@ -17,7 +17,6 @@ import useGetAllDiagnosis from "./hooks/useGetAllDiagnosis";
 import useGetAllInvestigations from "./hooks/useGetAllInvestigtions";
 import { findDate } from "../../../utils/findDate";
 import moment from "moment/moment";
-import SearchSelectFromAPI from "../../../common-components/SearchSelectFromAPI";
 import { startCase } from "../../../utils/startCase";
 import MultiSelectWithAPIsearch from "../../../common-components/MultiSelectWithAPIsearch";
 import useGetLifeStyle from "./hooks/useGetLifeStyle";

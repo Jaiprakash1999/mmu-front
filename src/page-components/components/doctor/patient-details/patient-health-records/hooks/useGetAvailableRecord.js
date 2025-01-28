@@ -5,31 +5,9 @@ import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 const { REACT_APP_API_KEY } = process.env;
 
-// const getFormatedData = async (availableRecords = []) => {
-//   const finalResult = [];
-//   availableRecords.forEach((item) => {
-//     const { careContexts } = item || {};
-//     let formatedCareContexts = {};
-//     for (let care of careContexts) {
-//       if (formatedCareContexts[care.type] !== undefined) {
-//         formatedCareContexts[care.type].push(care);
-//       } else {
-//         formatedCareContexts[care.type] = [care];
-//       }
-//     }
-//     const updatedItem = {
-//       ...item,
-//       careContexts: formatedCareContexts,
-//       noOfDocument: careContexts.length,
-//     };
-//     finalResult.push(updatedItem);
-//   });
-//   return finalResult;
-// };
-
 const useGetAvailableRecord = () => {
   const patientData = useSelector((state) => state.patientDetails);
-  const { patientId, id } = patientData || {};
+  const { patientId } = patientData || {};
 
   const [prescriptionData, setPrescriptionData] = useState([]);
   const [vitalData, setVitalData] = useState([]);

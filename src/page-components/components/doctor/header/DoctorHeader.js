@@ -1,12 +1,9 @@
-// import { faAngleDown } from "@fortawesome/free-solid-svg-icons";
-// import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import React from "react";
 import { useNavigate } from "react-router-dom";
 import ArrowBack from "../../../../images/back_arrow.svg";
 import { useDispatch, useSelector } from "react-redux";
 import { setPrescriptionData } from "../../../../redux-store/slice/prescriptionDataSlice";
 import PrimaryButton from "../../../common-components/Buttons/PrimaryButton";
-import SearchInput from "../../../common-components/SearchInput";
 import Bell from "../../../../images/bell.svg";
 import ParchaaHip from "../../../../images/parchaaHip.svg";
 import ReferUser from "../../../../images/refer-arrow1.svg";

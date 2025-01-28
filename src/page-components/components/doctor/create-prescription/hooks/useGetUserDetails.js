@@ -1,5 +1,5 @@
 import axios from "axios";
-import React, { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 const { REACT_APP_API_KEY } = process.env || {};
 
 const useGetUserDetails = () => {
