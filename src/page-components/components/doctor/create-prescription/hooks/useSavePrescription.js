@@ -19,10 +19,11 @@ const useSavePrescription = ({ method = "post", contentRef }) => {
     diagnosis = [],
     rxList = [],
     labInvestigations = [],
-    medicalHandoubts = [],
+    // medicalHandoubts = [],
     instructions,
     lifeStyleRecommendations,
-    followUpDate,
+    // followUpDate,
+    followUp,
   } = prescriptionData || {};
 
   const onSavePrescription = useCallback(
@@ -35,7 +36,7 @@ const useSavePrescription = ({ method = "post", contentRef }) => {
           method === "post"
             ? {
                 chiefComplaint: chiefComplaint,
-                followUp: followUpDate,
+                followUp: followUp,
                 lifeStyleRecommendations: lifeStyleRecommendations,
                 instructions: instructions,
                 diagnosis: diagnosis,

@@ -7,63 +7,14 @@ import GenerateNotifications from "./GenerateNotifications";
 import { ToastContainer } from "react-toastify";
 import { formatDateTime, formatTime } from "../../utils/formatDateTime";
 import { useTranslation } from "react-i18next";
-
-const all_notifications = [
-  {
-    receivers: "JP",
-    createdAt: "02-02-2022",
-    subject: "Important Updates for All MMU Teams",
-  },
-  {
-    receivers: "HR",
-    createdAt: "03-05-2022",
-    subject: "Annual Leave Policy Changes",
-  },
-  {
-    receivers: "IT",
-    createdAt: "01-15-2022",
-    subject: "Scheduled Maintenance Notification",
-  },
-  {
-    receivers: "Finance",
-    createdAt: "04-10-2022",
-    subject: "Quarterly Budget Review Meeting",
-  },
-  {
-    receivers: "Sales",
-    createdAt: "06-25-2022",
-    subject: "New Sales Strategy Webinar",
-  },
-  {
-    receivers: "Marketing",
-    createdAt: "07-03-2022",
-    subject: "Brand Campaign Launch Reminder",
-  },
-  {
-    receivers: "R&D",
-    createdAt: "08-12-2022",
-    subject: "Innovation Workshop Invitation",
-  },
-  {
-    receivers: "Customer Support",
-    createdAt: "09-09-2022",
-    subject: "Customer Satisfaction Survey Results",
-  },
-  {
-    receivers: "Logistics",
-    createdAt: "10-01-2022",
-    subject: "Supply Chain Disruption Alert",
-  },
-  {
-    receivers: "Legal",
-    createdAt: "11-20-2022",
-    subject: "Compliance Training Schedule",
-  },
-];
+import useGetUserDetails from "../doctor/create-prescription/hooks/useGetUserDetails";
+import Skeleton from "react-loading-skeleton";
 
 const Notifications = () => {
   const { isNotificationsLoading, notifications, getNotifications } =
     useGetNotifications();
+  const { isUserLoading, userDetails } = useGetUserDetails();
+  const { userType } = userDetails || {};
   const { t } = useTranslation();
   const [selectedNotifications, setSelectedNotifications] = useState(null);
   const [selectedBroadCast, setSelectedBroadCast] = useState({});
@@ -78,17 +29,27 @@ const Notifications = () => {
       <ToastContainer />
       {selectedNotifications === null && (
         <div>
-          <div className="flex justify-end">
-            <PrimaryButton
-              buttonName={t("Generate Notifications")}
-              onClick={() => setSelectedNotifications("generate_notifications")}
-            />
-          </div>
+          {isUserLoading ? (
+            <Skeleton height={20} className="mb-5 w-full" />
+          ) : (
+            <>
+              {userType === "ADMIN" ? (
+                <div className="flex mb-5 justify-end">
+                  <PrimaryButton
+                    buttonName={t("Generate Notifications")}
+                    onClick={() =>
+                      setSelectedNotifications("generate_notifications")
+                    }
+                  />
+                </div>
+              ) : null}
+            </>
+          )}
           <div
             className="rounded text-sm"
             style={{ boxShadow: "0px 0px 4px rgba(0,0,0,0.3)" }}
           >
-            <div className="bg-[#D8E3FF] mt-5 rounded rounded-b-none  grid grid-cols-3">
+            <div className="bg-[#D8E3FF] rounded rounded-b-none  grid grid-cols-3">
               <div className="border-r p-2 border-[#96B3FF]">
                 {t("Receivers")}
               </div>
@@ -102,10 +63,11 @@ const Notifications = () => {
             ) : (
               <div>
                 {notifications.length > 0 ? (
-                  notifications.map((item) => {
+                  notifications.map((item, index) => {
                     const { recivers, createdAt, subject } = item || {};
                     return (
                       <div
+                        key={index}
                         onClick={() => selectedItem(item)}
                         className="grid border-b last:border-b-0 grid-cols-3"
                       >

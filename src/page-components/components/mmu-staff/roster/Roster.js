@@ -1,20 +1,31 @@
 import React, { useState } from "react";
 import MMUstaffList from "./MMUstaffList";
 import PatientListOfMMUhead from "./PatientListOfMMUhead";
+import useGetPatientListOfMMUhead from "./hooks/useGetPatientListOfMMUhead";
 
 const Roster = () => {
   const [activeComponent, setActiveComponent] = useState("staff");
-  const SHOW_LIST = {
-    staff: MMUstaffList,
-    patient_list: PatientListOfMMUhead,
-  };
-  const ActiveComponent = SHOW_LIST[activeComponent];
-  if (!ActiveComponent) {
-    return null;
-  }
+  const { getPatientList, patientList, isPatientListLoading } =
+    useGetPatientListOfMMUhead();
+  const [selectedItem, setSelectedItem] = useState({});
   return (
     <div>
-      <ActiveComponent setActiveComponent={setActiveComponent} />
+      {activeComponent === "staff" && (
+        <MMUstaffList
+          setActiveComponent={setActiveComponent}
+          getPatientList={getPatientList}
+          setSelectedItem={setSelectedItem}
+        />
+      )}
+      {activeComponent === "patient_list" && (
+        <PatientListOfMMUhead
+          setActiveComponent={setActiveComponent}
+          patientList={patientList}
+          isPatientListLoading={isPatientListLoading}
+          selectedItem={selectedItem}
+          setSelectedItem={setSelectedItem}
+        />
+      )}
     </div>
   );
 };

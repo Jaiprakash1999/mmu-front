@@ -6,8 +6,10 @@ import GenerateNotifications from "./GenerateNotifications";
 import Notifications from "./Notifications";
 
 const Communication = () => {
-  const { mmuStaff, isMmuStaffLoading } = useGetMmuStaffList();
-  const [activeSideBar, setActiveSideBar] = useState("user_list");
+  const { mmuStaff, isMmuStaffLoading } = useGetMmuStaffList({
+    userType: undefined,
+  });
+  const [activeSideBar, setActiveSideBar] = useState("notifications");
 
   return (
     <div className="p-5">
