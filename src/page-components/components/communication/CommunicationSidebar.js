@@ -43,6 +43,7 @@ const CommunicationSidebar = ({
           >
             <UserList
               mmuStaff={mmuStaff}
+              activeSideBar={activeSideBar}
               isMmuStaffLoading={isMmuStaffLoading}
             />
           </button>

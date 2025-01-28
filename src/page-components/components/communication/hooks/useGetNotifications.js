@@ -20,7 +20,7 @@ const useGetNotifications = () => {
           },
         }
       );
-      setNotifications(res.data);
+      setNotifications(res.data?.reverse());
     } catch (error) {
       console.log(error, "error");
     } finally {

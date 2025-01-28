@@ -27,8 +27,6 @@ const GenerateNotifications = ({
     setSelectUser((prev) => ({ ...prev, [name]: checked }));
   };
 
-  console.log(selectUser, "selectuser");
-
   const handleChange = (e) => {
     const { name, value } = e.target || {};
     setNotificationInfo((prev) => ({ ...prev, [name]: value }));

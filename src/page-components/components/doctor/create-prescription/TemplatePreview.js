@@ -1,8 +1,8 @@
 import React, { memo, useRef } from "react";
 // import html2pdf from "html2pdf.js";
 import { useSelector } from "react-redux";
-import ParchaaLogo from "../../../../images/parchaa.svg";
-import { useLocation, useNavigate } from "react-router-dom";
+import telananaLogo from "../../../../images/idologo.svg";
+import { useNavigate } from "react-router-dom";
 import { startCase } from "../../../utils/startCase";
 
 import {
@@ -18,15 +18,11 @@ import useGetAllHandoubt from "./hooks/useGetAllHandoubt";
 import stampIcon from "../../../../images/stamp.svg";
 import signatureIcon from "../../../../images/doctor_signature.svg";
 import Skeleton from "react-loading-skeleton";
-// import useSaveFhir from "./hooks/useSaveFhir";
 
 const TemplatePreview = () => {
   const navigate = useNavigate();
   const prescriptionData = useSelector((state) => state.prescriptionData);
   const contentRef = useRef(null);
-  const templateState = useLocation();
-  const { state } = templateState || {};
-  const { withHeader } = state || {};
 
   const {
     chiefComplaint = "",
@@ -36,7 +32,6 @@ const TemplatePreview = () => {
     instructions = [],
     lifeStyleRecommendations = [],
     followUp = "",
-    followUpDate = "",
     stamp = false,
     signature = false,
     medicalHandoubts = [],
@@ -65,29 +60,25 @@ const TemplatePreview = () => {
       >
         <div ref={contentRef} className="text-[#1F2A37] relative text-sm">
           <div className="h-20">
-            {withHeader ? (
-              <div className="flex w-full">
-                <div className="flex w-[60%]">
-                  <div className="w-[20%] flex justify-center">
-                    <img src={ParchaaLogo} alt="ParchaaLogo" />
-                  </div>
-                  <div className="w-[80%] mx-8">
-                    <div className="font-semibold">Dr. Saumya Rawat</div>
-                    <div className="font-light">
-                      <div>General Physician</div>
-                      <div>Reg.No: PSI2001144</div>
-                    </div>
-                  </div>
-                </div>
-                <div className="w-[41%]">
-                  <div className="font-semibold">Parchaa Healthcare AI</div>
-                  <div className="font-light flex text-sm">
-                    C 9, SDA Market Opposite IIT Gate, Block C 5 Safdarjung
-                    Development Area, Hauz Khas, New Delhi, Delhi 110016, India.
+            <div className="grid grid-cols-2 w-full">
+              <div className="grid items-center grid-cols-2 gap-x-5">
+                <img src={telananaLogo} alt="telananaLogo" />
+                <div className="">
+                  <div className="font-semibold">Dr. Saumya Rawat</div>
+                  <div className="font-light">
+                    <div>General Physician</div>
+                    <div>Reg.No: PSI2001144</div>
                   </div>
                 </div>
               </div>
-            ) : null}
+              <div className="">
+                <div className="font-semibold">Parchaa Healthcare AI</div>
+                <div className="font-light flex text-sm">
+                  C 9, SDA Market Opposite IIT Gate, Block C 5 Safdarjung
+                  Development Area, Hauz Khas, New Delhi, Delhi 110016, India.
+                </div>
+              </div>
+            </div>
           </div>
           <hr className="my-5"></hr>
           <div className="font-semibold">Patient Details: </div>
@@ -272,7 +263,7 @@ const TemplatePreview = () => {
             <div className="my-2 gap-2">
               <div className="font-semibold">Follow Up:</div>
               <div className="font-light ">
-                {followUp} ({moment(followUpDate).format("DD-MM-yyyy")})
+                {moment(followUp).format("DD-MM-yyyy")}
               </div>
             </div>
           )}

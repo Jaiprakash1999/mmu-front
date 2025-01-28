@@ -43,7 +43,7 @@ const PatientDetailsHeader = ({
     id,
     patientId,
     thumbnail,
-    chiefComplaint,
+    chiefComplaint = [],
     tokenNumber,
   } = patientData || {};
 

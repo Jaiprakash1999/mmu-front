@@ -7,6 +7,7 @@ import AddressMapView from "./AddressMapView";
 import PatientStats from "./PatientStats";
 import PatientUpcomingAppointment from "./PatientUpcomingAppointment";
 import useGetVisitKPI from "./hooks/useGetVisitKPI";
+import { ToastContainer } from "react-toastify";
 
 const MmuAdmin = () => {
   const [selectedFilter, setSelectedFilter] = useState({
@@ -20,11 +21,12 @@ const MmuAdmin = () => {
     const { name, value } = e.target || {};
     setSelectedFilter((prev) => ({ ...prev, [name]: value }));
   };
-  const { isVisitKPIloading, visitKPIdata=[] } = useGetVisitKPI({
+  const { isVisitKPIloading, visitKPIdata = [] } = useGetVisitKPI({
     selectedFilter,
   });
   return (
     <div className="text-sm py-3 px-5 text-primary">
+      <ToastContainer />
       <Filter handleFilterChange={handleFilterChange} />
       <div className="text-primary gap-2 mt-4 flex items-center">
         {selectedFilter.state === "" ? null : (

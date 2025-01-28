@@ -1,10 +1,9 @@
 import axios from "axios";
 import { useCallback, useEffect, useState } from "react";
-import { MMU_STAFF } from "../dummyData";
 const { REACT_APP_API_KEY } = process.env;
 
-const useGetMmuStaffList = () => {
-  const [mmuStaff, setMmuStaff] = useState(MMU_STAFF);
+const useGetMmuStaffList = ({ userType }) => {
+  const [mmuStaff, setMmuStaff] = useState([]);
   const [isMmuStaffLoading, setIsMmuStaffLoading] = useState(false);
 
   const getMMUstaffList = useCallback(async () => {
@@ -14,7 +13,9 @@ const useGetMmuStaffList = () => {
       const res = await axios.get(
         `${REACT_APP_API_KEY}/api/v1/mmu/auth/user/getAll`,
         {
-          params: {},
+          params: {
+            userType: userType === undefined ? undefined : [userType, "ADMIN"],
+          },
           headers: {
             Authorization: `Bearer ${token}`,
             "ngrok-skip-browser-warning": "hgs",
@@ -28,11 +29,11 @@ const useGetMmuStaffList = () => {
     } finally {
       setIsMmuStaffLoading(false);
     }
-  }, []);
+  }, [userType]);
 
   useEffect(() => {
     getMMUstaffList();
-  }, [getMMUstaffList]);
+  }, [getMMUstaffList, userType]);
 
   return {
     mmuStaff,

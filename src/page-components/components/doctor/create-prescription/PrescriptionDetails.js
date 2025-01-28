@@ -21,8 +21,6 @@ import { startCase } from "../../../utils/startCase";
 import MultiSelectWithAPIsearch from "../../../common-components/MultiSelectWithAPIsearch";
 import useGetLifeStyle from "./hooks/useGetLifeStyle";
 import useGetMedicalHandoubts from "./hooks/useGetMedicalHandoubts";
-import stamp from "../../../../images/stamp.svg";
-import signature from "../../../../images/doctor_signature.svg";
 import SecondaryButton from "../../../common-components/Buttons/SecondaryButton";
 import pdfIcon from "../../../../images/pdfIcon.svg";
 import Skeleton from "react-loading-skeleton";
@@ -135,7 +133,6 @@ const PrescriptionDetails = () => {
     useGetLifeStyle();
   const { isUserLoading, userDetails } = useGetUserDetails();
   const { signature, stamp } = userDetails || {};
-  console.log(userDetails, "userDetails");
 
   const {
     getMedicalTags,
@@ -458,54 +455,79 @@ const PrescriptionDetails = () => {
             <div className=" ">Available Assets</div>
             <div>Add to print with Prescription</div>
           </div>
+          {signature === null || stamp === null ? (
+            <div className="text-red-500 text-center">
+              No Signature & Stamp are available to add !
+            </div>
+          ) : (
+            <>
+              <div className="flex text-[#2D2E33] items-center justify-between">
+                <div
+                  className={`border  ${
+                    prescriptionData.signature === false
+                      ? "border-[#D1D5DB] bg-[#F9FAFB] text-[#2D2E33]"
+                      : "border-[#03543F] bg-[#DEF7EC] text-[#03543F]"
+                  }   w-[40%] p-2.5 mb-4 flex  items-center justify-between  rounded-md`}
+                >
+                  <span>
+                    {isUserLoading ? (
+                      <Skeleton width={100} height={10} />
+                    ) : (
+                      <img
+                        src={`data:image/jpeg;base64,${signature}`}
+                        alt="signature"
+                        height={80}
+                        width={80}
+                      />
+                    )}
+                  </span>
+                  <span className="text-[#2D2E33]">Signature</span>
+                </div>
+                <div className="w-1/2 flex justify-end">
+                  <SecondaryButton
+                    buttonName={
+                      prescriptionData.signature === true ? "Cancel" : "Add"
+                    }
+                    width="w-1/2"
+                    onClick={() => onAddSignatureToPrint()}
+                  />
+                </div>
+              </div>
 
-          <div className="flex text-[#2D2E33] items-center justify-between">
-            <div
-              className={`border  ${
-                prescriptionData.signature === false
-                  ? "border-[#D1D5DB] bg-[#F9FAFB] text-[#2D2E33]"
-                  : "border-[#03543F] bg-[#DEF7EC] text-[#03543F]"
-              }   w-[40%] p-2.5 mb-4 flex  items-center justify-between  rounded-md`}
-            >
-              <span>
-                <img
-                  src={`data:image/jpeg;base64,${signature}`}
-                  alt="signature"
-                />
-              </span>
-              <span className="text-[#2D2E33]">Signature</span>
-            </div>
-            <div className="w-1/2 flex justify-end">
-              <SecondaryButton
-                buttonName={
-                  prescriptionData.signature === true ? "Cancel" : "Add"
-                }
-                width="w-1/2"
-                onClick={() => onAddSignatureToPrint()}
-              />
-            </div>
-          </div>
-          <div className="flex text-[#2D2E33] justify-between items-center">
-            <div
-              className={`border  ${
-                prescriptionData.stamp === false
-                  ? "border-[#D1D5DB] bg-[#F9FAFB] text-[#2D2E33]"
-                  : "border-[#03543F] bg-[#DEF7EC] text-[#03543F]"
-              }   w-[40%] p-2.5 mb-4 flex  items-center justify-between  rounded-md`}
-            >
-              <span>
-                <img src={`data:image/jpeg;base64,${stamp}`} alt="stamp" />
-              </span>
-              <span>Stamp</span>
-            </div>
-            <div className="w-1/2 flex justify-end">
-              <SecondaryButton
-                buttonName={prescriptionData.stamp === true ? "Cancel" : "Add"}
-                width="w-1/2"
-                onClick={() => onAddStampToPrint()}
-              />
-            </div>
-          </div>
+              <div className="flex text-[#2D2E33] justify-between items-center">
+                <div
+                  className={`border  ${
+                    prescriptionData.stamp === false
+                      ? "border-[#D1D5DB] bg-[#F9FAFB] text-[#2D2E33]"
+                      : "border-[#03543F] bg-[#DEF7EC] text-[#03543F]"
+                  }   w-[40%] p-2.5 mb-4 flex  items-center justify-between  rounded-md`}
+                >
+                  <span>
+                    {isUserLoading ? (
+                      <Skeleton width={100} height={10} />
+                    ) : (
+                      <img
+                        src={`data:image/jpeg;base64,${stamp}`}
+                        alt="stamp"
+                        height={50}
+                        width={50}
+                      />
+                    )}
+                  </span>
+                  <span>Stamp</span>
+                </div>
+                <div className="w-1/2 flex justify-end">
+                  <SecondaryButton
+                    buttonName={
+                      prescriptionData.stamp === true ? "Cancel" : "Add"
+                    }
+                    width="w-1/2"
+                    onClick={() => onAddStampToPrint()}
+                  />
+                </div>
+              </div>
+            </>
+          )}
         </div>
       </div>
     </div>

@@ -6,6 +6,7 @@ import "leaflet/dist/leaflet.css"; // Import Leaflet CSS
 import markerIcon2x from "leaflet/dist/images/marker-icon-2x.png";
 import markerIcon from "leaflet/dist/images/marker-icon.png";
 import markerShadow from "leaflet/dist/images/marker-shadow.png";
+import ListLoader from "../../common-components/ListLoader";
 
 // Fix for marker icons not displaying
 delete L.Icon.Default.prototype._getIconUrl;
@@ -16,7 +17,7 @@ L.Icon.Default.mergeOptions({
   shadowUrl: markerShadow,
 });
 
-const AddressMapView = ({ visitKPIdata = [] }) => {
+const AddressMapView = ({ visitKPIdata = [], isVisitKPIloading }) => {
   // const position = [
   //   {
   //     latitude: 28.5645,
@@ -59,36 +60,38 @@ const AddressMapView = ({ visitKPIdata = [] }) => {
   //     longitude: 77.194,
   //   },
   // ];
-  const defaultCenter = [0, 0];
+
+  const data = visitKPIdata?.[0] || {};
+  const { latitude = 0, longitude = 0 } = data || {};
+
   return (
     <div
       className="bg-white z-0"
       style={{ boxShadow: "0px 0px 5px rgba(0,0,0,0.2)" }}
     >
-      {/* Map */}
-      <MapContainer
-        center={
-          visitKPIdata.length > 0
-            ? [visitKPIdata[0].latitude, visitKPIdata[0].longitude]
-            : defaultCenter
-        }
-        zoom={13}
-        style={{ height: "100%", width: "100%" }} // Ensure the map has a defined size
-      >
-        <TileLayer
-          url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-          attribution='&copy; <a href="http://osm.org/copyright">OpenStreetMap</a> contributors'
-        />
+      {isVisitKPIloading ? (
+        <ListLoader />
+      ) : (
+        <MapContainer
+          center={[latitude, longitude]}
+          zoom={13}
+          style={{ height: "100%", width: "100%" }} // Ensure the map has a defined size
+        >
+          <TileLayer
+            url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+            attribution='&copy; <a href="http://osm.org/copyright">OpenStreetMap</a> contributors'
+          />
 
-        {visitKPIdata.map((item, index) => (
-          <Marker key={index} position={[item?.latitude, item?.longitude]}>
-            <Popup>
-              Latitude: {item?.latitude?.toFixed(5)}, Longitude:
-              {item?.longitude?.toFixed(5)}
-            </Popup>
-          </Marker>
-        ))}
-      </MapContainer>
+          {visitKPIdata.map((item, index) => (
+            <Marker key={index} position={[item?.latitude, item?.longitude]}>
+              <Popup>
+                Latitude: {item?.latitude?.toFixed(5)}, Longitude:
+                {item?.longitude?.toFixed(5)}
+              </Popup>
+            </Marker>
+          ))}
+        </MapContainer>
+      )}
     </div>
   );
 };

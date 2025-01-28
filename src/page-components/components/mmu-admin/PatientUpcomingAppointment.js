@@ -65,7 +65,7 @@ const PatientUpcomingAppointment = ({
             const {
               id,
               patientId,
-              chiefComplaint,
+              chiefComplaint = [],
               medications,
               investigations,
               diagnosis,
@@ -93,8 +93,15 @@ const PatientUpcomingAppointment = ({
                   <div className="px-2 items-center justify-center  flex-shrink-0 flex-wrap py-3">
                     {startCase(mmuUnit)}
                   </div>
-                  <div className=" px-2 py-3 flex flex-wrap flex-shrink-0">
-                    {chiefComplaint}
+                  <div className=" px-2 py-3 items-center flex flex-wrap flex-shrink-0">
+                    {chiefComplaint.map((item, index) => {
+                      return (
+                        <div key={index} className="me-1">
+                          {firstLetterCapital(item)}
+                          {index === chiefComplaint.length - 1 ? null : ","}
+                        </div>
+                      );
+                    })}
                   </div>
                   <div className="px-2 flex-shrink-0 justify-center items-center py-3">
                     {followUp}
