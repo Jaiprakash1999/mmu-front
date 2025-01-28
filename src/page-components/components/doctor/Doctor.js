@@ -44,7 +44,7 @@ const Doctor = () => {
                 isWellDataLoading={isWellDataLoading}
               />
             </div>
-            <div className="w-full mt-44 p-8">
+            <div className="w-full mt-48 p-8">
               {/* {activePatientDetailsTab === "patient_details" && (
                 <PatientMedicalDetails
                   setShowExpandModal={setShowExpandModal}
