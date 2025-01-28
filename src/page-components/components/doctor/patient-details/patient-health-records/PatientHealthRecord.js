@@ -93,11 +93,13 @@ const PatientHealthRecord = ({
                   handleSelectedData={handleSelectedData}
                 />
               )}
-              <PrescriptionRecord
-                prescriptionData={prescriptionData}
-                isRecordLoading={isRecordLoading}
-                handleSelectedData={handleSelectedData}
-              />
+              {prescriptionData.length > 0 && (
+                <PrescriptionRecord
+                  prescriptionData={prescriptionData}
+                  isRecordLoading={isRecordLoading}
+                  handleSelectedData={handleSelectedData}
+                />
+              )}
             </div>
           )}
         </div>
