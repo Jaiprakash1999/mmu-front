@@ -111,7 +111,7 @@ const PatientDetails = ({
           </div>
         </div>
 
-        <div className="mx-5">
+        <div className="mx-5 mt-7">
           <div className="flex mb-1 gap-2">
             <span className="text-sm   text-[#5E6066]">Age:</span>
             <span className="text-sm flex gap-1 text-[#2D2E33]">
@@ -143,7 +143,7 @@ const PatientDetails = ({
           </div>
         </div>
         <div className="w-1/2 ms-4">
-          <div className="flex gap-1 pb-4 items-center">
+          <div className="flex gap-1 pb-2 items-center">
             <h1 className="text-[#2D2E33] text-sm font-medium">
               Current Vital
             </h1>
