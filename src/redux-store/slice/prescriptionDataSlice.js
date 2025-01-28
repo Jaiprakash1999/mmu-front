@@ -7,7 +7,6 @@ export const initialState = {
   diagnosis: [],
   rxList: [
     {
-      companyLingo: "",
       drugName: "",
       dose: "",
       measurement: "",
@@ -15,8 +14,6 @@ export const initialState = {
       frequency: "",
       duration: "",
       notes: "",
-      adrs: [],
-      contraindications: [],
     },
   ],
   labInvestigations: [],

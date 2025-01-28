@@ -12,6 +12,7 @@ import Skeleton from "react-loading-skeleton";
 import HealthRecordButton from "./HealthRecordButton";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faAngleDown, faAngleUp } from "@fortawesome/free-solid-svg-icons";
+import SelectedPrescription from "../../patient-details/patient-health-records/prescription/SelectedPrescription";
 
 const PatientHealthRecord = ({
   getWellnessRecord = () => {},
@@ -30,6 +31,7 @@ const PatientHealthRecord = ({
     op_consultation: AddOPconsultation,
     diagnostic_report: AddDiagnosticReport,
     discharge_summary: AddDischargeSummary,
+    prescription: SelectedPrescription,
   };
 
   const MODAL_COMPONENT_PROPS_MAPPING = {
@@ -90,12 +92,18 @@ const PatientHealthRecord = ({
             <Skeleton width={100} />
           ) : (
             <div>
-              <WellnessRecords
-                vitalData={wellnessData}
-                isWellDataLoading={isWellDataLoading}
+              {wellnessData.length > 0 && (
+                <WellnessRecords
+                  vitalData={wellnessData}
+                  isWellDataLoading={isWellDataLoading}
+                  handleSelectedData={handleSelectedData}
+                />
+              )}
+              <PrescriptionRecord
+                prescriptionData={prescriptionData}
+                isRecordLoading={isRecordLoading}
                 handleSelectedData={handleSelectedData}
               />
-              <PrescriptionRecord Prescription={prescriptionData} />
             </div>
           )}
         </div>

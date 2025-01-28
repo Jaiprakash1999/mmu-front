@@ -29,6 +29,7 @@ import pdfIcon from "../../../../images/pdfIcon.svg";
 import Skeleton from "react-loading-skeleton";
 import signatureViewIcon from "../../../../images/signatureViewIcon.svg";
 import pdfViewIcon from "../../../../images/pdfShowIcon.svg";
+import useGetUserDetails from "./hooks/useGetUserDetails";
 
 const PrescriptionDetails = () => {
   const dispatch = useDispatch();
@@ -49,7 +50,6 @@ const PrescriptionDetails = () => {
             frequency: "",
             duration: "",
             notes: "",
-            companyLingo: "",
           },
         ],
       })
@@ -134,6 +134,9 @@ const PrescriptionDetails = () => {
 
   const { getLifeStyleData, isLifeStyleLoading, lifestyleData } =
     useGetLifeStyle();
+  const { isUserLoading, userDetails } = useGetUserDetails();
+  const { signature, stamp } = userDetails || {};
+  console.log(userDetails, "userDetails");
 
   const {
     getMedicalTags,
@@ -466,7 +469,10 @@ const PrescriptionDetails = () => {
               }   w-[40%] p-2.5 mb-4 flex  items-center justify-between  rounded-md`}
             >
               <span>
-                <img src={signature} alt="signature" />
+                <img
+                  src={`data:image/jpeg;base64,${signature}`}
+                  alt="signature"
+                />
               </span>
               <span className="text-[#2D2E33]">Signature</span>
             </div>
@@ -489,7 +495,7 @@ const PrescriptionDetails = () => {
               }   w-[40%] p-2.5 mb-4 flex  items-center justify-between  rounded-md`}
             >
               <span>
-                <img src={stamp} alt="stamp" />
+                <img src={`data:image/jpeg;base64,${stamp}`} alt="stamp" />
               </span>
               <span>Stamp</span>
             </div>

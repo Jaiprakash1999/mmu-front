@@ -29,7 +29,7 @@ const { REACT_APP_API_KEY } = process.env;
 
 const useGetAvailableRecord = () => {
   const patientData = useSelector((state) => state.patientDetails);
-  const { id } = patientData || {};
+  const { patientId, id } = patientData || {};
 
   const [prescriptionData, setPrescriptionData] = useState([]);
   const [vitalData, setVitalData] = useState([]);
@@ -43,10 +43,11 @@ const useGetAvailableRecord = () => {
     setIsRecordLoading(true);
     try {
       const token = localStorage.getItem("authToken");
-      const [vitalResponse, prescriptionResponse] = await Promise.allSettled([
+      const [vitalResponse, prescriptionResponse] = await Promise.all([
         axios.get(vitalAPI, {
           params: {
-            visitId: id,
+            // visitId: id,
+            patientId: patientId,
           },
           headers: {
             Authorization: `Bearer ${token}`,
@@ -55,7 +56,7 @@ const useGetAvailableRecord = () => {
         }),
         axios.get(prescriptionAPI, {
           params: {
-            visitId: id,
+            patientId: patientId,
           },
           headers: {
             Authorization: `Bearer ${token}`,
@@ -71,13 +72,13 @@ const useGetAvailableRecord = () => {
       toast.error(error?.response?.data?.message);
     }
     setIsRecordLoading(false);
-  }, [id]);
+  }, [patientId]);
 
   useEffect(() => {
-    if (id !== undefined) {
+    if (patientId !== undefined) {
       getAvailableRecord();
     }
-  }, [id, getAvailableRecord]);
+  }, [patientId, getAvailableRecord]);
 
   return {
     prescriptionData,

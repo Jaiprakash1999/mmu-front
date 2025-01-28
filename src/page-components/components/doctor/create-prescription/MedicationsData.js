@@ -12,14 +12,9 @@ import {
   faTrashCan,
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { formatArrayOfObjectForDrug } from "../../../utils/formateArray";
+import { formatArray } from "../../../utils/formateArray";
 import useGetAllDrug from "./hooks/useGetAllDrug";
 import SearchAndSelectDrug from "../../../common-components/SearchAndSelectDrug";
-import Tooltip from "../../../common-components/Tooltip";
-import useGetAdrs from "./hooks/useGetAdrs";
-import useGetContra from "./hooks/useGetContra";
-import RedInfo from "../../../../images/red-info.svg";
-import BlackInfo from "../../../../images/blac-info.svg";
 
 const MedicationsData = ({
   rxList = [],
@@ -27,8 +22,7 @@ const MedicationsData = ({
   removeMedicationField = () => {},
 }) => {
   const { isDrugListLoading, drugList, getAllDrugList } = useGetAllDrug();
-  const { adrs, getAdrs } = useGetAdrs();
-  const { contra, getContra } = useGetContra();
+
   return (
     <div>
       {rxList.map((item, index) => (
@@ -38,16 +32,13 @@ const MedicationsData = ({
               <div className="text-[#111928] my-1">Medication {index + 1}</div>
 
               <SearchAndSelectDrug
-                options={formatArrayOfObjectForDrug(drugList)}
+                options={formatArray(drugList)}
                 isLoading={isDrugListLoading}
                 getData={getAllDrugList}
-                getAdrs={(med) => getAdrs(med, index)}
-                getContra={(med) => getContra(med, index)}
                 currentIndex={index}
                 defaultOptions={{
                   label: item.drugName,
                   value: item.drugName,
-                  lingo: item.companyLingo,
                 }}
                 // className="focus:outline-none rounded-lg ps-2 pe-2 border placeholder:text-[#9CA3AF] border-[#D1D5DB] text-sm  w-full focus:border-[#006AF5]"
               />
@@ -144,42 +135,6 @@ const MedicationsData = ({
                   <FontAwesomeIcon icon={faTrashCan} color="#E02424" />
                 </button>
               </div>
-            )}
-          </div>
-          <div className="flex gap-3 mt-[-10px]">
-            {adrs[index]?.adrList?.length > 0 && (
-              <Tooltip
-                content={adrs[index].adrList}
-                placement="right"
-                theme="custom-lightblue"
-              >
-                <div className="flex items-center">
-                  <span className="mb-1">
-                    <img src={BlackInfo} alt="BlackInfo" />
-                  </span>
-                  <span className="ml-1 text-sm">
-                    Identified {adrs[index].adrList.length} ADRs
-                  </span>
-                </div>
-              </Tooltip>
-            )}
-            {contra[index]?.contraindications?.length > 0 && (
-              <Tooltip
-                content={contra[index].contraindications}
-                placement="right"
-                theme="custom-lightpink"
-              >
-                <div className="flex items-center">
-                  <span className="mb-1">
-                    <img src={RedInfo} alt="RedInfo" />
-                  </span>
-
-                  <span className="ml-1 text-sm text-[#EF3131]">
-                    {contra[index].contraindications.length} Contraindications
-                    detected
-                  </span>
-                </div>
-              </Tooltip>
             )}
           </div>
         </div>

@@ -7,7 +7,6 @@ import Doctor from "./page-components/components/doctor/Doctor";
 import CreatePrescription from "./page-components/components/doctor/create-prescription/CreatePrescription";
 import TemplatePreview from "./page-components/components/doctor/create-prescription/TemplatePreview";
 import MyAccount from "./page-components/components/hip/my-account/MyAccount";
-import PatientProfile from "./page-components/components/hip/patient-profile/PatientProfile";
 import Settings from "./page-components/components/hip/settings/Settings";
 
 const Routing = () => {
@@ -26,7 +25,6 @@ const Routing = () => {
           <Route path="/templatePreview" element={<TemplatePreview />} />
           <Route path="/myAccount" element={<MyAccount />} />
           <Route path="/settings" element={<Settings />} />
-          <Route path="/patientProfile" element={<PatientProfile />} />
         </Routes>
       </BrowserRouter>
     </div>

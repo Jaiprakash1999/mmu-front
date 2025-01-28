@@ -133,7 +133,17 @@ const TemplatePreview = () => {
 
           <div className="flex my-2">
             <div className="font-semibold">Chief Complaint:</div>
-            <span className="font-light gap-2 flex ms-1">{chiefComplaint}</span>
+
+            <div className="items-center ms-1 font-light flex-wrap flex-shrink-0 flex  border-[#B6B6B6] ">
+              {chiefComplaint.map((item, index) => {
+                return (
+                  <div key={index} className="me-1">
+                    {firstLetterCapital(item)}
+                    {index === chiefComplaint.length - 1 ? null : ","}
+                  </div>
+                );
+              })}
+            </div>
           </div>
           {diagnosis?.length > 0 && (
             <div className="flex my-2">
