@@ -1,6 +1,5 @@
 import React, { useState } from "react";
 import AddWellnessRecord from "./wellness-record/AddWellnessRecord";
-import useGetAvailableRecord from "../patient-health-records/hooks/useGetAvailableRecord";
 import WellnessRecords from "./wellness-record/WellnessRecords";
 import PrescriptionRecord from "./prescription/PrescriptionRecord";
 import Skeleton from "react-loading-skeleton";
@@ -10,6 +9,7 @@ import { faAngleDown, faAngleUp } from "@fortawesome/free-solid-svg-icons";
 import SelectedPrescription from "../../patient-details/patient-health-records/prescription/SelectedPrescription";
 import { useTranslation } from "react-i18next";
 import { ToastContainer } from "react-toastify";
+import useGetPrescription from "./hooks/useGetPrescription";
 
 const PatientHealthRecord = ({
   getWellnessRecord = () => {},
@@ -37,8 +37,7 @@ const PatientHealthRecord = ({
   const submitRecordComponentProps =
     MODAL_COMPONENT_PROPS_MAPPING[activeHealthTab] || null;
 
-  const { prescriptionData, vitalData, isRecordLoading, getAvailableRecord } =
-    useGetAvailableRecord();
+  const { prescriptionData, isPrescrLoading } = useGetPrescription();
 
   const handleSelectedData = (selectedData, recordName) => {
     setSelectedRecord(selectedData);
@@ -82,7 +81,7 @@ const PatientHealthRecord = ({
       </div>
       <div className="text-sm">
         <div>
-          {isRecordLoading ? (
+          {isPrescrLoading ? (
             <Skeleton width={100} />
           ) : (
             <div>
@@ -96,7 +95,7 @@ const PatientHealthRecord = ({
               {prescriptionData.length > 0 && (
                 <PrescriptionRecord
                   prescriptionData={prescriptionData}
-                  isRecordLoading={isRecordLoading}
+                  isRecordLoading={isPrescrLoading}
                   handleSelectedData={handleSelectedData}
                 />
               )}
