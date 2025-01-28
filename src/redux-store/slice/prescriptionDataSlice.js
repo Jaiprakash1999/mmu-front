@@ -1,13 +1,12 @@
 import { createSlice } from "@reduxjs/toolkit";
 
 export const initialState = {
-  chiefComplaint: "",
+  chiefComplaint: [],
   complaints: [],
   templateName: "",
   diagnosis: [],
   rxList: [
     {
-      companyLingo: "",
       drugName: "",
       dose: "",
       measurement: "",
@@ -15,8 +14,6 @@ export const initialState = {
       frequency: "",
       duration: "",
       notes: "",
-      adrs: [],
-      contraindications: [],
     },
   ],
   labInvestigations: [],

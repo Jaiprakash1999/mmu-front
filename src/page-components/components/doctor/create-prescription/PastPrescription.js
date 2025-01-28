@@ -26,7 +26,9 @@ const PastPrescription = () => {
     });
 
   useEffect(() => {
-    onSavePrescription(patientId);
+    if (patientId !== undefined) {
+      onSavePrescription(patientId);
+    }
   }, [patientId, onSavePrescription]);
 
   return (

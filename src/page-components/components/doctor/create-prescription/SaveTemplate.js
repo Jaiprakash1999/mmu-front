@@ -10,6 +10,7 @@ import { setPrescriptionData } from "../../../../redux-store/slice/prescriptionD
 import { ToastContainer } from "react-toastify";
 import { setIsSaveTemplate } from "../../../../redux-store/slice/saveTemplateModal";
 import Tooltip from "../../../common-components/Tooltip";
+import { firstLetterCapital } from "../../../utils/firstLetterCapital";
 
 const SaveTemplate = () => {
   const navigate = useNavigate();
@@ -61,7 +62,19 @@ const SaveTemplate = () => {
           </div>
           <div className="my-4 border rounded-lg p-4">
             <div className="flex items-center justify-between">
-              <span className="gap-2 flex flex-wrap">{chiefComplaint}</span>
+              {/* <span className="gap-2 flex flex-wrap">{chiefComplaint}</span> */}
+
+              <div className="items-center flex-wrap flex-shrink-0 flex  border-[#B6B6B6] ">
+                {chiefComplaint.map((item, index) => {
+                  return (
+                    <div key={index} className="me-1">
+                      {firstLetterCapital(item)}
+                      {index === chiefComplaint.length - 1 ? null : ","}
+                    </div>
+                  );
+                })}
+              </div>
+
               <div className="text-[#4B5563] text-sm">
                 {formatDateTime(new Date())}
               </div>

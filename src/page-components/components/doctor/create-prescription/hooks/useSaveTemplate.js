@@ -11,6 +11,18 @@ const useSaveTemplate = () => {
   const [templateData, setTemplateData] = useState({});
   const [isSaveTemplateLoading, setIsSaveTemplateLoading] = useState(false);
 
+  const {
+    chiefComplaint = [],
+    diagnosis = [],
+    rxList = [],
+    labInvestigations = [],
+    // medicalHandoubts = [],
+    instructions,
+    lifeStyleRecommendations,
+    followUpDate,
+    templateName,
+  } = prescriptionData || {};
+
   const onSaveTemplate = async (e) => {
     e.preventDefault();
     setIsSaveTemplateLoading(true);
@@ -18,7 +30,17 @@ const useSaveTemplate = () => {
     try {
       const res = await axios.post(
         `${REACT_APP_API_KEY}/api/v1/mmu/template`,
-        prescriptionData,
+        {
+          chiefComplaint: chiefComplaint,
+          followUp: followUpDate,
+          lifeStyleRecommendations: lifeStyleRecommendations,
+          instructions: instructions,
+          diagnosis: diagnosis,
+          labInvestigations: labInvestigations,
+          templateName: templateName,
+          rxList: rxList,
+        },
+
         {
           headers: {
             Authorization: `Bearer ${token}`,

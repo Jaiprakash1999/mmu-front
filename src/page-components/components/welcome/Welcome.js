@@ -10,6 +10,8 @@ import RosterHeader from "../mmu-staff/roster/RosterHeader";
 import MMUheader from "../mmu-admin/MMUheader";
 import CommunicationHeader from "../communication/CommunicationHeader";
 import Communication from "../communication/Communication";
+import Settings from "../settings/Settings";
+import SettingsHeader from "../settings/SettingsHeader";
 
 const Welcome = () => {
   const activeNavbar = useSelector((state) => state.activeNavbar);
@@ -21,6 +23,7 @@ const Welcome = () => {
         {activeNavbar === "home" && <Header />}
         {activeNavbar === "location" && <MMUheader />}
         {activeNavbar === "message" && <CommunicationHeader />}
+        {activeNavbar === "setting" && <SettingsHeader />}
       </div>
       <div className="flex w-full relative pt-14">
         <div
@@ -48,6 +51,7 @@ const Welcome = () => {
           {activeNavbar === "location" && <MmuAdmin />}
           {activeNavbar === "roster" && <Roster />}
           {activeNavbar === "message" && <Communication />}
+          {activeNavbar === "setting" && <Settings />}
         </div>
       </div>
     </div>

@@ -104,21 +104,25 @@ const PatientDetailsHeader = ({
           {/* <div className="flex gap-2 text-sm font-light">
             <span className="text-sm text-[#4C6AF7]"> +91 {phoneNo}</span>
           </div> */}
-          {abhaId === null ? null : (
-            <div className="flex gap-2 text-sm font-light">
-              <div className="text-sm text-[#6B7280]">Patient ID : </div>
-              <span className="text-sm text-[#4C6AF7]">
-                {patientId || "---"}
-              </span>
-            </div>
-          )}
+
+          <div className="flex gap-2 text-sm font-light">
+            <div className="text-sm text-[#6B7280]">Patient ID : </div>
+            <span className="text-sm text-[#4C6AF7]">{patientId || "---"}</span>
+          </div>
         </div>
 
         <div className="mx-10 gap-8 flex items-center">
           <div className="text-sm text-[#6B7280]">
             Chief Complaint
-            <div className="font-medium text-[#1F2A37]">
-              {chiefComplaint || "--"}
+            <div className="items-center ms-1 font-medium text-primary flex-wrap flex-shrink-0 flex  border-[#B6B6B6] ">
+              {chiefComplaint.map((item, index) => {
+                return (
+                  <div key={index} className="me-1">
+                    {firstLetterCapital(item)}
+                    {index === chiefComplaint.length - 1 ? null : ","}
+                  </div>
+                );
+              })}
             </div>
           </div>
           <div className="text-sm text-[#6B7280]">

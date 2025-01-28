@@ -46,8 +46,8 @@ const useGetAvailableRecord = () => {
       const [vitalResponse, prescriptionResponse] = await Promise.all([
         axios.get(vitalAPI, {
           params: {
-            patientId: patientId,
             // visitId: id,
+            patientId: patientId,
           },
           headers: {
             Authorization: `Bearer ${token}`,
@@ -57,7 +57,6 @@ const useGetAvailableRecord = () => {
         axios.get(prescriptionAPI, {
           params: {
             patientId: patientId,
-            // visitId: id,
           },
           headers: {
             Authorization: `Bearer ${token}`,
@@ -67,6 +66,8 @@ const useGetAvailableRecord = () => {
       ]);
       setPrescriptionData(prescriptionResponse.data);
       setVitalData(vitalResponse.data);
+
+      console.log(vitalResponse, ",jsahdkaufuskjfydcg");
     } catch (error) {
       toast.error(error?.response?.data?.message);
     }

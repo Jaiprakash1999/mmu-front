@@ -10,6 +10,7 @@ import SearchInput from "../../../common-components/SearchInput";
 import Bell from "../../../../images/bell.svg";
 import ParchaaHip from "../../../../images/parchaaHip.svg";
 import ReferUser from "../../../../images/refer-arrow1.svg";
+import { faVideo } from "@fortawesome/free-solid-svg-icons";
 
 const DoctorHeader = ({
   setReferalModal = () => {},
@@ -34,15 +35,21 @@ const DoctorHeader = ({
     });
   };
 
+  const onVideoMeet = (e) => {
+    e.preventDefault();
+    window.open("https://meet.google.com/landing?hs=197&authuser=0", "_blank");
+  };
+
   return (
     <div
       style={{ boxShadow: "0px 0px 4px rgba(0, 0, 0, 0.1)" }}
       className="flex w-full items-center justify-between ps-5 gap-10 text-[#111928] bg-white py-3  text-sm"
     >
-      <div className="w-1/6">
+      <div className="w-1/3 flex items-center">
         <button onClick={() => navigate("/welcome")}>
           <img src={ArrowBack} alt="ArrowBack" />
         </button>
+        <h1 className="text-base ms-10">Patient Details & Records</h1>
       </div>
       {/* <span className="text-[#1C64F2]">Overview</span>
       <span>Demographics</span>
@@ -55,10 +62,20 @@ const DoctorHeader = ({
         More <FontAwesomeIcon icon={faAngleDown} />
       </span> */}
 
-      <div className="gap-6 w-1/2 flex">
-        <div className="w-[56%]">
-          <SearchInput />
-        </div>
+      <div className=" items-center gap-5 flex">
+        {/* <button
+          onClick={onVideoMeet}
+          className="bg-[#EDEBFE] w-fit h-fit py-1 px-2.5 rounded-lg"
+        >
+          <FontAwesomeIcon icon={faVideo} color="#9061F9" />
+        </button> */}
+
+        <PrimaryButton
+          icon={faVideo}
+          buttonName="Video Consultation"
+          onClick={onVideoMeet}
+          showIcon
+        />
         <PrimaryButton
           onClick={handleNavigate}
           width="w-fit"
