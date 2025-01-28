@@ -1,8 +1,7 @@
 import React from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faCircleUser, faVideo } from "@fortawesome/free-solid-svg-icons";
+import { faCircleUser } from "@fortawesome/free-solid-svg-icons";
 import "react-loading-skeleton/dist/skeleton.css";
-// import MessageCaption from "../../../../images/message-caption.svg";
 import { useSelector } from "react-redux";
 import useGetPatientDetails from "../hooks/useGetPatientDetails";
 import { startCase } from "../../../utils/startCase";

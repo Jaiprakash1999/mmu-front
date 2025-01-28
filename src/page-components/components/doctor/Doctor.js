@@ -1,22 +1,14 @@
 import React, { useState } from "react";
 import DoctorHeader from "./header/DoctorHeader";
 import PatientDetails from "./patient-details/PatientDetails";
-import PatientMedicalDetails from "./patient-details/PatientMedicalDetails";
-import { useSelector } from "react-redux";
-import PatientDetailInModal from "./patient-details-in-modal/PatientDetailInModal";
 import ReferalModal from "./ReferalModal";
 import Notifications from "./Notifications";
-import DoctorNotesModal from "./side-bar/DoctorNotesModal";
 import PatientHealthRecord from "./patient-details/patient-health-records/PatientHealthRecord";
-import ConsentManager from "./patient-details/consent-manager/ConsentManager";
 import useGetWellnessRecord from "./patient-details/patient-health-records/hooks/useGetWellnessRecord";
 
 const Doctor = () => {
-  const [showExpandModal, setShowExpandModal] = useState("");
   const [referalModal, setReferalModal] = useState(false);
-  const [consentModal, setConsentModal] = useState(false);
   const [notifications, setNotifications] = useState(false);
-  const isDoctorNotes = useSelector((state) => state.doctorNotes);
   const [activePatientDetailsTab, setActivePatientDetailsTab] =
     useState("health_records");
   const { wellnessData, isWellDataLoading, getWellnessRecord } =
@@ -45,11 +37,6 @@ const Doctor = () => {
               />
             </div>
             <div className="w-full mt-48 p-8">
-              {/* {activePatientDetailsTab === "patient_details" && (
-                <PatientMedicalDetails
-                  setShowExpandModal={setShowExpandModal}
-                />
-              )} */}
               {activePatientDetailsTab === "health_records" && (
                 <PatientHealthRecord
                   wellnessData={wellnessData}
@@ -57,22 +44,10 @@ const Doctor = () => {
                   isWellDataLoading={isWellDataLoading}
                 />
               )}
-              {/* {activePatientDetailsTab === "consent_manager" && (
-                <ConsentManager
-                  consentModal={consentModal}
-                  setConsentModal={setConsentModal}
-                />
-              )} */}
             </div>
           </div>
         </div>
       </div>
-      {/* {showExpandModal !== "" ? (
-        <PatientDetailInModal
-          showExpandModal={showExpandModal}
-          setShowExpandModal={setShowExpandModal}
-        />
-      ) : null} */}
       {referalModal ? (
         <ReferalModal
           referalModal={referalModal}
@@ -87,11 +62,6 @@ const Doctor = () => {
           />
         </div>
       ) : null}
-      {/* {isDoctorNotes ? (
-        <div>
-          <DoctorNotesModal />
-        </div>
-      ) : null} */}
     </div>
   );
 };

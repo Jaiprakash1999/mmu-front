@@ -29,7 +29,7 @@ const useAddWellnessRecord = ({
     setIsAddingWellness(true);
     try {
       const token = localStorage.getItem("authToken");
-      const res = await axios.post(
+      await axios.post(
         `${REACT_APP_API_KEY}/api/v1/mmu/records/vital`,
         {
           visitId: id,

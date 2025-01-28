@@ -1,10 +1,5 @@
 import React, { useState } from "react";
 import AddWellnessRecord from "./wellness-record/AddWellnessRecord";
-import AddHealthDocument from "./health-document/AddHealthDocument";
-import AddImmunisationRecord from "./immunisation/AddImmunisationRecord";
-import AddOPconsultation from "./op-consultation/AddOPconsultation";
-import AddDiagnosticReport from "./diagnostic-report/AddDiagnosticReport";
-import AddDischargeSummary from "./discharge-summary/AddDischargeSummary";
 import useGetAvailableRecord from "../patient-health-records/hooks/useGetAvailableRecord";
 import WellnessRecords from "./wellness-record/WellnessRecords";
 import PrescriptionRecord from "./prescription/PrescriptionRecord";
@@ -29,11 +24,6 @@ const PatientHealthRecord = ({
 
   const MODAL_COMPONENT_MAPPING = {
     vitals_record: AddWellnessRecord,
-    health_document: AddHealthDocument,
-    add_immunisation_record: AddImmunisationRecord,
-    op_consultation: AddOPconsultation,
-    diagnostic_report: AddDiagnosticReport,
-    discharge_summary: AddDischargeSummary,
     prescription: SelectedPrescription,
   };
 

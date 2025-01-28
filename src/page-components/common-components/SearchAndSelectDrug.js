@@ -2,7 +2,6 @@ import React, { useEffect, useRef, useState } from "react";
 import Skeleton from "react-loading-skeleton";
 import { startCase } from "../utils/startCase";
 import useDebounceQuery from "./dobounce/useDebounceQuery";
-import Tooltip from "../common-components/Tooltip";
 import { useDispatch, useSelector } from "react-redux";
 import { setPrescriptionData } from "../../redux-store/slice/prescriptionDataSlice";
 
@@ -204,7 +203,7 @@ const SearchAndSelectDrug = ({
               {options.length > 0 ? (
                 <div>
                   {options.map((item, index) => {
-                    const { label, lingo = null } = item || {};
+                    const { label } = item || {};
                     // if (label === null) return null;
                     return (
                       <div

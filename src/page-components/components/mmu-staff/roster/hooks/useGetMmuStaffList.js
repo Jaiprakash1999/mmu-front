@@ -7,11 +7,10 @@ const useGetMmuStaffList = () => {
   const [mmuStaff, setMmuStaff] = useState(MMU_STAFF);
   const [isMmuStaffLoading, setIsMmuStaffLoading] = useState(false);
 
-  const token = localStorage.getItem("authToken");
-
   const getMMUstaffList = useCallback(async () => {
     setIsMmuStaffLoading(true);
     try {
+      const token = localStorage.getItem("authToken");
       const res = await axios.get(
         `${REACT_APP_API_KEY}/api/v1/mmu/auth/user/getAll`,
         {
