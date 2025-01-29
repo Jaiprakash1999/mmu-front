@@ -9,7 +9,6 @@ import useBookFollowUp from "./hooks/useBookFollowUp";
 import { findDate } from "../../utils/findDate";
 import moment from "moment";
 import { useTranslation } from "react-i18next";
-// import { upcomingAppointments } from "./dummyData";
 
 const PatientUpcomingAppointment = ({
   visitKPIdata = [],
@@ -111,7 +110,9 @@ const PatientUpcomingAppointment = ({
                       onClick={() => {
                         onCheckIn(appointments);
                       }}
-                      buttonName={isCheckInLoading ? "Adding..." : "Add"}
+                      buttonName={
+                        isCheckInLoading ? "Adding..." : `${t("Add")}`
+                      }
                       width="w-1/2"
                       disabled={visitType === "FOLLOWUP" || isCheckInLoading}
                     />
@@ -131,7 +132,7 @@ const PatientUpcomingAppointment = ({
                   <div className="grid grid-cols-3">
                     <div className=" px-2 flex-shrink-0  py-3">
                       <div className="text-base text-secondary">
-                        Diagnosis :{" "}
+                        {t("Diagnosis")} :{" "}
                       </div>
                       <div className="flex flex-wrap">
                         {diagnosis.map((diagnos, index) => {
@@ -149,7 +150,7 @@ const PatientUpcomingAppointment = ({
                     </div>
                     <div className="px-2 flex-wrap gap-1  py-3">
                       <div className="text-base text-secondary">
-                        Medications :{" "}
+                        {t("Medications")} :{" "}
                       </div>
                       <div className="flex flex-wrap">
                         {medications.map((medication, index) => {
@@ -168,7 +169,7 @@ const PatientUpcomingAppointment = ({
 
                     <div className="flex px-2 flex-wrap gap-1 py-3">
                       <div className="text-base text-secondary">
-                        Lab Investigations :
+                        {t("Lab Investigations")} :
                       </div>
                       <div className="flex flex-wrap">
                         {investigations.map((lab, index) => {

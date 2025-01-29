@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import ListLoader from "../../../../../common-components/ListLoader";
 import moment from "moment";
 const PrescriptionRecord = ({
@@ -5,6 +6,7 @@ const PrescriptionRecord = ({
   prescriptionData = [],
   isRecordLoading = false,
 }) => {
+  const { t } = useTranslation();
   return (
     <div className="border-b border-[#4C6AF7]">
       {isRecordLoading ? (
@@ -12,7 +14,9 @@ const PrescriptionRecord = ({
       ) : (
         <>
           {prescriptionData.length === 0 ? (
-            <div className="text-red-500 text-center">No record found !</div>
+            <div className="text-red-500 text-center">
+              {t("No records found !")}
+            </div>
           ) : (
             prescriptionData?.map((prescription, index) => {
               const { id, createdAt, createdBy } = prescription || {};

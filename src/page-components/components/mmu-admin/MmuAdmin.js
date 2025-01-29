@@ -8,8 +8,10 @@ import PatientStats from "./PatientStats";
 import PatientUpcomingAppointment from "./PatientUpcomingAppointment";
 import useGetVisitKPI from "./hooks/useGetVisitKPI";
 import { ToastContainer } from "react-toastify";
+import { useTranslation } from "react-i18next";
 
 const MmuAdmin = () => {
+  const { t } = useTranslation();
   const [selectedFilter, setSelectedFilter] = useState({
     state: "",
     district: "",
@@ -59,7 +61,9 @@ const MmuAdmin = () => {
           isVisitKPIloading={isVisitKPIloading}
         />
       </div>
-      <div className="mb-5 text-base">Record of upcoming Appointments</div>
+      <div className="mb-5 text-base">
+        {t("Record of upcoming Appointments")}
+      </div>
       <PatientUpcomingAppointment
         visitKPIdata={visitKPIdata}
         isVisitKPIloading={isVisitKPIloading}

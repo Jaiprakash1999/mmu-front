@@ -5,6 +5,7 @@ import useDebounceQuery from "./dobounce/useDebounceQuery";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faTrashCan } from "@fortawesome/free-solid-svg-icons";
 import { isEqual } from "lodash";
+import { useTranslation } from "react-i18next";
 
 const MultiSelectWithAPIsearch = ({
   width = "w-full",
@@ -21,6 +22,7 @@ const MultiSelectWithAPIsearch = ({
   textColor = "",
   multiple = true,
 }) => {
+  const { t } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
   const [inputValue, setInputValue] = useState("");
   const [selectedIndex, setSelectedIndex] = useState(-1);
@@ -209,7 +211,7 @@ const MultiSelectWithAPIsearch = ({
                 </div>
               ) : (
                 <div className="flex justify-center p-2 text-red-600">
-                  Oops no results found !
+                  {t("Oops no results found")} !
                 </div>
               )}
             </>

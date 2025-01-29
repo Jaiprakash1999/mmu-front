@@ -11,8 +11,10 @@ import { ToastContainer } from "react-toastify";
 import { setIsSaveTemplate } from "../../../../redux-store/slice/saveTemplateModal";
 import Tooltip from "../../../common-components/Tooltip";
 import { firstLetterCapital } from "../../../utils/firstLetterCapital";
+import { useTranslation } from "react-i18next";
 
 const SaveTemplate = () => {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const prescriptionData = useSelector((state) => state.prescriptionData);
   const isSaveTemplate = useSelector((state) => state.isSaveTemplate);
@@ -43,16 +45,16 @@ const SaveTemplate = () => {
         <ToastContainer />
         <div className="py-3 px-4">
           <div className="text-[#111928] text-lg font-semibold">
-            Prescription Template
+            {t("Prescription Template")}
           </div>
           <hr className="my-2.5"></hr>
           <div className="">
-            <label className="text-[#111928] text-sm">Name</label>
+            <label className="text-[#111928] text-sm">{t("Name")}</label>
             <div className="mt-1">
               <input
                 type="text"
                 name="templateName"
-                placeholder="Template name ..."
+                placeholder={t("Template name ...")}
                 value={templateName}
                 onChange={handleInputChange}
                 required
@@ -88,7 +90,7 @@ const SaveTemplate = () => {
             </div>
             <div className="my-4">
               <span className="text-sm flex-wrap gap-2 flex">
-                <span className="font-medium">Diagnosis :</span>{" "}
+                <span className="font-medium">{t("Diagnosis")} :</span>{" "}
                 {(diagnosis || []).map((item, index) => (
                   <div className="flex font-light flex-wrap" key={index}>
                     {startCase(item)}
@@ -105,7 +107,9 @@ const SaveTemplate = () => {
             </div>
             <div className="mb-4">
               <span className="flex flex-wrap text-sm gap-2">
-                <span className="font-medium">Lab Investigations : </span>
+                <span className="font-medium">
+                  {t("Lab Investigations")} :{" "}
+                </span>
                 {(labInvestigations || []).map((item, index) => (
                   <div className="flex font-light" key={index}>
                     {startCase(item)}
@@ -124,10 +128,10 @@ const SaveTemplate = () => {
               {rxList[0].drugName !== "" && (
                 <div className="my-4 text-sm">
                   <div className="flex w-full bg-[#F3F4F6] py-2 px-4">
-                    <div className="w-[50%]">Medicine</div>
-                    <div className="w-[20%]">Timing</div>
-                    <div className="w-[20%]">Frequency</div>
-                    <div className="w-[10%]">Duration</div>
+                    <div className="w-[50%]">{t("Medicine")}</div>
+                    <div className="w-[20%]">{t("Timing")}</div>
+                    <div className="w-[20%]">{t("Frequency")}</div>
+                    <div className="w-[10%]">{t("Duration")}</div>
                   </div>
                   {rxList.map((item, index) => {
                     const {
@@ -178,14 +182,16 @@ const SaveTemplate = () => {
               onClick={() => dispatch(setIsSaveTemplate(false))}
               className="flex border items-center justify-center bg-white border-[#E5E7EB] item-center px-4 py-2 rounded-lg text-sm text-[#1F2A37]"
             >
-              Cancel
+              {t("Cancel")}
             </button>
             <button
               onClick={(e) => onSaveTemplate(e)}
               disabled={templateName.trim() === "" || isSaveTemplateLoading}
               className="bg-[#1A56DB] disabled:bg-[#E5E7EB] disabled:border-[#E5E7EB] disabled:text-[#1F2A37] flex justify-center items-center border border-[#1A56DB] px-4 py-2 rounded-lg text-sm text-[#FFFFFF]"
             >
-              {isSaveTemplateLoading ? "Loading ..." : " Save as Template"}
+              {isSaveTemplateLoading
+                ? "Loading ..."
+                : `${t("Save as Template")}`}
             </button>
           </div>
         </div>

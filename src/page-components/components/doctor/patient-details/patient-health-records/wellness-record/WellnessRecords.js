@@ -1,11 +1,13 @@
 import moment from "moment";
 import ListLoader from "../../../../../common-components/ListLoader";
+import { useTranslation } from "react-i18next";
 
 const WellnessRecords = ({
   vitalData = [],
   isWellDataLoading = false,
   handleSelectedData = () => {},
 }) => {
+  const { t } = useTranslation();
   return (
     <div className="border-b border-[#4C6AF7]">
       {isWellDataLoading ? (
@@ -13,7 +15,9 @@ const WellnessRecords = ({
       ) : (
         <>
           {vitalData.length === 0 ? (
-            <div className="text-red-500 text-center">No record found !</div>
+            <div className="text-red-500 text-center">
+              {t("No records found !")}
+            </div>
           ) : (
             vitalData?.map((wellness, index) => {
               const { id, createdAt, createdBy } = wellness || {};

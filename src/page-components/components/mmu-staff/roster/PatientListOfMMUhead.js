@@ -31,7 +31,7 @@ const PatientListOfMMUhead = ({
         </div>
         <div className="flex text-base items-center mb-5">
           <div className="flex items-center">
-            <div className="text-secondary">MMU Name : </div>
+            <div className="text-secondary">{t("MMU Name")} : </div>
             <div className="ms-2">
               {name} ({userType})
             </div>

@@ -15,8 +15,10 @@ import {
 } from "../../../../redux-store/slice/prescriptionDataSlice";
 import { setIsSaveTemplate } from "../../../../redux-store/slice/saveTemplateModal";
 import DoctorSideBar from "../side-bar/DoctorSideBar";
+import { useTranslation } from "react-i18next";
 
 const CreatePrescription = () => {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const [prescriptionTemplate, setPrescriptionTemplate] = useState(false);
   const [isEndVisit, setIsEndVisit] = useState(false);
@@ -90,7 +92,7 @@ const CreatePrescription = () => {
           onClick={onClear}
           className="flex border items-center justify-center bg-white border-[#E5E7EB] item-center px-4 py-2 rounded-lg text-sm text-[#1F2A37]"
         >
-          Clear All
+          {t("Clear All")}
         </button>
 
         <button
@@ -99,7 +101,7 @@ const CreatePrescription = () => {
           disabled={rxList[0]?.drugName === ""}
         >
           <img src={ClipboardList} alt="ClipboardList" />
-          Save Template
+          {t("Save Template")}
         </button>
 
         <button
@@ -110,7 +112,7 @@ const CreatePrescription = () => {
           className="flex text-[#111928] border rounded-md px-4 py-2 items-center gap-2 disabled:bg-[#E5E7EB] disabled:border-[#E5E7EB] disabled:text-[#1F2A37] "
         >
           <img src={Eye} alt="Eye" />
-          Preview Prescription
+          {t("Preview Prescription")}
         </button>
       </div>
       {isSaveTemplate ? <SaveTemplate /> : null}

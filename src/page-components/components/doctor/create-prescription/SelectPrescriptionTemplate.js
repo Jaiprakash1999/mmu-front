@@ -5,11 +5,13 @@ import { startCase } from "../../../utils/startCase";
 import { useDispatch } from "react-redux";
 import { setPrescriptionData } from "../../../../redux-store/slice/prescriptionDataSlice";
 import useGetAllTemplate from "./hooks/useGetAllTemplate";
+import { useTranslation } from "react-i18next";
 
 const SelectPrescriptionTemplate = ({
   prescriptionTemplate,
   setPrescriptionTemplate,
 }) => {
+  const { t } = useTranslation();
   const dispatch = useDispatch();
   const templateRef = useRef(null);
   const optionRefs = useRef([]); // To store refs for each option
@@ -102,7 +104,7 @@ const SelectPrescriptionTemplate = ({
         <SearchInput
           inputValue={searchTerm}
           onChange={onChange}
-          placeholder="search template"
+          placeholder={t("search template")}
           autoFocus={true}
           onKeyDown={handleKeyDown}
         />
@@ -157,7 +159,7 @@ const SelectPrescriptionTemplate = ({
               })
             ) : (
               <div className="flex justify-center p-2 text-red-600">
-                Oops no results found !
+                {t("Oops no results found")} !
               </div>
             )}
           </>

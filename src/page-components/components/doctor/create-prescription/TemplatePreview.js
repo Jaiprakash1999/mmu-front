@@ -18,8 +18,10 @@ import useGetAllHandoubt from "./hooks/useGetAllHandoubt";
 import stampIcon from "../../../../images/stamp.svg";
 import signatureIcon from "../../../../images/doctor_signature.svg";
 import Skeleton from "react-loading-skeleton";
+import { useTranslation } from "react-i18next";
 
 const TemplatePreview = () => {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const prescriptionData = useSelector((state) => state.prescriptionData);
   const contentRef = useRef(null);
@@ -81,21 +83,23 @@ const TemplatePreview = () => {
             </div>
           </div>
           <hr className="my-5"></hr>
-          <div className="font-semibold">Patient Details: </div>
+          <div className="font-semibold">{t("Patient Details")}: </div>
           <div className=" flex justify-between">
             <div>
               <div>
-                <span>Patient Name:</span>
+                <span>{t("Patient Name")}:</span>
                 <span className="font-light ms-1">
                   {firstLetterCapital(name)}
                 </span>
               </div>
               <div>
-                <span>Age:</span>
-                <span className="font-light ms-1">{age} Years</span>
+                <span>{t("Age")}:</span>
+                <span className="font-light ms-1">
+                  {age} {t("Years")}
+                </span>
               </div>
               <div>
-                <span>Gender:</span>
+                <span>{t("Gender")}:</span>
                 <span className="font-light ms-1">
                   {firstLetterCapital(gender)}
                 </span>
@@ -103,27 +107,27 @@ const TemplatePreview = () => {
             </div>
             <div>
               <div>
-                <span>Date:</span>
+                <span>{t("Date")}:</span>
                 <span className="font-light ms-1">
                   {formatTimeWithDay(new Date())}, {formatDateTime(new Date())}
                 </span>
               </div>
               <div>
-                <span>Time:</span>
+                <span>{t("Time")}:</span>
                 <span className="font-light ms-1">
                   {formatTime(new Date())}
                 </span>
               </div>
 
               <div>
-                <span>Patient Id:</span>
+                <span>{t("Patient Id")}:</span>
                 <span className="font-light ms-1">{patientId || "-"}</span>
               </div>
             </div>
           </div>
 
           <div className="flex my-2">
-            <div className="font-semibold">Chief Complaint:</div>
+            <div className="font-semibold">{t("Chief Complaints")}:</div>
 
             <div className="items-center ms-1 font-light flex-wrap flex-shrink-0 flex  border-[#B6B6B6] ">
               {chiefComplaint.map((item, index) => {
@@ -138,7 +142,7 @@ const TemplatePreview = () => {
           </div>
           {diagnosis?.length > 0 && (
             <div className="flex my-2">
-              <div className="font-semibold">Diagnosis:</div>
+              <div className="font-semibold">{t("Diagnosis")}:</div>
               <span className="font-light flex-wrap gap-2 flex ms-1">
                 {(diagnosis || []).map((compliants, index) => (
                   <span className="flex flex-wrap" key={index}>
@@ -158,10 +162,10 @@ const TemplatePreview = () => {
           {rxList[0].drugName !== "" && (
             <div className="my-4">
               <div className="flex w-full bg-[#F3F4F6] py-2 px-4">
-                <div className="w-[50%]">Medicine</div>
-                <div className="w-[20%]">Timing</div>
-                <div className="w-[20%]">Frequency</div>
-                <div className="w-[10%]">Duration</div>
+                <div className="w-[50%]">{t("Medicine")}</div>
+                <div className="w-[20%]">{t("Timing")}</div>
+                <div className="w-[20%]">{t("Frequency")}</div>
+                <div className="w-[10%]">{t("Duration")}</div>
               </div>
               {rxList.map((item, index) => {
                 const {
@@ -187,11 +191,7 @@ const TemplatePreview = () => {
                           } items-center`}
                         >
                           <span className="font-medium flex flex-wrap">
-                            {companyLingo === "" ||
-                            companyLingo === null ||
-                            companyLingo === undefined
-                              ? drugName
-                              : companyLingo}
+                            {drugName}
                           </span>
                           <span>{dose}</span>
                           <span>{measurement}</span>
@@ -203,13 +203,13 @@ const TemplatePreview = () => {
                     </div>
                     {companyLingo === "" || companyLingo === null ? null : (
                       <div>
-                        <span className="w-[10%]"> Composition</span>:{" "}
+                        <span className="w-[10%]"> {t("Composition")}</span>:{" "}
                         {drugName} {dose} {measurement}
                       </div>
                     )}
                     {notes === "" || notes === null ? null : (
                       <div className="w-full">
-                        <span>Note</span>: {notes}
+                        <span>{t("Note")}</span>: {notes}
                       </div>
                     )}
                   </div>
@@ -219,7 +219,7 @@ const TemplatePreview = () => {
           )}
           {labInvestigations?.length > 0 && (
             <div className="my-2 gap-2">
-              <div className="font-semibold">Lab Investigations: </div>
+              <div className="font-semibold">{t("Lab Investigations")}: </div>
               <div className="font-light">
                 {(labInvestigations || []).map((item, index) => (
                   <div className="" key={index}>
@@ -232,12 +232,12 @@ const TemplatePreview = () => {
 
           {lifeStyleRecommendations !== "" && (
             <div className="my-2">
-              <div className="font-semibold">Lifestyle Recommendations:</div>
+              <div className="font-semibold">
+                {t("Lifestyle Recommendations")}:
+              </div>
               <div className="font-light ">
-                {/* {(instructions.trim().split("\n") || []).map((item, index) => ( */}
                 {(lifeStyleRecommendations || []).map((item, index) => (
                   <div className="flex items-center" key={index}>
-                    {/* <span className="bg-[#374151] me-1.5 flex rounded-full h-1 w-1"></span> */}
                     {startCase(item)}
                   </div>
                 ))}
@@ -246,13 +246,11 @@ const TemplatePreview = () => {
           )}
           {instructions !== "" && (
             <div className="my-2">
-              <div className="font-semibold">Admission Advice:</div>
-              {/* <span className="font-light gap-2 flex ms-1">{notes}</span> */}
+              <div className="font-semibold">{t("Admission Advice")}:</div>
+
               <div className="font-light ">
-                {/* {(instructions?.trim().split("\n") || []).map((item, index) => ( */}
                 {(instructions || []).map((item, index) => (
                   <div className="flex items-center" key={index}>
-                    {/* <span className="bg-[#374151] me-1.5 flex rounded-full h-1 w-1"></span> */}
                     {startCase(item)}
                   </div>
                 ))}
@@ -261,7 +259,7 @@ const TemplatePreview = () => {
           )}
           {followUp !== "" && (
             <div className="my-2 gap-2">
-              <div className="font-semibold">Follow Up:</div>
+              <div className="font-semibold">{t("Follow Up")}:</div>
               <div className="font-light ">
                 {moment(followUp).format("DD-MM-yyyy")}
               </div>
@@ -309,7 +307,7 @@ const TemplatePreview = () => {
         border-[#E5E7EB] item-center px-4 py-2 rounded-lg text-sm
         text-[#1F2A37]"
         >
-          Cancel
+          {t("Cancel")}
         </button>
         <button
           disabled={isPrescriptionSaving}
@@ -320,7 +318,7 @@ const TemplatePreview = () => {
           // onClick={onSaveIntoFHIR}
           // disabled={isSaving}
         >
-          Generate PDF
+          {t("Generate PDF")}
         </button>
       </div>
     </div>

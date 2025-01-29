@@ -73,11 +73,11 @@ const PatientHealthRecord = ({
         </div>
       </div>
       <div className="bg-[#F9FAFB] text-[#697789] py-3 rounded px-5 grid grid-cols-5">
-        <div>Record Type</div>
-        <div>S.NO.</div>
-        <div>Record Name</div>
-        <div>Created BY</div>
-        <div>Created ON</div>
+        <div>{t("Record Type")}</div>
+        <div>{t("S.NO.")}</div>
+        <div>{t("Record Name")}</div>
+        <div>{t("Created BY")}</div>
+        <div>{t("Created ON")}</div>
       </div>
       <div className="text-sm">
         <div>

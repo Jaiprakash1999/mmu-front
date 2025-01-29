@@ -8,6 +8,7 @@ import Bell from "../../../../images/bell.svg";
 import ParchaaHip from "../../../../images/parchaaHip.svg";
 import ReferUser from "../../../../images/refer-arrow1.svg";
 import { faVideo } from "@fortawesome/free-solid-svg-icons";
+import { useTranslation } from "react-i18next";
 
 const DoctorHeader = ({
   setReferalModal = () => {},
@@ -15,7 +16,7 @@ const DoctorHeader = ({
   setSettingModal = () => {},
 }) => {
   const navigate = useNavigate();
-
+  const { t } = useTranslation();
   const patientData = useSelector((state) => state.patientDetails);
 
   const dispatch = useDispatch();
@@ -46,30 +47,13 @@ const DoctorHeader = ({
         <button onClick={() => navigate("/welcome")}>
           <img src={ArrowBack} alt="ArrowBack" />
         </button>
-        <h1 className="text-base ms-10">Patient Details & Records</h1>
+        <h1 className="text-base ms-10">{t("Patient Details & Records")}</h1>
       </div>
-      {/* <span className="text-[#1C64F2]">Overview</span>
-      <span>Demographics</span>
-      <span>Radiology</span>
-      <span>Lab Reports</span>
-      <span>Cardiac</span>
-      <span>Procedures</span>
-      <span>Wrap Up</span>
-      <span>
-        More <FontAwesomeIcon icon={faAngleDown} />
-      </span> */}
 
       <div className=" items-center gap-5 flex">
-        {/* <button
-          onClick={onVideoMeet}
-          className="bg-[#EDEBFE] w-fit h-fit py-1 px-2.5 rounded-lg"
-        >
-          <FontAwesomeIcon icon={faVideo} color="#9061F9" />
-        </button> */}
-
         <PrimaryButton
           icon={faVideo}
-          buttonName="Video Consultation"
+          buttonName={t("Video Consultation")}
           onClick={onVideoMeet}
           showIcon
         />
@@ -77,7 +61,7 @@ const DoctorHeader = ({
           onClick={handleNavigate}
           width="w-fit"
           showIcon
-          buttonName="Create Prescription"
+          buttonName={t("Create Prescription")}
         />
       </div>
       <div className="items-center w-[10%] flex gap-5">

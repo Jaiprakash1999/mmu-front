@@ -60,13 +60,13 @@ const MMUstaffList = ({
                   <div className="p-2">{mobileNumber} </div>
                   <div className="p-2">
                     <PrimaryButton
-                      buttonName="Patients List"
+                      buttonName={t("Patients List")}
                       onClick={() => onPatientList(item)}
                     />
                   </div>
                   <div className="p-2">
                     <PrimaryButton
-                      buttonName="Message"
+                      buttonName={t("Message")}
                       onClick={() => onMessage(item)}
                     />
                   </div>
