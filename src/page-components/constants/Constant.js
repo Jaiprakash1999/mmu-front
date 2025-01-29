@@ -10,61 +10,16 @@ export const BLOOD_GROUP_OPTIONS = [
   { label: "Don't Know", value: "Don't Know" },
 ];
 
-export const CITY_OPTIONS = [
-  {
-    lab: "Ghazipur",
-    val: "GCT",
-  },
-  {
-    lab: "Varansi",
-    val: "BSB",
-  },
-  {
-    lab: "Kolkata",
-    val: "KOAA",
-  },
-  {
-    lab: "Delhi",
-    val: "ANBT",
-  },
-];
-
-export const MARRITAL_STATUS = [
-  {
-    label: "Single",
-    value: "single",
-  },
-  {
-    label: "Married",
-    value: "married",
-  },
-  {
-    label: "Divorced",
-    value: "divorced",
-  },
-  {
-    label: "Widowed",
-    value: "widowed",
-  },
-  {
-    label: "Separated",
-    value: "separated",
-  },
-  {
-    label: "Unknown",
-    value: "unknown",
-  },
-];
-
-export const VIEW_MORE_OPTIONS = [
-  { label: "View Details", value: "view_details" },
-  { label: "Billing", value: "billing" },
-  { label: "Invoice", value: "invoice" },
-  { label: "Upload Medical Record", value: "upload_medical_record" },
-  { label: "Refer a Doctor", value: "refer_a_doctor" },
-  { label: "End Visit", value: "end_visit" },
-  { label: "Reschedule", value: "reschedule" },
-  { label: "Cancel Appointment", value: "cancel_appointment" },
+export const MONDAL_NAME = [
+  "Balanagar",
+  "Kukatpally",
+  "Quthbullapur",
+  "Bachupally",
+  "Dundigal",
+  "Gandimaisamma",
+  "Malkajgiri",
+  "Alwal",
+  "Medchal",
 ];
 
 export const TAGS = [
@@ -142,60 +97,6 @@ export const SERVICE_TYPE = [
   {
     label: "Day care",
     value: "DAYCARE",
-  },
-];
-
-export const CHIEF_COMPLAINTS = [
-  {
-    label: "Headache",
-    value: "Headache",
-  },
-  {
-    label: "Head Burn",
-    value: "Head Burn",
-  },
-  {
-    label: "Head Lice",
-    value: "Head Lice",
-  },
-  {
-    label: "Head Injury",
-    value: "Head Injury",
-  },
-  { label: "Headache Disorder", value: "Headache Disorder" },
-];
-
-export const PATIENT_LIST = [
-  {
-    label: "Jai",
-    value: "jai",
-  },
-  {
-    label: "Jai verma",
-    value: "Jai verma",
-  },
-  {
-    label: "Jai verma",
-    value: "jai_verma",
-  },
-  {
-    label: "Jaiprakash",
-    value: "jaiprakash",
-  },
-];
-
-export const SELECT_AGE = [
-  {
-    label: "Years",
-    value: "Years",
-  },
-  {
-    label: "Month",
-    value: "Month",
-  },
-  {
-    label: "Day",
-    value: "Day",
   },
 ];
 
@@ -280,68 +181,10 @@ export const DURATION = [
   { label: "30 days", value: "30 days" },
 ];
 
-export const FOLLOW_UP_DAYS = [
-  { label: "6 days", value: "6 days" },
-  { label: "5 days", value: "5 days" },
-  { label: "15 days", value: "15 days" },
-  { label: "10 days", value: "10 days" },
-  { label: "3 days", value: "3 days" },
-];
-
-export const LAB_TEST = [
-  { label: "MRI", value: "MRI" },
-  { label: "BLOOD", value: "BLOOD" },
-  { label: "Dengoo", value: "Dengoo" },
-  { label: "test1", value: "test1" },
-];
-
-export const DIFFERENTIAL_DIAGNOSIS = [
-  { label: "Acute Appendicitis", value: "Acute Appendicitis" },
-  { label: "Gastroenteritis", value: "Gastroenteritis" },
-  { label: "Cholecystitis", value: "Cholecystitis" },
-  { label: "Peptic Ulcer Disease", value: "Peptic Ulcer Disease" },
-  { label: "Pancreatitis", value: "Pancreatitis" },
-  { label: "Diverticulitis", value: "Diverticulitis" },
-  { label: "Urinary Tract Infection", value: "Urinary Tract Infection" },
-  { label: "Ectopic Pregnancy", value: "Ectopic Pregnancy" },
-  { label: "Irritable Bowel Syndrome", value: "Irritable Bowel Syndrome" },
-  { label: "Crohn's Disease", value: "Crohn's Disease" },
-];
-
-export const DOSE = [
-  { label: "500", value: "500" },
-  { label: "650", value: "650" },
-  { label: "400", value: "400" },
-  { label: "250", value: "250" },
-];
-
-export const MEDICATIONS = [
-  { label: "Aspirin", value: "Aspirin" },
-  { label: "Ibuprofen", value: "Ibuprofen" },
-  { label: "Acetaminophen", value: "Acetaminophen" },
-  { label: "Amoxicillin", value: "Amoxicillin" },
-  { label: "Ciprofloxacin", value: "Ciprofloxacin" },
-  { label: "Metformin", value: "Metformin" },
-  { label: "Atorvastatin", value: "Atorvastatin" },
-  { label: "Lisinopril", value: "Lisinopril" },
-  { label: "Omeprazole", value: "Omeprazole" },
-  { label: "Levothyroxine", value: "Levothyroxine" },
-  { label: "Simvastatin", value: "Simvastatin" },
-  { label: "Metoprolol", value: "Metoprolol" },
-  { label: "Losartan", value: "Losartan" },
-  { label: "Albuterol", value: "Albuterol" },
-  { label: "Gabapentin", value: "Gabapentin" },
-  { label: "Hydrochlorothiazide", value: "Hydrochlorothiazide" },
-  { label: "Clopidogrel", value: "Clopidogrel" },
-  { label: "Montelukast", value: "Montelukast" },
-  { label: "Sertraline", value: "Sertraline" },
-  { label: "Furosemide", value: "Furosemide" },
-];
-
 export const GENDER = [
   { label: "Male", value: "Male" },
   { label: "Female", value: "Female" },
-  { label: "Others", value: "Other" },
+  { label: "Other", value: "Other" },
 ];
 
 export const LUNGS_OPTION = [
@@ -405,23 +248,4 @@ export const DOCTOR_LIST = [
   "Dr. Rakesh Yadav",
   "Dr. Rajesh Parikh",
   "Dr. N. S. Laud",
-];
-
-export const CATEGORY = [
-  "Progress Note",
-  "Lab Results",
-  "Diagnosis",
-  "Prescription",
-  "Consultation Notes",
-  "Follow-up instructions",
-  "Surgical notes",
-  "Discharge Summary",
-];
-export const VIEW_ABLE_PERSON_LIST = [
-  "Doctors",
-  "Nurses",
-  "Lab Technicians",
-  "Patient",
-  "Admins",
-  "All Medical Staff",
 ];

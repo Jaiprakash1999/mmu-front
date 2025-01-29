@@ -27,9 +27,9 @@ const WellnessRecords = ({
                   key={id}
                   onClick={() => handleSelectedData(wellness, "vitals_record")}
                 >
-                  <div>{index === 0 ? "Vitals Record" : null} </div>
+                  <div>{index === 0 ? t("Vitals Record") : null} </div>
                   <div>{index + 1}</div>
-                  <div>{`vitals.${moment(createdAt).format(
+                  <div>{`${t("vitals")}.${moment(createdAt).format(
                     "DD.MM.YYYY"
                   )}`}</div>
                   <div>{createdBy}</div>

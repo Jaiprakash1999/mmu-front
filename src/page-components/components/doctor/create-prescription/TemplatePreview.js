@@ -25,6 +25,7 @@ const TemplatePreview = () => {
   const navigate = useNavigate();
   const prescriptionData = useSelector((state) => state.prescriptionData);
   const contentRef = useRef(null);
+  console.log(prescriptionData, "");
 
   const {
     chiefComplaint = "",
@@ -34,6 +35,7 @@ const TemplatePreview = () => {
     instructions = [],
     lifeStyleRecommendations = [],
     followUp = "",
+    followUpDate,
     stamp = false,
     signature = false,
     medicalHandoubts = [],
@@ -120,7 +122,7 @@ const TemplatePreview = () => {
               </div>
 
               <div>
-                <span>{t("Patient Id")}:</span>
+                <span>{t("Patient ID")}:</span>
                 <span className="font-light ms-1">{patientId || "-"}</span>
               </div>
             </div>
@@ -257,14 +259,14 @@ const TemplatePreview = () => {
               </div>
             </div>
           )}
-          {followUp !== "" && (
-            <div className="my-2 gap-2">
-              <div className="font-semibold">{t("Follow Up")}:</div>
-              <div className="font-light ">
-                {moment(followUp).format("DD-MM-yyyy")}
-              </div>
+
+          <div className="my-2 gap-2">
+            <div className="font-semibold">{t("Follow Up")}:</div>
+            <div className="font-light ">
+              {moment(followUpDate).format("DD-MM-yyyy")} ({followUp})
             </div>
-          )}
+          </div>
+
           <div className=" flex justify-end">
             {stamp ? (
               <div className="flex relative justify-end">

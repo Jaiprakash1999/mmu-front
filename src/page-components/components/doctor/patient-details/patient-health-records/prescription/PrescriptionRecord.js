@@ -28,9 +28,9 @@ const PrescriptionRecord = ({
                     handleSelectedData(prescription, "prescription")
                   }
                 >
-                  <div>{index === 0 ? "Prescription Record" : null} </div>
+                  <div>{index === 0 ? t("Prescription Record") : null} </div>
                   <div>{index + 1}</div>
-                  <div>{`prescription.${moment(createdAt).format(
+                  <div>{`${t("prescription")}.${moment(createdAt).format(
                     "DD.MM.YYYY"
                   )}`}</div>
                   <div>{createdBy}</div>

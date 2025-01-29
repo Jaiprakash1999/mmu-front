@@ -4,18 +4,19 @@ import { useTranslation } from "react-i18next";
 
 const Settings = () => {
   const { i18n } = useTranslation();
-
+  const { t } = useTranslation();
   const changeLanguage = (language) => {
     i18n.changeLanguage(language);
+    localStorage.setItem("selectedLanguage", language);
   };
 
   return (
     <div className="text-primary px-5">
-      <div className="py-5 text-base">Settings</div>
+      <div className="py-5 text-base">{t("Settings")}</div>
       <hr className=" border-[#C0CBFF]"></hr>
       <div className="my-5 flex items-center">
         <img src={languageSelection} alt="languageSelection" />
-        <h1 className="ms-5">Switch Language</h1>
+        <h1 className="ms-5">{t("Switch Language")}</h1>
       </div>
       <div>
         <form className="flex items-center">
@@ -42,7 +43,7 @@ const Settings = () => {
               onChange={() => changeLanguage("te")}
             />
             <label htmlFor="telugu" className="ms-2">
-              Telugu
+              {t("Telugu")}
             </label>
           </div>
         </form>

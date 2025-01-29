@@ -16,7 +16,9 @@ const MmuAdmin = () => {
     state: "",
     district: "",
     tehshil: "",
-    timePeriod: "",
+    startDate: "",
+    endDate: "",
+    mondal: "",
   });
 
   const handleFilterChange = (e) => {
@@ -26,10 +28,16 @@ const MmuAdmin = () => {
   const { isVisitKPIloading, visitKPIdata = [] } = useGetVisitKPI({
     selectedFilter,
   });
+
+  console.log(selectedFilter, "selefilter");
+
   return (
     <div className="text-sm py-3 px-5 text-primary">
       <ToastContainer />
-      <Filter handleFilterChange={handleFilterChange} />
+      <Filter
+        handleFilterChange={handleFilterChange}
+        selectedFilter={selectedFilter}
+      />
       <div className="text-primary gap-2 mt-4 flex items-center">
         {selectedFilter.state === "" ? null : (
           <span>{selectedFilter.state}</span>

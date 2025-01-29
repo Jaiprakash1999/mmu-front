@@ -33,10 +33,10 @@ const MMUstaffList = ({
     <div className="p-5 text-sm">
       <div className="border">
         <div className="grid text-base border-b uppercase items-center grid-cols-5 bg-[#F9FAFB] text-[#6B7280]">
-          <div className="border-r p-2 border-[#D7D7D7]">{t("MMU TYPE")}</div>
+          <div className="border-r p-2 border-[#D7D7D7]">{t("MMU Type")}</div>
           <div className="border-r p-2 border-[#D7D7D7]">{t("Name")}</div>
           <div className="border-r p-2 border-[#D7D7D7]">
-            {t("MOBILE NUMBER")}
+            {t("Mobile Number")}
           </div>
           <div className="border-r p-2 border-[#D7D7D7]">
             {t("Patients Booked")}

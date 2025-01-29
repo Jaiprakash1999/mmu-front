@@ -175,7 +175,9 @@ const AddWellnessRecord = ({
                     </div>
                   </div>
                   <div className="my-2">
-                    <div className="text-[#5E6066] mb-2.5">{"Pulse Rate"}</div>
+                    <div className="text-[#5E6066] mb-2.5">
+                      {t("Pulse Rate")}
+                    </div>
                     <div className="flex">
                       <input
                         disabled={!isEditable}
@@ -196,7 +198,7 @@ const AddWellnessRecord = ({
                   </div>
                   <div className="my-2">
                     <div className="text-[#5E6066] mb-2.5">
-                      {t(" Respiratory Rate")}
+                      {t("Respiratory Rate")}
                     </div>
                     <div className="flex">
                       <input

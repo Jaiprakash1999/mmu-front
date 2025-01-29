@@ -36,7 +36,7 @@ const Doctor = () => {
                 isWellDataLoading={isWellDataLoading}
               />
             </div>
-            <div className="w-full mt-48 p-8">
+            <div className="w-full mt-56 p-8">
               {activePatientDetailsTab === "health_records" && (
                 <PatientHealthRecord
                   wellnessData={wellnessData}

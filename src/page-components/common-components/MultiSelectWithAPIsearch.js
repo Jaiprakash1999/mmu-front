@@ -137,7 +137,7 @@ const MultiSelectWithAPIsearch = ({
         <input
           type="text"
           onChange={handleChange}
-          placeholder={placeholder}
+          placeholder={t(placeholder)}
           value={inputValue}
           onKeyDown={handleKeyDown}
           className={

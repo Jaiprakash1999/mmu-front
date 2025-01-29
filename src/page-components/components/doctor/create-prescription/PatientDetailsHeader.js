@@ -95,7 +95,7 @@ const PatientDetailsHeader = ({
           ) : (
             <div className="text-[#1F2A37]">
               {firstLetterCapital(name)} | {firstLetterCapital(gender)} | {age}{" "}
-              Years
+              {t("Years")}
             </div>
           )}
 

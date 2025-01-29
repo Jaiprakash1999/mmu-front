@@ -450,7 +450,7 @@ const PrescriptionDetails = () => {
                 height={20}
                 alt="Rotate"
               />
-              {t("Signatures")}
+              {t("Signature")}
             </div>
           </div>
           <div className="flex justify-between my-4 text-[#5E6066]">
