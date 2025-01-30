@@ -4,6 +4,7 @@ import { startCase } from "../utils/startCase";
 import useDebounceQuery from "./dobounce/useDebounceQuery";
 import { useDispatch, useSelector } from "react-redux";
 import { setPrescriptionData } from "../../redux-store/slice/prescriptionDataSlice";
+import { useTranslation } from "react-i18next";
 
 const SearchAndSelectDrug = ({
   width = "w-full",
@@ -18,6 +19,7 @@ const SearchAndSelectDrug = ({
   allowPressEnter = true,
   getData = () => {},
 }) => {
+  const { t } = useTranslation();
   const dispatch = useDispatch();
   const prescriptionData = useSelector((state) => state.prescriptionData);
   const [selectedItem, setSelectedItem] = useState({});
@@ -173,7 +175,7 @@ const SearchAndSelectDrug = ({
         <input
           type="text"
           onChange={handleChange}
-          placeholder={placeholder}
+          placeholder={t(placeholder)}
           value={inputValue}
           onKeyDown={handleKeyDown}
           className={

@@ -34,7 +34,7 @@ const Navbar = () => {
               activeNavbar === "home" ? "bg-[#E1EFFE] text-[#4C6AF7]" : ""
             }`}
           >
-            <Tooltip content="Home" placement="left">
+            <Tooltip content={t("Home")} placement="left">
               <FontAwesomeIcon
                 icon={faHouse}
                 color={activeNavbar === "home" ? "#1A56DB" : "#6B7280"}
@@ -47,7 +47,7 @@ const Navbar = () => {
               activeNavbar === "roster" ? "bg-[#E1EFFE]" : ""
             }`}
           >
-            <Tooltip content="Roster" placement="left">
+            <Tooltip content={t("Roster")} placement="left">
               <FontAwesomeIcon
                 icon={faUserGroup}
                 color={activeNavbar === "roster" ? "#1A56DB" : "#6B7280"}
@@ -61,9 +61,9 @@ const Navbar = () => {
             }`}
           >
             <Tooltip
-              content="Geo-Visit Analytics"
+              content={t("Geo-Visit Analytics")}
               placement="left"
-              width="w-32"
+              width="w-40"
             >
               <FontAwesomeIcon
                 icon={faLocationDot}
@@ -77,7 +77,7 @@ const Navbar = () => {
               activeNavbar === "message" ? "bg-[#E1EFFE]" : ""
             }`}
           >
-            <Tooltip content="Communication" placement="left">
+            <Tooltip content={t("Communication")} placement="left">
               <BsChatDotsFill
                 color={activeNavbar === "message" ? "#1A56DB" : "#6B7280"}
               />
@@ -89,7 +89,7 @@ const Navbar = () => {
               activeNavbar === "setting" ? "bg-[#E1EFFE]" : ""
             }`}
           >
-            <Tooltip content="Setting" placement="left">
+            <Tooltip content={t("Settings")} placement="left">
               <FontAwesomeIcon
                 icon={faGear}
                 color={activeNavbar === "setting" ? "#1A56DB" : "#6B7280"}
@@ -171,7 +171,7 @@ const Navbar = () => {
               className="w-5 h-5 me-3"
               color={activeNavbar === "setting" ? "#1A56DB" : "#6B7280"}
             />
-            {t("Setting")}
+            {t("Settings")}
           </li>
         </ul>
       )}

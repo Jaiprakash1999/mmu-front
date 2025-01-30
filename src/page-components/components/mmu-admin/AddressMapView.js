@@ -7,6 +7,7 @@ import markerIcon2x from "leaflet/dist/images/marker-icon-2x.png";
 import markerIcon from "leaflet/dist/images/marker-icon.png";
 import markerShadow from "leaflet/dist/images/marker-shadow.png";
 import ListLoader from "../../common-components/ListLoader";
+import { useTranslation } from "react-i18next";
 
 // Fix for marker icons not displaying
 delete L.Icon.Default.prototype._getIconUrl;
@@ -60,7 +61,7 @@ const AddressMapView = ({ visitKPIdata = [], isVisitKPIloading }) => {
   //     longitude: 77.194,
   //   },
   // ];
-
+  const { t } = useTranslation();
   const data = visitKPIdata?.[0] || {};
   const { latitude = 0, longitude = 0 } = data || {};
 
@@ -85,7 +86,7 @@ const AddressMapView = ({ visitKPIdata = [], isVisitKPIloading }) => {
           {visitKPIdata.map((item, index) => (
             <Marker key={index} position={[item?.latitude, item?.longitude]}>
               <Popup>
-                Latitude: {item?.latitude?.toFixed(5)}, Longitude:
+                {t("Latitude")}: {item?.latitude?.toFixed(5)}, {t("Longitude")}:
                 {item?.longitude?.toFixed(5)}
               </Popup>
             </Marker>

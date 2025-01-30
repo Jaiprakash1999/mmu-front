@@ -11,8 +11,10 @@ import useSavePrescription from "./hooks/useSavePrescription";
 import { ToastContainer } from "react-toastify";
 import Skeleton from "react-loading-skeleton";
 import { formatDateTime, formatTime } from "../../../utils/formatDateTime";
+import { useTranslation } from "react-i18next";
 
 const PastPrescription = () => {
+  const { t } = useTranslation();
   const navigate = useNavigate();
 
   const patientData = useSelector((state) => state.patientDetails);
@@ -39,7 +41,7 @@ const PastPrescription = () => {
       <ToastContainer />
       <div className="flex border-b fixed w-[25%] py-2 ps-3 pe-5 justify-between items-center bg-white">
         <div className="text-[#6B7280] uppercase text-sm">
-          Past Prescription
+          {t("Past Prescription")}
         </div>
         <button
           onClick={() => {
@@ -58,7 +60,7 @@ const PastPrescription = () => {
         ) : (
           <>
             {pastPrescription.length === 0 ? (
-              <div className="m-4">No records found !</div>
+              <div className="m-4">{t("No records found")} !</div>
             ) : (
               pastPrescription.map((prescription, index) => {
                 const { dateCreated } = prescription || {};
@@ -93,7 +95,7 @@ const PastPrescription = () => {
                     <div className="flex items-center mt-1">
                       <div className="flex items-center flex-shrink-0 flex-wrap">
                         <span className="font-light flex items-center justify-center">
-                          Chief Complaints :
+                          {t("Chief Complaints")} :
                         </span>
                         <span className="ms-1">
                           {prescription.chiefComplaint}
@@ -107,14 +109,16 @@ const PastPrescription = () => {
                       {prescription.diagnosis.map((item, index) => {
                         return (
                           <span key={index}>
-                            <span className="font-light">Diagnosis :</span>
+                            <span className="font-light">
+                              {t("Diagnosis")} :
+                            </span>
                             <span> {item} </span>
                           </span>
                         );
                       })}
                     </div>
                     <div className="font-light mt-2 text-[#374151]">
-                      Lab Investigations :{" "}
+                      {t("Lab Investigations")} :
                     </div>
                     <div className="text-sm  text-[#374151]">
                       {prescription.labInvestigations.map((item, index) => {
@@ -127,7 +131,7 @@ const PastPrescription = () => {
                       })}
                     </div>
                     <div className="font-light mt-2 text-[#374151]">
-                      Medications :
+                      {t("Medications")} :
                     </div>
                     <div>
                       {prescription.rxList.map((item, index) => {

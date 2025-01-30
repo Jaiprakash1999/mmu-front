@@ -3,7 +3,12 @@ import { FaCamera, FaCloudUploadAlt } from "react-icons/fa";
 import moment from "moment";
 import { useDispatch, useSelector } from "react-redux";
 import Select from "../../../../../common-components/Select";
-import { BLOOD_GROUP_OPTIONS, GENDER } from "../../../../../constants/Constant";
+import {
+  BLOOD_GROUP_OPTIONS,
+  GENDER,
+  MONDAL_NAME,
+} from "../../../../../constants/Constant";
+import { formatArray } from "../../../../../utils/formateArray";
 import PrimaryButton from "../../../../../common-components/Buttons/PrimaryButton";
 import { setDashboardDrawer } from "../../../../../../redux-store/slice/checkInDrawerSlice";
 import {
@@ -47,6 +52,7 @@ const AddNewPatientWithoutAbha = ({ setPatient = () => {} }) => {
     monthOfBirth: "",
     yearOfBirth: "",
     gender: "",
+    mondal: "",
     address: globalSearch?.display_name,
     district: globalSearch?.address?.state_district,
     state: globalSearch?.address?.state,
@@ -282,7 +288,17 @@ const AddNewPatientWithoutAbha = ({ setPatient = () => {} }) => {
           maxLength={10} // Set maximum length to 10 characters
         />
       </div>
-
+      <div className="text-sm text-[#2D2E33] mb-2 flex-col">
+        <label className="mb-1">{t("Mondal")}</label>
+        <Select
+          options={formatArray(MONDAL_NAME)}
+          readOnly
+          name="mondal"
+          value={patientInfo.mondal}
+          onChange={handleChange}
+          className="focus:outline-none text-[#2D2E33] bg-[#F9FAFB] font-normal rounded-lg ps-4 border placeholder:text-[#9CA3AF] placeholder:font-normal  border-[#D1D5DB] text-sm py-2 w-full focus:border-[#2D2E33]"
+        />
+      </div>
       <div className="text-sm text-[#2D2E33] flex mt-1 mb-2 flex-col">
         <label className="mb-1">{t("Address")}*</label>
         <textarea

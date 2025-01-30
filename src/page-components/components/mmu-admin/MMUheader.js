@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import ParchaaLogo from "../../../images/parchaa.svg";
 import ParchaaHip from "../../../images/parchaaHip.svg";
 // import Profile from "./Profile";
@@ -5,6 +6,7 @@ import ParchaaHip from "../../../images/parchaaHip.svg";
 import SearchInput from "../../common-components/SearchInput";
 
 const MMUheader = () => {
+  const { t } = useTranslation();
   // const dispatch = useDispatch();
   // const [openProfile, setOpenProfile] = useState(false);
 
@@ -13,7 +15,7 @@ const MMUheader = () => {
       <div className="flex relative  justify-between mx-4 items-center">
         <div className="flex items-center">
           <img src={ParchaaLogo} alt="parcha-logo" />
-          <div className="text-primary mx-5">GeoHealth Insights</div>
+          <div className="text-primary mx-5">{t("GeoHealth Insights")}</div>
         </div>
 
         <div className="w-[40%]">

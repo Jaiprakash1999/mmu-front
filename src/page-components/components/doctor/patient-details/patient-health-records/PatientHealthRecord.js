@@ -54,7 +54,7 @@ const PatientHealthRecord = ({
           <div>
             <button
               onClick={() => setIsCareDropDown((prev) => !prev)}
-              className="active:bg-[#1C64F2] px-4 w-48 gap-3 h-10 disabled:border-[#C6C7C9] flex items-center hover:border-2 hover:border-[#4C6AF7] border justify-center disabled:border disabled:bg-[#F9FAFB] disabled:text-[#A2A3A7]  border-[#4C6AF7] item-center py-2 rounded-lg text-sm text-[#4C6AF7]"
+              className="active:bg-[#1C64F2] px-4 w-fit gap-3 h-10 disabled:border-[#C6C7C9] flex items-center hover:border-2 hover:border-[#4C6AF7] border justify-center disabled:border disabled:bg-[#F9FAFB] disabled:text-[#A2A3A7]  border-[#4C6AF7] item-center py-2 rounded-lg text-sm text-[#4C6AF7]"
             >
               <span>{t("Add New Document")}</span>
               <span>
@@ -73,11 +73,11 @@ const PatientHealthRecord = ({
         </div>
       </div>
       <div className="bg-[#F9FAFB] text-[#697789] py-3 rounded px-5 grid grid-cols-5">
-        <div>Record Type</div>
-        <div>S.NO.</div>
-        <div>Record Name</div>
-        <div>Created BY</div>
-        <div>Created ON</div>
+        <div>{t("Record Type")}</div>
+        <div>{t("S.NO.")}</div>
+        <div>{t("Record Name")}</div>
+        <div>{t("Created BY")}</div>
+        <div>{t("Created ON")}</div>
       </div>
       <div className="text-sm">
         <div>

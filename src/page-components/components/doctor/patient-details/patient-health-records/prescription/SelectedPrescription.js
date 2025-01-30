@@ -8,6 +8,7 @@ import {
 } from "../../../../../utils/formatDateTime";
 import backArrow from "../../../../../../images/back_arrow.svg";
 import { firstLetterCapital } from "../../../../../utils/firstLetterCapital";
+import { useTranslation } from "react-i18next";
 
 const SelectedPrescription = ({
   activeHealthTab = "",
@@ -16,6 +17,7 @@ const SelectedPrescription = ({
   setSelectedRecord = () => {},
   setIsEditable = () => {},
 }) => {
+  const { t } = useTranslation();
   const {
     chiefComplaint,
     cretedAt,
@@ -44,16 +46,18 @@ const SelectedPrescription = ({
         <div className="bg-white mt-4  mb-20 px-6">
           <div className="flex justify-between w-[58%]">
             <img src={backArrow} alt="backArrow" />
-            <div>{`prescription.${moment(cretedAt).format("DD.MM.YYYY")}`}</div>
+            <div>{`${t("prescription")}.${moment(cretedAt).format(
+              "DD.MM.YYYY"
+            )}`}</div>
           </div>
           <div className="p-2  mt-5 flex bg-[#ECECED] rounded">
-            <div className="w-1/2">Prescription</div>
+            <div className="w-1/2">{t("Prescription")}</div>
             <span>
               {formatDateTime(cretedAt)} | {formatTime(cretedAt)}
             </span>
           </div>
           <div className="flex my-2">
-            <div className="font-semibold">Chief Complaint:</div>
+            <div className="font-semibold">{t("Chief Complaint")}:</div>
             <div className="items-center ms-1 font-light flex-wrap flex-shrink-0 flex  border-[#B6B6B6] ">
               {chiefComplaint.map((item, index) => {
                 return (
@@ -67,7 +71,7 @@ const SelectedPrescription = ({
           </div>
           {diagnosis?.length > 0 && (
             <div className="flex my-2">
-              <div className="font-semibold">Diagnosis:</div>
+              <div className="font-semibold">{t("Diagnosis")}:</div>
               <span className="font-light flex-wrap gap-2 flex ms-1">
                 {(diagnosis || []).map((compliants, index) => (
                   <span className="flex flex-wrap" key={index}>
@@ -87,10 +91,10 @@ const SelectedPrescription = ({
           {rxList[0].drugName !== "" && (
             <div className="my-4">
               <div className="flex w-full bg-[#F3F4F6] py-2 px-4">
-                <div className="w-[50%]">Medicine</div>
-                <div className="w-[20%]">Timing</div>
-                <div className="w-[20%]">Frequency</div>
-                <div className="w-[10%]">Duration</div>
+                <div className="w-[50%]">{t("Medicine")}</div>
+                <div className="w-[20%]">{t("Timing")}</div>
+                <div className="w-[20%]">{t("Frequency")}</div>
+                <div className="w-[10%]">{t("Duration")}</div>
               </div>
               {rxList.map((item, index) => {
                 const {
@@ -127,13 +131,14 @@ const SelectedPrescription = ({
                     </div>
 
                     <div>
-                      <span className="w-[10%]"> Composition</span>: {drugName}
+                      <span className="w-[10%]"> {t("Composition")}</span>:{" "}
+                      {drugName}
                       {dose} {measurement}
                     </div>
 
                     {notes === "" || notes === null ? null : (
                       <div className="w-full">
-                        <span>Note</span>: {notes}
+                        <span>{t("Note")}</span>: {notes}
                       </div>
                     )}
                   </div>
@@ -143,7 +148,7 @@ const SelectedPrescription = ({
           )}
           {labInvestigations?.length > 0 && (
             <div className="my-2 gap-2">
-              <div className="font-semibold">Lab Investigations: </div>
+              <div className="font-semibold">{t("Lab Investigations")}: </div>
               <div className="font-light">
                 {(labInvestigations || []).map((item, index) => (
                   <div className="" key={index}>
@@ -155,7 +160,7 @@ const SelectedPrescription = ({
           )}
           {instructions !== "" && (
             <div className="my-2">
-              <div className="font-semibold">Instructions:</div>
+              <div className="font-semibold">{t("Instructions")}:</div>
               <div className="font-light ">
                 {(instructions || []).map((item, index) => (
                   <div className="flex items-center" key={index}>
@@ -167,7 +172,9 @@ const SelectedPrescription = ({
           )}
           {lifeStyleRecommendations !== "" && (
             <div className="my-2">
-              <div className="font-semibold">Lifestyle Recommendations:</div>
+              <div className="font-semibold">
+                {t("Lifestyle Recommendations")}:
+              </div>
               <div className="font-light ">
                 {(lifeStyleRecommendations || []).map((item, index) => (
                   <div className="flex items-center" key={index}>
@@ -179,7 +186,7 @@ const SelectedPrescription = ({
           )}
           {followUp !== "" && (
             <div className="my-2 gap-2">
-              <div className="font-semibold">Follow Up:</div>
+              <div className="font-semibold">{t("Follow Up")}:</div>
               <div className="font-light ">
                 {moment(followUp).format("DD-MM-yyyy")}
               </div>

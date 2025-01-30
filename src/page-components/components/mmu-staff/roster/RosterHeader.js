@@ -5,8 +5,10 @@ import ParchaaHip from "../../../../images/parchaaHip.svg";
 
 import SearchInput from "../../../common-components/SearchInput";
 import TertiaryButton from "../../../common-components/Buttons/TertiaryButton";
+import { useTranslation } from "react-i18next";
 
 const RosterHeader = () => {
+  const { t } = useTranslation();
   // const dispatch = useDispatch();
   // const [openProfile, setOpenProfile] = useState(false);
 
@@ -15,7 +17,7 @@ const RosterHeader = () => {
       <div className="flex relative  justify-between mx-4 items-center">
         <div className="flex items-center">
           <img src={ParchaaLogo} alt="parcha-logo" />
-          <div className="text-primary mx-5">Roster</div>
+          <div className="text-primary mx-5">{t("Roster")}</div>
         </div>
 
         <div className="w-[40%]">

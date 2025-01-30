@@ -31,7 +31,7 @@ const PatientListOfMMUhead = ({
         </div>
         <div className="flex text-base items-center mb-5">
           <div className="flex items-center">
-            <div className="text-secondary">MMU Name : </div>
+            <div className="text-secondary">{t("MMU Name")} : </div>
             <div className="ms-2">
               {name} ({userType})
             </div>
@@ -40,7 +40,7 @@ const PatientListOfMMUhead = ({
         <div className="border mb-16">
           <div className="grid text-base border-b uppercase items-center grid-cols-6 bg-[#F9FAFB] text-[#6B7280]">
             <div className="border-r p-2 border-[#D7D7D7]">
-              {t("Patients Name")}
+              {t("Patient Name")}
             </div>
             <div className="border-r p-2 border-[#D7D7D7]">{t("Address")}</div>
             <div className="border-r p-2 border-[#D7D7D7]">

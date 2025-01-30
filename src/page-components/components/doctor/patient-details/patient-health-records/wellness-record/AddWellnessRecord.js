@@ -7,6 +7,7 @@ import Select from "../../../../../common-components/Select";
 import { LUNGS_OPTION } from "../../../../../constants/Constant";
 import { formatArray } from "../../../../../utils/formateArray";
 import { faAngleDown, faAngleUp } from "@fortawesome/free-solid-svg-icons";
+import { useTranslation } from "react-i18next";
 
 const AddWellnessRecord = ({
   activeHealthTab = "",
@@ -17,6 +18,7 @@ const AddWellnessRecord = ({
   isEditable = true,
   setIsEditable = () => {},
 }) => {
+  const { t } = useTranslation();
   const {
     bloodPressure,
     heartRateInBpm,
@@ -82,14 +84,14 @@ const AddWellnessRecord = ({
       >
         <div className="py-4 px-6">
           <h1 className="text-[#2D2E33 text-base fle text-center  font-medium">
-            Vitals Form
+            {t("Vitals Form")}
           </h1>
           <div className="flex py-4">
             <div className="w-full">
               <div className="mb-5">
                 <div className="grid grid-cols-3 gap-x-5 mt-2 justify-between flex-wrap">
                   <div className="my-2">
-                    <div className="text-[#5E6066] mb-2.5">Height</div>
+                    <div className="text-[#5E6066] mb-2.5">{t("Height")}</div>
                     <div className="flex">
                       <input
                         disabled={!isEditable}
@@ -97,19 +99,19 @@ const AddWellnessRecord = ({
                         name="height"
                         value={wellnessRecordInfo.height}
                         onChange={handleWellnessChange}
-                        placeholder="Height"
+                        placeholder={t("Height")}
                         className="border border-r-0 rounded-r-none w-full bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
                       />
                       <input
                         className="border w-12 border-l-0 rounded-l-none bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
                         type="text"
                         disabled
-                        value="cm"
+                        value={t("cm")}
                       />
                     </div>
                   </div>
                   <div className="my-2">
-                    <div className="text-[#5E6066] mb-2.5">Weight</div>
+                    <div className="text-[#5E6066] mb-2.5">{t("Weight")}</div>
                     <div className="flex">
                       <input
                         disabled={!isEditable}
@@ -117,25 +119,27 @@ const AddWellnessRecord = ({
                         value={wellnessRecordInfo.weight}
                         onChange={handleWellnessChange}
                         type="text"
-                        placeholder="Weight"
+                        placeholder={t("Weight")}
                         className="border border-r-0 rounded-r-none w-full bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
                       />
                       <input
                         className="border w-12 border-l-0 rounded-l-none bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
                         type="text"
-                        value="Kg"
+                        value={t("Kg")}
                         readOnly
                       />
                     </div>
                   </div>
                   <div className="my-2">
-                    <div className="text-[#5E6066] mb-2.5">Temperature</div>
+                    <div className="text-[#5E6066] mb-2.5">
+                      {t("Temperature")}
+                    </div>
                     <div className="flex">
                       <input
                         disabled={!isEditable}
                         type="text"
                         name="temperature"
-                        placeholder="Temperature"
+                        placeholder={t("Temperature")}
                         onChange={handleWellnessChange}
                         value={wellnessRecordInfo.temperature}
                         className="border border-r-0 rounded-r-none w-full bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
@@ -144,12 +148,14 @@ const AddWellnessRecord = ({
                         className="border w-10 border-l-0 rounded-l-none bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
                         type="text"
                         disabled
-                        value="C"
+                        value={t("C")}
                       />
                     </div>
                   </div>
                   <div className="my-2">
-                    <div className="text-[#5E6066] mb-2.5">Heart Rate</div>
+                    <div className="text-[#5E6066] mb-2.5">
+                      {t("Heart Rate")}
+                    </div>
                     <div className="flex">
                       <input
                         disabled={!isEditable}
@@ -157,19 +163,21 @@ const AddWellnessRecord = ({
                         name="heartRate"
                         value={wellnessRecordInfo.heartRate}
                         onChange={handleWellnessChange}
-                        placeholder="Heart Rate"
+                        placeholder={t("Heart Rate")}
                         className="border border-r-0 rounded-r-none w-full bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
                       />
                       <input
                         className="border w-14 border-l-0 rounded-l-none bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
                         type="text"
                         disabled
-                        value="bpm"
+                        value={t("bpm")}
                       />
                     </div>
                   </div>
                   <div className="my-2">
-                    <div className="text-[#5E6066] mb-2.5">Pulse Rate</div>
+                    <div className="text-[#5E6066] mb-2.5">
+                      {t("Pulse Rate")}
+                    </div>
                     <div className="flex">
                       <input
                         disabled={!isEditable}
@@ -177,20 +185,20 @@ const AddWellnessRecord = ({
                         name="pulseRate"
                         value={wellnessRecordInfo.pulseRate}
                         onChange={handleWellnessChange}
-                        placeholder="Pulse Rate"
+                        placeholder={t("Pulse Rate")}
                         className="border border-r-0 rounded-r-none w-full bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
                       />
                       <input
                         className="border w-14 border-l-0 rounded-l-none bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
                         type="text"
                         disabled
-                        value="bpm"
+                        value={t("bpm")}
                       />
                     </div>
                   </div>
                   <div className="my-2">
                     <div className="text-[#5E6066] mb-2.5">
-                      Respiratory Rate
+                      {t("Respiratory Rate")}
                     </div>
                     <div className="flex">
                       <input
@@ -199,19 +207,21 @@ const AddWellnessRecord = ({
                         name="respiratoryRate"
                         value={wellnessRecordInfo.respiratoryRate}
                         onChange={handleWellnessChange}
-                        placeholder="Respiratory Rate"
+                        placeholder={t("Respiratory Rate")}
                         className="border border-r-0 rounded-r-none w-full bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
                       />
                       <input
                         className="border w-14 border-l-0 rounded-l-none bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
                         type="text"
                         disabled
-                        value="bpm"
+                        value={t("bpm")}
                       />
                     </div>
                   </div>
                   <div className="my-2">
-                    <div className="text-[#5E6066] mb-2.5">Blood Pressure</div>
+                    <div className="text-[#5E6066] mb-2.5">
+                      {t("Blood Pressure")}
+                    </div>
                     <div className="flex">
                       <input
                         disabled={!isEditable}
@@ -219,19 +229,19 @@ const AddWellnessRecord = ({
                         name="bloodPressure"
                         value={wellnessRecordInfo.bloodPressure}
                         onChange={handleWellnessChange}
-                        placeholder="Blood Pressure ..."
+                        placeholder={t("Blood Pressure")}
                         className="border border-r-0 rounded-r-none w-full bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
                       />
                       <input
                         className="border w-20 border-l-0 rounded-l-none bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
                         type="text"
                         disabled
-                        value="mmHg"
+                        value={t("mmHg")}
                       />
                     </div>
                   </div>
                   <div className="my-2">
-                    <div className="text-[#5E6066] mb-2.5">SPO2</div>
+                    <div className="text-[#5E6066] mb-2.5">{t("SPO2")}</div>
                     <div className="flex">
                       <input
                         disabled={!isEditable}
@@ -239,19 +249,19 @@ const AddWellnessRecord = ({
                         name="spo2"
                         value={wellnessRecordInfo.spo2}
                         onChange={handleWellnessChange}
-                        placeholder="SPO2 "
+                        placeholder={t("SPO2")}
                         className="border border-r-0 rounded-r-none w-full bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
                       />
                       <input
                         className="border w-10 border-l-0 rounded-l-none bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
                         type="text"
                         disabled
-                        value="%"
+                        value={t("%")}
                       />
                     </div>
                   </div>
                   <div className="my-2">
-                    <div className="text-[#5E6066] mb-2.5">Lungs</div>
+                    <div className="text-[#5E6066] mb-2.5">{t("Lungs")}</div>
                     <div className="flex">
                       <Select
                         options={formatArray(LUNGS_OPTION)}
@@ -260,7 +270,7 @@ const AddWellnessRecord = ({
                         openTopPosition="top-2"
                         closeTopPosition="top-2"
                         onChange={handleWellnessChange}
-                        placeholder="Lungs "
+                        placeholder={t("Lungs")}
                         upIcon={faAngleUp}
                         readOnly
                         defaultOption={{
@@ -277,12 +287,12 @@ const AddWellnessRecord = ({
               {isEditable ? (
                 <div className="flex gap-5 justify-end">
                   <TertiaryButton
-                    buttonName="Reset"
+                    buttonName={t("Reset")}
                     width="w-fit"
                     onClick={onReset}
                   />
                   <PrimaryButton
-                    buttonName="Submit"
+                    buttonName={t("Submit")}
                     width="w-fit"
                     onClick={onSubmittingWellness}
                     disabled={isAddingWellness}
