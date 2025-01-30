@@ -1,6 +1,7 @@
 import axios from "axios";
 import { useCallback, useEffect, useState } from "react";
 import { useSelector } from "react-redux";
+import { getSocket } from "../../../utils/socket";
 const { REACT_APP_API_KEY } = process.env;
 
 const useSendMessage = ({ setInputMessage = () => {} }) => {
@@ -13,6 +14,7 @@ const useSendMessage = ({ setInputMessage = () => {} }) => {
   const { id } = selectedUser || {};
 
   const getMessageList = useCallback(async () => {
+    if (!id) return;
     setIsMessageLoading(true);
     try {
       const token = localStorage.getItem("authToken");
@@ -32,9 +34,19 @@ const useSendMessage = ({ setInputMessage = () => {} }) => {
   }, [id]);
 
   const onAddMessage = async (inputMessage) => {
+    if (!id || !inputMessage?.message) return;
     seIsMesageSending(true);
     try {
       const token = localStorage.getItem("authToken");
+      const socket = getSocket();
+
+      if (socket) {
+        socket.emit("sendMessage", {
+          message: inputMessage?.message,
+          userId: id,
+        });
+      }
+
       const res = await axios.post(
         `${REACT_APP_API_KEY}/api/v1/mmu/chat`,
         {
@@ -63,6 +75,23 @@ const useSendMessage = ({ setInputMessage = () => {} }) => {
       getMessageList();
     }
   }, [getMessageList, id]);
+
+  useEffect(() => {
+    const socket = getSocket();
+    if (socket) {
+      // Listen for notifications
+      socket.on("notification", (notification) => {
+        console.log("Notification received:", notification);
+        getMessageList();
+      });
+
+      return () => {
+        socket.off("notification");
+      };
+    }
+  }, [getMessageList]);
+
+  console.log(messageList, "messge");
 
   return { onAddMessage, isMessageLoading, isMessageSending, messageList };
 };

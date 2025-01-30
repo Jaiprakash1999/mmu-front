@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 
 import LandingPage from "./page-components/components/landing-page/LandingPage";
@@ -8,8 +8,24 @@ import CreatePrescription from "./page-components/components/doctor/create-presc
 import TemplatePreview from "./page-components/components/doctor/create-prescription/TemplatePreview";
 import MyAccount from "./page-components/components/hip/my-account/MyAccount";
 import Settings from "./page-components/components/hip/settings/Settings";
+import { getSocket } from "./page-components/utils/socket";
 
 const Routing = () => {
+  const token = localStorage.getItem("authToken");
+
+  useEffect(() => {
+    const socket = getSocket();
+    if (socket) {
+      socket.on("notification", (notification) => {
+        console.log("notification:", notification);
+      });
+
+      return () => {
+        socket.off("notification");
+      };
+    }
+  }, [token]);
+
   return (
     <div>
       <BrowserRouter>
