@@ -10,14 +10,11 @@ import ReferUser from "../../../../images/refer-arrow1.svg";
 import { faVideo } from "@fortawesome/free-solid-svg-icons";
 import { useTranslation } from "react-i18next";
 
-const DoctorHeader = ({
-  setReferalModal = () => {},
-  setNotifications = () => {},
-  setSettingModal = () => {},
-}) => {
+const DoctorHeader = ({ setReferalModal = () => {} }) => {
   const navigate = useNavigate();
   const { t } = useTranslation();
   const patientData = useSelector((state) => state.patientDetails);
+  const unreadCount = useSelector((state) => state.allNotification.unreadCount);
 
   const dispatch = useDispatch();
 
@@ -71,16 +68,15 @@ const DoctorHeader = ({
         >
           <img src={ReferUser} alt="ReferUser" />
         </button>
-        <button
-          onClick={() => setNotifications((prev) => !prev)}
-          className="flex justify-center"
-        >
+        <button className="flex justify-center">
           <img src={Bell} alt="Bell" />
+          {unreadCount > 0 ? (
+            <span className="absolute top-3 right-15 bg-red-500 text-white rounded-full px-2 text-xs">
+              {unreadCount}
+            </span>
+          ) : null}
         </button>
-        <button
-          onClick={() => setSettingModal(true)}
-          className="flex justify-center"
-        >
+        <button className="flex justify-center">
           <img src={ParchaaHip} alt="ParchaaHip" height={28} width={28} />
         </button>
       </div>
