@@ -6,8 +6,6 @@ import { startCase } from "../../utils/startCase";
 import { FaAngleDown, FaAngleUp } from "react-icons/fa6";
 import { firstLetterCapital } from "../../utils/firstLetterCapital";
 import useBookFollowUp from "./hooks/useBookFollowUp";
-import { findDate } from "../../utils/findDate";
-import moment from "moment";
 import { useTranslation } from "react-i18next";
 
 const PatientUpcomingAppointment = ({
@@ -17,6 +15,7 @@ const PatientUpcomingAppointment = ({
   const { t } = useTranslation();
   const [isAccordian, setIsAccordian] = useState([]);
   const [currentPage, setCurrentPage] = useState(1);
+  const [selectedId, setSelectedId] = useState(null);
 
   const handleMultipleAccordian = async (id) => {
     const newIsAccordian = [...isAccordian];
@@ -73,9 +72,6 @@ const PatientUpcomingAppointment = ({
               name,
               visitType,
             } = appointments || {};
-            const daysToAdd = parseInt(followUpDate?.split(" ")?.[0]);
-            const futureDate = findDate(daysToAdd);
-            const followUp = moment(futureDate).format("DD-MM-yyyy");
 
             return (
               <div
@@ -103,15 +99,18 @@ const PatientUpcomingAppointment = ({
                     })}
                   </div>
                   <div className="px-2 flex-shrink-0 justify-center items-center py-3">
-                    {followUp}
+                    {followUpDate}
                   </div>
                   <div className="px-2 flex  justify-between items-center">
                     <PrimaryButton
                       onClick={() => {
+                        setSelectedId(id);
                         onCheckIn(appointments);
                       }}
                       buttonName={
-                        isCheckInLoading ? "Adding..." : `${t("Add")}`
+                        selectedId === id && isCheckInLoading
+                          ? "Adding..."
+                          : `${t("Add")}`
                       }
                       width="w-1/2"
                       disabled={visitType === "FOLLOWUP" || isCheckInLoading}
