@@ -10,6 +10,7 @@ import ReferUser from "../../../../images/refer-arrow1.svg";
 import { faVideo } from "@fortawesome/free-solid-svg-icons";
 import { useTranslation } from "react-i18next";
 import { setActiveNavbarTab } from "../../../../redux-store/slice/activeNavbarSlice";
+import { clearNotifications } from "../../../../redux-store/slice/notificationSlice";
 
 const DoctorHeader = ({ setReferalModal = () => {} }) => {
   const navigate = useNavigate();
@@ -22,6 +23,7 @@ const DoctorHeader = ({ setReferalModal = () => {} }) => {
   const handleActiveNavbar = (value) => {
     navigate("/welcome");
     dispatch(setActiveNavbarTab(value));
+    dispatch(clearNotifications());
   };
 
   const handleNavigate = () => {

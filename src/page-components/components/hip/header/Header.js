@@ -12,6 +12,7 @@ import { FaLocationDot } from "react-icons/fa6";
 import { fetchLocation } from "./fetchLocation";
 import { useTranslation } from "react-i18next";
 import { setActiveNavbarTab } from "../../../../redux-store/slice/activeNavbarSlice";
+import { clearNotifications } from "../../../../redux-store/slice/notificationSlice";
 
 const Header = () => {
   const dispatch = useDispatch();
@@ -22,11 +23,13 @@ const Header = () => {
 
   const handleActiveNavbar = (value) => {
     dispatch(setActiveNavbarTab(value));
+    dispatch(clearNotifications());
   };
 
   const { t } = useTranslation();
   const getLocation = (value) => {
     dispatch(setGlobalSearch(value));
+    dispatch(clearNotifications());
   };
 
   const handleDateChange = (e) => {

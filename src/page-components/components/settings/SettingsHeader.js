@@ -6,6 +6,7 @@ import Bell from "../../../images/bell.svg";
 // import Profile from "./Profile";
 import { useDispatch } from "react-redux";
 import { setActiveNavbarTab } from "../../../redux-store/slice/activeNavbarSlice";
+import { clearNotifications } from "../../../redux-store/slice/notificationSlice";
 
 // import { FaLocationDot } from "react-icons/fa6";
 
@@ -20,6 +21,7 @@ const SettingsHeader = () => {
 
   const handleActiveNavbar = (value) => {
     dispatch(setActiveNavbarTab(value));
+    dispatch(clearNotifications());
   };
 
   // const globalSearch = useSelector((state) => state.globalSearch);

@@ -9,6 +9,7 @@ import TertiaryButton from "../../../common-components/Buttons/TertiaryButton";
 import { useTranslation } from "react-i18next";
 import { useSelector } from "react-redux";
 import { setActiveNavbarTab } from "../../../../redux-store/slice/activeNavbarSlice";
+import { clearNotifications } from "../../../../redux-store/slice/notificationSlice";
 
 const RosterHeader = () => {
   const { t } = useTranslation();
@@ -18,7 +19,9 @@ const RosterHeader = () => {
 
   const handleActiveNavbar = (value) => {
     dispatch(setActiveNavbarTab(value));
+    dispatch(clearNotifications());
   };
+
   return (
     <div className="fixed border-b w-full bg-white p-1">
       <div className="flex relative  justify-between mx-4 items-center">

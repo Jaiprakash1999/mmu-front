@@ -6,6 +6,7 @@ import { useDispatch } from "react-redux";
 import SearchInput from "../../common-components/SearchInput";
 import { useSelector } from "react-redux";
 import { setActiveNavbarTab } from "../../../redux-store/slice/activeNavbarSlice";
+import { clearNotifications } from "../../../redux-store/slice/notificationSlice";
 
 const MMUheader = () => {
   const { t } = useTranslation();
@@ -14,6 +15,7 @@ const MMUheader = () => {
 
   const handleActiveNavbar = (value) => {
     dispatch(setActiveNavbarTab(value));
+    dispatch(clearNotifications());
   };
 
   // const [openProfile, setOpenProfile] = useState(false);
