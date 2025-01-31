@@ -9,6 +9,7 @@ import ParchaaHip from "../../../../images/parchaaHip.svg";
 import ReferUser from "../../../../images/refer-arrow1.svg";
 import { faVideo } from "@fortawesome/free-solid-svg-icons";
 import { useTranslation } from "react-i18next";
+import { setActiveNavbarTab } from "../../../../redux-store/slice/activeNavbarSlice";
 
 const DoctorHeader = ({ setReferalModal = () => {} }) => {
   const navigate = useNavigate();
@@ -17,6 +18,11 @@ const DoctorHeader = ({ setReferalModal = () => {} }) => {
   const unreadCount = useSelector((state) => state.allNotification.unreadCount);
 
   const dispatch = useDispatch();
+
+  const handleActiveNavbar = (value) => {
+    navigate("/welcome");
+    dispatch(setActiveNavbarTab(value));
+  };
 
   const handleNavigate = () => {
     dispatch(
@@ -68,7 +74,10 @@ const DoctorHeader = ({ setReferalModal = () => {} }) => {
         >
           <img src={ReferUser} alt="ReferUser" />
         </button>
-        <button className="flex justify-center">
+        <button
+          className="flex justify-center"
+          onClick={() => handleActiveNavbar("message")}
+        >
           <img src={Bell} alt="Bell" />
           {unreadCount > 0 ? (
             <span className="absolute top-3 right-15 bg-red-500 text-white rounded-full px-2 text-xs">

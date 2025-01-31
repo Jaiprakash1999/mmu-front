@@ -2,19 +2,23 @@ import ParchaaLogo from "../../../../images/parchaa.svg";
 import ParchaaHip from "../../../../images/parchaaHip.svg";
 import Bell from "../../../../images/bell.svg";
 // import Profile from "./Profile";
-// import { useDispatch } from "react-redux";
+import { useDispatch } from "react-redux";
 
 import SearchInput from "../../../common-components/SearchInput";
 import TertiaryButton from "../../../common-components/Buttons/TertiaryButton";
 import { useTranslation } from "react-i18next";
 import { useSelector } from "react-redux";
+import { setActiveNavbarTab } from "../../../../redux-store/slice/activeNavbarSlice";
 
 const RosterHeader = () => {
   const { t } = useTranslation();
-  // const dispatch = useDispatch();
+  const dispatch = useDispatch();
   // const [openProfile, setOpenProfile] = useState(false);
   const unreadCount = useSelector((state) => state.allNotification.unreadCount);
 
+  const handleActiveNavbar = (value) => {
+    dispatch(setActiveNavbarTab(value));
+  };
   return (
     <div className="fixed border-b w-full bg-white p-1">
       <div className="flex relative  justify-between mx-4 items-center">
@@ -32,7 +36,10 @@ const RosterHeader = () => {
           </div>
 
           <div className="me-5 w-[13%]">
-            <button className="flex justify-center">
+            <button
+              className="flex justify-center"
+              onClick={() => handleActiveNavbar("message")}
+            >
               <img src={Bell} alt="Bell" />
               {unreadCount > 0 ? (
                 <span className="absolute top-3 right-10 bg-red-500 text-white rounded-full px-2 text-xs">

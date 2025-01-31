@@ -2,14 +2,20 @@ import { useTranslation } from "react-i18next";
 import ParchaaLogo from "../../../images/parchaa.svg";
 import ParchaaHip from "../../../images/parchaaHip.svg";
 import Bell from "../../../images/bell.svg";
-// import { useDispatch } from "react-redux";
+import { useDispatch } from "react-redux";
 import SearchInput from "../../common-components/SearchInput";
 import { useSelector } from "react-redux";
+import { setActiveNavbarTab } from "../../../redux-store/slice/activeNavbarSlice";
 
 const MMUheader = () => {
   const { t } = useTranslation();
   const unreadCount = useSelector((state) => state.allNotification.unreadCount);
-  // const dispatch = useDispatch();
+  const dispatch = useDispatch();
+
+  const handleActiveNavbar = (value) => {
+    dispatch(setActiveNavbarTab(value));
+  };
+
   // const [openProfile, setOpenProfile] = useState(false);
 
   return (
@@ -24,7 +30,10 @@ const MMUheader = () => {
           <SearchInput />
         </div>
         <div className="flex items-center justify-end">
-          <button className="flex me-6 justify-center">
+          <button
+            className="flex me-6 justify-center"
+            onClick={() => handleActiveNavbar("message")}
+          >
             <img src={Bell} alt="Bell" />
             {unreadCount > 0 ? (
               <span className="absolute top-3 right-12 bg-red-500 text-white rounded-full px-2 text-xs">

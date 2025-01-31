@@ -11,6 +11,7 @@ import { setGlobalSearch } from "../../../../redux-store/slice/globalSearchSlice
 import { FaLocationDot } from "react-icons/fa6";
 import { fetchLocation } from "./fetchLocation";
 import { useTranslation } from "react-i18next";
+import { setActiveNavbarTab } from "../../../../redux-store/slice/activeNavbarSlice";
 
 const Header = () => {
   const dispatch = useDispatch();
@@ -18,6 +19,10 @@ const Header = () => {
   const currentDate = useSelector((state) => state.patientVisitDate);
   const globalSearch = useSelector((state) => state.globalSearch);
   const unreadCount = useSelector((state) => state.allNotification.unreadCount);
+
+  const handleActiveNavbar = (value) => {
+    dispatch(setActiveNavbarTab(value));
+  };
 
   const { t } = useTranslation();
   const getLocation = (value) => {
@@ -94,7 +99,10 @@ const Header = () => {
 
         <div className="flex items-center justify-end">
           <div className="mx-5">
-            <button className="flex justify-center">
+            <button
+              className="flex justify-center"
+              onClick={() => handleActiveNavbar("message")}
+            >
               <img src={Bell} alt="Bell" />
               {unreadCount > 0 ? (
                 <span className="absolute top-3 right-11 bg-red-500 text-white rounded-full px-2 text-xs">
