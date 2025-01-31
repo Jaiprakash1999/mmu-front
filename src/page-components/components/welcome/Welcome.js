@@ -12,6 +12,8 @@ import CommunicationHeader from "../communication/CommunicationHeader";
 import Communication from "../communication/Communication";
 import Settings from "../settings/Settings";
 import SettingsHeader from "../settings/SettingsHeader";
+import MedicalHandout from "../medical-handouts/MedicalHandout";
+import MedicalHandHeader from "../medical-handouts/MedicalHandHeader";
 
 const Welcome = () => {
   const activeNavbar = useSelector((state) => state.activeNavbar);
@@ -24,6 +26,7 @@ const Welcome = () => {
         {activeNavbar === "location" && <MMUheader />}
         {activeNavbar === "message" && <CommunicationHeader />}
         {activeNavbar === "setting" && <SettingsHeader />}
+        {activeNavbar === "medical_handouts" && <MedicalHandHeader />}
       </div>
       <div className="flex w-full relative pt-14">
         <div
@@ -52,6 +55,7 @@ const Welcome = () => {
           {activeNavbar === "roster" && <Roster />}
           {activeNavbar === "message" && <Communication />}
           {activeNavbar === "setting" && <Settings />}
+          {activeNavbar === "medical_handouts" && <MedicalHandout />}
         </div>
       </div>
     </div>
