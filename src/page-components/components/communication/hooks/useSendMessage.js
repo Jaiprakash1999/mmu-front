@@ -46,14 +46,13 @@ const useSendMessage = ({ setInputMessage = () => {} }) => {
       const socket = getSocket();
 
       if (socket) {
-        console.log("Sending notification event to socket");
         socket.emit("notification", {
           message: inputMessage?.message,
           userId: id,
         });
       }
 
-      const res = await axios.post(
+      await axios.post(
         `${REACT_APP_API_KEY}/api/v1/mmu/chat`,
         { message: inputMessage?.message, userId: id },
         {
@@ -66,7 +65,6 @@ const useSendMessage = ({ setInputMessage = () => {} }) => {
 
       getMessageList();
       setInputMessage({ message: "", document: [] });
-      console.log("Message sent:", res.data);
     } catch (error) {
       console.error("Error sending message:", error);
     } finally {
