@@ -29,14 +29,12 @@ const Header = () => {
   const { t } = useTranslation();
   const getLocation = (value) => {
     dispatch(setGlobalSearch(value));
-    dispatch(clearNotifications());
   };
 
   const handleDateChange = (e) => {
     const value = moment(e.target.value).format("yyyy-MM-DD");
     dispatch(setPatientVisitDate(value));
   };
-  console.log(unreadCount, "unreadcount");
 
   const onPreviousDate = () => {
     const newDate = moment(currentDate)
