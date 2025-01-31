@@ -1,18 +1,23 @@
 import axios from "axios";
 import { useCallback, useEffect, useState } from "react";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
+import { getSocket } from "../../../utils/socket";
+import { addNotification } from "../../../../redux-store/slice/notificationSlice";
+
 const { REACT_APP_API_KEY } = process.env;
 
 const useSendMessage = ({ setInputMessage = () => {} }) => {
+  const dispatch = useDispatch();
   const [isMessageLoading, setIsMessageLoading] = useState(false);
   const [messageList, setMessageList] = useState([]);
-  const [isMessageSending, seIsMesageSending] = useState(false);
-
+  const [isMessageSending, setIsMessageSending] = useState(false);
+  const activeNavbar = useSelector((state) => state.activeNavbar);
   const selectedUser = useSelector((state) => state.selectedUser);
-
   const { id } = selectedUser || {};
 
+  // Function to fetch messages
   const getMessageList = useCallback(async () => {
+    if (!id) return;
     setIsMessageLoading(true);
     try {
       const token = localStorage.getItem("authToken");
@@ -25,22 +30,32 @@ const useSendMessage = ({ setInputMessage = () => {} }) => {
       });
       setMessageList(res.data);
     } catch (error) {
-      console.log(error, "error");
+      console.error("Error fetching messages:", error);
     } finally {
       setIsMessageLoading(false);
     }
   }, [id]);
 
+  // Function to send a message
   const onAddMessage = async (inputMessage) => {
-    seIsMesageSending(true);
+    if (!id || !inputMessage?.message) return;
+
+    setIsMessageSending(true);
     try {
       const token = localStorage.getItem("authToken");
-      const res = await axios.post(
-        `${REACT_APP_API_KEY}/api/v1/mmu/chat`,
-        {
+      const socket = getSocket();
+
+      if (socket) {
+        console.log("Sending notification event to socket");
+        socket.emit("notification", {
           message: inputMessage?.message,
           userId: id,
-        },
+        });
+      }
+
+      const res = await axios.post(
+        `${REACT_APP_API_KEY}/api/v1/mmu/chat`,
+        { message: inputMessage?.message, userId: id },
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -48,21 +63,53 @@ const useSendMessage = ({ setInputMessage = () => {} }) => {
           },
         }
       );
+
       getMessageList();
       setInputMessage({ message: "", document: [] });
-      console.log(res.data, "res");
+      console.log("Message sent:", res.data);
     } catch (error) {
-      console.log(error, "error");
+      console.error("Error sending message:", error);
     } finally {
-      seIsMesageSending(false);
+      setIsMessageSending(false);
     }
   };
 
+  // Fetch messages when selected user changes
   useEffect(() => {
     if (id !== undefined) {
       getMessageList();
     }
   }, [getMessageList, id]);
+
+  // Handle incoming notifications
+  useEffect(() => {
+    const socket = getSocket();
+    if (!socket) {
+      console.log("Socket is not connected");
+      return;
+    }
+
+    console.log("Listening for notifications...");
+
+    const handleNotification = (notification) => {
+      console.log("Notification received:", notification);
+      console.log("Active Navbar:", activeNavbar);
+
+      if (activeNavbar !== "message") {
+        console.log("User is NOT in chat, increasing notification count");
+        dispatch(addNotification(notification)); // Increase count
+      } else {
+        console.log("User IS in chat, fetching new messages");
+        getMessageList(); // Refresh messages
+      }
+    };
+
+    socket.on("notification", handleNotification);
+
+    return () => {
+      socket.off("notification", handleNotification);
+    };
+  }, [activeNavbar, getMessageList, dispatch]);
 
   return { onAddMessage, isMessageLoading, isMessageSending, messageList };
 };

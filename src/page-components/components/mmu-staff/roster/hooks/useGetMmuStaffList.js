@@ -22,7 +22,7 @@ const useGetMmuStaffList = ({ userType }) => {
           },
         }
       );
-      console.log(res.data, "users");
+
       setMmuStaff(res.data);
     } catch (error) {
       console.log(error, "error");

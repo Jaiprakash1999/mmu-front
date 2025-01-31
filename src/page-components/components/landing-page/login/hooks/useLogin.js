@@ -3,6 +3,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import { initializeSocket } from "../../../../utils/socket";
 const { REACT_APP_API_KEY } = process.env || {};
 
 const useLogin = ({ formData }) => {
@@ -24,8 +25,11 @@ const useLogin = ({ formData }) => {
       const token = res.data.token;
       localStorage.setItem("authToken", token);
       setLoginData(res.data);
+      initializeSocket(token);
       toast.success("Login successfully !");
-      navigate("/welcome");
+      setTimeout(() => {
+        navigate("/welcome");
+      }, 200);
     } catch (err) {
       console.log(err, "err");
       setLoginError(err);

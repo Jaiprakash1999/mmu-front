@@ -11,15 +11,24 @@ export const BLOOD_GROUP_OPTIONS = [
 ];
 
 export const MONDAL_NAME = [
-  "Balanagar",
-  "Kukatpally",
-  "Quthbullapur",
-  "Bachupally",
-  "Dundigal",
-  "Gandimaisamma",
-  "Malkajgiri",
-  "Alwal",
-  "Medchal",
+  "Allapalli",
+  "Annapureddipally",
+  "Aswapuram",
+  "Aswaraopeta",
+  "Burgampadu",
+  "Chandrugonda",
+  "Cherla",
+  "Chunchupally",
+  "Dammapeta",
+  "Dummugudem",
+  "Gundala",
+  "Karakagudem",
+  "Laxmidevipalli",
+  "Manguru",
+  "Mulakalapalli",
+  "Palvancha",
+  "Pinapaka",
+  "Tekulapally",
 ];
 
 export const TAGS = [
