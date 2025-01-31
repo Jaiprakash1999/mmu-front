@@ -2,7 +2,7 @@ import ParchaaLogo from "../../../../images/parchaa.svg";
 import SecondaryButton from "../../../common-components/Buttons/SecondaryButton";
 import ParchaaHip from "../../../../images/parchaaHip.svg";
 import DatePicker from "../../../common-components/DatePicker";
-
+import Bell from "../../../../images/bell.svg";
 // import Profile from "./Profile";
 import { useDispatch, useSelector } from "react-redux";
 import { setPatientVisitDate } from "../../../../redux-store/slice/patientVisitDate";
@@ -17,6 +17,8 @@ const Header = () => {
   // const [openProfile, setOpenProfile] = useState(false);
   const currentDate = useSelector((state) => state.patientVisitDate);
   const globalSearch = useSelector((state) => state.globalSearch);
+  const unreadCount = useSelector((state) => state.allNotification.unreadCount);
+
   const { t } = useTranslation();
   const getLocation = (value) => {
     dispatch(setGlobalSearch(value));
@@ -26,6 +28,7 @@ const Header = () => {
     const value = moment(e.target.value).format("yyyy-MM-DD");
     dispatch(setPatientVisitDate(value));
   };
+  console.log(unreadCount, "unreadcount");
 
   const onPreviousDate = () => {
     const newDate = moment(currentDate)
@@ -65,7 +68,7 @@ const Header = () => {
             />
           </div>
         </div>
-        <div className="flex w-[52%]">
+        <div className="flex w-[50%]">
           <div className="w-full">
             <div className="flex items-center relative">
               <div className="absolute left-4">
@@ -87,6 +90,19 @@ const Header = () => {
               </button>
             </div>
           </div>
+        </div>
+        <div className="ms-5">
+          <button
+            // onClick={() => setNotifications((prev) => !prev)}
+            className="flex justify-center"
+          >
+            <img src={Bell} alt="Bell" />
+            {unreadCount > 0 ? (
+              <span className="absolute top-3 right-10 bg-red-500 text-white rounded-full px-2 text-xs">
+                {unreadCount}
+              </span>
+            ) : null}
+          </button>
         </div>
         <div className="flex w-[4%] items-center justify-end">
           <button

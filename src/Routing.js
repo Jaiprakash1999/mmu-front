@@ -8,23 +8,31 @@ import CreatePrescription from "./page-components/components/doctor/create-presc
 import TemplatePreview from "./page-components/components/doctor/create-prescription/TemplatePreview";
 import MyAccount from "./page-components/components/hip/my-account/MyAccount";
 import Settings from "./page-components/components/hip/settings/Settings";
-import { getSocket } from "./page-components/utils/socket";
+import { getSocket, initializeSocket } from "./page-components/utils/socket";
+import { addNotification } from "./redux-store/slice/notificationSlice";
+import { useDispatch } from "react-redux";
 
 const Routing = () => {
   const token = localStorage.getItem("authToken");
+  const dispatch = useDispatch();
 
   useEffect(() => {
+    if (token) {
+      initializeSocket(token); // Ensure socket initializes if not already
+    }
+
     const socket = getSocket();
     if (socket) {
       socket.on("notification", (notification) => {
-        console.log("notification:", notification);
+        console.log("New notification received:", notification);
+        dispatch(addNotification(notification));
       });
 
       return () => {
         socket.off("notification");
       };
     }
-  }, [token]);
+  }, [token, dispatch]);
 
   return (
     <div>
