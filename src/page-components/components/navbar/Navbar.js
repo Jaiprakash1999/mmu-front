@@ -10,6 +10,7 @@ import Tooltip from "../../common-components/Tooltip";
 import { useDispatch, useSelector } from "react-redux";
 import { setActiveNavbarTab } from "../../../redux-store/slice/activeNavbarSlice";
 import { BsChatDotsFill } from "react-icons/bs";
+import { TiDocumentText } from "react-icons/ti";
 import { useTranslation } from "react-i18next";
 
 const Navbar = () => {
@@ -80,6 +81,24 @@ const Navbar = () => {
             <Tooltip content={t("Communication")} placement="left">
               <BsChatDotsFill
                 color={activeNavbar === "message" ? "#1A56DB" : "#6B7280"}
+              />
+            </Tooltip>
+          </li>
+          <li
+            onClick={() => handleActiveNavbar("medical_handouts")}
+            className={`m-3 p-2 items-center flex justify-center rounded-lg ${
+              activeNavbar === "medical_handouts" ? "bg-[#E1EFFE]" : ""
+            }`}
+          >
+            <Tooltip
+              content={t("Medical Handouts")}
+              placement="left"
+              width="w-28"
+            >
+              <TiDocumentText
+                color={
+                  activeNavbar === "medical_handouts" ? "#1A56DB" : "#6B7280"
+                }
               />
             </Tooltip>
           </li>
@@ -158,6 +177,24 @@ const Navbar = () => {
             />
             {t("Communication")}
           </li>
+
+          <li
+            onClick={() => handleActiveNavbar("medical_handouts")}
+            className={`m-3 pe-2 ps-3 py-2 flex items-center rounded-lg ${
+              activeNavbar === "medical_handouts"
+                ? "bg-[#E1EFFE] text-[#4C6AF7]"
+                : "text-[#6B7280]"
+            }`}
+          >
+            <TiDocumentText
+              className="w-5 h-5 me-3"
+              color={
+                activeNavbar === "medical_handouts" ? "#1A56DB" : "#6B7280"
+              }
+            />
+            {t("Medical Handouts")}
+          </li>
+
           <li
             onClick={() => handleActiveNavbar("setting")}
             className={`m-3 pe-2 ps-3 py-2 flex items-center rounded-lg ${
