@@ -1,0 +1,390 @@
+import React, { useCallback, useRef, useState } from "react";
+import Modal from "../../common-components/Modal";
+import useCreateUser from "./hooks/useCreateUser";
+import { useTranslation } from "react-i18next";
+import TertiaryButton from "../../common-components/Buttons/TertiaryButton";
+import PrimaryButton from "../../common-components/Buttons/PrimaryButton";
+import Webcam from "react-webcam";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faCircleUser } from "@fortawesome/free-solid-svg-icons";
+import { FaCamera } from "react-icons/fa6";
+import { FaCloudUploadAlt } from "react-icons/fa";
+import SecondaryButton from "../../common-components/Buttons/SecondaryButton";
+import FileUpload from "../../../images/file_upload.svg";
+
+const CreateUserModal = ({
+  isCreateUserModal = false,
+  setIsCreateUserModal = () => {},
+  getAllUsers = () => {},
+  userType = "",
+}) => {
+  const { t } = useTranslation();
+  const [userInfo, setUserInfo] = useState({
+    username: "",
+    password: "",
+    confirmPassword: "",
+    userType: userType || "",
+    headId: 0,
+    name: "",
+    mobileNumber: "",
+    email: "",
+    age: 0,
+    signature: "",
+    stamp: "",
+    photo: "",
+  });
+
+  const handleInputChange = (e) => {
+    const { name, value } = e.target || {};
+    setUserInfo((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const onReset = () => {
+    setUserInfo({
+      username: "",
+      password: "",
+      userType: "",
+      headId: 0,
+      name: "",
+      mobileNumber: "",
+      email: "",
+      age: 0,
+      signature: "",
+      stamp: "",
+      photo: "",
+    });
+  };
+  const fileInputRef = useRef(null);
+  const signatureRef = useRef(null);
+  const stampRef = useRef(null);
+
+  const handleSignautreUpload = (event) => {
+    const file = event.target.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        setUserInfo((prev) => ({
+          ...prev,
+          signature: reader.result.split(",")[1],
+        }));
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
+  const handleSignatureClick = () => {
+    if (signatureRef.current) {
+      signatureRef.current.click();
+    }
+  };
+
+  const handelStampClick = () => {
+    if (stampRef.current) {
+      stampRef.current.click();
+    }
+  };
+
+  const handleStampRef = (event) => {
+    const file = event.target.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        setUserInfo((prev) => ({
+          ...prev,
+          stamp: reader.result.split(",")[1],
+        }));
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
+  const handleImageUpload = (event) => {
+    const file = event.target.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        setUserInfo((prev) => ({
+          ...prev,
+          photo: reader.result.split(",")[1],
+        }));
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
+  const handleImageClick = () => {
+    if (fileInputRef.current) {
+      fileInputRef.current.click();
+    }
+  };
+
+  const webcamRef = useRef(null);
+  const [isWebcamOpen, setWebcamOpen] = useState(false);
+
+  const toggleWebcam = () => {
+    setWebcamOpen((prevState) => !prevState);
+  };
+
+  const capture = useCallback(() => {
+    if (webcamRef.current) {
+      const imageSrc = webcamRef.current.getScreenshot();
+      setUserInfo((prev) => ({ ...prev, photo: imageSrc.split(",")[1] }));
+      setWebcamOpen(false); // Close webcam after capturing the image
+    }
+  }, [webcamRef]);
+
+  const { onAddUser, isUserCreating } = useCreateUser({
+    userInfo,
+    getAllUsers,
+    setIsCreateUserModal,
+    userType,
+  });
+
+  console.log(userInfo, "userInfo");
+
+  return (
+    <div>
+      <Modal
+        showModal={isCreateUserModal}
+        onClose={() => setIsCreateUserModal(false)}
+        modalHeight="h-[90%]"
+        modalWidth="w-[80%]"
+      >
+        <div className="p-5 relative">
+          <div className="flex mb-5 relative flex-col items-center justify-center">
+            <div className=" w-20 h-20 rounded-full border border-gray-300 flex items-center justify-center overflow-hidden">
+              {isWebcamOpen && (
+                <Webcam
+                  audio={false}
+                  ref={webcamRef}
+                  screenshotFormat="image/jpeg"
+                  className=" object-cover rounded-full w-20 h-20"
+                />
+              )}
+              {userInfo.photo && !isWebcamOpen && (
+                <img
+                  src={`data:image/jpeg;base64,${userInfo.photo}`}
+                  alt="Profile Preview"
+                  className="w-full h-full object-cover"
+                />
+              )}
+              {!isWebcamOpen && !userInfo.photo && (
+                <FontAwesomeIcon icon={faCircleUser} size="5x" color="#2323" />
+              )}
+            </div>
+          </div>
+
+          <div className="flex w-full my-3  justify-between items-center">
+            <button
+              onClick={isWebcamOpen ? capture : toggleWebcam}
+              className="flex active:animate-bounce gap-2 hover:border-2 w-[45%] h-9 border disabled:bg-[#F9FAFB] items-center justify-center bg-white border-[#C6C7C9] item-center rounded-lg text-sm text-[#1F2A37]"
+            >
+              <FaCamera />
+              {isWebcamOpen ? `${t("Click Photo")}` : `${t("Open Camera")}`}
+            </button>
+            <input
+              type="file"
+              accept="image/*"
+              ref={fileInputRef}
+              onChange={handleImageUpload}
+              className="hidden"
+            />
+            <button
+              onClick={handleImageClick}
+              className="flex ctive:animate-bounce gap-2 w-[45%] hover:border-2 h-9 border disabled:bg-[#F9FAFB] items-center justify-center bg-white border-[#C6C7C9] item-center py-2 rounded-lg text-sm text-[#1F2A37]"
+            >
+              <FaCloudUploadAlt />
+              {t("Upload Photo")}
+            </button>
+          </div>
+          <div className="grid gap-5 grid-cols-3">
+            <div className="my-2">
+              <div className="text-[#5E6066] mb-2.5">{t("Full Name")}</div>
+              <div className="flex">
+                <input
+                  type="text"
+                  name="name"
+                  value={userInfo.name}
+                  onChange={handleInputChange}
+                  placeholder={t("Name")}
+                  className="border w-full bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
+                />
+              </div>
+            </div>
+            <div className="my-2">
+              <div className="text-[#5E6066] mb-2.5">{t("Age")}</div>
+              <div className="flex">
+                <input
+                  type="text"
+                  name="age"
+                  value={userInfo.age}
+                  onChange={handleInputChange}
+                  placeholder={t("Age")}
+                  className="border w-full bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
+                />
+              </div>
+            </div>
+            <div className="my-2">
+              <div className="text-[#5E6066] mb-2.5">{t("Mobile Number")}</div>
+              <div className="flex">
+                <input
+                  type="text"
+                  name="mobileNumber"
+                  value={userInfo.mobileNumber}
+                  onChange={handleInputChange}
+                  placeholder={t("Mobile Number")}
+                  className="border w-full bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
+                />
+              </div>
+            </div>
+
+            <div className="my-2">
+              <div className="text-[#5E6066] mb-2.5">{t("User Name")}</div>
+              <div className="flex">
+                <input
+                  type="text"
+                  name="username"
+                  value={userInfo.username}
+                  onChange={handleInputChange}
+                  placeholder={t("Username")}
+                  className="border w-full bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
+                />
+              </div>
+            </div>
+
+            <div className="my-2">
+              <div className="text-[#5E6066] mb-2.5">{t("Email")}</div>
+              <div className="flex">
+                <input
+                  type="email"
+                  name="email"
+                  value={userInfo.email}
+                  onChange={handleInputChange}
+                  placeholder={t("Email")}
+                  className="border w-full bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
+                />
+              </div>
+            </div>
+
+            <div className="my-2">
+              <div className="text-[#5E6066] mb-2.5">{t("Password")}</div>
+              <div className="flex">
+                <input
+                  type="text"
+                  name="password"
+                  value={userInfo.password}
+                  onChange={handleInputChange}
+                  placeholder={t("password")}
+                  className="border w-full bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
+                />
+              </div>
+            </div>
+            <div className="my-2">
+              <div className="text-[#5E6066] mb-2.5">
+                {t("Confirm Password")}
+              </div>
+              <div className="flex">
+                <input
+                  type="text"
+                  name="confirmPassword"
+                  value={userInfo.confirmPassword}
+                  onChange={handleInputChange}
+                  placeholder={t("Confirm Password")}
+                  className="border w-full bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-5 flex justify-between w-1/2">
+            <div className="">
+              {userInfo.signature && (
+                <div className="w-1/2">
+                  <div className="flex w-full flex-shrink-0">
+                    Uploaded Signature
+                  </div>
+                  <img
+                    src={`data:image/jpeg;base64,${userInfo.signature}`}
+                    alt="signature Preview"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+              )}
+              <div className="text-[#5E6066] mb-2.5">Upload Signature</div>
+              <div className="border-dashed h-fit border gap-3 flex flex-col rounded-lg py-6 px-12 bg-[#F9FAFB] border-[#C6C7C9] justify-center items-center">
+                <div className="flex gap-2 justify-center flex-col">
+                  <img
+                    src={FileUpload}
+                    alt="FileUpload"
+                    className="h-12 w-12 mx-auto"
+                  />
+                  <input
+                    type="file"
+                    accept="image/*"
+                    ref={signatureRef}
+                    onChange={handleSignautreUpload}
+                    className="hidden"
+                  />
+                </div>
+                <SecondaryButton
+                  buttonName={t("Browse Files")}
+                  onClick={handleSignatureClick}
+                />
+              </div>
+            </div>
+            <div className="">
+              {userInfo.stamp && (
+                <div className="w-1/2">
+                  <div className="flex w-full flex-shrink-0">
+                    Uploaded Stamp
+                  </div>
+                  <img
+                    src={`data:image/jpeg;base64,${userInfo.stamp}`}
+                    alt="stamp Preview"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+              )}
+              <div className="text-[#5E6066] mb-2.5">Upload Stamp</div>
+              <div className="border-dashed h-fit border gap-3 flex flex-col rounded-lg py-6 px-12 bg-[#F9FAFB] border-[#C6C7C9] justify-center items-center">
+                <div className="flex gap-2 justify-center flex-col">
+                  <img
+                    src={FileUpload}
+                    alt="FileUpload"
+                    className="h-12 w-12 mx-auto"
+                  />
+                  <input
+                    type="file"
+                    accept="image/*"
+                    ref={stampRef}
+                    onChange={handleStampRef}
+                    className="hidden"
+                  />
+                </div>
+                <SecondaryButton
+                  buttonName={t("Browse Files")}
+                  onClick={handelStampClick}
+                />
+              </div>
+            </div>
+          </div>
+          <div className="flex gap-5 mt-5 justify-end">
+            <TertiaryButton
+              buttonName={t("Reset")}
+              width="w-fit"
+              onClick={onReset}
+            />
+            <PrimaryButton
+              buttonName={t("Submit")}
+              width="w-fit"
+              onClick={onAddUser}
+              disabled={isUserCreating}
+            />
+          </div>
+        </div>
+      </Modal>
+    </div>
+  );
+};
+
+export default CreateUserModal;

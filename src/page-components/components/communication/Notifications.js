@@ -49,10 +49,16 @@ const Notifications = () => {
             className="rounded text-sm"
             style={{ boxShadow: "0px 0px 4px rgba(0,0,0,0.3)" }}
           >
-            <div className="bg-[#D8E3FF] rounded rounded-b-none  grid grid-cols-3">
-              <div className="border-r p-2 border-[#96B3FF]">
-                {t("Receivers")}
-              </div>
+            <div
+              className={` ${
+                userType === "ADMIN" ? "grid-cols-3" : "grid-cols-2"
+              } bg-[#D8E3FF] rounded rounded-b-none  grid`}
+            >
+              {userType === "ADMIN" ? (
+                <div className="border-r p-2 border-[#96B3FF]">
+                  {t("Receivers")}
+                </div>
+              ) : null}
               <div className="border-r p-2 border-[#96B3FF]">
                 {t("Subject")}
               </div>
@@ -69,13 +75,17 @@ const Notifications = () => {
                       <div
                         key={index}
                         onClick={() => selectedItem(item)}
-                        className="grid border-b last:border-b-0 grid-cols-3"
+                        className={`${
+                          userType === "ADMIN" ? "grid-cols-3" : "grid-cols-2"
+                        } grid border-b last:border-b-0`}
                       >
-                        <div className="p-2 ">
-                          {recivers === "ALL" && "MMU STAFF, MMU HEAD"}
-                          {recivers === "MMUHEAD" && "MMU HEAD"}
-                          {recivers === "MMUSTAFF" && "MMU STAFF"}
-                        </div>
+                        {userType === "ADMIN" ? (
+                          <div className="p-2 ">
+                            {recivers === "ALL" && "MMU STAFF, MMU HEAD"}
+                            {recivers === "MMUHEAD" && "MMU HEAD"}
+                            {recivers === "MMUSTAFF" && "MMU STAFF"}
+                          </div>
+                        ) : null}
                         <div className="p-2">{subject}</div>
                         <div className=" p-2">
                           {formatDateTime(createdAt)} | {formatTime(createdAt)}
