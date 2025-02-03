@@ -113,11 +113,7 @@ const GenerateNotifications = ({
                   alt="FileUpload"
                   className="h-12 w-12 mx-auto"
                 />
-                {/* <h1 className="text-[#2D2E33] text-sm">
-                  Drag & Drop File to Upload
-                </h1> */}
               </div>
-              {/* <div>or</div> */}
               <SecondaryButton buttonName={t("Browse Files")} />
             </div>
           </div>
