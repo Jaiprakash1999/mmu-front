@@ -15,7 +15,6 @@ const useGetAllHandoubt = () => {
       setIsAllHandoubtsLoading(true);
       const token = localStorage.getItem("authToken");
       const res = await axios.get(
-        // `https://v2.dev-api.parchaa.com/api/user/handouts/getVeiwUrl/${medicalHandoubts[0]?.id}`,
         `${REACT_APP_API_KEY}/api/v1/mmu/cortex/handout`,
 
         {
