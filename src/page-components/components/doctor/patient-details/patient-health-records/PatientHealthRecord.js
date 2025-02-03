@@ -10,6 +10,14 @@ import SelectedPrescription from "../../patient-details/patient-health-records/p
 import { useTranslation } from "react-i18next";
 import { ToastContainer } from "react-toastify";
 import useGetPrescription from "./hooks/useGetPrescription";
+import MpcRecord from "./mpc-card/MpcRecord";
+import AddBaselineDetail from "./mpc-card/AddBaselineDetails";
+import AddIDoKit from "./mpc-card/AddIDoKit";
+import AddAntenatalCare from "./mpc-card/AddAntenatalCare";
+import AddPostNatalCare from "./mpc-card/AddPostNatalCare";
+import AddCareOfBaby from "./mpc-card/AddCareOfBaby";
+import AncRecord from "./anc-card/AncRecord";
+import AddAncCard from "./anc-card/AddAncCard";
 
 const PatientHealthRecord = ({
   getWellnessRecord = () => {},
@@ -22,13 +30,44 @@ const PatientHealthRecord = ({
   const [selectedRecord, setSelectedRecord] = useState({});
   const [isEditable, setIsEditable] = useState(true);
 
+  const [mcpRecordCount, setMcpRecordCount] = useState(0);
+  const [ancCardCount, setAncCardCount] = useState(0);
+  const [mcpCardClicked, setMcpCardClicked] = useState(false);
+  const [mcpRecord, setMcpRecord] = useState({
+    patientId: 1,
+  });
   const MODAL_COMPONENT_MAPPING = {
     vitals_record: AddWellnessRecord,
     prescription: SelectedPrescription,
+    health_document: AddHealthDocument,
+    add_immunisation_record: AddImmunisationRecord,
+    op_consultation: AddOPconsultation,
+    diagnostic_report: AddDiagnosticReport,
+    discharge_summary: AddDischargeSummary,
+    baseline_details: AddBaselineDetail,
+    i_do_kit: AddIDoKit,
+    antenatal_care: AddAntenatalCare,
+    post_natal_care: AddPostNatalCare,
+    care_of_baby: AddCareOfBaby,
+    anc_card: AddAncCard,
   };
-
+  const handleCloseMcpCard = () => {
+    setMcpRecordCount(mcpRecordCount - 1);
+    setMcpCardClicked(false);
+    setActiveHealthTab("");
+  };
   const MODAL_COMPONENT_PROPS_MAPPING = {
     vitals_record: { getWellnessRecord },
+    baseline_details: { mcpCardClicked, mcpRecord, setMcpRecord },
+    i_do_kit: { mcpCardClicked, mcpRecord, setMcpRecord },
+    antenatal_care: { mcpCardClicked, mcpRecord, setMcpRecord },
+    post_natal_care: { mcpCardClicked, mcpRecord, setMcpRecord },
+    care_of_baby: {
+      setMcpCardClicked,
+      handleCloseMcpCard,
+      mcpRecord,
+      setMcpRecord,
+    },
   };
 
   const SubmitRecordComponent =
@@ -43,6 +82,14 @@ const PatientHealthRecord = ({
     setSelectedRecord(selectedData);
     setActiveHealthTab(recordName);
     setIsEditable(false);
+  };
+
+  const handleMcpRecordClick = () => {
+    setMcpRecordCount(mcpRecordCount + 1);
+    console.log("clicked", mcpRecordCount);
+  };
+  const handleAncCardClick = () => {
+    setAncCardCount(ancCardCount + 1);
   };
 
   return (
@@ -66,7 +113,12 @@ const PatientHealthRecord = ({
 
             {isCareDropDown && (
               <div className="absolute">
-                <HealthRecordButton setActiveHealthTab={setActiveHealthTab} />
+                <HealthRecordButton
+                  setActiveHealthTab={setActiveHealthTab}
+                  handleMcpRecordClick={handleMcpRecordClick}
+                  handleAncCardClick={handleAncCardClick}
+                  setMcpCardClicked={setMcpCardClicked}
+                />
               </div>
             )}
           </div>
@@ -99,6 +151,14 @@ const PatientHealthRecord = ({
                   handleSelectedData={handleSelectedData}
                 />
               )}
+              <MpcRecord
+                mcpRecordCount={mcpRecordCount}
+                setActiveHealthTab={setActiveHealthTab}
+              />
+              <AncRecord
+                ancCardCount={ancCardCount}
+                setActiveHealthTab={setActiveHealthTab}
+              />
             </div>
           )}
         </div>
