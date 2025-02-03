@@ -45,15 +45,11 @@ const TemplatePreview = () => {
   const { age, patientId, gender, name, id } = patientData || {};
 
   const { allHandoubts, isAllHandoubtsLoading } = useGetAllHandoubt();
-  console.log(allHandoubts, "allhandoust in html");
 
   const { onSavePrescription, isPrescriptionSaving } = useSavePrescription({
     method: "post",
     contentRef,
-    allHandoubts,
   });
-
-  console.log(prescriptionData, "prescriptionData");
 
   return (
     <div className="bg-[#111928] w-full overflow-y-scroll flex flex-col items-center justify-center">
