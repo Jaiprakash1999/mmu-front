@@ -28,12 +28,6 @@ const PatientHealthRecord = ({
   const { t } = useTranslation();
   const [isCareDropDown, setIsCareDropDown] = useState(false);
   const [activeHealthTab, setActiveHealthTab] = useState("");
-  const [mcpRecordCount, setMcpRecordCount] = useState(0);
-  const [ancCardCount, setAncCardCount] = useState(0);
-  const [mcpCardClicked, setMcpCardClicked] = useState(false);
-  const [mcpRecord, setMcpRecord] = useState({
-    patientId: 1,
-  });
   const [selectedRecord, setSelectedRecord] = useState({});
   const [isEditable, setIsEditable] = useState(true);
 
