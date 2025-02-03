@@ -1,7 +1,16 @@
 import React from "react";
 import SecondaryButton from "../../../../common-components/Buttons/SecondaryButton";
 
-const HealthRecordButton = ({ setActiveHealthTab = () => {} }) => {
+const HealthRecordButton = ({ setActiveHealthTab = () => {}, handleMcpRecordClick = () => {} , handleAncCardClick = () => {}, setMcpCardClicked = () => {}}) => {
+  const handleMcpButtonClick = () => {
+    setMcpCardClicked(true);
+    setActiveHealthTab("baseline_details");
+    handleMcpRecordClick();
+  };
+  const handleAncButtonClick = () => {
+    setActiveHealthTab("anc");
+    handleAncCardClick();
+  }
   return (
     <div
       className="bg-white p-4 rounded-lg text-sm overflow-x-scroll"
@@ -18,13 +27,13 @@ const HealthRecordButton = ({ setActiveHealthTab = () => {} }) => {
         />
         <SecondaryButton
           width="min-w-40"
-          onClick={() => setActiveHealthTab("mpc_card")}
+          onClick={handleMcpButtonClick}
           showIcon
           buttonName="MCP Card"
           paddingX=""
         />
         <SecondaryButton
-          onClick={() => setActiveHealthTab("anc_card")}
+          onClick={handleAncCardClick}
           showIcon
           buttonName="ANC Card"
           width="min-w-40"

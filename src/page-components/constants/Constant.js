@@ -425,3 +425,24 @@ export const VIEW_ABLE_PERSON_LIST = [
   "Admins",
   "All Medical Staff",
 ];
+
+export const OBSTETRIC_COMPLICATION = [
+  "APH",
+  "Eclampsia",
+  "PIH",
+  "Anaemia",
+  "Obstructed Labor",
+  "PPH",
+  "LSCS",
+  "Congential anomaly in baby",
+  "Others",
+]
+
+export const OBSTETRIC_COMPLICATION_PAST_HISTORY = [
+  "Tuberculosis",
+  "Hypertension",
+  "Heart Disease",
+  "Diabetes",
+  "Asthma",
+  "Others"
+]
