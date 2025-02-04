@@ -13,7 +13,6 @@ const useCreateUser = ({
     username,
     password,
     userType,
-    headId,
     name,
     mobileNumber,
     email,
@@ -32,17 +31,22 @@ const useCreateUser = ({
         {
           username,
           password,
-          userType,
-          headId,
+          // headId: id,
+          userType: userType,
           name,
           mobileNumber,
           email,
-          age,
+          age: +age,
           signature,
           stamp,
           photo,
         },
-        { headers: { Authorization: token } }
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+            "ngrok-skip-browser-warning": "hgs",
+          },
+        }
       );
       getAllUsers();
       setTimeout(() => {

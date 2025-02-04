@@ -8,13 +8,12 @@ import moment from "moment";
 
 const UsersManagement = () => {
   const { t } = useTranslation();
-  const [isCreateUserModal, setIsCreateUserModal] = useState(false);
+  const [isCreateUserModal, setIsCreateUserModal] = useState(null);
   const { allUsers, isUserLoading, getAllUsers } = useGetAllUser();
-  const [userType, setUserType] = useState("");
 
   const onOpenModal = (value) => {
-    setIsCreateUserModal(true);
-    setUserType(value);
+    // setUserType(value);
+    setIsCreateUserModal(value);
   };
   return (
     <div className="m-5 text-sm text-primary">
@@ -68,7 +67,7 @@ const UsersManagement = () => {
                       <div>{mobileNumber}</div>
                       <div>{userType}</div>
                       <div>
-                        {moment(createdAt).format("dd-MM-yyyy | hh:mm A")}
+                        {moment(createdAt).format("DD-MM-yyyy | hh:mm A")}
                       </div>
                     </div>
                   );
@@ -83,7 +82,6 @@ const UsersManagement = () => {
         isCreateUserModal={isCreateUserModal}
         setIsCreateUserModal={setIsCreateUserModal}
         getAllUsers={getAllUsers}
-        userType={userType}
       />
     </div>
   );

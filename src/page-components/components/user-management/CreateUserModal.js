@@ -1,4 +1,4 @@
-import React, { useCallback, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import Modal from "../../common-components/Modal";
 import useCreateUser from "./hooks/useCreateUser";
 import { useTranslation } from "react-i18next";
@@ -13,18 +13,16 @@ import SecondaryButton from "../../common-components/Buttons/SecondaryButton";
 import FileUpload from "../../../images/file_upload.svg";
 
 const CreateUserModal = ({
-  isCreateUserModal = false,
+  isCreateUserModal = null,
   setIsCreateUserModal = () => {},
   getAllUsers = () => {},
-  userType = "",
 }) => {
   const { t } = useTranslation();
   const [userInfo, setUserInfo] = useState({
     username: "",
     password: "",
     confirmPassword: "",
-    userType: userType || "",
-    headId: 0,
+    userType: isCreateUserModal || "",
     name: "",
     mobileNumber: "",
     email: "",
@@ -33,6 +31,10 @@ const CreateUserModal = ({
     stamp: "",
     photo: "",
   });
+
+  useEffect(() => {
+    setUserInfo((prev) => ({ ...prev, userType: isCreateUserModal }));
+  }, [isCreateUserModal]);
 
   const handleInputChange = (e) => {
     const { name, value } = e.target || {};
@@ -52,6 +54,7 @@ const CreateUserModal = ({
       signature: "",
       stamp: "",
       photo: "",
+      confirmPassword: "",
     });
   };
   const fileInputRef = useRef(null);
@@ -137,7 +140,7 @@ const CreateUserModal = ({
     userInfo,
     getAllUsers,
     setIsCreateUserModal,
-    userType,
+    isCreateUserModal,
   });
 
   console.log(userInfo, "userInfo");
@@ -145,8 +148,8 @@ const CreateUserModal = ({
   return (
     <div>
       <Modal
-        showModal={isCreateUserModal}
-        onClose={() => setIsCreateUserModal(false)}
+        showModal={isCreateUserModal !== null}
+        onClose={() => setIsCreateUserModal(null)}
         modalHeight="h-[90%]"
         modalWidth="w-[80%]"
       >
