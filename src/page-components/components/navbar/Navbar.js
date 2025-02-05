@@ -4,11 +4,14 @@ import {
   faHouse,
   faUserGroup,
   faLocationDot,
+  faGear,
 } from "@fortawesome/free-solid-svg-icons";
 import Tooltip from "../../common-components/Tooltip";
 import { useDispatch, useSelector } from "react-redux";
 import { setActiveNavbarTab } from "../../../redux-store/slice/activeNavbarSlice";
 import { BsChatDotsFill } from "react-icons/bs";
+import { TiDocumentText } from "react-icons/ti";
+import { useTranslation } from "react-i18next";
 
 const Navbar = () => {
   const activeNavbar = useSelector((state) => state.activeNavbar);
@@ -18,9 +21,13 @@ const Navbar = () => {
     dispatch(setActiveNavbarTab(value));
   };
 
+  const { t } = useTranslation();
+
   return (
     <div>
-      {activeDrawer.userDrawer || activeDrawer.checkInDrawer ? (
+      {activeDrawer.userDrawer ||
+      activeDrawer.checkInDrawer ||
+      activeNavbar !== "home" ? (
         <ul>
           <li
             onClick={() => handleActiveNavbar("home")}
@@ -28,7 +35,7 @@ const Navbar = () => {
               activeNavbar === "home" ? "bg-[#E1EFFE] text-[#4C6AF7]" : ""
             }`}
           >
-            <Tooltip content="Home" placement="left">
+            <Tooltip content={t("Home")} placement="left">
               <FontAwesomeIcon
                 icon={faHouse}
                 color={activeNavbar === "home" ? "#1A56DB" : "#6B7280"}
@@ -41,7 +48,7 @@ const Navbar = () => {
               activeNavbar === "roster" ? "bg-[#E1EFFE]" : ""
             }`}
           >
-            <Tooltip content="Roster" placement="left">
+            <Tooltip content={t("Roster")} placement="left">
               <FontAwesomeIcon
                 icon={faUserGroup}
                 color={activeNavbar === "roster" ? "#1A56DB" : "#6B7280"}
@@ -55,9 +62,9 @@ const Navbar = () => {
             }`}
           >
             <Tooltip
-              content="Geo-Visit Analytics"
+              content={t("Geo-Visit Analytics")}
               placement="left"
-              width="w-32"
+              width="w-40"
             >
               <FontAwesomeIcon
                 icon={faLocationDot}
@@ -71,9 +78,40 @@ const Navbar = () => {
               activeNavbar === "message" ? "bg-[#E1EFFE]" : ""
             }`}
           >
-            <Tooltip content="Communication" placement="left">
+            <Tooltip content={t("Communication")} placement="left">
               <BsChatDotsFill
                 color={activeNavbar === "message" ? "#1A56DB" : "#6B7280"}
+              />
+            </Tooltip>
+          </li>
+          <li
+            onClick={() => handleActiveNavbar("medical_handouts")}
+            className={`m-3 p-2 items-center flex justify-center rounded-lg ${
+              activeNavbar === "medical_handouts" ? "bg-[#E1EFFE]" : ""
+            }`}
+          >
+            <Tooltip
+              content={t("Medical Handouts")}
+              placement="left"
+              width="w-28"
+            >
+              <TiDocumentText
+                color={
+                  activeNavbar === "medical_handouts" ? "#1A56DB" : "#6B7280"
+                }
+              />
+            </Tooltip>
+          </li>
+          <li
+            onClick={() => handleActiveNavbar("setting")}
+            className={`m-3 p-2 items-center flex justify-center rounded-lg ${
+              activeNavbar === "setting" ? "bg-[#E1EFFE]" : ""
+            }`}
+          >
+            <Tooltip content={t("Settings")} placement="left">
+              <FontAwesomeIcon
+                icon={faGear}
+                color={activeNavbar === "setting" ? "#1A56DB" : "#6B7280"}
               />
             </Tooltip>
           </li>
@@ -93,7 +131,7 @@ const Navbar = () => {
               icon={faHouse}
               color={activeNavbar === "home" ? "#1A56DB" : "#6B7280"}
             />
-            Home
+            {t("Home")}
           </li>
           <li
             onClick={() => handleActiveNavbar("roster")}
@@ -108,7 +146,7 @@ const Navbar = () => {
               icon={faUserGroup}
               color={activeNavbar === "roster" ? "#1A56DB" : "#6B7280"}
             />
-            Roster
+            {t("Roster")}
           </li>
           <li
             onClick={() => handleActiveNavbar("location")}
@@ -123,7 +161,7 @@ const Navbar = () => {
               icon={faLocationDot}
               color={activeNavbar === "location" ? "#1A56DB" : "#6B7280"}
             />
-            Geo-Visit Analytics
+            {t("Geo-Visit Analytics")}
           </li>
           <li
             onClick={() => handleActiveNavbar("message")}
@@ -137,7 +175,40 @@ const Navbar = () => {
               className="w-5 h-5 me-3"
               color={activeNavbar === "message" ? "#1A56DB" : "#6B7280"}
             />
-            Communication
+            {t("Communication")}
+          </li>
+
+          <li
+            onClick={() => handleActiveNavbar("medical_handouts")}
+            className={`m-3 pe-2 ps-3 py-2 flex items-center rounded-lg ${
+              activeNavbar === "medical_handouts"
+                ? "bg-[#E1EFFE] text-[#4C6AF7]"
+                : "text-[#6B7280]"
+            }`}
+          >
+            <TiDocumentText
+              className="w-5 h-5 me-3"
+              color={
+                activeNavbar === "medical_handouts" ? "#1A56DB" : "#6B7280"
+              }
+            />
+            {t("Medical Handouts")}
+          </li>
+
+          <li
+            onClick={() => handleActiveNavbar("setting")}
+            className={`m-3 pe-2 ps-3 py-2 flex items-center rounded-lg ${
+              activeNavbar === "setting"
+                ? "bg-[#E1EFFE] text-[#4C6AF7]"
+                : "text-[#6B7280]"
+            }`}
+          >
+            <FontAwesomeIcon
+              icon={faGear}
+              className="w-5 h-5 me-3"
+              color={activeNavbar === "setting" ? "#1A56DB" : "#6B7280"}
+            />
+            {t("Settings")}
           </li>
         </ul>
       )}

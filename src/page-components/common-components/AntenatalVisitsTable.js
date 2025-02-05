@@ -1,4 +1,4 @@
-const AntenatalVisitsTable = ({ visits, handleVisitChange }) => {
+const AntenatalVisitsTable = ({ visits, handleVisitChange, existingExamsCount = 0 }) => {
   const addRow = () => {
     handleVisitChange(visits.length, "new", {
       date: "",
@@ -37,9 +37,10 @@ const AntenatalVisitsTable = ({ visits, handleVisitChange }) => {
                 <td className="px-4 py-2 border-r border-gray-300">
                   <input
                     type="date"
-                    value={visit.date}
+                    value={visit.date.split('T')[0]}
                     onChange={(e) => handleVisitChange(index, "date", e.target.value)}
                     className="w-full border-none focus:outline-none"
+                    readOnly={index < existingExamsCount}
                   />
                 </td>
                 <td className="px-4 py-2 border-r border-gray-300">
@@ -48,6 +49,7 @@ const AntenatalVisitsTable = ({ visits, handleVisitChange }) => {
                     value={visit.complaints}
                     onChange={(e) => handleVisitChange(index, "complaints", e.target.value)}
                     className="w-full border-none focus:outline-none"
+                    readOnly={index < existingExamsCount}
                   />
                 </td>
                 <td className="px-4 py-2 border-r border-gray-300">
@@ -56,6 +58,7 @@ const AntenatalVisitsTable = ({ visits, handleVisitChange }) => {
                     value={visit.pogWeeks}
                     onChange={(e) => handleVisitChange(index, "pogWeeks", Number(e.target.value))}
                     className="w-full border-none focus:outline-none"
+                    readOnly={index < existingExamsCount}
                   />
                 </td>
                 <td className="px-4 py-2 border-r border-gray-300">
@@ -64,6 +67,7 @@ const AntenatalVisitsTable = ({ visits, handleVisitChange }) => {
                     value={visit.weightInKg}
                     onChange={(e) => handleVisitChange(index, "weightInKg", Number(e.target.value))}
                     className="w-full border-none focus:outline-none"
+                    readOnly={index < existingExamsCount}
                   />
                 </td>
                 <td className="px-4 py-2 border-r border-gray-300">
@@ -72,6 +76,7 @@ const AntenatalVisitsTable = ({ visits, handleVisitChange }) => {
                     value={visit.pulseRateInBpm}
                     onChange={(e) => handleVisitChange(index, "pulseRateInBpm", Number(e.target.value))}
                     className="w-full border-none focus:outline-none"
+                    readOnly={index < existingExamsCount}
                   />
                 </td>
                 <td className="px-4 py-2 border-r border-gray-300">
@@ -80,6 +85,7 @@ const AntenatalVisitsTable = ({ visits, handleVisitChange }) => {
                     value={visit.bloodPressure}
                     onChange={(e) => handleVisitChange(index, "bloodPressure", e.target.value)}
                     className="w-full border-none focus:outline-none"
+                    readOnly={index < existingExamsCount}
                   />
                 </td>
                 <td className="px-4 py-2 border-r border-gray-300">
@@ -88,6 +94,7 @@ const AntenatalVisitsTable = ({ visits, handleVisitChange }) => {
                     value={visit.pallor}
                     onChange={(e) => handleVisitChange(index, "pallor", e.target.value)}
                     className="w-full border-none focus:outline-none"
+                    readOnly={index < existingExamsCount}
                   />
                 </td>
                 <td className="px-4 py-2 border-r border-gray-300">
@@ -96,6 +103,7 @@ const AntenatalVisitsTable = ({ visits, handleVisitChange }) => {
                     value={visit.oedema}
                     onChange={(e) => handleVisitChange(index, "oedema", e.target.value)}
                     className="w-full border-none focus:outline-none"
+                    readOnly={index < existingExamsCount}
                   />
                 </td>
                 <td className="px-4 py-2">
@@ -104,6 +112,7 @@ const AntenatalVisitsTable = ({ visits, handleVisitChange }) => {
                     value={visit.jaundice}
                     onChange={(e) => handleVisitChange(index, "jaundice", e.target.value)}
                     className="w-full border-none focus:outline-none"
+                    readOnly={index < existingExamsCount}
                   />
                 </td>
               </tr>

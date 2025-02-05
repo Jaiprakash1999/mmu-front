@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import TertiaryButton from "../../../../../common-components/Buttons/TertiaryButton";
 import PrimaryButton from "../../../../../common-components/Buttons/PrimaryButton";
 import Modal from "../../../../../common-components/Modal";
@@ -25,7 +25,9 @@ const AddPostNatalCare = ({
   activeHealthTab,
   mcpCardClicked,
   mcpRecord,
-  setMcpRecord
+  setMcpRecord,
+  selectedRecord,
+  setSelectedRecord
 }) => {
     console.log(mcpRecord)
   const initialState = {
@@ -65,14 +67,25 @@ const AddPostNatalCare = ({
   const onReset = () => {
     setPostNatalCareDetails(initialState);
   };
+  useEffect(() => {
+    if (selectedRecord?.postNatalCare) {
+      setPostNatalCareDetails(selectedRecord.postNatalCare);
+    }
+  }, [selectedRecord]);
+
+  const isReadOnly = (field) => {
+    return selectedRecord?.postNatalCare && !Array.isArray(field);
+  };
 
   const handlePostPartumCare = (index, field, value) => {
-    if (field === "new") {
-      setPostNatalCareDetails((prev) => ({
-        ...prev,
-        postpartumCares: [
-          ...prev.postpartumCares,
-          {
+    setPostNatalCareDetails(prev => {
+      const existingPostpartumCareCount = selectedRecord?.postNatalCare?.postpartumCares?.length || 0;
+      
+      // If adding a new row
+      if (field === 'new') {
+        return {
+          ...prev,
+          postpartumCares: [...prev.postpartumCares, {
             date: "",
             bloodPressure: "",
             temperature: "",
@@ -84,17 +97,24 @@ const AddPostNatalCare = ({
             episiotomyTear: "",
             familyPlanningCounseling: "",
             otherComplications: "",
-          },
-        ],
-      }));
-    } else {
-      setPostNatalCareDetails((prev) => ({
+          }]
+        };
+      }
+      
+      // For existing rows, only allow editing if it's a new record
+      const updatedPostpartumCares = [...prev.postpartumCares];
+      if (index >= existingPostpartumCareCount) {
+        updatedPostpartumCares[index] = {
+          ...updatedPostpartumCares[index],
+          [field]: value
+        };
+      }
+      
+      return {
         ...prev,
-        postpartumCares: prev.postpartumCares.map((exam, i) =>
-          i === index ? { ...exam, [field]: value } : exam
-        ),
-      }));
-    }
+        postpartumCares: updatedPostpartumCares
+      };
+    });
   };
 
   const handleGeneralDetailsChange = (field, value) => {
@@ -130,7 +150,8 @@ const AddPostNatalCare = ({
                 <div>Date of Delivery</div>
                 <input
                   type="date"
-                  value={postNatalCareDetails.deliveryDate}
+                  value={postNatalCareDetails.deliveryDate.split('T')[0]}
+                  disabled={isReadOnly('deliveryDate')}
                   onChange={(e) =>
                     handleGeneralDetailsChange("deliveryDate", e.target.value)
                   }
@@ -143,6 +164,7 @@ const AddPostNatalCare = ({
                 <input
                   type="text"
                   value={postNatalCareDetails.deliveryPlace}
+                  disabled={isReadOnly('deliveryPlace')}
                   onChange={(e) =>
                     handleGeneralDetailsChange("deliveryPlace", e.target.value)
                   }
@@ -157,6 +179,7 @@ const AddPostNatalCare = ({
                 <input
                   type="radio"
                   value="NDOT"
+                  disabled={isReadOnly('deliveryType')}
                   checked={postNatalCareDetails.deliveryType === "NDOT"}
                   onChange={(e) =>
                     handleGeneralDetailsChange("deliveryType", e.target.value)
@@ -169,6 +192,7 @@ const AddPostNatalCare = ({
                   type="radio"
                   value="ASSISTED"
                   checked={postNatalCareDetails.deliveryType === "ASSISTED"}
+                  disabled={isReadOnly('deliveryType')}
                   onChange={(e) =>
                     handleGeneralDetailsChange("deliveryType", e.target.value)
                   }
@@ -180,6 +204,7 @@ const AddPostNatalCare = ({
                   type="radio"
                   value="CS"
                   checked={postNatalCareDetails.deliveryType === "CS"}
+                  disabled={isReadOnly('deliveryType')}
                   onChange={(e) =>
                     handleGeneralDetailsChange("deliveryType", e.target.value)
                   }
@@ -194,6 +219,7 @@ const AddPostNatalCare = ({
                   type="radio"
                   value="TERM"
                   checked={postNatalCareDetails.pregnancyOutcome === "TERM"}
+                  disabled={isReadOnly('pregnancyOutcome')}
                   onChange={(e) =>
                     handleGeneralDetailsChange("pregnancyOutcome", e.target.value)
                   }
@@ -205,6 +231,7 @@ const AddPostNatalCare = ({
                   type="radio"
                   value="PRETERM"
                   checked={postNatalCareDetails.pregnancyOutcome === "PRETERM"}
+                  disabled={isReadOnly('pregnancyOutcome')}
                   onChange={(e) =>
                     handleGeneralDetailsChange("pregnancyOutcome", e.target.value)
                   }
@@ -216,6 +243,7 @@ const AddPostNatalCare = ({
                   type="radio"
                   value="SPONTANEOUSABORTION"
                   checked={postNatalCareDetails.pregnancyOutcome === "SPONTANEOUSABORTION"}
+                  disabled={isReadOnly('pregnancyOutcome')}
                   onChange={(e) =>
                     handleGeneralDetailsChange("pregnancyOutcome", e.target.value)
                   }
@@ -232,6 +260,7 @@ const AddPostNatalCare = ({
                   onChange={(e) =>
                     handleGeneralDetailsChange("postDeliveryStay", e.target.value)
                   }
+                  disabled={isReadOnly('postDeliveryStay')}
                   placeholder="Period of Stay "
                   className="border rounded w-[90%] bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
                 />
@@ -244,6 +273,7 @@ const AddPostNatalCare = ({
                   onChange={(e) =>
                     handleGeneralDetailsChange("complications", e.target.value)
                   }
+                  disabled={isReadOnly('complications')}
                   placeholder="Complications"
                   className="border rounded w-[90%] bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
                 />
@@ -259,6 +289,7 @@ const AddPostNatalCare = ({
                   onChange={(e) =>
                     handleGeneralDetailsChange("babySex", e.target.value)
                   }
+                  disabled={isReadOnly('babySex')}
                 />
                 <label>Male</label>
               </div>
@@ -270,6 +301,7 @@ const AddPostNatalCare = ({
                   onChange={(e) =>
                     handleGeneralDetailsChange("babySex", e.target.value)
                   }
+                  disabled={isReadOnly('babySex')}
                 />
                 <label>Female</label>
               </div>
@@ -281,6 +313,7 @@ const AddPostNatalCare = ({
                 <input
                   type="number"
                   value={postNatalCareDetails.babyWeightGrams}
+                  disabled={isReadOnly('babyWeightGrams')}
                   onChange={(e) =>
                     handleGeneralDetailsChange("babyWeightGrams", Number(e.target.value))
                   }
@@ -305,6 +338,7 @@ const AddPostNatalCare = ({
                   type="radio"
                   value="Y"
                   checked={postNatalCareDetails.criedImmediatelyAfterBirth === true}
+                  disabled={isReadOnly('criedImmediatelyAfterBirth')}
                   onChange={(e) =>
                     handleGeneralDetailsChange("criedImmediatelyAfterBirth",true)
                   }
@@ -316,6 +350,7 @@ const AddPostNatalCare = ({
                   type="radio"
                   value="N"
                   checked={postNatalCareDetails.criedImmediatelyAfterBirth === false}
+                  disabled={isReadOnly('criedImmediatelyAfterBirth')}
                   onChange={(e) =>
                     handleGeneralDetailsChange("criedImmediatelyAfterBirth", false)
                   }
@@ -332,6 +367,7 @@ const AddPostNatalCare = ({
                   type="radio"
                   value="Y"
                   checked={postNatalCareDetails.initiatedBreastfeeding === true}
+                  disabled={isReadOnly('initiatedBreastfeeding')}
                   onChange={(e) =>
                     handleGeneralDetailsChange("initiatedBreastfeeding", true)
                   }
@@ -343,6 +379,7 @@ const AddPostNatalCare = ({
                   type="radio"
                   value="N"
                   checked={postNatalCareDetails.initiatedBreastfeeding === false}
+                  disabled={isReadOnly('initiatedBreastfeeding')}
                   onChange={(e) =>
                     handleGeneralDetailsChange("initiatedBreastfeeding", false)
                   }
@@ -357,6 +394,7 @@ const AddPostNatalCare = ({
                   type="radio"
                   value="Y"
                   checked={postNatalCareDetails.vitaminKInjection === true}
+                  disabled={isReadOnly('vitaminKInjection')}
                   onChange={(e) =>
                     handleGeneralDetailsChange("vitaminKInjection", true)
                   }
@@ -368,6 +406,7 @@ const AddPostNatalCare = ({
                   type="radio"
                   value="N"
                   checked={postNatalCareDetails.vitaminKInjection === false}
+                  disabled={isReadOnly('vitaminKInjection')}
                   onChange={(e) =>
                     handleGeneralDetailsChange("vitaminKInjection", false)
                   }
@@ -378,6 +417,7 @@ const AddPostNatalCare = ({
             <PostpartumCareTable
               examinations={postNatalCareDetails.postpartumCares}
               handleExamChange={handlePostPartumCare}
+              existingExamsCount={selectedRecord?.postNatalCare?.postpartumCares?.length || 0}
             />
           </div>
           <div className="flex gap-5 justify-end py-5">

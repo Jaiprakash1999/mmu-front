@@ -9,9 +9,22 @@ const useSavePrescription = ({ method = "post", contentRef }) => {
   const [isPrescriptionSaving, setIsPrescriptionSaving] = useState(false);
   const prescriptionData = useSelector((state) => state.prescriptionData);
   const [pastPrescription, setPastPrescription] = useState([]);
+
   const patientData = useSelector((state) => state.patientDetails);
 
   const { name } = patientData || {};
+
+  const {
+    chiefComplaint = [],
+    diagnosis = [],
+    rxList = [],
+    labInvestigations = [],
+    // medicalHandoubts = [],
+    instructions,
+    lifeStyleRecommendations,
+    // followUpDate,
+    followUp,
+  } = prescriptionData || {};
 
   const onSavePrescription = useCallback(
     async (id) => {
@@ -22,8 +35,15 @@ const useSavePrescription = ({ method = "post", contentRef }) => {
           `${REACT_APP_API_KEY}/api/v1/mmu/records/prescription`,
           method === "post"
             ? {
+                chiefComplaint: chiefComplaint,
+                followUp: followUp,
+                lifeStyleRecommendations: lifeStyleRecommendations,
+                instructions: instructions,
+                diagnosis: diagnosis,
+                labInvestigations: labInvestigations,
+                rxList: rxList,
                 visitId: id,
-                ...prescriptionData,
+                // medicalHandoubts: medicalHandoubts,
               }
             : {
                 params: {

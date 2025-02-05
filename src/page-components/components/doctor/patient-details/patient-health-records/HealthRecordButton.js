@@ -1,7 +1,9 @@
 import React from "react";
 import SecondaryButton from "../../../../common-components/Buttons/SecondaryButton";
+import { useTranslation } from "react-i18next";
 
 const HealthRecordButton = ({ setActiveHealthTab = () => {}, handleMcpRecordClick = () => {} , handleAncCardClick = () => {}, setMcpCardClicked = () => {}}) => {
+  const { t } = useTranslation();
   const handleMcpButtonClick = () => {
     setMcpCardClicked(true);
     setActiveHealthTab("baseline_details");
@@ -16,36 +18,38 @@ const HealthRecordButton = ({ setActiveHealthTab = () => {}, handleMcpRecordClic
       className="bg-white p-4 rounded-lg text-sm overflow-x-scroll"
       style={{ boxShadow: "0px 0px 4px rgba(0, 0, 0, 0.1)" }}
     >
-      <div className="text-[#2D2E33] font-medium mb-2">Add New Record:</div>
+      <div className="text-[#2D2E33] font-medium mb-2">
+        {t("Add New Record")}:
+      </div>
       <div className="flex flex-col gap-2">
         <SecondaryButton
           onClick={() => setActiveHealthTab("vitals_record")}
           width="min-w-40"
           showIcon
-          buttonName="Vitals Form"
+          buttonName={t("Vitals Form")}
           paddingX=""
         />
         <SecondaryButton
           width="min-w-40"
           onClick={handleMcpButtonClick}
           showIcon
-          buttonName="MCP Card"
+          buttonName={t("MCP Card")}
           paddingX=""
         />
         <SecondaryButton
           onClick={handleAncCardClick}
           showIcon
-          buttonName="ANC Card"
+          buttonName={t("ANC Card")}
           width="min-w-40"
           paddingX=""
         />
-        <SecondaryButton
+        {/* <SecondaryButton
           showIcon
-          onClick={() => setActiveHealthTab("prescription")}
-          buttonName="Prescription"
+          onClick={() => setActiveHealthTab("create_prescription")}
+          buttonName="Create Prescription"
           width="min-w-40"
           paddingX=""
-        />
+        /> */}
       </div>
     </div>
   );

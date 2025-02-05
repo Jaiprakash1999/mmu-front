@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 
-const GeneralExaminationTable = ({ examinations, handleExamChange }) => {
+const GeneralExaminationTable = ({ examinations, handleExamChange, existingExamsCount=0 }) => {
   const addRow = () => {
     handleExamChange(examinations.length, "new", {
       generalExamination: {
@@ -75,9 +75,9 @@ const GeneralExaminationTable = ({ examinations, handleExamChange }) => {
             <th className="border border-gray-300 px-2 py-2 bg-[#F9FAFB]">
               Skin of the baby
             </th>
-            <th className="border border-gray-300 px-2 py-2 bg-[#F9FAFB]">
+            {/* <th className="border border-gray-300 px-2 py-2 bg-[#F9FAFB]">
               Redness or cracks on skinfolds
-            </th>
+            </th> */}
             <th className="border border-gray-300 px-2 py-2 bg-[#F9FAFB]">
               Yellow eyes
             </th>
@@ -102,6 +102,7 @@ const GeneralExaminationTable = ({ examinations, handleExamChange }) => {
                   onChange={(e) =>
                     handleExamChange(index, "date", e.target.value)
                   }
+                  readOnly={index < existingExamsCount}
                   className="w-full border-none focus:outline-none"
                 />
               </td>
@@ -116,6 +117,7 @@ const GeneralExaminationTable = ({ examinations, handleExamChange }) => {
                       Number(e.target.value)
                     )
                   }
+                  readOnly={index < existingExamsCount}
                   className="w-full border-none focus:outline-none"
                 />
               </td>
@@ -130,6 +132,7 @@ const GeneralExaminationTable = ({ examinations, handleExamChange }) => {
                       Number(e.target.value)
                     )
                   }
+                  readOnly={index < existingExamsCount}
                   className="w-full border-none focus:outline-none"
                 />
               </td>
@@ -143,6 +146,7 @@ const GeneralExaminationTable = ({ examinations, handleExamChange }) => {
                     onChange={(e) =>
                       handleExamChange(index, "urineOutput", true)
                     }
+                    readOnly={index < existingExamsCount}
                   />{" "}
                   Yes
                 </label>
@@ -155,6 +159,7 @@ const GeneralExaminationTable = ({ examinations, handleExamChange }) => {
                     onChange={(e) =>
                       handleExamChange(index, "urineOutput", false)
                     }
+                    readOnly={index < existingExamsCount}
                   />{" "}
                   No
                 </label>
@@ -166,6 +171,7 @@ const GeneralExaminationTable = ({ examinations, handleExamChange }) => {
                   onChange={(e) =>
                     handleExamChange(index, "stoolPattern", e.target.value)
                   }
+                  readOnly={index < existingExamsCount}
                   className="w-full border-none focus:outline-none"
                 />
               </td>
@@ -176,6 +182,7 @@ const GeneralExaminationTable = ({ examinations, handleExamChange }) => {
                   onChange={(e) =>
                     handleExamChange(index, "eyesCondition", e.target.value)
                   }
+                  readOnly={index < existingExamsCount}
                   className="w-full border-none focus:outline-none"
                 />
               </td>
@@ -188,6 +195,7 @@ const GeneralExaminationTable = ({ examinations, handleExamChange }) => {
                     onChange={(e) =>
                       handleExamChange(index, "skinCondition", e.target.value)
                     }
+                    readOnly={index < existingExamsCount}
                   />{" "}
                   Soft
                 </label>
@@ -199,14 +207,16 @@ const GeneralExaminationTable = ({ examinations, handleExamChange }) => {
                     onChange={(e) =>
                       handleExamChange(index, "skinCondition", e.target.value)
                     }
+                    readOnly={index < existingExamsCount}
                   />{" "}
                   Engorged
                 </label>
               </td>
-              <td className="border border-gray-300 px-2 py-2">
+              {/* <td className="border border-gray-300 px-2 py-2">
                 <div className="space-y-2">
                   <label className="flex items-center space-x-1 text-sm">
                     <input
+                    readOnly={index < existingExamsCount}
                       type="checkbox"
                       checked={(exam.generalExamination.skinfoldCondition || []).includes("BUTTOCK")}
                       onChange={(e) => handleSkinFoldChange(index, "BUTTOCK", e.target.checked)}
@@ -216,6 +226,7 @@ const GeneralExaminationTable = ({ examinations, handleExamChange }) => {
                   </label>
                   <label className="flex items-center space-x-1 text-sm">
                     <input
+                    readOnly={index < existingExamsCount}
                       type="checkbox"
                       checked={(exam.generalExamination.skinfoldCondition || []).includes("THIGH")}
                       onChange={(e) => handleSkinFoldChange(index, "THIGH", e.target.checked)}
@@ -229,11 +240,12 @@ const GeneralExaminationTable = ({ examinations, handleExamChange }) => {
                       checked={(exam.generalExamination.skinfoldCondition || []).includes("AXILLA")}
                       onChange={(e) => handleSkinFoldChange(index, "AXILLA", e.target.checked)}
                       className="form-checkbox"
+                      readOnly={index < existingExamsCount}
                     />
                     <span>Axilla</span>
                   </label>
                 </div>
-              </td>
+              </td> */}
               <td className="border border-gray-300 px-2 py-2">
                 <label className="flex items-center space-x-1 text-sm gap-x-1">
                   <input
@@ -244,6 +256,7 @@ const GeneralExaminationTable = ({ examinations, handleExamChange }) => {
                     onChange={(e) =>
                       handleExamChange(index, "yellowEyes", true)
                     }
+                    readOnly={index < existingExamsCount}
                   />{" "}
                   Present
                 </label>
@@ -256,6 +269,7 @@ const GeneralExaminationTable = ({ examinations, handleExamChange }) => {
                     onChange={(e) =>
                       handleExamChange(index, "yellowEyes", false)
                     }
+                    readOnly={index < existingExamsCount}
                   />{" "}
                   Absent
                 </label>
@@ -270,6 +284,7 @@ const GeneralExaminationTable = ({ examinations, handleExamChange }) => {
                     onChange={(e) =>
                       handleExamChange(index, "yellowSkin", true)
                     }
+                    readOnly={index < existingExamsCount}
                   />{" "}
                   Excessive
                 </label>
@@ -282,6 +297,7 @@ const GeneralExaminationTable = ({ examinations, handleExamChange }) => {
                     onChange={(e) =>
                       handleExamChange(index, "yellowSkin", false)
                     }
+                    readOnly={index < existingExamsCount}
                   />{" "}
                   Normal
                 </label>
@@ -298,6 +314,7 @@ const GeneralExaminationTable = ({ examinations, handleExamChange }) => {
                     onChange={(e) =>
                       handleExamChange(index, "umbilicalCordBleed", true)
                     }
+                    readOnly={index < existingExamsCount}
                   />{" "}
                   Healthy
                 </label>
@@ -312,6 +329,7 @@ const GeneralExaminationTable = ({ examinations, handleExamChange }) => {
                     onChange={(e) =>
                       handleExamChange(index, "umbilicalCordBleed", false)
                     }
+                    readOnly={index < existingExamsCount}
                   />{" "}
                   Foul Smelling
                 </label>
@@ -326,6 +344,7 @@ const GeneralExaminationTable = ({ examinations, handleExamChange }) => {
                     onChange={(e) =>
                       handleExamChange(index, "cleanThreadUsed", true)
                     }
+                    readOnly={index < existingExamsCount}
                   />{" "}
                   Healthy
                 </label>
@@ -338,6 +357,7 @@ const GeneralExaminationTable = ({ examinations, handleExamChange }) => {
                     onChange={(e) =>
                       handleExamChange(index, "cleanThreadUsed", false)
                     }
+                    readOnly={index < existingExamsCount}
                   />{" "}
                   Infected
                 </label>
@@ -404,6 +424,7 @@ const GeneralExaminationTable = ({ examinations, handleExamChange }) => {
                     onChange={(e) =>
                       handleExamChange(index, "allLimbsLimp", true)
                     }
+                    readOnly={index < existingExamsCount}
                   />{" "}
                   Yes
                 </label>
@@ -416,6 +437,7 @@ const GeneralExaminationTable = ({ examinations, handleExamChange }) => {
                     onChange={(e) =>
                       handleExamChange(index, "allLimbsLimp", false)
                     }
+                    readOnly={index < existingExamsCount}
                   />{" "}
                   No
                 </label>
@@ -433,6 +455,7 @@ const GeneralExaminationTable = ({ examinations, handleExamChange }) => {
                         e.target.value
                       )
                     }
+                    readOnly={index < existingExamsCount}
                   />{" "}
                   Feeding Less
                 </label>
@@ -448,6 +471,7 @@ const GeneralExaminationTable = ({ examinations, handleExamChange }) => {
                         e.target.value
                       )
                     }
+                    readOnly={index < existingExamsCount}
                   />{" "}
                   Stopped
                 </label>
@@ -460,7 +484,8 @@ const GeneralExaminationTable = ({ examinations, handleExamChange }) => {
                     value="Cry Weak"
                     onChange={(e) =>
                       handleExamChange(index, "cryCondition", e.target.value)
-                    }
+                    } 
+                    readOnly={index < existingExamsCount}
                   />{" "}
                   Cry Weak
                 </label>
@@ -472,6 +497,7 @@ const GeneralExaminationTable = ({ examinations, handleExamChange }) => {
                     onChange={(e) =>
                       handleExamChange(index, "cryCondition", e.target.value)
                     }
+                    readOnly={index < existingExamsCount}
                   />{" "}
                   Stopped
                 </label>
@@ -489,6 +515,7 @@ const GeneralExaminationTable = ({ examinations, handleExamChange }) => {
                         e.target.value
                       )
                     }
+                    readOnly={index < existingExamsCount}
                   />{" "}
                   Distended Abdomen
                 </label>
@@ -504,6 +531,7 @@ const GeneralExaminationTable = ({ examinations, handleExamChange }) => {
                         e.target.value
                       )
                     }
+                    readOnly={index < existingExamsCount}
                   />{" "}
                   Baby Vomits Often
                 </label>
@@ -518,6 +546,7 @@ const GeneralExaminationTable = ({ examinations, handleExamChange }) => {
                     onChange={(e) =>
                       handleExamChange(index, "coldToTouch", true)
                     }
+                    readOnly={index < existingExamsCount}
                   />{" "}
                   Yes
                 </label>
@@ -530,6 +559,7 @@ const GeneralExaminationTable = ({ examinations, handleExamChange }) => {
                     onChange={(e) =>
                       handleExamChange(index, "coldToTouch", false)
                     }
+                    readOnly={index < existingExamsCount}
                   />{" "}
                   No
                 </label>
@@ -544,6 +574,7 @@ const GeneralExaminationTable = ({ examinations, handleExamChange }) => {
                     onChange={(e) =>
                       handleExamChange(index, "chestIndrawing", true)
                     }
+                    readOnly={index < existingExamsCount}
                   />{" "}
                   Yes
                 </label>
@@ -556,6 +587,7 @@ const GeneralExaminationTable = ({ examinations, handleExamChange }) => {
                     onChange={(e) =>
                       handleExamChange(index, "chestIndrawing", false)
                     }
+                    readOnly={index < existingExamsCount}
                   />{" "}
                   No
                 </label>
@@ -570,6 +602,7 @@ const GeneralExaminationTable = ({ examinations, handleExamChange }) => {
                     onChange={(e) =>
                       handleExamChange(index, "pusOnUmbilicus", true)
                     }
+                    readOnly={index < existingExamsCount}
                   />{" "}
                   Yes
                 </label>
@@ -582,6 +615,7 @@ const GeneralExaminationTable = ({ examinations, handleExamChange }) => {
                     onChange={(e) =>
                       handleExamChange(index, "pusOnUmbilicus", false)
                     }
+                    readOnly={index < existingExamsCount}
                   />{" "}
                   No
                 </label>
@@ -596,6 +630,7 @@ const GeneralExaminationTable = ({ examinations, handleExamChange }) => {
                     onChange={(e) =>
                       handleExamChange(index, "respiratoryRate", true)
                     }
+                    readOnly={index < existingExamsCount}
                   />{" "}
                   Yes
                 </label>
@@ -608,6 +643,7 @@ const GeneralExaminationTable = ({ examinations, handleExamChange }) => {
                     onChange={(e) =>
                       handleExamChange(index, "respiratoryRate", false)
                     }
+                    readOnly={index < existingExamsCount}
                   />{" "}
                   No
                 </label>
@@ -622,6 +658,7 @@ const GeneralExaminationTable = ({ examinations, handleExamChange }) => {
                     onChange={(e) =>
                       handleExamChange(index, "bcgVaccination", true)
                     }
+                    readOnly={index < existingExamsCount}
                   />{" "}
                   Yes
                 </label>
@@ -634,6 +671,7 @@ const GeneralExaminationTable = ({ examinations, handleExamChange }) => {
                     onChange={(e) =>
                       handleExamChange(index, "bcgVaccination", false)
                     }
+                    readOnly={index < existingExamsCount}
                   />{" "}
                   No
                 </label>
@@ -648,6 +686,7 @@ const GeneralExaminationTable = ({ examinations, handleExamChange }) => {
                     onChange={(e) =>
                       handleExamChange(index, "hepatitisBVaccination", true)
                     }
+                    readOnly={index < existingExamsCount}
                   />{" "}
                   Yes
                 </label>
@@ -660,6 +699,7 @@ const GeneralExaminationTable = ({ examinations, handleExamChange }) => {
                     onChange={(e) =>
                       handleExamChange(index, "hepatitisBVaccination", false)
                     }
+                    readOnly={index < existingExamsCount}
                   />{" "}
                   No
                 </label>
@@ -674,6 +714,7 @@ const GeneralExaminationTable = ({ examinations, handleExamChange }) => {
                     onChange={(e) =>
                       handleExamChange(index, "opvVaccination", true)
                     }
+                    readOnly={index < existingExamsCount}
                   />{" "}
                   Yes
                 </label>
@@ -686,6 +727,7 @@ const GeneralExaminationTable = ({ examinations, handleExamChange }) => {
                     onChange={(e) =>
                       handleExamChange(index, "opvVaccination", false)
                     }
+                    readOnly={index < existingExamsCount}
                   />{" "}
                   No
                 </label>
@@ -700,6 +742,7 @@ const GeneralExaminationTable = ({ examinations, handleExamChange }) => {
                     onChange={(e) =>
                       handleExamChange(index, "referredToHigherCentre", true)
                     }
+                    readOnly={index < existingExamsCount}
                   />{" "}
                   Yes
                 </label>
@@ -711,6 +754,7 @@ const GeneralExaminationTable = ({ examinations, handleExamChange }) => {
                     checked={
                       exam.sepsisMarkers.referredToHigherCentre === false
                     }
+                    readOnly={index < existingExamsCount}
                     onChange={(e) =>
                       handleExamChange(index, "referredToHigherCentre", false)
                     }
@@ -725,6 +769,7 @@ const GeneralExaminationTable = ({ examinations, handleExamChange }) => {
                   onChange={(e) =>
                     handleExamChange(index, "referralReason", e.target.value)
                   }
+                  readOnly={index < existingExamsCount}
                   className="w-full border-none focus:outline-none"
                 />
               </td>

@@ -6,9 +6,8 @@ const useGetVisitKPI = ({ selectedFilter = {} }) => {
   const [visitKPIdata, setVisitKPIdata] = useState([]);
   const [isVisitKPIloading, setIsVisitKPIloading] = useState(false);
 
-  const token = localStorage.getItem("authToken");
-
   const getVisitKPI = useCallback(async () => {
+    const token = localStorage.getItem("authToken");
     setIsVisitKPIloading(true);
     try {
       const res = await axios.get(`${REACT_APP_API_KEY}/api/v1/mmu/visit/kpi`, {
@@ -16,9 +15,9 @@ const useGetVisitKPI = ({ selectedFilter = {} }) => {
           state: selectedFilter.state,
           district: selectedFilter.district,
           tehsil: selectedFilter.tehshil,
-          // visitStatus: "",
-          // visitDate: "",
-          // mmuHead: "",
+          startDate: selectedFilter.startDate,
+          endDate: selectedFilter.endDate,
+          mondal: selectedFilter.mondal,
         },
         headers: {
           Authorization: `Bearer ${token}`,
@@ -35,7 +34,9 @@ const useGetVisitKPI = ({ selectedFilter = {} }) => {
     selectedFilter.state,
     selectedFilter.district,
     selectedFilter.tehshil,
-    token,
+    selectedFilter.startDate,
+    selectedFilter.endDate,
+    selectedFilter.mondal,
   ]);
 
   useEffect(() => {
@@ -45,6 +46,9 @@ const useGetVisitKPI = ({ selectedFilter = {} }) => {
     selectedFilter.state,
     selectedFilter.district,
     selectedFilter.tehshil,
+    selectedFilter.startDate,
+    selectedFilter.endDate,
+    selectedFilter.mondal,
   ]);
 
   return {

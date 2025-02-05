@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useRef } from "react";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 
 import LandingPage from "./page-components/components/landing-page/LandingPage";
@@ -7,10 +7,50 @@ import Doctor from "./page-components/components/doctor/Doctor";
 import CreatePrescription from "./page-components/components/doctor/create-prescription/CreatePrescription";
 import TemplatePreview from "./page-components/components/doctor/create-prescription/TemplatePreview";
 import MyAccount from "./page-components/components/hip/my-account/MyAccount";
-import PatientProfile from "./page-components/components/hip/patient-profile/PatientProfile";
 import Settings from "./page-components/components/hip/settings/Settings";
+import notificationSound from "./sounds/notify.wav";
+import { getSocket, initializeSocket } from "./page-components/utils/socket";
+import { addNotification } from "./redux-store/slice/notificationSlice";
+import { useDispatch } from "react-redux";
 
 const Routing = () => {
+  const token = localStorage.getItem("authToken");
+  const dispatch = useDispatch();
+  const audioRef = useRef(null);
+
+  const playNotificationSound = () => {
+    if (!audioRef.current) {
+      audioRef.current = new Audio(notificationSound);
+    }
+    audioRef.current.currentTime = 0; // Restart sound if already playing
+    audioRef.current
+      .play()
+      .catch((err) => console.log("Audio play error:", err));
+  };
+
+  useEffect(() => {
+    if (token) {
+      initializeSocket(token); // Ensure socket initializes if not already
+    }
+
+    const unlockAutoplay = new Audio();
+    unlockAutoplay.src = notificationSound;
+    unlockAutoplay.play().catch((err) => console.log("Autoplay error:", err));
+
+    const socket = getSocket();
+    if (socket) {
+      socket.on("notification", (notification) => {
+        console.log("New notification received:", notification);
+        dispatch(addNotification(notification));
+        playNotificationSound();
+      });
+
+      return () => {
+        socket.off("notification");
+      };
+    }
+  }, [token, dispatch]);
+
   return (
     <div>
       <BrowserRouter>
@@ -26,7 +66,6 @@ const Routing = () => {
           <Route path="/templatePreview" element={<TemplatePreview />} />
           <Route path="/myAccount" element={<MyAccount />} />
           <Route path="/settings" element={<Settings />} />
-          <Route path="/patientProfile" element={<PatientProfile />} />
         </Routes>
       </BrowserRouter>
     </div>

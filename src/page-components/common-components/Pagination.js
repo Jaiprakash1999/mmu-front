@@ -1,6 +1,7 @@
 import { faAngleLeft, faAngleRight } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import React, { memo } from "react";
+import { useTranslation } from "react-i18next";
 
 const Pagination = ({
   currentPage = 1,
@@ -8,6 +9,7 @@ const Pagination = ({
   totalRecords = 0,
   countsPerPage = 10,
 }) => {
+  const { t } = useTranslation();
   const totalPages = Math.ceil(totalRecords / countsPerPage);
 
   const startItem = (currentPage - 1) * 10 + 1;
@@ -74,10 +76,10 @@ const Pagination = ({
   return (
     <div className="flex justify-between">
       <div className=" gap-1 text-sm text-[#111928 items-center flex">
-        <span className="text-[#6B7280]"> Showing</span>
+        <span className="text-[#6B7280]"> {t("Showing")}</span>
         <span className="font-semibold">{startItem}</span>-
         <span className="font-semibold"> {endItem}</span>
-        <span className="text-[#6B7280]"> of</span>
+        <span className="text-[#6B7280]"> {t("of")}</span>
         <span className="font-semibold"> {totalRecords}</span>
       </div>
       <div className="border rounded">

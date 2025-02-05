@@ -1,11 +1,13 @@
 import axios from "axios";
 import { useCallback, useEffect, useState } from "react";
+import { MONDAL_NAME } from "../../../constants/Constant";
 const { REACT_APP_API_KEY } = process.env || {};
 
 const useGetStateDistTehsil = () => {
   const [district, setDistrict] = useState([]);
   const [state, setState] = useState([]);
   const [tehsil, setTehsil] = useState([]);
+  const [mondal, setMondal] = useState(MONDAL_NAME);
 
   const token = localStorage.getItem("authToken");
 
@@ -38,6 +40,7 @@ const useGetStateDistTehsil = () => {
       setState(response1.data);
       setDistrict(response2.data);
       setTehsil(response3.data);
+      setMondal(MONDAL_NAME);
     } catch (error) {
       console.log(error, "error");
     }
@@ -49,6 +52,7 @@ const useGetStateDistTehsil = () => {
 
   return {
     state,
+    mondal,
     district,
     tehsil,
   };

@@ -3,7 +3,12 @@ import { FaCamera, FaCloudUploadAlt } from "react-icons/fa";
 import moment from "moment";
 import { useDispatch, useSelector } from "react-redux";
 import Select from "../../../../../common-components/Select";
-import { GENDER } from "../../../../../constants/Constant";
+import {
+  BLOOD_GROUP_OPTIONS,
+  GENDER,
+  MONDAL_NAME,
+} from "../../../../../constants/Constant";
+import { formatArray } from "../../../../../utils/formateArray";
 import PrimaryButton from "../../../../../common-components/Buttons/PrimaryButton";
 import { setDashboardDrawer } from "../../../../../../redux-store/slice/checkInDrawerSlice";
 import {
@@ -15,6 +20,8 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import useAddPatientWithoutAbha from "./hooks/useAddPatientWithoutAbha";
 import closeCross from "../../../../../../images/close_cross.svg";
 import Webcam from "react-webcam";
+import { useTranslation } from "react-i18next";
+import ExistingPatient from "./ExistingPatient";
 
 const calculateDobFromAge = (age) => {
   const currentYear = new Date().getFullYear();
@@ -30,6 +37,8 @@ const calculateAgeFromDob = (dob) => {
 };
 
 const AddNewPatientWithoutAbha = ({ setPatient = () => {} }) => {
+  const [showExistingPatientModal, setExistingPatientModal] = useState(false);
+  const { t } = useTranslation();
   const dispatch = useDispatch();
   const globalSearch = useSelector((state) => state.globalSearch);
   const [patientInfo, setPatientInfo] = useState({
@@ -38,10 +47,12 @@ const AddNewPatientWithoutAbha = ({ setPatient = () => {} }) => {
     phoneNumber: "",
     age: "",
     dob: "",
+    bloodGroup: "",
     dateOfBirth: "",
     monthOfBirth: "",
     yearOfBirth: "",
     gender: "",
+    mondal: "",
     address: globalSearch?.display_name,
     district: globalSearch?.address?.state_district,
     state: globalSearch?.address?.state,
@@ -107,11 +118,13 @@ const AddNewPatientWithoutAbha = ({ setPatient = () => {} }) => {
     const requiredFields = ["name", "age", "dob", "gender", "address"];
     return requiredFields.every((field) => patientInfo[field] !== "");
   };
-  const { onAddNew, isAddPatientLoading } = useAddPatientWithoutAbha({
-    patientInfo,
-    setPatientInfo,
-    setPatient,
-  });
+  const { onAddNew, isAddPatientLoading, existingPatientList } =
+    useAddPatientWithoutAbha({
+      patientInfo,
+      setPatientInfo,
+      setPatient,
+      setExistingPatientModal,
+    });
 
   const onClose = () => {
     dispatch(
@@ -142,7 +155,7 @@ const AddNewPatientWithoutAbha = ({ setPatient = () => {} }) => {
     <div className="mx-3 py-2">
       <div className="flex justify-between">
         <h1 className="text-[#6B7280] text-base uppercase font-medium">
-          Add Patient
+          {t("Add Patient")}
         </h1>
 
         <button onClick={() => onClose()} className="text-[#6B7280]">
@@ -178,7 +191,8 @@ const AddNewPatientWithoutAbha = ({ setPatient = () => {} }) => {
           onClick={isWebcamOpen ? capture : toggleWebcam}
           className="flex active:animate-bounce gap-2 hover:border-2 w-[45%] h-9 border disabled:bg-[#F9FAFB] items-center justify-center bg-white border-[#C6C7C9] item-center rounded-lg text-sm text-[#1F2A37]"
         >
-          <FaCamera /> {isWebcamOpen ? "Click Photo" : "Open Camera"}
+          <FaCamera />{" "}
+          {isWebcamOpen ? `${t("Click Photo")}` : `${t("Open Camera")}`}
         </button>
         <input
           type="file"
@@ -192,16 +206,16 @@ const AddNewPatientWithoutAbha = ({ setPatient = () => {} }) => {
           className="flex  active:animate-bounce gap-2 w-[45%] hover:border-2 h-9 border disabled:bg-[#F9FAFB] items-center justify-center bg-white border-[#C6C7C9] item-center py-2 rounded-lg text-sm text-[#1F2A37]"
         >
           <FaCloudUploadAlt />
-          Upload Photo
+          {t("Upload Photo")}
         </button>
       </div>
 
       <div className="flex mt-2 text-sm text-[#2D2E33] flex-col">
-        <label className="mb-1">Patient Name*</label>
+        <label className="mb-1">{t("Patient Name")}*</label>
         <input
           type="text"
           name="name"
-          placeholder="name"
+          placeholder={t("name")}
           value={patientInfo.name}
           onChange={handleChange}
           className="border  bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
@@ -209,7 +223,7 @@ const AddNewPatientWithoutAbha = ({ setPatient = () => {} }) => {
       </div>
       <div className="flex items-center mt-1 gap-3">
         <div className="text-sm text-[#2D2E33] w-1/2 py-2 flex flex-col">
-          <div className="mb-1">Gender*</div>
+          <div className="mb-1">{t("Gender")}*</div>
           <Select
             options={GENDER}
             name="gender"
@@ -226,7 +240,7 @@ const AddNewPatientWithoutAbha = ({ setPatient = () => {} }) => {
           />
         </div>
         <div className="text-sm text-[#2D2E33] flex flex-col">
-          <label className="mb-1">Date of birth*</label>
+          <label className="mb-1">{t("Date of Birth")}*</label>
           <input
             type="date"
             name="dob"
@@ -239,7 +253,7 @@ const AddNewPatientWithoutAbha = ({ setPatient = () => {} }) => {
         </div>
 
         <div className="text-sm flex flex-col text-[#2D2E33]  py-2">
-          <label className="mb-1">Age*</label>
+          <label className="mb-1">{t("Age")}*</label>
           <input
             type="text"
             onChange={handleChange}
@@ -250,9 +264,19 @@ const AddNewPatientWithoutAbha = ({ setPatient = () => {} }) => {
           />
         </div>
       </div>
-
+      <div className="text-sm text-[#2D2E33] mb-2 flex-col">
+        <label className="mb-1">{t("Blood Group")}</label>
+        <Select
+          options={BLOOD_GROUP_OPTIONS}
+          readOnly
+          name="bloodGroup"
+          value={patientInfo.bloodGroup}
+          onChange={handleChange}
+          className="focus:outline-none text-[#2D2E33] bg-[#F9FAFB] font-normal rounded-lg ps-4 border placeholder:text-[#9CA3AF] placeholder:font-normal  border-[#D1D5DB] text-sm py-2 w-full focus:border-[#2D2E33]"
+        />
+      </div>
       <div className="flex text-sm text-[#2D2E33] mb-2 mt-1 flex-col">
-        <label className="mb-1">Mobile Number*</label>
+        <label className="mb-1">{t("Mobile Number")}</label>
         <input
           type="text" // Use type="text" for desktop users
           id="phoneNumber"
@@ -264,14 +288,24 @@ const AddNewPatientWithoutAbha = ({ setPatient = () => {} }) => {
           maxLength={10} // Set maximum length to 10 characters
         />
       </div>
-
+      <div className="text-sm text-[#2D2E33] mb-2 flex-col">
+        <label className="mb-1">{t("Mondal")}</label>
+        <Select
+          options={formatArray(MONDAL_NAME)}
+          readOnly
+          name="mondal"
+          value={patientInfo.mondal}
+          onChange={handleChange}
+          className="focus:outline-none text-[#2D2E33] bg-[#F9FAFB] font-normal rounded-lg ps-4 border placeholder:text-[#9CA3AF] placeholder:font-normal  border-[#D1D5DB] text-sm py-2 w-full focus:border-[#2D2E33]"
+        />
+      </div>
       <div className="text-sm text-[#2D2E33] flex mt-1 mb-2 flex-col">
-        <label className="mb-1">Address*</label>
+        <label className="mb-1">{t("Address")}*</label>
         <textarea
           type="text"
           name="address"
           value={patientInfo.address}
-          placeholder="Address"
+          placeholder={t("Address")}
           rows={3}
           onChange={(e) => handleChange(e, 0)}
           className="border bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
@@ -283,10 +317,19 @@ const AddNewPatientWithoutAbha = ({ setPatient = () => {} }) => {
           onClick={(e) => onAddNew(e)}
           disabled={!isFormValid() || isAddPatientLoading}
           type="submit"
-          buttonName="Add Patient"
+          buttonName={t("Add Patient")}
           className="bg-[#4C6AF7] hover:border-[#D8E3FF] disabled:bg-[#F9FAFB] disabled:border-[#C6C7C9] disabled:text-[#A2A3A7] flex justify-center border border-[#1A56DB] item-center px-6 py-2 rounded-lg text-sm text-[#FFFFFF]"
         />
       </div>
+      {showExistingPatientModal ? (
+        <ExistingPatient
+          showExistingPatientModal={showExistingPatientModal}
+          setExistingPatientModal={setExistingPatientModal}
+          existingPatientList={existingPatientList}
+          setPatient={setPatient}
+          onAddNew={onAddNew}
+        />
+      ) : null}
     </div>
   );
 };

@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 
-const AbdominalExaminationTable = ({ examinations, handleExamChange }) => {
+const AbdominalExaminationTable = ({ examinations, handleExamChange, existingExamsCount = 0 }) => {
   const addRow = () => {
     handleExamChange(examinations.length, 'new', {
       date: "",
@@ -11,7 +11,6 @@ const AbdominalExaminationTable = ({ examinations, handleExamChange }) => {
       pvIfDone: ""
     });
   };
-
   return (
     <div className="py-4">
       <h2 className="text-lg font-semibold mb-4">Abdominal Examination</h2>
@@ -30,11 +29,12 @@ const AbdominalExaminationTable = ({ examinations, handleExamChange }) => {
           {examinations.map((exam, index) => (
             <tr key={index}>
               <td className="border border-gray-300 px-2 py-2">
-                <input
+               <input
                   type="date"
-                  value={exam.date}
+                  value={exam.date.split('T')[0]}
                   onChange={(e) => handleExamChange(index, 'date', e.target.value)}
                   className="w-full border-none focus:outline-none"
+                  readOnly={index < existingExamsCount}
                 />
               </td>
               <td className="border border-gray-300 px-2 py-2">
@@ -43,6 +43,7 @@ const AbdominalExaminationTable = ({ examinations, handleExamChange }) => {
                   value={exam.fundalHeight}
                   onChange={(e) => handleExamChange(index, 'fundalHeight', e.target.value)}
                   className="w-full border-none focus:outline-none"
+                  readOnly={index < existingExamsCount}
                 />
               </td>
               <td className="border border-gray-300 px-2 py-2">
@@ -51,6 +52,7 @@ const AbdominalExaminationTable = ({ examinations, handleExamChange }) => {
                   value={exam.liePresentation}
                   onChange={(e) => handleExamChange(index, 'liePresentation', e.target.value)}
                   className="w-full border-none focus:outline-none"
+                  readOnly={index < existingExamsCount}
                 />
               </td>
               <td className="border border-gray-300 px-2 py-2">
@@ -63,6 +65,7 @@ const AbdominalExaminationTable = ({ examinations, handleExamChange }) => {
                       checked={exam.fetalMovements === "NORMAL"}
                       onChange={(e) => handleExamChange(index, 'fetalMovements', e.target.value)}
                       className="form-radio"
+                      readOnly={index < existingExamsCount}
                     />
                     <span className="text-sm">Normal</span>
                   </label>
@@ -74,6 +77,7 @@ const AbdominalExaminationTable = ({ examinations, handleExamChange }) => {
                       checked={exam.fetalMovements === "REDUCED"}
                       onChange={(e) => handleExamChange(index, 'fetalMovements', e.target.value)}
                       className="form-radio"
+                      readOnly={index < existingExamsCount}
                     />
                     <span className="text-sm">Reduced</span>
                   </label>
@@ -85,6 +89,7 @@ const AbdominalExaminationTable = ({ examinations, handleExamChange }) => {
                       checked={exam.fetalMovements === "ABSENT"}
                       onChange={(e) => handleExamChange(index, 'fetalMovements', e.target.value)}
                       className="form-radio"
+                      readOnly={index < existingExamsCount}
                     />
                     <span className="text-sm">Absent</span>
                   </label>
@@ -96,6 +101,7 @@ const AbdominalExaminationTable = ({ examinations, handleExamChange }) => {
                   value={exam.fetalHeartRatePerMin}
                   onChange={(e) => handleExamChange(index, 'fetalHeartRatePerMin', Number(e.target.value))}
                   className="w-full border-none focus:outline-none"
+                  readOnly={index < existingExamsCount}
                 />
               </td>
               <td className="border border-gray-300 px-2 py-2">
@@ -104,6 +110,7 @@ const AbdominalExaminationTable = ({ examinations, handleExamChange }) => {
                   value={exam.pvIfDone}
                   onChange={(e) => handleExamChange(index, 'pvIfDone', e.target.value)}
                   className="w-full border-none focus:outline-none"
+                  readOnly={index < existingExamsCount}
                 />
               </td>
             </tr>

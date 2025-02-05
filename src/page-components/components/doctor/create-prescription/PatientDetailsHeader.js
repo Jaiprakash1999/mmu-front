@@ -21,12 +21,14 @@ import {
 import { firstLetterCapital } from "../../../utils/firstLetterCapital";
 import ShortCutInfo from "./ShortCutInfo";
 import backArrow from "../../../../images/back_arrow.svg";
+import { useTranslation } from "react-i18next";
 
 const PatientDetailsHeader = ({
   setPrescriptionTemplate = () => {},
   setIsEndVisit = () => {},
   prescriptionTemplate,
 }) => {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const { isPatientDetailsLoading } = useGetPatientDetails();
   const patientData = useSelector((state) => state.patientDetails);
@@ -34,17 +36,13 @@ const PatientDetailsHeader = ({
   const dispatch = useDispatch();
 
   const {
-    abhaId,
     age,
     gender,
     name,
-    // phoneNo,
-    // mrNo,
-    // visitDate,
     id,
     patientId,
     thumbnail,
-    chiefComplaint,
+    chiefComplaint = [],
     tokenNumber,
   } = patientData || {};
 
@@ -90,7 +88,6 @@ const PatientDetailsHeader = ({
               className=" rounded-full w-16 h-16 object-cover"
             />
           )}
-          {/* <FontAwesomeIcon icon={faCircleUser} size="4x" color="#999999" /> */}
         </div>
         <div className="mx-4">
           {isPatientDetailsLoading ? (
@@ -98,31 +95,32 @@ const PatientDetailsHeader = ({
           ) : (
             <div className="text-[#1F2A37]">
               {firstLetterCapital(name)} | {firstLetterCapital(gender)} | {age}{" "}
-              Years
+              {t("Years")}
             </div>
           )}
-          {/* <div className="flex gap-2 text-sm font-light">
-            <span className="text-sm text-[#4C6AF7]"> +91 {phoneNo}</span>
-          </div> */}
-          {abhaId === null ? null : (
-            <div className="flex gap-2 text-sm font-light">
-              <div className="text-sm text-[#6B7280]">Patient ID : </div>
-              <span className="text-sm text-[#4C6AF7]">
-                {patientId || "---"}
-              </span>
-            </div>
-          )}
+
+          <div className="flex gap-2 text-sm font-light">
+            <div className="text-sm text-[#6B7280]">{t("Patient ID")} : </div>
+            <span className="text-sm text-[#4C6AF7]">{patientId || "---"}</span>
+          </div>
         </div>
 
         <div className="mx-10 gap-8 flex items-center">
           <div className="text-sm text-[#6B7280]">
-            Chief Complaint
-            <div className="font-medium text-[#1F2A37]">
-              {chiefComplaint || "--"}
+            {t("Chief Complaint")}
+            <div className="items-center ms-1 font-medium text-primary flex-wrap flex-shrink-0 flex  border-[#B6B6B6] ">
+              {chiefComplaint.map((item, index) => {
+                return (
+                  <div key={index} className="me-1">
+                    {firstLetterCapital(item)}
+                    {index === chiefComplaint.length - 1 ? null : ","}
+                  </div>
+                );
+              })}
             </div>
           </div>
           <div className="text-sm text-[#6B7280]">
-            Token No.
+            {t("Token No.")}
             <div className="font-medium text-[#1F2A37]">
               {tokenNumber || "--"}
             </div>
@@ -152,7 +150,8 @@ const PatientDetailsHeader = ({
           onClick={() => setPrescriptionTemplate((prev) => !prev)}
           className="bg-[#4C6AF7] hover:border-2 min-w-48 hover:border-[#D8E3FF] h-10 gap-2 disabled:bg-[#E5E7EB] disabled:border-[#E5E7EB] disabled:text-[#1F2A37] flex justify-center items-center border border-[#1A56DB] px-4 py-2 rounded-lg text-sm text-[#FFFFFF]"
         >
-          <FontAwesomeIcon icon={faCopy} /> Use Rx Template
+          <FontAwesomeIcon icon={faCopy} />
+          {t("Use Rx Template")}
           <FontAwesomeIcon
             icon={prescriptionTemplate ? faAngleUp : faAngleDown}
           />
@@ -161,7 +160,7 @@ const PatientDetailsHeader = ({
           onClick={() => setIsEndVisit(true)}
           className="bg-[#C81E1E] px-4 disabled:bg-[#E5E7EB] disabled:border-[#E5E7EA] disabled:text-[#1F2A37]  justify-center border border-[#C81E1E] item-center rounded-lg text-sm text-[#FFFFFF]"
         >
-          <span className="me-2"> End Visit</span>
+          <span className="me-2">{t("End Visit")}</span>
           <FontAwesomeIcon icon={faArrowRightFromBracket} />
         </button>
       </div>

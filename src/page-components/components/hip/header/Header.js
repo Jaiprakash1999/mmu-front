@@ -2,6 +2,7 @@ import ParchaaLogo from "../../../../images/parchaa.svg";
 import SecondaryButton from "../../../common-components/Buttons/SecondaryButton";
 import ParchaaHip from "../../../../images/parchaaHip.svg";
 import DatePicker from "../../../common-components/DatePicker";
+import Bell from "../../../../images/bell.svg";
 // import Profile from "./Profile";
 import { useDispatch, useSelector } from "react-redux";
 import { setPatientVisitDate } from "../../../../redux-store/slice/patientVisitDate";
@@ -9,13 +10,23 @@ import moment from "moment";
 import { setGlobalSearch } from "../../../../redux-store/slice/globalSearchSlice";
 import { FaLocationDot } from "react-icons/fa6";
 import { fetchLocation } from "./fetchLocation";
+import { useTranslation } from "react-i18next";
+import { setActiveNavbarTab } from "../../../../redux-store/slice/activeNavbarSlice";
+import { clearNotifications } from "../../../../redux-store/slice/notificationSlice";
 
 const Header = () => {
   const dispatch = useDispatch();
   // const [openProfile, setOpenProfile] = useState(false);
   const currentDate = useSelector((state) => state.patientVisitDate);
   const globalSearch = useSelector((state) => state.globalSearch);
+  const unreadCount = useSelector((state) => state.allNotification.unreadCount);
 
+  const handleActiveNavbar = (value) => {
+    dispatch(setActiveNavbarTab(value));
+    dispatch(clearNotifications());
+  };
+
+  const { t } = useTranslation();
   const getLocation = (value) => {
     dispatch(setGlobalSearch(value));
   };
@@ -54,7 +65,7 @@ const Header = () => {
           </div>
           <div className="ms-3">
             <SecondaryButton
-              buttonName="Today"
+              buttonName={t("Today")}
               onClick={() =>
                 dispatch(
                   setPatientVisitDate(moment(new Date()).format("yyyy-MM-DD"))
@@ -63,7 +74,7 @@ const Header = () => {
             />
           </div>
         </div>
-        <div className="flex w-[52%]">
+        <div className="flex w-[50%]">
           <div className="w-full">
             <div className="flex items-center relative">
               <div className="absolute left-4">
@@ -74,25 +85,34 @@ const Header = () => {
                 type="text"
                 readOnly
                 value={globalSearch.display_name}
-                placeholder="Fetch Location to update"
+                placeholder={t("Fetch Location to update")}
                 className="focus:outline-none border-r-0 rounded-r-none text-[#2D2E33] rounded-lg ps-10 pe-2 border placeholder:text-[#A2A3A7] border-[#D1D5DB] text-sm py-2 w-full focus:border-[#2D2E33]"
               />
               <button
                 onClick={() => fetchLocation(getLocation)}
                 className="text-[#2D2E33] active:bg-black focus:border-[#2D2E33] py-2 px-5 text-sm rounded-lg rounded-l-none border-[#D1D5DB] border"
               >
-                Fetch
+                {t("Fetch")}
               </button>
             </div>
           </div>
         </div>
-        <div className="flex w-[4%] items-center justify-end">
-          <button
-            className=" cursor-pointer"
-            // onClick={() => {
-            //   setOpenProfile((prev) => !prev);
-            // }}
-          >
+
+        <div className="flex items-center justify-end">
+          <div className="mx-5">
+            <button
+              className="flex justify-center"
+              onClick={() => handleActiveNavbar("message")}
+            >
+              <img src={Bell} alt="Bell" />
+              {unreadCount > 0 ? (
+                <span className="absolute top-3 right-11 bg-red-500 text-white rounded-full px-2 text-xs">
+                  {unreadCount}
+                </span>
+              ) : null}
+            </button>
+          </div>
+          <button className=" cursor-pointer">
             <img src={ParchaaHip} alt="ParchaaHip" />
           </button>
         </div>

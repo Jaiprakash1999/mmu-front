@@ -1,26 +1,30 @@
-// import { faAngleDown } from "@fortawesome/free-solid-svg-icons";
-// import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import React from "react";
 import { useNavigate } from "react-router-dom";
 import ArrowBack from "../../../../images/back_arrow.svg";
 import { useDispatch, useSelector } from "react-redux";
 import { setPrescriptionData } from "../../../../redux-store/slice/prescriptionDataSlice";
 import PrimaryButton from "../../../common-components/Buttons/PrimaryButton";
-import SearchInput from "../../../common-components/SearchInput";
 import Bell from "../../../../images/bell.svg";
 import ParchaaHip from "../../../../images/parchaaHip.svg";
 import ReferUser from "../../../../images/refer-arrow1.svg";
+import { faVideo } from "@fortawesome/free-solid-svg-icons";
+import { useTranslation } from "react-i18next";
+import { setActiveNavbarTab } from "../../../../redux-store/slice/activeNavbarSlice";
+import { clearNotifications } from "../../../../redux-store/slice/notificationSlice";
 
-const DoctorHeader = ({
-  setReferalModal = () => {},
-  setNotifications = () => {},
-  setSettingModal = () => {},
-}) => {
+const DoctorHeader = ({ setReferalModal = () => {} }) => {
   const navigate = useNavigate();
-
+  const { t } = useTranslation();
   const patientData = useSelector((state) => state.patientDetails);
+  const unreadCount = useSelector((state) => state.allNotification.unreadCount);
 
   const dispatch = useDispatch();
+
+  const handleActiveNavbar = (value) => {
+    navigate("/welcome");
+    dispatch(setActiveNavbarTab(value));
+    dispatch(clearNotifications());
+  };
 
   const handleNavigate = () => {
     dispatch(
@@ -34,36 +38,35 @@ const DoctorHeader = ({
     });
   };
 
+  const onVideoMeet = (e) => {
+    e.preventDefault();
+    window.open("https://meet.google.com/landing?hs=197&authuser=0", "_blank");
+  };
+
   return (
     <div
       style={{ boxShadow: "0px 0px 4px rgba(0, 0, 0, 0.1)" }}
       className="flex w-full items-center justify-between ps-5 gap-10 text-[#111928] bg-white py-3  text-sm"
     >
-      <div className="w-1/6">
+      <div className="w-1/3 flex items-center">
         <button onClick={() => navigate("/welcome")}>
           <img src={ArrowBack} alt="ArrowBack" />
         </button>
+        <h1 className="text-base ms-10">{t("Patient Details & Records")}</h1>
       </div>
-      {/* <span className="text-[#1C64F2]">Overview</span>
-      <span>Demographics</span>
-      <span>Radiology</span>
-      <span>Lab Reports</span>
-      <span>Cardiac</span>
-      <span>Procedures</span>
-      <span>Wrap Up</span>
-      <span>
-        More <FontAwesomeIcon icon={faAngleDown} />
-      </span> */}
 
-      <div className="gap-6 w-1/2 flex">
-        <div className="w-[56%]">
-          <SearchInput />
-        </div>
+      <div className=" items-center gap-5 flex">
+        <PrimaryButton
+          icon={faVideo}
+          buttonName={t("Video Consultation")}
+          onClick={onVideoMeet}
+          showIcon
+        />
         <PrimaryButton
           onClick={handleNavigate}
           width="w-fit"
           showIcon
-          buttonName="Create Prescription"
+          buttonName={t("Create Prescription")}
         />
       </div>
       <div className="items-center w-[10%] flex gap-5">
@@ -74,15 +77,17 @@ const DoctorHeader = ({
           <img src={ReferUser} alt="ReferUser" />
         </button>
         <button
-          onClick={() => setNotifications((prev) => !prev)}
           className="flex justify-center"
+          onClick={() => handleActiveNavbar("message")}
         >
           <img src={Bell} alt="Bell" />
+          {unreadCount > 0 ? (
+            <span className="absolute top-3 right-15 bg-red-500 text-white rounded-full px-2 text-xs">
+              {unreadCount}
+            </span>
+          ) : null}
         </button>
-        <button
-          onClick={() => setSettingModal(true)}
-          className="flex justify-center"
-        >
+        <button className="flex justify-center">
           <img src={ParchaaHip} alt="ParchaaHip" height={28} width={28} />
         </button>
       </div>

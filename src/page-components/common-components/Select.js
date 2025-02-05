@@ -2,6 +2,7 @@ import { faSortDown, faSortUp } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import React, { useEffect, useRef, useState } from "react";
 import { startCase } from "../utils/startCase";
+import { useTranslation } from "react-i18next";
 
 const Select = ({
   placeholder = "Select an option",
@@ -26,6 +27,7 @@ const Select = ({
   isOnClear = false,
   setIsOnClear = () => {},
 }) => {
+  const { t } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
   const [inputValue, setInputValue] = useState("");
   const [selectedIndex, setSelectedIndex] = useState(-1);
@@ -41,14 +43,16 @@ const Select = ({
 
   const handleOptionClick = (option) => {
     const selctedValue =
-      name === "measurement" ? option?.label : startCase(option?.label);
+      name === "measurement" ? t(option?.label) : startCase(t(option?.label));
     setInputValue(selctedValue);
     onSelect(option);
     onChange({
       target: {
         name: name,
         value:
-          name === "measurement" ? option?.value : startCase(`${option.value}`),
+          name === "measurement"
+            ? t(option?.value)
+            : startCase(t(option.value)),
       },
     });
     setIsOpen(false);
@@ -213,14 +217,14 @@ const Select = ({
                   // className="px-4 py-2 border-b overflow-y-auto text-gray-600 last:border-none cursor-pointer hover:bg-blue-100 text-sm"
                 >
                   {name === "measurement"
-                    ? option?.label
-                    : startCase(option?.label)}
+                    ? t(option?.label)
+                    : startCase(t(option?.label))}
                 </div>
               );
             })
           ) : (
             <div className="flex justify-center p-2 text-red-600">
-              Oops no results found !
+              {t("Oops no results found !")}
             </div>
           )}
         </div>

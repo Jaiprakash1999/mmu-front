@@ -1,6 +1,10 @@
-import React, { useState } from "react";
+import React from "react";
 
-const ExaminationTable = ({ examination, handleExaminationChange }) => {
+const ExaminationTable = ({ 
+  examination, 
+  handleExaminationChange, 
+  isReadOnly = false 
+}) => {
   return (
     <div className="overflow-x-auto">
       <table className="w-[80%] border-collapse border border-gray-300">
@@ -21,7 +25,8 @@ const ExaminationTable = ({ examination, handleExaminationChange }) => {
                 type="text"
                 value={examination.heart}
                 onChange={(e) => handleExaminationChange('heart', e.target.value)}
-                className="w-full border-none focus:outline-none "
+                className="w-full border-none focus:outline-none"
+                readOnly={isReadOnly}
               />
             </td>
             <td className="border border-gray-300 px-4 py-6 ">
@@ -29,7 +34,8 @@ const ExaminationTable = ({ examination, handleExaminationChange }) => {
                 type="text"
                 value={examination.lungs}
                 onChange={(e) => handleExaminationChange('lungs', e.target.value)}
-                className="w-full border-none focus:outline-none "
+                className="w-full border-none focus:outline-none"
+                readOnly={isReadOnly}
               />
             </td>
             <td className="border border-gray-300 px-4 py-6 ">
@@ -37,7 +43,8 @@ const ExaminationTable = ({ examination, handleExaminationChange }) => {
                 type="text"
                 value={examination.breasts}
                 onChange={(e) => handleExaminationChange('breasts', e.target.value)}
-                className="w-full border-none focus:outline-none "
+                className="w-full border-none focus:outline-none"
+                readOnly={isReadOnly}
               />
             </td>
           </tr>

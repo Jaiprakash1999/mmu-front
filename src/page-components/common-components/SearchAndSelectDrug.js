@@ -2,9 +2,9 @@ import React, { useEffect, useRef, useState } from "react";
 import Skeleton from "react-loading-skeleton";
 import { startCase } from "../utils/startCase";
 import useDebounceQuery from "./dobounce/useDebounceQuery";
-import Tooltip from "../common-components/Tooltip";
 import { useDispatch, useSelector } from "react-redux";
 import { setPrescriptionData } from "../../redux-store/slice/prescriptionDataSlice";
+import { useTranslation } from "react-i18next";
 
 const SearchAndSelectDrug = ({
   width = "w-full",
@@ -18,9 +18,8 @@ const SearchAndSelectDrug = ({
   currentIndex = "",
   allowPressEnter = true,
   getData = () => {},
-  getAdrs = () => {},
-  getContra = () => {},
 }) => {
+  const { t } = useTranslation();
   const dispatch = useDispatch();
   const prescriptionData = useSelector((state) => state.prescriptionData);
   const [selectedItem, setSelectedItem] = useState({});
@@ -45,10 +44,10 @@ const SearchAndSelectDrug = ({
   }, [debounceQuery, inputValue]);
 
   const handleOptionClick = async (item) => {
-    const { label, lingo } = item || {};
+    const { label } = item || {};
     setSelectedItem(item);
-    const newValue =
-      lingo === null || lingo === "" ? startCase(label) : startCase(lingo);
+    const newValue = startCase(label);
+    // lingo === null || lingo === "" ? startCase(label) : startCase(lingo);
     setInputValue(newValue);
     // onChange({ target: { name: name, value: startCase(label) } });
     const updatedMedication = [...prescriptionData.rxList];
@@ -56,7 +55,6 @@ const SearchAndSelectDrug = ({
     updatedMedication[currentIndex] = {
       ...updatedMedication[currentIndex],
       drugName: label,
-      companyLingo: lingo,
     };
 
     dispatch(
@@ -65,8 +63,6 @@ const SearchAndSelectDrug = ({
         rxList: updatedMedication,
       })
     );
-    await getAdrs(item.value);
-    await getContra(item.value);
 
     setIsOpen(false);
   };
@@ -98,7 +94,6 @@ const SearchAndSelectDrug = ({
         updatedMedication[currentIndex] = {
           ...updatedMedication[currentIndex],
           drugName: value,
-          companyLingo: null,
         };
         dispatch(
           setPrescriptionData({
@@ -142,7 +137,6 @@ const SearchAndSelectDrug = ({
       updatedMedication[currentIndex] = {
         ...updatedMedication[currentIndex],
         drugName: defaultOptions.label,
-        companyLingo: defaultOptions.lingo,
       };
 
       dispatch(
@@ -153,7 +147,7 @@ const SearchAndSelectDrug = ({
       );
     }
     // eslint-disable-next-line
-  }, [defaultOptions.label, defaultOptions.lingo]);
+  }, [defaultOptions.label]);
 
   useEffect(() => {
     getData(query);
@@ -177,39 +171,21 @@ const SearchAndSelectDrug = ({
 
   return (
     <div className="relative w-full" ref={dropDownRef}>
-      {selectedItem.lingo === null || selectedItem.lingo === "" ? (
-        <div onClick={() => setIsOpen((prev) => !prev)}>
-          <input
-            type="text"
-            onChange={handleChange}
-            placeholder={placeholder}
-            value={inputValue}
-            onKeyDown={handleKeyDown}
-            className={
-              className === ""
-                ? `border ${width} focus:border-[#2D2E33] border-[#D1D5DB] text-sm text-gray-800 py-1.5 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-2`
-                : className
-            }
-          />
-        </div>
-      ) : (
-        <Tooltip content={selectedItem.label}>
-          <div onClick={() => setIsOpen((prev) => !prev)}>
-            <input
-              type="text"
-              onChange={handleChange}
-              placeholder={placeholder}
-              value={inputValue}
-              onKeyDown={handleKeyDown}
-              className={
-                className === ""
-                  ? `border ${width} focus:border-[#2D2E33] border-[#D1D5DB] text-sm text-gray-800 py-1.5 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-2`
-                  : className
-              }
-            />
-          </div>
-        </Tooltip>
-      )}
+      <div onClick={() => setIsOpen((prev) => !prev)}>
+        <input
+          type="text"
+          onChange={handleChange}
+          placeholder={t(placeholder)}
+          value={inputValue}
+          onKeyDown={handleKeyDown}
+          className={
+            className === ""
+              ? `border ${width} focus:border-[#2D2E33] border-[#D1D5DB] text-sm text-gray-800 py-1.5 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-2`
+              : className
+          }
+        />
+      </div>
+
       {isOpen && (
         <div
           className={`absolute w-full max-h-96 overflow-y-auto bg-white border border-gray-300 z-50 rounded-md shadow-md`}
@@ -229,7 +205,7 @@ const SearchAndSelectDrug = ({
               {options.length > 0 ? (
                 <div>
                   {options.map((item, index) => {
-                    const { label, lingo = null } = item || {};
+                    const { label } = item || {};
                     // if (label === null) return null;
                     return (
                       <div
@@ -242,11 +218,7 @@ const SearchAndSelectDrug = ({
                         }`}
                         // className="px-4 py-2 border-b overflow-y-auto text-gray-600 last:border-none cursor-pointer hover:bg-blue-100 text-sm"
                       >
-                        {lingo === null || lingo === "" ? (
-                          <div>{startCase(label)}</div>
-                        ) : (
-                          <Tooltip content={label}>{lingo}</Tooltip>
-                        )}
+                        <div>{startCase(label)}</div>
                       </div>
                     );
                   })}

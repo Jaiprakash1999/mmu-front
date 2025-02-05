@@ -6,17 +6,16 @@ import { startCase } from "../../utils/startCase";
 import { FaAngleDown, FaAngleUp } from "react-icons/fa6";
 import { firstLetterCapital } from "../../utils/firstLetterCapital";
 import useBookFollowUp from "./hooks/useBookFollowUp";
-import { findDate } from "../../utils/findDate";
-import moment from "moment";
-// import { upcomingAppointments } from "./dummyData";
+import { useTranslation } from "react-i18next";
 
 const PatientUpcomingAppointment = ({
   visitKPIdata = [],
   isVisitKPIloading = false,
 }) => {
+  const { t } = useTranslation();
   const [isAccordian, setIsAccordian] = useState([]);
   const [currentPage, setCurrentPage] = useState(1);
-  console.log(visitKPIdata, "visitKPI DATA");
+  const [selectedId, setSelectedId] = useState(null);
 
   const handleMultipleAccordian = async (id) => {
     const newIsAccordian = [...isAccordian];
@@ -38,22 +37,24 @@ const PatientUpcomingAppointment = ({
       <div className="border">
         <div className="grid grid-cols-6 items-center uppercase bg-[#F9FAFB] text-sm font-medium text-gray-800">
           <div className=" justify-center px-2 items-center py-3 border-[#B6B6B6] border-r">
-            Patient ID
+            {t("Patient ID")}
           </div>
           <div className=" justify-center px-2 items-center py-3 border-[#B6B6B6] border-r">
-            Patient Name
+            {t("Patient Name")}
           </div>
           <div className="justify-center px-2 items-center py-3 border-[#B6B6B6] border-r">
-            MMU{" "}
+            {t("MMU")}
           </div>
           <div className="py-3 px-2  justify-center border-[#B6B6B6] border-r">
-            Chief COMPlAINT
+            {t("Chief COMPlAINT")}
           </div>
 
           <div className=" justify-center px-2 py-3 border-[#B6B6B6] border-r">
-            Appointment Date
+            {t("Appointment Date")}
           </div>
-          <div className="justify-center px-2 py-3">Add to Appointment</div>
+          <div className="justify-center px-2 py-3">
+            {t("Add to Appointment")}
+          </div>
         </div>
         {isVisitKPIloading ? (
           <ListLoader />
@@ -62,7 +63,7 @@ const PatientUpcomingAppointment = ({
             const {
               id,
               patientId,
-              chiefComplaint,
+              chiefComplaint = [],
               medications,
               investigations,
               diagnosis,
@@ -71,9 +72,6 @@ const PatientUpcomingAppointment = ({
               name,
               visitType,
             } = appointments || {};
-            const daysToAdd = parseInt(followUpDate?.split(" ")?.[0]);
-            const futureDate = findDate(daysToAdd);
-            const followUp = moment(futureDate).format("DD-MM-yyyy");
 
             return (
               <div
@@ -90,18 +88,30 @@ const PatientUpcomingAppointment = ({
                   <div className="px-2 items-center justify-center  flex-shrink-0 flex-wrap py-3">
                     {startCase(mmuUnit)}
                   </div>
-                  <div className=" px-2 py-3 flex flex-wrap flex-shrink-0">
-                    {chiefComplaint}
+                  <div className=" px-2 py-3 items-center flex flex-wrap flex-shrink-0">
+                    {chiefComplaint.map((item, index) => {
+                      return (
+                        <div key={index} className="me-1">
+                          {firstLetterCapital(item)}
+                          {index === chiefComplaint.length - 1 ? null : ","}
+                        </div>
+                      );
+                    })}
                   </div>
                   <div className="px-2 flex-shrink-0 justify-center items-center py-3">
-                    {followUp}
+                    {followUpDate}
                   </div>
                   <div className="px-2 flex  justify-between items-center">
                     <PrimaryButton
                       onClick={() => {
+                        setSelectedId(id);
                         onCheckIn(appointments);
                       }}
-                      buttonName={isCheckInLoading ? "Adding..." : "Add"}
+                      buttonName={
+                        selectedId === id && isCheckInLoading
+                          ? "Adding..."
+                          : `${t("Add")}`
+                      }
                       width="w-1/2"
                       disabled={visitType === "FOLLOWUP" || isCheckInLoading}
                     />
@@ -121,7 +131,7 @@ const PatientUpcomingAppointment = ({
                   <div className="grid grid-cols-3">
                     <div className=" px-2 flex-shrink-0  py-3">
                       <div className="text-base text-secondary">
-                        Diagnosis :{" "}
+                        {t("Diagnosis")} :{" "}
                       </div>
                       <div className="flex flex-wrap">
                         {diagnosis.map((diagnos, index) => {
@@ -139,7 +149,7 @@ const PatientUpcomingAppointment = ({
                     </div>
                     <div className="px-2 flex-wrap gap-1  py-3">
                       <div className="text-base text-secondary">
-                        Medications :{" "}
+                        {t("Medications")} :{" "}
                       </div>
                       <div className="flex flex-wrap">
                         {medications.map((medication, index) => {
@@ -158,7 +168,7 @@ const PatientUpcomingAppointment = ({
 
                     <div className="flex px-2 flex-wrap gap-1 py-3">
                       <div className="text-base text-secondary">
-                        Lab Investigations :
+                        {t("Lab Investigations")} :
                       </div>
                       <div className="flex flex-wrap">
                         {investigations.map((lab, index) => {

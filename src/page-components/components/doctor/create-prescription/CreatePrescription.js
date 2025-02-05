@@ -15,8 +15,10 @@ import {
 } from "../../../../redux-store/slice/prescriptionDataSlice";
 import { setIsSaveTemplate } from "../../../../redux-store/slice/saveTemplateModal";
 import DoctorSideBar from "../side-bar/DoctorSideBar";
+import { useTranslation } from "react-i18next";
 
 const CreatePrescription = () => {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const [prescriptionTemplate, setPrescriptionTemplate] = useState(false);
   const [isEndVisit, setIsEndVisit] = useState(false);
@@ -90,47 +92,27 @@ const CreatePrescription = () => {
           onClick={onClear}
           className="flex border items-center justify-center bg-white border-[#E5E7EB] item-center px-4 py-2 rounded-lg text-sm text-[#1F2A37]"
         >
-          Clear All
+          {t("Clear All")}
         </button>
-        <div className="flex gap-10">
-          <button
-            onClick={() => dispatch(setIsSaveTemplate(true))}
-            className="flex text-[#111928] border rounded-md px-4 py-2 items-center gap-2 disabled:bg-[#E5E7EB] disabled:border-[#E5E7EB] disabled:text-[#1F2A37] "
-            disabled={rxList[0]?.drugName === ""}
-          >
-            <img src={ClipboardList} alt="ClipboardList" />
-            Save Template
-          </button>
 
-          <button
-            onClick={() => {
-              navigate("/templatePreview", { state: { withHeader: true } });
-            }}
-            disabled={rxList[0]?.drugName === ""}
-            className="flex text-[#111928] border rounded-md px-4 py-2 items-center gap-2 disabled:bg-[#E5E7EB] disabled:border-[#E5E7EB] disabled:text-[#1F2A37] "
-          >
-            <img src={Eye} alt="Eye" />
-            Preview with Header
-          </button>
-          <button
-            onClick={() => {
-              navigate("/templatePreview", { state: { withHeader: false } });
-            }}
-            disabled={rxList[0]?.drugName === ""}
-            className="flex text-[#111928] border rounded-md px-4 py-2 items-center gap-2 disabled:bg-[#E5E7EB] disabled:border-[#E5E7EB] disabled:text-[#1F2A37] "
-          >
-            <img src={Eye} alt="Eye" />
-            Preview without Header
-          </button>
-        </div>
+        <button
+          onClick={() => dispatch(setIsSaveTemplate(true))}
+          className="flex text-[#111928] border rounded-md px-4 py-2 items-center gap-2 disabled:bg-[#E5E7EB] disabled:border-[#E5E7EB] disabled:text-[#1F2A37] "
+          disabled={rxList[0]?.drugName === ""}
+        >
+          <img src={ClipboardList} alt="ClipboardList" />
+          {t("Save Template")}
+        </button>
+
         <button
           onClick={() => {
             navigate("/templatePreview");
           }}
           disabled={rxList[0]?.drugName === ""}
-          className="bg-[#4C6AF7] hover:border-2 min-w-48 hover:border-[#D8E3FF] h-10 gap-2 disabled:bg-[#E5E7EB] disabled:border-[#E5E7EB] disabled:text-[#1F2A37] flex justify-center items-center border border-[#1A56DB] px-4 py-2 rounded-lg text-sm text-[#FFFFFF]"
+          className="flex text-[#111928] border rounded-md px-4 py-2 items-center gap-2 disabled:bg-[#E5E7EB] disabled:border-[#E5E7EB] disabled:text-[#1F2A37] "
         >
-          Generate Prescription
+          <img src={Eye} alt="Eye" />
+          {t("Preview Prescription")}
         </button>
       </div>
       {isSaveTemplate ? <SaveTemplate /> : null}

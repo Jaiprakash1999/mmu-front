@@ -9,11 +9,13 @@ const useAddPatientWithoutAbha = ({
   patientInfo,
   setPatientInfo = () => {},
   setPatient = () => {},
+  setExistingPatientModal = () => {},
 }) => {
   const dispatch = useDispatch();
   const [isAddPatientLoading, setIsAddPatientLoading] = useState(false);
+  const [existingPatientList, setExistingPatientList] = useState({});
 
-  const onAddNew = async (e) => {
+  const onAddNew = async (e, value = false) => {
     e.preventDefault();
     setIsAddPatientLoading(true);
     try {
@@ -22,6 +24,7 @@ const useAddPatientWithoutAbha = ({
         `${REACT_APP_API_KEY}/api/v1/mmu/patient`,
         {
           name: patientInfo?.name,
+          bloodGroup: patientInfo?.bloodGroup,
           photo: patientInfo.photo,
           phoneNumber: patientInfo?.phoneNumber,
           dateOfBirth: +patientInfo?.dateOfBirth,
@@ -29,6 +32,7 @@ const useAddPatientWithoutAbha = ({
           yearOfBirth: +patientInfo?.yearOfBirth,
           gender: patientInfo?.gender,
           address: patientInfo?.address,
+          // mondal: patientInfo?.mondal,
           district: patientInfo?.district,
           state: patientInfo?.state,
           pincode: patientInfo?.pincode,
@@ -36,6 +40,7 @@ const useAddPatientWithoutAbha = ({
           city: patientInfo?.city,
           latitude: +patientInfo?.latitude,
           longitude: +patientInfo?.longitude,
+          warning: value,
         },
         {
           headers: {
@@ -44,27 +49,34 @@ const useAddPatientWithoutAbha = ({
           },
         }
       );
-      setPatient(res.data);
-      toast.success("Patient added successfully !", { position: "top-center" });
-      setTimeout(() => {
-        setPatientInfo({
-          name: "",
-          phoneNumber: "",
-          age: "",
-          dob: "",
-          pincode: "",
-          gender: "",
+      if (res.status === 200) {
+        setExistingPatientList(res.data);
+        setExistingPatientModal(true);
+      } else {
+        setPatient(res.data?.savdPatient);
+        toast.success("Patient added successfully !", {
+          position: "top-center",
         });
-      }, 1000);
-      setTimeout(() => {
-        dispatch(
-          setDashboardDrawer({
-            skipABHA: false,
-            checkInDrawer: true,
-            userDrawer: false,
-          })
-        );
-      }, 1000);
+        setTimeout(() => {
+          setPatientInfo({
+            name: "",
+            phoneNumber: "",
+            age: "",
+            dob: "",
+            pincode: "",
+            gender: "",
+          });
+        }, 1000);
+        setTimeout(() => {
+          dispatch(
+            setDashboardDrawer({
+              skipABHA: false,
+              checkInDrawer: true,
+              userDrawer: false,
+            })
+          );
+        }, 1000);
+      }
     } catch (error) {
       console.error(error, "error");
       toast.error("Opps somthing went wrong");
@@ -74,6 +86,7 @@ const useAddPatientWithoutAbha = ({
   return {
     onAddNew,
     isAddPatientLoading,
+    existingPatientList,
   };
 };
 

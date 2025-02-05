@@ -1,0 +1,95 @@
+import axios from "axios";
+import { useEffect, useState } from "react";
+import { toast } from "react-toastify";
+import { getSocket } from "../../../utils/socket";
+// import { addNotification } from "../../../../redux-store/slice/notificationSlice";
+const { REACT_APP_API_KEY } = process.env || {};
+
+const useSendBroadCast = ({
+  selectUser = {},
+  notificationInfo = {},
+  getNotifications = () => {},
+  setSelectedNotifications = () => {},
+}) => {
+  const [isBroadCastLoading, setIsBroadCastLoading] = useState(false);
+
+  const onSendBroadCast = async () => {
+    setIsBroadCastLoading(true);
+    try {
+      const token = localStorage.getItem("authToken");
+      const socket = getSocket();
+
+      if (socket) {
+        console.log("Sending broadcast notification event to socket");
+        socket.emit("notification", {
+          subject: notificationInfo.subject,
+          message: notificationInfo.message,
+        });
+      }
+
+      await axios.post(
+        `${REACT_APP_API_KEY}/api/v1/mmu/chat/broadcast`,
+        {
+          subject: notificationInfo.subject,
+          message: notificationInfo.message,
+          userType:
+            selectUser.mmuHead && selectUser.mmuStaff
+              ? null
+              : selectUser.mmuHead
+              ? "MMUHEAD"
+              : selectUser.mmuStaff
+              ? "MMUSTAFF"
+              : null,
+        },
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+            "ngrok-skip-browser-warning": "hgs",
+          },
+        }
+      );
+      toast.success("Message sent successfully !");
+      getNotifications();
+      setTimeout(() => {
+        setSelectedNotifications(null);
+      }, 1000);
+    } catch (error) {
+      console.log(error, "error");
+    } finally {
+      setIsBroadCastLoading(false);
+    }
+  };
+
+  // Handle incoming notifications
+  useEffect(() => {
+    const socket = getSocket();
+    if (!socket) {
+      console.log("Socket is not connected");
+      return;
+    }
+
+    console.log("Listening for notifications...");
+
+    const handleNotification = (notification) => {
+      console.log("Notification received:", notification);
+      getNotifications(); // Refresh messages
+      // if (activeNavbar !== "message") {
+      //   console.log("User is NOT in chat, increasing notification count");
+      //   dispatch(addNotification(notification)); // Increase count
+      // } else {
+      //   console.log("User IS in chat, fetching new messages");
+      //   getNotifications(); // Refresh messages
+      // }
+    };
+
+    socket.on("notification", handleNotification);
+
+    return () => {
+      socket.off("notification", handleNotification);
+    };
+  }, [getNotifications]);
+
+  return { onSendBroadCast, isBroadCastLoading };
+};
+
+export default useSendBroadCast;

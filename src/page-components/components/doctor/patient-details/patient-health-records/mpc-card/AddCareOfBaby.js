@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import TertiaryButton from "../../../../../common-components/Buttons/TertiaryButton";
 import PrimaryButton from "../../../../../common-components/Buttons/PrimaryButton";
 import Modal from "../../../../../common-components/Modal";
@@ -11,111 +11,139 @@ const AddCareOfBaby = ({
   handleCloseMcpCard = () => {},
   setMcpCardClicked = () => {},
   mcpRecord,
-  setMcpRecord
+  setMcpRecord,
+  selectedRecord,
+  setSelectedRecord,
 }) => {
-    console.log(mcpRecord)
-    const { mcpCardInitiate, isInitiatingMcp } = useInitiateMcpCard();
+  console.log(mcpRecord);
+  const { mcpCardInitiate, isInitiatingMcp } = useInitiateMcpCard();
   const initialState = {
-        newbornCare: {
-          firstExaminationDateTime: "",
-          firstFeedAfterBirth: "",
-          firstBreastfeedTime: "",
-          howFeed: "",
-          weakSuckReason: "",
-          dryBaby: null,
-          keptWarm: null,
-          dontBath: null,
-          wrappedCloseToMother: null,
-          exclusivelyBreastfed: null,
-          cordCare: null,
-          unusualFindings: ""
+    newbornCare: {
+      firstExaminationDateTime: "",
+      firstFeedAfterBirth: "",
+      firstBreastfeedTime: "",
+      howFeed: "",
+      weakSuckReason: "",
+      dryBaby: null,
+      keptWarm: null,
+      dontBath: null,
+      wrappedCloseToMother: null,
+      exclusivelyBreastfed: null,
+      cordCare: null,
+      unusualFindings: "",
+    },
+    babyCares: [
+      {
+        generalExamination: {
+          date: "",
+          weightInGrams: null,
+          temperatureInCelsius: null,
+          urineOutput: null,
+          stoolPattern: "",
+          eyesCondition: "",
+          skinCondition: "",
+          skinfoldCondition: [],
+          yellowEyes: null,
+          yellowSkin: null,
+          umbilicalCordBleed: null,
+          cleanThreadUsed: null,
         },
-        babyCares: [
-          {
-            generalExamination: {
-              date: "",
-              weightInGrams: null,
-              temperatureInCelsius: null,
-              urineOutput: null,
-              stoolPattern: "",
-              eyesCondition: "",
-              skinCondition: "",
-              skinfoldCondition: [],
-              yellowEyes: null,
-              yellowSkin: null,
-              umbilicalCordBleed: null,
-              cleanThreadUsed: null
-            },
-            sepsisMarkers: {
-              allLimbsLimp: null,
-              feedingCondition: "",
-              cryCondition: "",
-              abdomenCondition: "",
-              coldToTouch: null,
-              chestIndrawing: null,
-              pusOnUmbilicus: null,
-              respiratoryRate: null,
-              bcgVaccination: null,
-              hepatitisBVaccination: null,
-              opvVaccination: null,
-              referredToHigherCentre: null,
-              referralReason: ""
-            }
-          }
-        ],
+        sepsisMarkers: {
+          allLimbsLimp: null,
+          feedingCondition: "",
+          cryCondition: "",
+          abdomenCondition: "",
+          coldToTouch: null,
+          chestIndrawing: null,
+          pusOnUmbilicus: null,
+          respiratoryRate: null,
+          bcgVaccination: null,
+          hepatitisBVaccination: null,
+          opvVaccination: null,
+          referredToHigherCentre: null,
+          referralReason: "",
+        },
+      },
+    ],
   };
 
   const [careOfBabyDetails, setCareOfBabyDetails] = useState(initialState);
+
+  useEffect(() => {
+    if (selectedRecord?.postNatalCare) {
+      setCareOfBabyDetails(selectedRecord.careOfBaby);
+    }
+  }, [selectedRecord]);
+
+  const isReadOnly = (field) => {
+    return selectedRecord?.careOfBaby && !Array.isArray(field);
+  };
 
   const handleNewbornCareChange = (field, value) => {
     setCareOfBabyDetails((prev) => ({
       ...prev,
       newbornCare: {
         ...prev.newbornCare,
-        [field]: field === "firstExaminationDateTime" ? new Date(value).toISOString() : value,
+        [field]:
+          field === "firstExaminationDateTime"
+            ? new Date(value).toISOString()
+            : value,
       },
     }));
   };
 
   const handleBabyCares = (index, field, value) => {
     setCareOfBabyDetails(prev => {
-      const updatedBabyCares = [...prev.babyCares];
+      const existingBabyCareCount = selectedRecord?.careOfBaby?.babyCares?.length || 0;
       
-      // If it's a new row being added
-      if (field === "new") {
-        updatedBabyCares.push(value);
+      // If adding a new row
+      if (field === 'new') {
         return {
           ...prev,
-          babyCares: updatedBabyCares
+          babyCares: [...prev.babyCares, value]
         };
       }
       
-      // For existing rows, determine if the field belongs to generalExamination or sepsisMarkers
-      const generalExaminationFields = [
-        "date", "weightInGrams", "temperatureInCelsius", "urineOutput",
-        "stoolPattern", "eyesCondition", "skinCondition", "skinfoldCondition",
-        "yellowEyes", "yellowSkin", "umbilicalCordBleed", "cleanThreadUsed"
-      ];
+      // For existing rows, only allow editing if it's a new record
+      const updatedBabyCares = [...prev.babyCares];
+      
+      if (index >= existingBabyCareCount) {
+        // Determine if the field belongs to generalExamination or sepsisMarkers
+        const generalExaminationFields = [
+          "date",
+          "weightInGrams",
+          "temperatureInCelsius",
+          "urineOutput",
+          "stoolPattern",
+          "eyesCondition",
+          "skinCondition",
+          "skinfoldCondition",
+          "yellowEyes",
+          "yellowSkin",
+          "umbilicalCordBleed",
+          "cleanThreadUsed",
+        ];
   
-      if (generalExaminationFields.includes(field)) {
-        updatedBabyCares[index] = {
-          ...updatedBabyCares[index],
-          generalExamination: {
-            ...updatedBabyCares[index].generalExamination,
-            [field]: value
-          }
-        };
-      } else {
-        // If not in generalExamination, it must be in sepsisMarkers
-        updatedBabyCares[index] = {
-          ...updatedBabyCares[index],
-          sepsisMarkers: {
-            ...updatedBabyCares[index].sepsisMarkers,
-            [field]: value
-          }
-        };
+        if (generalExaminationFields.includes(field)) {
+          updatedBabyCares[index] = {
+            ...updatedBabyCares[index],
+            generalExamination: {
+              ...updatedBabyCares[index].generalExamination,
+              [field]: value,
+            },
+          };
+        } else {
+          // If not in generalExamination, it must be in sepsisMarkers
+          updatedBabyCares[index] = {
+            ...updatedBabyCares[index],
+            sepsisMarkers: {
+              ...updatedBabyCares[index].sepsisMarkers,
+              [field]: value,
+            },
+          };
+        }
       }
-  
+      
       return {
         ...prev,
         babyCares: updatedBabyCares
@@ -128,20 +156,21 @@ const AddCareOfBaby = ({
   };
 
   const handleSubmitClick = () => {
-    console.log("clicked")
     setMcpRecord((prevState) => {
-      const updatedRecord = { ...prevState, careOfBaby: { ...careOfBabyDetails } };
+      const updatedRecord = {
+        ...prevState,
+        careOfBaby: { ...careOfBabyDetails },
+      };
       mcpCardInitiate(updatedRecord);
       return updatedRecord;
     });
   };
-  
 
   const formatDateForInput = (dateString) => {
     if (!dateString) return "";
-    
+
     const date = new Date(dateString);
-    
+
     // Convert to YYYY-MM-DDTHH:mm:ss.sss format
     return date.toISOString().slice(0, -1); // Removes "Z" at the end
   };
@@ -167,13 +196,20 @@ const AddCareOfBaby = ({
             <div className="flex w-full gap-x-1 pt-2">
               <div className="flex flex-col w-[33%] gap-y-1">
                 <div>Date of first examination</div>
-                <input 
-  type="datetime-local"
-  value={formatDateForInput(careOfBabyDetails.newbornCare.firstExaminationDateTime)}
-  onChange={(e) => handleNewbornCareChange("firstExaminationDateTime", e.target.value)}
-  className="border rounded w-[90%] bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3" 
-/>
-
+                <input
+                  type="datetime-local"
+                  value={formatDateForInput(
+                    careOfBabyDetails.newbornCare.firstExaminationDateTime
+                  )}
+                  disabled={isReadOnly('newbornCare.firstExaminationDateTime')}
+                  onChange={(e) =>
+                    handleNewbornCareChange(
+                      "firstExaminationDateTime",
+                      e.target.value
+                    )
+                  }
+                  className="border rounded w-[90%] bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
+                />
               </div>
             </div>
 
@@ -184,6 +220,7 @@ const AddCareOfBaby = ({
                 <input
                   type="text"
                   value={careOfBabyDetails.newbornCare.firstFeedAfterBirth}
+                  disabled={isReadOnly('newbornCare.firstFeedAfterBirth')}
                   onChange={(e) =>
                     handleNewbornCareChange(
                       "firstFeedAfterBirth",
@@ -199,9 +236,11 @@ const AddCareOfBaby = ({
             <div className="flex w-full gap-x-1 pt-2">
               <div className="flex flex-col w-[33%] gap-y-1">
                 <div>Time of first breastfeed</div>
+                
                 <input
                   type="time"
                   value={careOfBabyDetails.newbornCare.firstBreastfeedTime}
+                  disabled={isReadOnly('newbornCare.firstBreastfeedTime')}
                   onChange={(e) =>
                     handleNewbornCareChange(
                       "firstBreastfeedTime",
@@ -216,13 +255,20 @@ const AddCareOfBaby = ({
             {/* How Feed */}
             <div className=" py-2 ">How the baby got fed</div>
             <div className="flex gap-x-4">
-              {[{label:"Good Suck" ,value:"GOODSUCK"}, {label:"Weak Suck", value:"WEAKSUCK"},{label:"Spoon Feed", value:"SPOONFEED"}].map((option) => (
+              {[
+                { label: "Good Suck", value: "GOODSUCK" },
+                { label: "Weak Suck", value: "WEAKSUCK" },
+                { label: "Spoon Feed", value: "SPOONFEED" },
+              ].map((option) => (
                 <div className="flex gap-x-1" key={option}>
                   <input
                     type="radio"
                     name="howFeed"
                     value={option.value}
-                    checked={careOfBabyDetails.newbornCare.howFeed === option.value}
+                    checked={
+                      careOfBabyDetails.newbornCare.howFeed === option.value
+                    }
+                    disabled={isReadOnly('newbornCare.howFeed')}
                     onChange={(e) =>
                       handleNewbornCareChange("howFeed", e.target.value)
                     }
@@ -240,6 +286,7 @@ const AddCareOfBaby = ({
                   <input
                     type="text"
                     value={careOfBabyDetails.newbornCare.weakSuckReason}
+                    disabled={isReadOnly('newbornCare.weakSuckReason')}
                     onChange={(e) =>
                       handleNewbornCareChange("weakSuckReason", e.target.value)
                     }
@@ -264,7 +311,7 @@ const AddCareOfBaby = ({
               },
               { label: "Cord care clean or dried?", key: "cordCare" },
             ].map(({ label, key }) => (
-                <div className="flex w-full py-2" key={key}>
+              <div className="flex w-full py-2" key={key}>
                 <div className="flex flex-col w-[33%]">
                   <div>{label}</div>
                   <div className="flex gap-x-2">
@@ -274,8 +321,14 @@ const AddCareOfBaby = ({
                           type="radio"
                           name={key}
                           value={option}
-                          checked={careOfBabyDetails.newbornCare[key] === (option === "Yes")}
-                          onChange={() => handleNewbornCareChange(key, option === "Yes")}
+                          disabled={isReadOnly(`newbornCare.${key}`)}
+                          checked={
+                            careOfBabyDetails.newbornCare[key] ===
+                            (option === "Yes")
+                          }
+                          onChange={() =>
+                            handleNewbornCareChange(key, option === "Yes")
+                          }
                         />
                         <label>{option}</label>
                       </div>
@@ -283,7 +336,6 @@ const AddCareOfBaby = ({
                   </div>
                 </div>
               </div>
-              
             ))}
 
             {/* Unusual Findings */}
@@ -297,9 +349,11 @@ const AddCareOfBaby = ({
                     type="radio"
                     name="unusualFindings"
                     value={finding}
+                    disabled={isReadOnly('newbornCare.unusualFindings')}
                     checked={
                       careOfBabyDetails.newbornCare.unusualFindings === finding
                     }
+
                     onChange={(e) =>
                       handleNewbornCareChange("unusualFindings", e.target.value)
                     }
@@ -318,6 +372,7 @@ const AddCareOfBaby = ({
                       careOfBabyDetails.newbornCare.unusualFindings
                     )
                   }
+                  disabled={isReadOnly('newbornCare.unusualFindings')}
                   onChange={() =>
                     handleNewbornCareChange("unusualFindings", "")
                   }
@@ -335,15 +390,17 @@ const AddCareOfBaby = ({
                   onChange={(e) =>
                     handleNewbornCareChange("unusualFindings", e.target.value)
                   }
+                  disabled={isReadOnly('newbornCare.unusualFindings')}
                   className="border rounded w-[90%] bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
                 />
               </div>
             </div>
           </div>
-          <GeneralExaminationTable 
-  examinations={careOfBabyDetails.babyCares} 
-  handleExamChange={handleBabyCares}
-/>
+          <GeneralExaminationTable
+            examinations={careOfBabyDetails.babyCares}
+            handleExamChange={handleBabyCares}
+            existingExamsCount={selectedRecord?.careOfBaby?.babyCares?.length || 0}
+          />
           <div className="flex gap-5 justify-end py-5">
             <TertiaryButton
               buttonName="Reset"

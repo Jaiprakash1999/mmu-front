@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 
-const PostpartumCareTable = ({ examinations, handleExamChange }) => {
+const PostpartumCareTable = ({ examinations, handleExamChange, existingExamsCount }) => {
     console.log(examinations);
   const addRow = () => {
     handleExamChange(examinations.length, 'new', {
@@ -47,52 +47,52 @@ const PostpartumCareTable = ({ examinations, handleExamChange }) => {
           {examinations.map((exam, index) => (
             <tr key={index}>
               <td className="border border-gray-300 px-2 py-2">
-                <input type="date" value={exam.date} onChange={(e) => handleExamChange(index, 'date', e.target.value)} className="w-full border-none focus:outline-none" />
+                <input type="date" value={exam.date} onChange={(e) => handleExamChange(index, 'date', e.target.value)} className="w-full border-none focus:outline-none" readOnly={index < existingExamsCount} />
               </td>
               <td className="border border-gray-300 px-2 py-2">
-                <input type="text" value={exam.anyComplaints} onChange={(e) => handleExamChange(index, 'anyComplaints', e.target.value)} className="w-full border-none focus:outline-none" />
+                <input type="text" value={exam.anyComplaints} onChange={(e) => handleExamChange(index, 'anyComplaints', e.target.value)} className="w-full border-none focus:outline-none" readOnly={index < existingExamsCount} />
               </td>
               <td className="border border-gray-300 px-2 py-2">
-                <input type="text" value={exam.pallor} onChange={(e) => handleExamChange(index, 'pallor', e.target.value)} className="w-full border-none focus:outline-none" />
+                <input type="text" value={exam.pallor} onChange={(e) => handleExamChange(index, 'pallor', e.target.value)} className="w-full border-none focus:outline-none" readOnly={index < existingExamsCount} />
               </td>
               <td className="border border-gray-300 px-2 py-2">
-                <input type="text" value={exam.pulseRate} onChange={(e) => handleExamChange(index, 'pulseRate', e.target.value)} className="w-full border-none focus:outline-none" />
+                <input type="text" value={exam.pulseRate} onChange={(e) => handleExamChange(index, 'pulseRate', e.target.value)} className="w-full border-none focus:outline-none"  readOnly={index < existingExamsCount}/>
               </td>
               <td className="border border-gray-300 px-2 py-2">
-                <input type="text" value={exam.bloodPressure} onChange={(e) => handleExamChange(index, 'bloodPressure', e.target.value)} className="w-full border-none focus:outline-none" />
+                <input type="text" value={exam.bloodPressure} onChange={(e) => handleExamChange(index, 'bloodPressure', e.target.value)} className="w-full border-none focus:outline-none" readOnly={index < existingExamsCount}/>
               </td>
               <td className="border border-gray-300 px-2 py-2">
-                <input type="number" value={exam.temperature} onChange={(e) => handleExamChange(index, 'temperature', Number(e.target.value))} className="w-full border-none focus:outline-none" />
+                <input type="number" value={exam.temperature} onChange={(e) => handleExamChange(index, 'temperature', Number(e.target.value))} className="w-full border-none focus:outline-none" readOnly={index < existingExamsCount}/>
               </td>
               <td className="border border-gray-300 px-2 py-2">
-                <label className="flex items-center space-x-1 text-sm gap-x-1"><input type="radio" name={`breasts-${index}`} value="SOFT" onChange={(e) => handleExamChange(index, 'breasts', e.target.value)} /> SOFT</label>
-                <label className="flex items-center space-x-1 text-sm gap-x-1"><input type="radio" name={`breasts-${index}`} value="ENGORGED" onChange={(e) => handleExamChange(index, 'breasts', e.target.value)} /> ENGORGED</label>
+                <label className="flex items-center space-x-1 text-sm gap-x-1"><input type="radio" name={`breasts-${index}`} value="SOFT"  checked={exam.breasts === "SOFT"} onChange={(e) => handleExamChange(index, 'breasts', e.target.value)} readOnly={index < existingExamsCount}/> SOFT</label>
+                <label className="flex items-center space-x-1 text-sm gap-x-1"><input type="radio" name={`breasts-${index}`} value="ENGORGED"  checked={exam.breasts === "ENGORGED"} onChange={(e) => handleExamChange(index, 'breasts', e.target.value)} readOnly={index < existingExamsCount}/> ENGORGED</label>
               </td>
               <td className="border border-gray-300 px-2 py-2">
-                <label className="flex items-center space-x-1 text-sm gap-x-1"><input type="radio" name={`nipples-${index}`} value="CRACKED" onChange={(e) => handleExamChange(index, 'nipples', e.target.value)} /> CRACKED</label>
-                <label className="flex items-center space-x-1 text-sm gap-x-1"><input type="radio" name={`nipples-${index}`} value="NORMAL" onChange={(e) => handleExamChange(index, 'nipples', e.target.value)} /> NORMAL</label>
+                <label className="flex items-center space-x-1 text-sm gap-x-1"><input type="radio" name={`nipples-${index}`} value="CRACKED"  checked={exam.nipples === "CRACKED"} onChange={(e) => handleExamChange(index, 'nipples', e.target.value)} readOnly={index < existingExamsCount}/> CRACKED</label>
+                <label className="flex items-center space-x-1 text-sm gap-x-1"><input type="radio" name={`nipples-${index}`} value="NORMAL"  checked={exam.nipples === "NORMAL"} onChange={(e) => handleExamChange(index, 'nipples', e.target.value)} readOnly={index < existingExamsCount}/> NORMAL</label>
               </td>
               <td className="border border-gray-300 px-2 py-2">
-                <label className="flex items-center space-x-1 text-sm gap-x-1"><input type="radio" name={`uterusTenderness-${index}`} value="PRESENT" onChange={(e) => handleExamChange(index, 'uterusTenderness', e.target.value)} /> PRESENT</label>
-                <label className="flex items-center space-x-1 text-sm gap-x-1"><input type="radio" name={`uterusTenderness-${index}`} value="ABSENT" onChange={(e) => handleExamChange(index, 'uterusTenderness', e.target.value)} /> ABSENT</label>
+                <label className="flex items-center space-x-1 text-sm gap-x-1"><input type="radio" name={`uterusTenderness-${index}`} value="PRESENT"  checked={exam.uterusTenderness === "PRESENT"} onChange={(e) => handleExamChange(index, 'uterusTenderness', e.target.value)} readOnly={index < existingExamsCount}/> PRESENT</label>
+                <label className="flex items-center space-x-1 text-sm gap-x-1"><input type="radio" name={`uterusTenderness-${index}`} value="ABSENT" checked={exam.uterusTenderness === "ABSENT"} onChange={(e) => handleExamChange(index, 'uterusTenderness', e.target.value)} readOnly={index < existingExamsCount}/> ABSENT</label>
               </td>
               <td className="border border-gray-300 px-2 py-2">
-                <label className="flex items-center space-x-1 text-sm gap-x-1"><input type="radio" name={`bleedingPV-${index}`} value="EXCESSIVE" onChange={(e) => handleExamChange(index, 'bleedingPV', e.target.value)} /> EXCESSIVE</label>
-                <label className="flex items-center space-x-1 text-sm gap-x-1"><input type="radio" name={`bleedingPV-${index}`} value="NORMAL" onChange={(e) => handleExamChange(index, 'bleedingPV', e.target.value)} /> NORMAL</label>
+                <label className="flex items-center space-x-1 text-sm gap-x-1"><input type="radio" name={`bleedingPV-${index}`} value="EXCESSIVE" checked={exam.bleedingPV === "EXCESSIVE"} onChange={(e) => handleExamChange(index, 'bleedingPV', e.target.value)} readOnly={index < existingExamsCount}/> EXCESSIVE</label>
+                <label className="flex items-center space-x-1 text-sm gap-x-1"><input type="radio" name={`bleedingPV-${index}`} value="NORMAL" checked={exam.bleedingPV === "NORMAL"} onChange={(e) => handleExamChange(index, 'bleedingPV', e.target.value)} readOnly={index < existingExamsCount}/> NORMAL</label>
               </td>
               <td className="border border-gray-300 px-2 py-2">
-                <label className="flex items-center space-x-1 text-sm gap-x-1"><input type="radio" name={`lochia-${index}`} value="HEALTHY" onChange={(e) => handleExamChange(index, 'lochia', e.target.value)} /> HEALTHY</label>
-                <label className="flex items-center space-x-1 text-sm gap-x-1"><input type="radio" name={`lochia-${index}`} value="FOULSMELLING" onChange={(e) => handleExamChange(index, 'lochia', e.target.value)} /> FOULSMELLING</label>
+                <label className="flex items-center space-x-1 text-sm gap-x-1"><input type="radio" name={`lochia-${index}`} value="HEALTHY" checked={exam.lochia === "HEALTHY"} onChange={(e) => handleExamChange(index, 'lochia', e.target.value)} readOnly={index < existingExamsCount}/> HEALTHY</label>
+                <label className="flex items-center space-x-1 text-sm gap-x-1"><input type="radio" name={`lochia-${index}`} value="FOULSMELLING" checked={exam.lochia === "FOULSMELLING"}  onChange={(e) => handleExamChange(index, 'lochia', e.target.value)} readOnly={index < existingExamsCount}/> FOULSMELLING</label>
               </td>
               <td className="border border-gray-300 px-2 py-2">
-                <label className="flex items-center space-x-1 text-sm gap-x-1"><input type="radio" name={`episiotomyTear-${index}`} value="HEALTHY" onChange={(e) => handleExamChange(index, 'episiotomyTear', e.target.value)} /> HEALTHY</label>
-                <label className="flex items-center space-x-1 text-sm gap-x-1"><input type="radio" name={`episiotomyTear-${index}`} value="INFECTED" onChange={(e) => handleExamChange(index, 'episiotomyTear', e.target.value)} /> INFECTED</label>
+                <label className="flex items-center space-x-1 text-sm gap-x-1"><input type="radio" name={`episiotomyTear-${index}`} value="HEALTHY" checked={exam.episiotomyTear === "HEALTHY"} onChange={(e) => handleExamChange(index, 'episiotomyTear', e.target.value)} readOnly={index < existingExamsCount}/> HEALTHY</label>
+                <label className="flex items-center space-x-1 text-sm gap-x-1"><input type="radio" name={`episiotomyTear-${index}`} value="INFECTED" checked={exam.episiotomyTear === "INFECTED"}  onChange={(e) => handleExamChange(index, 'episiotomyTear', e.target.value)} readOnly={index < existingExamsCount}/> INFECTED</label>
               </td>
               <td className="border border-gray-300 px-2 py-2">
-                <input type="text" value={exam.familyPlanningCounseling} onChange={(e) => handleExamChange(index, 'familyPlanningCounseling', e.target.value)} className="w-full border-none focus:outline-none" />
+                <input type="text" value={exam.familyPlanningCounseling} onChange={(e) => handleExamChange(index, 'familyPlanningCounseling', e.target.value)} className="w-full border-none focus:outline-none" readOnly={index < existingExamsCount}/>
               </td>
               <td className="border border-gray-300 px-2 py-2">
-                <input type="text" value={exam.otherComplications} onChange={(e) => handleExamChange(index, 'otherComplications', e.target.value)} className="w-full border-none focus:outline-none" />
+                <input type="text" value={exam.otherComplications} onChange={(e) => handleExamChange(index, 'otherComplications', e.target.value)} className="w-full border-none focus:outline-none" readOnly={index < existingExamsCount}/>
               </td>
             </tr>
           ))}

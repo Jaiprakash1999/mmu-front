@@ -35,6 +35,7 @@ const useCheckIn = ({
           doctorId: null,
           chiefComplaint: appointmentData?.chiefComplaint,
           visitType: "INPERSON",
+          mandal: "Example",
           visitDate: new Date(),
           tags: appointmentData?.tags,
           mmuUnit: appointmentData?.mmuUnit,
@@ -56,9 +57,9 @@ const useCheckIn = ({
       );
       getAllPatientVisit();
       setAppointmentData({
-        mrNo: "",
+        patientId: "",
         tags: [],
-        chiefComplaint: "",
+        chiefComplaint: [],
         visitType: "INPERSON",
         mmuUnit: "AIRAWAT",
         bloodGroup: "",

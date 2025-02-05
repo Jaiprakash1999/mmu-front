@@ -1,19 +1,10 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 
-const EssentialInvestigationsTable = ({ investigations, handleInvestigationChange }) => {
-  const [columns, setColumns] = useState([
-    "Date",
-    "Urine Pregnancy Test",
-    "Haemoglobin",
-    "Urine Albumin",
-    "Urine Sugar",
-    "HIV Screening",
-    "VDRL",
-    "Hbs Ag",
-    "Blood Sugar",
-    "Ultra Sonography",
-  ]);
-
+const EssentialInvestigationsTable = ({ 
+  investigations, 
+  handleInvestigationChange,
+  existingInvestigationsCount = 0 
+}) => {
   const [rows, setRows] = useState([
     {
       date: "",
@@ -28,6 +19,26 @@ const EssentialInvestigationsTable = ({ investigations, handleInvestigationChang
       ultraSonography: "",
     },
   ]);
+
+  const [columns] = useState([
+    "Date",
+    "Urine Pregnancy Test",
+    "Haemoglobin",
+    "Urine Albumin",
+    "Urine Sugar",
+    "HIV Screening",
+    "VDRL",
+    "Hbs Ag",
+    "Blood Sugar",
+    "Ultra Sonography",
+  ]);
+
+  // Use effect to update rows when investigations prop changes
+  useEffect(() => {
+    if (investigations && investigations.length > 0) {
+      setRows(investigations);
+    }
+  }, [investigations]);
 
   const handleInputChange = (rowIndex, field, value) => {
     const updatedRows = [...rows];
@@ -59,7 +70,17 @@ const EssentialInvestigationsTable = ({ investigations, handleInvestigationChang
       handleInvestigationChange(updatedRows); 
     }
   };
-  
+
+  // Transform column name to camelCase field name
+  const getFieldName = (column) => 
+    column
+      .split(" ")
+      .map((word, index) =>
+        index === 0
+          ? word.toLowerCase()
+          : word.charAt(0).toUpperCase() + word.slice(1).toLowerCase()
+      )
+      .join("");
 
   return (
     <div className="py-4">
@@ -69,7 +90,7 @@ const EssentialInvestigationsTable = ({ investigations, handleInvestigationChang
           <tr>
             <th className="border border-gray-300 px-2 py-2 bg-gray-100">Day</th>
             {columns.map((column, colIndex) => (
-              <th key={colIndex} className="border border-gray-300 px-2 py-2 bg-gray-100" >
+              <th key={colIndex} className="border border-gray-300 px-2 py-2 bg-gray-100">
                 {column}
               </th>
             ))}
@@ -80,24 +101,18 @@ const EssentialInvestigationsTable = ({ investigations, handleInvestigationChang
             <tr key={rowIndex}>
               <td className="border border-gray-300 px-2 py-2">Day {rowIndex + 1}</td>
               {columns.map((column, colIndex) => {
-               const field = column
-               .split(" ") // Split words
-               .map((word, index) =>
-                 index === 0
-                   ? word.toLowerCase() // First word in lowercase
-                   : word.charAt(0).toUpperCase() + word.slice(1).toLowerCase() // Capitalize following words
-               )
-               .join("");
+                const field = getFieldName(column);
                 return (
                   <td key={colIndex} className="border border-gray-300 px-2 py-2">
                     {colIndex === 0 ? (
                       <input
                         type="date"
-                        value={row.date}
+                        value={row.date.split('T')[0]}
                         onChange={(e) =>
                           handleInputChange(rowIndex, "date", e.target.value)
                         }
-                        className="w-full border-none focus:outline-none "
+                        className="w-full border-none focus:outline-none"
+                        readOnly={rowIndex < existingInvestigationsCount}
                       />
                     ) : (
                       <input
@@ -106,7 +121,8 @@ const EssentialInvestigationsTable = ({ investigations, handleInvestigationChang
                         onChange={(e) =>
                           handleInputChange(rowIndex, field, e.target.value)
                         }
-                        className="w-full border-none focus:outline-none "
+                        className="w-full border-none focus:outline-none"
+                        readOnly={rowIndex < existingInvestigationsCount}
                       />
                     )}
                   </td>

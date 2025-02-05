@@ -1,53 +1,46 @@
-import { faAngleDown, faAngleUp } from "@fortawesome/free-solid-svg-icons";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import file from "../../../../../../images/file.svg";
-import React, { useState } from "react";
-import useGetSelectedPrescriptionRecord from "../hooks/useGetSelectedPrescriptionRecord";
-import SelectedPrescription from "./SelectedPrescription";
-
+import { useTranslation } from "react-i18next";
+import ListLoader from "../../../../../common-components/ListLoader";
+import moment from "moment";
 const PrescriptionRecord = ({
-  Prescription = [],
-  handleCheckBoxChange = () => {},
-  careContextsId,
-  selectedItem,
-  setSelectedItem,
+  handleSelectedData = () => {},
+  prescriptionData = [],
+  isRecordLoading = false,
 }) => {
-  const [isSelectedRecord, setIsSelectedRecord] = useState(false);
-  const {
-    selectedPrescriptionData,
-    getSelectedPrescription,
-    isPrescriptionLoading,
-  } = useGetSelectedPrescriptionRecord({ setIsSelectedRecord });
-  const [slectedName, setSelectedName] = useState(null);
-
+  const { t } = useTranslation();
   return (
-    <div className="">
-      <div>
-        {Prescription?.map((pres, index) => {
-          const { id, chiefComplaint, createdBy } = pres || {};
-          return (
-            <div
-              className="py-4 ms-4 grid grid-cols-5 items-center border-b"
-              key={id}
-            >
-              <div>Prescription</div>
-              <div>{index + 1}</div>
-              <div>{chiefComplaint}</div>
-              <div>{createdBy}</div>
-              <div>jp</div>
+    <div className="border-b border-[#4C6AF7]">
+      {isRecordLoading ? (
+        <ListLoader />
+      ) : (
+        <>
+          {prescriptionData.length === 0 ? (
+            <div className="text-red-500 text-center">
+              {t("No records found !")}
             </div>
-          );
-        })}
-      </div>
-
-      {isSelectedRecord ? (
-        <SelectedPrescription
-          isSelectedRecord={isSelectedRecord}
-          setIsSelectedRecord={setIsSelectedRecord}
-          selectedPrescriptionData={selectedPrescriptionData}
-          slectedName={slectedName}
-        />
-      ) : null}
+          ) : (
+            prescriptionData?.map((prescription, index) => {
+              const { id, createdAt, createdBy } = prescription || {};
+              return (
+                <div
+                  className="grid grid-cols-5 border-b last:border-b-0 px-5 py-2"
+                  key={id}
+                  onClick={() =>
+                    handleSelectedData(prescription, "prescription")
+                  }
+                >
+                  <div>{index === 0 ? t("Prescription Record") : null} </div>
+                  <div>{index + 1}</div>
+                  <div>{`${t("prescription")}.${moment(createdAt).format(
+                    "DD.MM.YYYY"
+                  )}`}</div>
+                  <div>{createdBy}</div>
+                  <div>{moment(createdAt).format("DD/MM/YYYY | hh:mm A")} </div>
+                </div>
+              );
+            })
+          )}
+        </>
+      )}
     </div>
   );
 };

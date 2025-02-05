@@ -5,8 +5,10 @@ import useLogin from "./hooks/useLogin";
 import { ToastContainer } from "react-toastify";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faEye, faEyeSlash } from "@fortawesome/free-solid-svg-icons";
+import { useTranslation } from "react-i18next";
 
 const Login = ({ setIsLogin = () => {}, setIsResetPassword = () => {} }) => {
+  const { t } = useTranslation();
   const [formData, setFormData] = useState({ username: "", password: "" });
   const [showPassword, setShowPassword] = useState(false);
   const handleInputChange = (e) => {
@@ -31,15 +33,17 @@ const Login = ({ setIsLogin = () => {}, setIsResetPassword = () => {} }) => {
         <img src={telananaLogo} alt="telananaLogo" />
       </div>
       <div className="mt-8">
-        <div className="text-[#111928] font-medium text-3xl">Welcome back</div>
+        <div className="text-[#111928] font-medium text-3xl">
+          {t("Welcome back")}
+        </div>
         <div className="text-[#6B7280] font-normal text-base">
-          Sign in with your email and password.
+          {t("Sign in with your email and password.")}
         </div>
       </div>
       <form>
         <div className="my-4">
           <label className="text-[#111928] text-sm font-medium">
-            Your email
+            {t("Your email")}
           </label>
           <input
             type="text"
@@ -60,7 +64,9 @@ const Login = ({ setIsLogin = () => {}, setIsResetPassword = () => {} }) => {
           )}
         </div>
         <div className="my-4 relative flex flex-col">
-          <label className="text-[#111928] text-sm font-medium">Password</label>
+          <label className="text-[#111928] text-sm font-medium">
+            {t("Password")}
+          </label>
           <input
             type={showPassword ? "text" : "password"}
             name="password"
@@ -98,8 +104,11 @@ const Login = ({ setIsLogin = () => {}, setIsResetPassword = () => {} }) => {
             <div>
               <input type="checkbox" />
             </div>
-            <button className="text-[#6B7280] text-sm font-normal">
-              Remember this device
+            <button
+              onClick={(e) => e.preventDefault()}
+              className="text-[#6B7280] text-sm font-normal"
+            >
+              {t("Remember this device")}
             </button>
           </div>
           <div className="flex items-center justify-center">
@@ -113,7 +122,7 @@ const Login = ({ setIsLogin = () => {}, setIsResetPassword = () => {} }) => {
               // onClick={forgotPassword}
               // disabled={isForgotPasswordLoading}
             >
-              Forgot password?
+              {t("Forgot password?")}
               {/* {isForgotPasswordLoading ? "Loading..." : "Forgot password?"} */}
             </button>
           </div>
@@ -125,7 +134,7 @@ const Login = ({ setIsLogin = () => {}, setIsResetPassword = () => {} }) => {
           type="submit"
           className="disabled:bg-gray-500 bg-[#1A56DB] text-sm text-white w-full rounded-lg p-2 my-4"
         >
-          {isLoginLoading ? "Loading..." : " Login to your account"}
+          {isLoginLoading ? "Loading..." : `${t("Login to your account")}`}
         </button>
       </form>
     </div>

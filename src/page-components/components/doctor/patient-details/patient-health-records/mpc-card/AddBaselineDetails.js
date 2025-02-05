@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Modal from "../../../../../common-components/Modal";
 import Select from "../../../../../common-components/Select";
 import { GENDER } from "../../../../../constants/Constant";
@@ -6,27 +6,29 @@ import { formatArray } from "../../../../../utils/formateArray";
 import { faAngleDown, faAngleUp } from "@fortawesome/free-solid-svg-icons";
 import TertiaryButton from "../../../../../common-components/Buttons/TertiaryButton";
 import PrimaryButton from "../../../../../common-components/Buttons/PrimaryButton";
+import { useSelector } from "react-redux";
 
 const AddBaselineDetail = ({
   setActiveHealthTab = () => {},
   activeHealthTab,
   mcpCardClicked,
   mcpRecord,
-  setMcpRecord
+  setMcpRecord,
+  selectedRecord = {},
+  setSelectedRecord,
 }) => {
-  console.log(GENDER)
+  const patientData = useSelector((state) => state.patientDetails);
+  const hasSelectedData = Object.keys(selectedRecord).length > 0;
+
   const initialState = {
     isHighPregnancyRisk: null,
-    // motherName: "",
-    // motherAge: "",
-    // motherMobileNumber: "",
     fatherName: "",
     fatherAge: null,
     fatherMobileNumber: "",
     notes: "",
     motherId: "",
     bankName: "",
-    accountNumber:"",
+    accountNumber: "",
     ifscCode: "",
     pregnancyRecord: {
       dateLastMenstrualPeriod: "",
@@ -43,20 +45,30 @@ const AddBaselineDetail = ({
       birthRegistrationNumber: "",
       childIdNumber: "",
     },
-    instituteIdentification:{
-      anmName:"",
-      anmContact:"",
-      chwName:"",
-      chwContact:"",
+    instituteIdentification: {
+      anmName: "",
+      anmContact: "",
+      chwName: "",
+      chwContact: "",
       phcName: "",
       hospitalName: "",
-      referralTo:"",
-     }
+      referralTo: "",
+    }
   };
 
-  const [baselineDetails, setBaselineDetails] = useState(initialState);
+  const [baselineDetails, setBaselineDetails] = useState(
+    hasSelectedData ? { ...initialState, ...selectedRecord } : initialState
+  );
+
+  useEffect(() => {
+    if (hasSelectedData) {
+      setBaselineDetails({ ...initialState, ...selectedRecord });
+    }
+  }, [selectedRecord]);
 
   const updateNestedState = (path, value) => {
+    if (hasSelectedData) return; // Prevent updates if data is from selectedRecord
+    
     setBaselineDetails((prev) => {
       const keys = path.split(".");
       let obj = { ...prev };
@@ -72,22 +84,45 @@ const AddBaselineDetail = ({
     });
   };
 
-  const onReset = () => setBaselineDetails(initialState);
+  const onReset = () => {
+    if (!hasSelectedData) {
+      setBaselineDetails(initialState);
+    }
+  };
 
   const handleNextClick = () => {
-    console.log(baselineDetails);
     setMcpRecord((prevState) => ({
       ...prevState,  
       ...baselineDetails
     }));
     setActiveHealthTab("i_do_kit");
+  };
+
+  // Helper function to determine if a field should be readonly
+  const isReadOnly = (fieldPath) => {
+    if (!hasSelectedData) return false;
+    
+    const keys = fieldPath.split('.');
+    let value = selectedRecord;
+    
+    for (const key of keys) {
+      if (!value || !value.hasOwnProperty(key)) return false;
+      value = value[key];
+    }
+    
+    return true;
+  };
+
+  const handleClose = () => {
+    setActiveHealthTab("")
+    setSelectedRecord("")
   }
 
   return (
     <div className="text-sm text-primary">
       <Modal
         showModal={activeHealthTab === "baseline_details" ? true : false}
-        onClose={() => setActiveHealthTab("")}
+        onClose={handleClose}
         modalHeight="h-3/4"
         modalWidth="w-[80%]"
         // mcpCardClicked={mcpCardClicked}
@@ -107,6 +142,7 @@ const AddBaselineDetail = ({
                 onChange={(e) =>
                   updateNestedState("isHighPregnancyRisk", true)
                 }
+                disabled={isReadOnly("isHighPregnancyRisk")}
               />
               <label className="ml-2">Yes</label>
 
@@ -119,6 +155,7 @@ const AddBaselineDetail = ({
                 onChange={(e) =>
                   updateNestedState("isHighPregnancyRisk",false)
                 }
+                disabled={isReadOnly("isHighPregnancyRisk")}
               />
               <label className="ml-2">No</label>
             </div>
@@ -131,8 +168,9 @@ const AddBaselineDetail = ({
                 <input
                   type="text"
                   readOnly
+                  disabled
                   name="motherName"
-                  // value={baselineDetails.motherName}
+                  value={patientData.name}
                   onChange={(e) =>
                     updateNestedState(e.target.name, e.target.value)
                   }
@@ -146,7 +184,7 @@ const AddBaselineDetail = ({
                   type="text"
                   name="motherAge"
                   readOnly
-                  // value={baselineDetails.motherAge}
+                  value={patientData.age}
                   onChange={(e) =>
                     updateNestedState(e.target.name, e.target.value)
                   }
@@ -160,7 +198,7 @@ const AddBaselineDetail = ({
                   type="text"
                   name="motherMobileNumber"
                   readOnly
-                  // value={baselineDetails.motherMobileNumber}
+                  value={patientData.phoneNumber}
                   onChange={(e) =>
                     updateNestedState(e.target.name, e.target.value)
                   }
@@ -179,6 +217,7 @@ const AddBaselineDetail = ({
                   onChange={(e) =>
                     updateNestedState(e.target.name, e.target.value)
                   }
+                  disabled={isReadOnly("fatherName")}
                   placeholder="Father's Name"
                   className="border rounded w-[90%] bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
                 />
@@ -192,6 +231,7 @@ const AddBaselineDetail = ({
                   onChange={(e) =>
                     updateNestedState(e.target.name, Number(e.target.value))
                   }
+                  disabled={isReadOnly("fatherAge")}
                   placeholder="Father's Name"
                   className="border rounded w-[90%] bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
                 />
@@ -205,6 +245,7 @@ const AddBaselineDetail = ({
                   onChange={(e) =>
                     updateNestedState(e.target.name, e.target.value)
                   }
+                  disabled={isReadOnly("fatherMobileNumber")}
                   placeholder="Father's Name"
                   className="border rounded w-[90%] bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
                 />
@@ -215,6 +256,7 @@ const AddBaselineDetail = ({
               <input
                 type="text"
                 name="notes"
+                disabled={isReadOnly("notes")}
                 value={baselineDetails.notes}
                 onChange={(e) =>
                   updateNestedState(e.target.name, e.target.value)
@@ -233,6 +275,7 @@ const AddBaselineDetail = ({
                   onChange={(e) =>
                     updateNestedState(e.target.name, e.target.value)
                   }
+                  disabled={isReadOnly("motherId")}
                   placeholder="Mother's I.D. No."
                   className="border rounded w-[90%] bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
                 />
@@ -242,6 +285,7 @@ const AddBaselineDetail = ({
                 <input
                   type="text"
                   name="bankName"
+                  disabled={isReadOnly("bankName")}
                   value={baselineDetails.bankName}
                   onChange={(e) =>
                     updateNestedState(e.target.name, e.target.value)
@@ -255,6 +299,7 @@ const AddBaselineDetail = ({
                 <input
                   type="text"
                   name="accountNumber"
+                  disabled={isReadOnly("accountNumber")}
                   value={baselineDetails.accountNumber}
                   onChange={(e) =>
                     updateNestedState(e.target.name, e.target.value)
@@ -268,6 +313,7 @@ const AddBaselineDetail = ({
                 <input
                   type="text"
                   name="ifscCode"
+                  disabled={isReadOnly("ifscCode")}
                   value={baselineDetails.ifscCode}
                   onChange={(e) =>
                     updateNestedState(e.target.name, e.target.value)
@@ -284,6 +330,7 @@ const AddBaselineDetail = ({
                 <input
                   type="date"
                   name="pregnancyRecord.dateLastMenstrualPeriod"
+                  disabled={isReadOnly("pregnancyRecord.dateLastMenstrualPeriod")}
                   value={
                     baselineDetails.pregnancyRecord.dateLastMenstrualPeriod
                   }
@@ -299,6 +346,7 @@ const AddBaselineDetail = ({
                 <input
                   type="date"
                   name="pregnancyRecord.expectedDateOfDelivery"
+                  disabled={isReadOnly("pregnancyRecord.expectedDateOfDelivery")}
                   value={baselineDetails.pregnancyRecord.expectedDateOfDelivery}
                   onChange={(e) =>
                     updateNestedState(e.target.name, e.target.value)
@@ -314,6 +362,7 @@ const AddBaselineDetail = ({
                 <input
                   type="number"
                   name="pregnancyRecord.numberOfPreviousPregnancies"
+                  disabled={isReadOnly("pregnancyRecord.numberOfPreviousPregnancies")}
                   value={baselineDetails.pregnancyRecord.numberOfPreviousPregnancies}
                   onChange={(e) =>
                     updateNestedState(e.target.name, Number(e.target.value))
@@ -327,6 +376,7 @@ const AddBaselineDetail = ({
                 <input
                   type="text"
                   name="pregnancyRecord.lastDeliveryAt"
+                  disabled={isReadOnly("pregnancyRecord.lastDeliveryAt")}
                   value={
                     baselineDetails.pregnancyRecord.lastDeliveryAt
                   }
@@ -344,6 +394,7 @@ const AddBaselineDetail = ({
                 <input
                   type="text"
                   name="pregnancyRecord.currentDelivery"
+                  disabled={isReadOnly("pregnancyRecord.currentDelivery")}
                   value={baselineDetails.pregnancyRecord.currentDelivery}
                   onChange={(e) =>
                     updateNestedState(e.target.name, e.target.value)
@@ -360,6 +411,7 @@ const AddBaselineDetail = ({
                 <input
                   type="text"
                   name="birthRecord.childName"
+                  disabled={isReadOnly("birthRecord.childName")}
                   value={baselineDetails.birthRecord.childName}
                   onChange={(e) =>
                     updateNestedState(e.target.name, e.target.value)
@@ -373,6 +425,7 @@ const AddBaselineDetail = ({
                 <input
                   type="date"
                   name="birthRecord.dateOfBirth"
+                  disabled={isReadOnly("birthRecord.dateOfBirth")}
                   value={baselineDetails.birthRecord.dateOfBirth}
                   onChange={(e) =>
                     updateNestedState(e.target.name, e.target.value)
@@ -388,6 +441,7 @@ const AddBaselineDetail = ({
                 <div className="flex">
                   <input
                     name="birthRecord.birthWeightInKg"
+                    disabled={isReadOnly("birthRecord.birthWeightInKg")}
                     value={baselineDetails.birthRecord.birthWeightInKg}
                     onChange={(e) =>
                       updateNestedState(e.target.name, Number(e.target.value))
@@ -428,6 +482,7 @@ const AddBaselineDetail = ({
                 <input
                   type="text"
                   name="birthRecord.birthRegistrationNumber"
+                  disabled={isReadOnly("birthRecord.birthRegistrationNumber")}
                   value={baselineDetails.birthRecord.birthRegistrationNumber}
                   onChange={(e) =>
                     updateNestedState(e.target.name, e.target.value)
@@ -441,6 +496,7 @@ const AddBaselineDetail = ({
                 <input
                   type="text"
                   name="birthRecord.childIdNumber"
+                  disabled={isReadOnly("birthRecord.childIdNumber")}
                   value={baselineDetails.birthRecord.childIdNumber}
                   onChange={(e) =>
                     updateNestedState(e.target.name, e.target.value)
@@ -457,6 +513,7 @@ const AddBaselineDetail = ({
                 <input
                   type="text"
                   name="instituteIdentification.anmName"
+                  disabled={isReadOnly("instituteIdentification.anmName")}
                   value={baselineDetails.instituteIdentification.anmName}
                   onChange={(e) =>
                     updateNestedState(e.target.name, e.target.value)
@@ -470,6 +527,7 @@ const AddBaselineDetail = ({
                 <input
                   type="text"
                   name="instituteIdentification.anmContact"
+                  disabled={isReadOnly("instituteIdentification.anmContact")}
                   value={baselineDetails.instituteIdentification.anmContact}
                   onChange={(e) =>
                     updateNestedState(e.target.name, e.target.value)
@@ -485,6 +543,7 @@ const AddBaselineDetail = ({
                 <input
                   type="text"
                   name="instituteIdentification.chwName"
+                  disabled={isReadOnly("instituteIdentification.chwName")}
                   value={baselineDetails.instituteIdentification.chwName}
                   onChange={(e) =>
                     updateNestedState(e.target.name, e.target.value)
@@ -498,6 +557,7 @@ const AddBaselineDetail = ({
                 <input
                   type="text"
                   name="instituteIdentification.chwContact"
+                  disabled={isReadOnly("instituteIdentification.chwContact")}
                   value={baselineDetails.instituteIdentification.chwContact}
                   onChange={(e) =>
                     updateNestedState(e.target.name, e.target.value)
@@ -513,6 +573,7 @@ const AddBaselineDetail = ({
                 <input
                   type="text"
                   name="instituteIdentification.phcName"
+                  disabled={isReadOnly("instituteIdentification.phcName")}
                   value={baselineDetails.instituteIdentification.phcName}
                   onChange={(e) =>
                     updateNestedState(e.target.name, e.target.value)
@@ -526,6 +587,7 @@ const AddBaselineDetail = ({
                 <input
                   type="text"
                   name="instituteIdentification.hospitalName"
+                  disabled={isReadOnly("instituteIdentification.hospitalName")}
                   value={baselineDetails.instituteIdentification.hospitalName}
                   onChange={(e) =>
                     updateNestedState(e.target.name, e.target.value)
@@ -541,6 +603,7 @@ const AddBaselineDetail = ({
                 <input
                   type="text"
                   name="instituteIdentification.referralTo"
+                  disabled={isReadOnly("instituteIdentification.referralTo")}
                   value={baselineDetails.instituteIdentification.referralTo}
                   onChange={(e) =>
                     updateNestedState(e.target.name, e.target.value)

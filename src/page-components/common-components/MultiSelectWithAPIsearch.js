@@ -5,6 +5,7 @@ import useDebounceQuery from "./dobounce/useDebounceQuery";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faTrashCan } from "@fortawesome/free-solid-svg-icons";
 import { isEqual } from "lodash";
+import { useTranslation } from "react-i18next";
 
 const MultiSelectWithAPIsearch = ({
   width = "w-full",
@@ -21,6 +22,7 @@ const MultiSelectWithAPIsearch = ({
   textColor = "",
   multiple = true,
 }) => {
+  const { t } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
   const [inputValue, setInputValue] = useState("");
   const [selectedIndex, setSelectedIndex] = useState(-1);
@@ -53,24 +55,13 @@ const MultiSelectWithAPIsearch = ({
     setIsOpen(false);
   };
 
-  const handleRemoveOption = (optionToRemove) => {
+  const handleRemoveOption = (optionToRemove, e) => {
+    e.preventDefault();
     const updatedOptions = selectedOptions.filter(
       (option) => option.value !== optionToRemove.value
     );
     setSelectedOptions(updatedOptions);
   };
-
-  // const handleKeyDown = (e) => {
-  //   if (e.key === "Enter" && allowPressEnter) {
-  //     const newOption = {
-  //       label: startCase(e.target.value),
-  //       value: startCase(e.target.value),
-  //     };
-  //     setSelectedOptions([newOption, ...selectedOptions]);
-  //     setInputValue("");
-  //     setIsOpen(false);
-  //   }
-  // };
 
   const handleKeyDown = (e) => {
     if (e.key === "ArrowDown") {
@@ -146,7 +137,7 @@ const MultiSelectWithAPIsearch = ({
         <input
           type="text"
           onChange={handleChange}
-          placeholder={placeholder}
+          placeholder={t(placeholder)}
           value={inputValue}
           onKeyDown={handleKeyDown}
           className={
@@ -220,7 +211,7 @@ const MultiSelectWithAPIsearch = ({
                 </div>
               ) : (
                 <div className="flex justify-center p-2 text-red-600">
-                  Oops no results found !
+                  {t("Oops no results found")} !
                 </div>
               )}
             </>
@@ -239,7 +230,7 @@ const MultiSelectWithAPIsearch = ({
               </div>
               <button
                 className="border px-1 rounded border-[#E7F4FF]"
-                onClick={() => handleRemoveOption(option)}
+                onClick={(e) => handleRemoveOption(option, e)}
               >
                 <FontAwesomeIcon
                   icon={faTrashCan}

@@ -10,6 +10,10 @@ import RosterHeader from "../mmu-staff/roster/RosterHeader";
 import MMUheader from "../mmu-admin/MMUheader";
 import CommunicationHeader from "../communication/CommunicationHeader";
 import Communication from "../communication/Communication";
+import Settings from "../settings/Settings";
+import SettingsHeader from "../settings/SettingsHeader";
+import MedicalHandout from "../medical-handouts/MedicalHandout";
+import MedicalHandHeader from "../medical-handouts/MedicalHandHeader";
 
 const Welcome = () => {
   const activeNavbar = useSelector((state) => state.activeNavbar);
@@ -21,11 +25,15 @@ const Welcome = () => {
         {activeNavbar === "home" && <Header />}
         {activeNavbar === "location" && <MMUheader />}
         {activeNavbar === "message" && <CommunicationHeader />}
+        {activeNavbar === "setting" && <SettingsHeader />}
+        {activeNavbar === "medical_handouts" && <MedicalHandHeader />}
       </div>
       <div className="flex w-full relative pt-14">
         <div
           className={`${
-            activeDrawer.checkInDrawer || activeDrawer.userDrawer
+            activeDrawer.checkInDrawer ||
+            activeDrawer.userDrawer ||
+            activeNavbar !== "home"
               ? "w-fit"
               : "w-[15%]"
           } fixed z-50 h-screen shadow`}
@@ -35,7 +43,9 @@ const Welcome = () => {
 
         <div
           className={`${
-            activeDrawer.userDrawer || activeDrawer.checkInDrawer
+            activeDrawer.userDrawer ||
+            activeDrawer.checkInDrawer ||
+            activeNavbar !== "home"
               ? "w-[95.8%]"
               : "w-[85%]"
           } ml-auto`}
@@ -44,6 +54,8 @@ const Welcome = () => {
           {activeNavbar === "location" && <MmuAdmin />}
           {activeNavbar === "roster" && <Roster />}
           {activeNavbar === "message" && <Communication />}
+          {activeNavbar === "setting" && <Settings />}
+          {activeNavbar === "medical_handouts" && <MedicalHandout />}
         </div>
       </div>
     </div>

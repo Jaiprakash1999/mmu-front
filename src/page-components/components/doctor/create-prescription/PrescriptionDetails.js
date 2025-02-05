@@ -17,20 +17,20 @@ import useGetAllDiagnosis from "./hooks/useGetAllDiagnosis";
 import useGetAllInvestigations from "./hooks/useGetAllInvestigtions";
 import { findDate } from "../../../utils/findDate";
 import moment from "moment/moment";
-import SearchSelectFromAPI from "../../../common-components/SearchSelectFromAPI";
 import { startCase } from "../../../utils/startCase";
 import MultiSelectWithAPIsearch from "../../../common-components/MultiSelectWithAPIsearch";
 import useGetLifeStyle from "./hooks/useGetLifeStyle";
 import useGetMedicalHandoubts from "./hooks/useGetMedicalHandoubts";
-import stamp from "../../../../images/stamp.svg";
-import signature from "../../../../images/doctor_signature.svg";
 import SecondaryButton from "../../../common-components/Buttons/SecondaryButton";
 import pdfIcon from "../../../../images/pdfIcon.svg";
 import Skeleton from "react-loading-skeleton";
 import signatureViewIcon from "../../../../images/signatureViewIcon.svg";
 import pdfViewIcon from "../../../../images/pdfShowIcon.svg";
+import useGetUserDetails from "./hooks/useGetUserDetails";
+import { useTranslation } from "react-i18next";
 
 const PrescriptionDetails = () => {
+  const { t } = useTranslation();
   const dispatch = useDispatch();
 
   const prescriptionData = useSelector((state) => state.prescriptionData);
@@ -49,7 +49,6 @@ const PrescriptionDetails = () => {
             frequency: "",
             duration: "",
             notes: "",
-            companyLingo: "",
           },
         ],
       })
@@ -134,6 +133,8 @@ const PrescriptionDetails = () => {
 
   const { getLifeStyleData, isLifeStyleLoading, lifestyleData } =
     useGetLifeStyle();
+  const { isUserLoading, userDetails } = useGetUserDetails();
+  const { signature, stamp } = userDetails || {};
 
   const {
     getMedicalTags,
@@ -183,19 +184,18 @@ const PrescriptionDetails = () => {
       >
         <div className="bg-[#FDF6B2] gap-2 w-fit rounded-lg px-2 py-1 text-[#723B13] flex items-center text-sm">
           <img src={ChiefComplaints} alt="ChiefComplaints" />
-          Chief Complaint
+          {t("Chief Complaints")}
         </div>
         <div className="pt-4">
-          <SearchSelectFromAPI
+          <MultiSelectWithAPIsearch
             getData={getAllChiefComplaints}
             options={formatArray(chiefComplaints)}
             isLoading={isChiefComplaintsLoading}
             name="chiefComplaint"
             onChange={handleInputChange}
-            defaultOptions={{
-              label: startCase(prescriptionData.chiefComplaint),
-              value: prescriptionData.chiefComplaint,
-            }}
+            multiple
+            textColor="#5E6066"
+            defaultOptions={formatArray(prescriptionData.chiefComplaint)}
             className="focus:outline-none rounded-lg ps-2 pe-2 border placeholder:text-[#9CA3AF] border-[#D1D5DB] text-sm py-2 w-full focus:border-[#2D2E33]"
           />
         </div>
@@ -206,7 +206,7 @@ const PrescriptionDetails = () => {
       >
         <div className="bg-[#EDEBFE] gap-2 w-fit rounded-lg px-2 py-1 text-[#5521B5] flex items-center text-sm">
           <FontAwesomeIcon icon={faClock} />
-          Diagnosis
+          {t("Diagnosis")}
         </div>
 
         <div className="pt-4">
@@ -231,7 +231,7 @@ const PrescriptionDetails = () => {
         <div className="mb-1 flex justify-between items-center">
           <div className="flex text-sm items-center gap-2 w-fit py-1 px-2 rounded-lg text-[#03543F] bg-[#DEF7EC]">
             <img src={Pill} alt="pill" />
-            <span> Medications*</span>
+            <span> {t("Medications")}*</span>
           </div>
 
           <button onClick={addMedicationField}>
@@ -251,7 +251,7 @@ const PrescriptionDetails = () => {
       >
         <div className="bg-[#EDEBFE] gap-2 w-fit rounded-lg px-2 py-1 text-[#42389D] flex items-center text-sm">
           <img src={Lab} alt="lab" />
-          Lab Investigations
+          {t("Lab Investigations")}
         </div>
 
         <div className="pt-4">
@@ -275,7 +275,7 @@ const PrescriptionDetails = () => {
       >
         <div className="bg-[#F3F4F6] gap-2 w-fit rounded-lg px-2 py-1 text-[#111928] flex items-center text-sm">
           <img src={Notes} alt="notes" />
-          Lifestyle Recommendations
+          {t("Lifestyle Recommendations")}
         </div>
         <div className="pt-4">
           <MultiSelectWithAPIsearch
@@ -299,7 +299,7 @@ const PrescriptionDetails = () => {
       >
         <div className="bg-[#DEF7EC] gap-2 w-fit rounded-lg px-2 py-1 text-[#03543F] flex items-center text-sm">
           <img src={FileCheck} alt="FileCheck" />
-          Admission Advice
+          {t("Admission Advice")}
         </div>
         <div className="mt-5">
           <textarea
@@ -320,7 +320,7 @@ const PrescriptionDetails = () => {
         <div className="flex justify-between">
           <div className="bg-[#E1EFFE] gap-2 w-fit rounded-lg px-2 py-1 text-[#1E429F] flex items-center text-sm">
             <img src={Rotate} alt="Rotate" />
-            Follow Up
+            {t("Follow Up")}
           </div>
           <input
             type="date"
@@ -362,7 +362,7 @@ const PrescriptionDetails = () => {
           <div className="flex justify-between">
             <div className="bg-[#E1EFFE] gap-2 w-fit rounded-lg px-2 py-1 text-[#1E429F] flex items-center text-sm">
               <img src={pdfViewIcon} height={20} width={20} alt="Rotate" />
-              Educational Handouts
+              {t("Educational Handouts")}
             </div>
           </div>
           <div className="pt-4">
@@ -380,8 +380,8 @@ const PrescriptionDetails = () => {
           </div>
           <div className="mt-3">
             <div className="flex justify-between my-4 text-[#5E6066]">
-              <div className=" ">Relevant Handouts</div>
-              <div>Add to print with Prescription</div>
+              <div className=" ">{t("Relevant Handouts")}</div>
+              <div>{t("Add to print with Prescription")}</div>
             </div>
 
             {isMedicalHandobts ? (
@@ -421,13 +421,13 @@ const PrescriptionDetails = () => {
                       ) ? (
                         <SecondaryButton
                           onClick={() => addHandoubtsToPrint(handobts)}
-                          buttonName="Add"
+                          buttonName={t("Add")}
                           width="w-1/2"
                         />
                       ) : (
                         <SecondaryButton
                           onClick={() => removeHandobutsToPrint(handobts)}
-                          buttonName="Cancel"
+                          buttonName={t("Cancel")}
                           width="w-1/2"
                         />
                       )}
@@ -450,58 +450,90 @@ const PrescriptionDetails = () => {
                 height={20}
                 alt="Rotate"
               />
-              Signatures
+              {t("Signature")}
             </div>
           </div>
           <div className="flex justify-between my-4 text-[#5E6066]">
-            <div className=" ">Available Assets</div>
-            <div>Add to print with Prescription</div>
+            <div className=" ">{t("Available Assets")}</div>
+            <div>{t("Add to print with Prescription")}</div>
           </div>
+          {signature === null || stamp === null ? (
+            <div className="text-red-500 text-center">
+              {t("No Signature & Stamp are available to add")} !
+            </div>
+          ) : (
+            <>
+              <div className="flex text-[#2D2E33] items-center justify-between">
+                <div
+                  className={`border  ${
+                    prescriptionData.signature === false
+                      ? "border-[#D1D5DB] bg-[#F9FAFB] text-[#2D2E33]"
+                      : "border-[#03543F] bg-[#DEF7EC] text-[#03543F]"
+                  }   w-[40%] p-2.5 mb-4 flex  items-center justify-between  rounded-md`}
+                >
+                  <span>
+                    {isUserLoading ? (
+                      <Skeleton width={100} height={10} />
+                    ) : (
+                      <img
+                        src={`data:image/jpeg;base64,${signature}`}
+                        alt="signature"
+                        height={80}
+                        width={80}
+                      />
+                    )}
+                  </span>
+                  <span className="text-[#2D2E33]">{t("Signature")}</span>
+                </div>
+                <div className="w-1/2 flex justify-end">
+                  <SecondaryButton
+                    buttonName={
+                      prescriptionData.signature === true
+                        ? `${t("Cancel")}`
+                        : `${t("Add")}`
+                    }
+                    width="w-1/2"
+                    onClick={() => onAddSignatureToPrint()}
+                  />
+                </div>
+              </div>
 
-          <div className="flex text-[#2D2E33] items-center justify-between">
-            <div
-              className={`border  ${
-                prescriptionData.signature === false
-                  ? "border-[#D1D5DB] bg-[#F9FAFB] text-[#2D2E33]"
-                  : "border-[#03543F] bg-[#DEF7EC] text-[#03543F]"
-              }   w-[40%] p-2.5 mb-4 flex  items-center justify-between  rounded-md`}
-            >
-              <span>
-                <img src={signature} alt="signature" />
-              </span>
-              <span className="text-[#2D2E33]">Signature</span>
-            </div>
-            <div className="w-1/2 flex justify-end">
-              <SecondaryButton
-                buttonName={
-                  prescriptionData.signature === true ? "Cancel" : "Add"
-                }
-                width="w-1/2"
-                onClick={() => onAddSignatureToPrint()}
-              />
-            </div>
-          </div>
-          <div className="flex text-[#2D2E33] justify-between items-center">
-            <div
-              className={`border  ${
-                prescriptionData.stamp === false
-                  ? "border-[#D1D5DB] bg-[#F9FAFB] text-[#2D2E33]"
-                  : "border-[#03543F] bg-[#DEF7EC] text-[#03543F]"
-              }   w-[40%] p-2.5 mb-4 flex  items-center justify-between  rounded-md`}
-            >
-              <span>
-                <img src={stamp} alt="stamp" />
-              </span>
-              <span>Stamp</span>
-            </div>
-            <div className="w-1/2 flex justify-end">
-              <SecondaryButton
-                buttonName={prescriptionData.stamp === true ? "Cancel" : "Add"}
-                width="w-1/2"
-                onClick={() => onAddStampToPrint()}
-              />
-            </div>
-          </div>
+              <div className="flex text-[#2D2E33] justify-between items-center">
+                <div
+                  className={`border  ${
+                    prescriptionData.stamp === false
+                      ? "border-[#D1D5DB] bg-[#F9FAFB] text-[#2D2E33]"
+                      : "border-[#03543F] bg-[#DEF7EC] text-[#03543F]"
+                  }   w-[40%] p-2.5 mb-4 flex  items-center justify-between  rounded-md`}
+                >
+                  <span>
+                    {isUserLoading ? (
+                      <Skeleton width={100} height={10} />
+                    ) : (
+                      <img
+                        src={`data:image/jpeg;base64,${stamp}`}
+                        alt="stamp"
+                        height={50}
+                        width={50}
+                      />
+                    )}
+                  </span>
+                  <span>{t("Stamp")}</span>
+                </div>
+                <div className="w-1/2 flex justify-end">
+                  <SecondaryButton
+                    buttonName={
+                      prescriptionData.stamp === true
+                        ? `${t("Cancel")}`
+                        : `${t("Add")}`
+                    }
+                    width="w-1/2"
+                    onClick={() => onAddStampToPrint()}
+                  />
+                </div>
+              </div>
+            </>
+          )}
         </div>
       </div>
     </div>

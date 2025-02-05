@@ -35,7 +35,9 @@ const useGetWellnessRecord = () => {
   }, [id]);
 
   useEffect(() => {
-    getWellnessRecord();
+    if (id !== undefined) {
+      getWellnessRecord();
+    }
   }, [id, getWellnessRecord]);
 
   return {

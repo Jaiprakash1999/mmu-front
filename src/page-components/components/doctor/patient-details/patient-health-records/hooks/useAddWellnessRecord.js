@@ -1,5 +1,4 @@
 import axios from "axios";
-import moment from "moment";
 import { useState } from "react";
 import { useSelector } from "react-redux";
 import { toast } from "react-toastify";
@@ -8,39 +7,41 @@ const { REACT_APP_API_KEY } = process.env;
 const useAddWellnessRecord = ({
   wellnessRecordInfo = {},
   getWellnessRecord = () => {},
+  setActiveHealthTab = () => {},
 }) => {
   const [isAddingWellness, setIsAddingWellness] = useState(false);
   const patientData = useSelector((state) => state.patientDetails);
-  const { id, patientId } = patientData || {};
+  const { id } = patientData || {};
 
   const {
-    height = "",
-    weight = "",
-    temperature = "",
-    pulseRate = "",
-    bloodPressure = "",
-    lungs = "",
-    respiratoryRate = "",
-    spo2 = "",
+    height,
+    weight,
+    temperature,
+    pulseRate,
+    bloodPressure,
+    lungs,
+    respiratoryRate,
+    spo2,
+    heartRate,
   } = wellnessRecordInfo || {};
 
   const onSubmittingWellness = async () => {
     setIsAddingWellness(true);
     try {
       const token = localStorage.getItem("authToken");
-      const res = await axios.post(
+      await axios.post(
         `${REACT_APP_API_KEY}/api/v1/mmu/records/vital`,
         {
           visitId: id,
-          patient: patientId,
-          height: height,
-          weight: weight,
+          weightInKg: +weight,
+          heightInCm: +height,
+          heartRateInBpm: +heartRate,
           lungs: lungs,
-          temperature: temperature,
-          spo2: spo2,
+          tempratureInCelcuis: +temperature,
           bloodPressure: bloodPressure,
-          respiratoryRate: respiratoryRate,
-          pulseRate: pulseRate,
+          spo2InPercent: +spo2,
+          respiratoryRateInBpm: +respiratoryRate,
+          pulseRateInBpm: +pulseRate,
         },
         {
           headers: {
@@ -49,10 +50,11 @@ const useAddWellnessRecord = ({
           },
         }
       );
-      console.log(res.data);
-      toast.success("Wellness record is submitted successfully !");
+
+      toast.success("Vital record is submitted successfully !");
+      getWellnessRecord();
       setTimeout(() => {
-        getWellnessRecord();
+        setActiveHealthTab("");
       }, 1000);
     } catch (error) {
       toast.error(error?.response?.data?.message);
