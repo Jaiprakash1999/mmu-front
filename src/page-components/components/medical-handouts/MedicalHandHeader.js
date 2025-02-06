@@ -7,6 +7,8 @@ import { useDispatch } from "react-redux";
 import { useSelector } from "react-redux";
 import { setActiveNavbarTab } from "../../../redux-store/slice/activeNavbarSlice";
 import { clearNotifications } from "../../../redux-store/slice/notificationSlice";
+import UserProfile from "../user-profile/UserProfile";
+import { useState } from "react";
 
 const MedicalHandHeader = () => {
   const { t } = useTranslation();
@@ -17,8 +19,7 @@ const MedicalHandHeader = () => {
     dispatch(setActiveNavbarTab(value));
     dispatch(clearNotifications());
   };
-
-  // const [openProfile, setOpenProfile] = useState(false);
+  const [openProfile, setOpenProfile] = useState(false);
 
   return (
     <div className="fixed border-b w-full bg-white p-1">
@@ -45,14 +46,17 @@ const MedicalHandHeader = () => {
 
           <button
             className=" cursor-pointer"
-            // onClick={() => {
-            //   setOpenProfile((prev) => !prev);
-            // }}
+            onClick={() => {
+              setOpenProfile((prev) => !prev);
+            }}
           >
             <img src={ParchaaHip} alt="ParchaaHip" />
           </button>
         </div>
-        {/* <Profile openProfile={openProfile} setOpenProfile={setOpenProfile} /> */}
+        <UserProfile
+          openProfile={openProfile}
+          setOpenProfile={setOpenProfile}
+        />
       </div>
     </div>
   );
