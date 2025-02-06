@@ -16,6 +16,8 @@ import MedicalHandout from "../medical-handouts/MedicalHandout";
 import MedicalHandHeader from "../medical-handouts/MedicalHandHeader";
 import UsersManagementHeader from "../user-management/UsersManagementHeader";
 import UsersManagement from "../user-management/UsersManagement";
+import PatientListHeader from "../patient-list/PatientListHeader";
+import PatientList from "../patient-list/PatientList";
 
 const Welcome = () => {
   const activeNavbar = useSelector((state) => state.activeNavbar);
@@ -30,6 +32,7 @@ const Welcome = () => {
         {activeNavbar === "setting" && <SettingsHeader />}
         {activeNavbar === "medical_handouts" && <MedicalHandHeader />}
         {activeNavbar === "user_management" && <UsersManagementHeader />}
+        {activeNavbar === "patient_list" && <PatientListHeader />}
       </div>
       <div className="flex w-full relative pt-14">
         <div
@@ -60,6 +63,7 @@ const Welcome = () => {
           {activeNavbar === "setting" && <Settings />}
           {activeNavbar === "medical_handouts" && <MedicalHandout />}
           {activeNavbar === "user_management" && <UsersManagement />}
+          {activeNavbar === "patient_list" && <PatientList />}
         </div>
       </div>
     </div>

@@ -43,7 +43,7 @@ const Login = ({ setIsLogin = () => {}, setIsResetPassword = () => {} }) => {
       <form>
         <div className="my-4">
           <label className="text-[#111928] text-sm font-medium">
-            {t("Your email")}
+            {t("Your username")}
           </label>
           <input
             type="text"
@@ -99,7 +99,7 @@ const Login = ({ setIsLogin = () => {}, setIsResetPassword = () => {} }) => {
             </p>
           )}
         </div>
-        <div className="flex justify-between item-center">
+        {/* <div className="flex justify-between item-center">
           <div className="flex item-center gap-1">
             <div>
               <input type="checkbox" />
@@ -119,14 +119,15 @@ const Login = ({ setIsLogin = () => {}, setIsResetPassword = () => {} }) => {
                 setIsLogin(false);
                 setIsResetPassword(false);
               }}
-              // onClick={forgotPassword}
-              // disabled={isForgotPasswordLoading}
+              onClick={forgotPassword}
+              disabled={isForgotPasswordLoading}
             >
-              {t("Forgot password?")}
-              {/* {isForgotPasswordLoading ? "Loading..." : "Forgot password?"} */}
+              {isForgotPasswordLoading
+                ? t("Loading...")
+                : t("Forgot password?")}
             </button>
           </div>
-        </div>
+        </div> */}
 
         <button
           onClick={(e) => handleSubmit(e)}

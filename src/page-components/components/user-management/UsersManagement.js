@@ -5,11 +5,15 @@ import PrimaryButton from "../../common-components/Buttons/PrimaryButton";
 import { useTranslation } from "react-i18next";
 import ListLoader from "../../common-components/ListLoader";
 import moment from "moment";
+import AlertButton from "../../common-components/Buttons/AlertButton";
+import useDeleteUser from "./hooks/useDeleteUser";
+import { USER_TYPE } from "../../utils/userType";
 
 const UsersManagement = () => {
   const { t } = useTranslation();
   const [isCreateUserModal, setIsCreateUserModal] = useState(null);
   const { allUsers, isUserLoading, getAllUsers } = useGetAllUser();
+  const { onDelete, isUserDeleting } = useDeleteUser();
 
   const onOpenModal = (value) => {
     // setUserType(value);
@@ -60,14 +64,19 @@ const UsersManagement = () => {
                   return (
                     <div
                       key={id}
-                      className="grid grid-cols-5 border-b last:border-b-0 p-2"
+                      className="grid grid-cols-5 border-b items-center last:border-b-0 p-2"
                     >
                       <div>{username}</div>
                       <div>{name}</div>
                       <div>{mobileNumber}</div>
-                      <div>{userType}</div>
-                      <div>
+                      <div>{USER_TYPE[userType] || "--"}</div>
+                      <div className="flex items-center justify-between">
                         {moment(createdAt).format("DD-MM-yyyy | hh:mm A")}
+                        <AlertButton
+                          buttonName={isUserDeleting ? "Deleting" : "Delete"}
+                          onClick={() => onDelete(id)}
+                          disabled={isUserDeleting}
+                        />
                       </div>
                     </div>
                   );
