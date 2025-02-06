@@ -13,6 +13,24 @@ const useLogin = ({ formData }) => {
 
   const navigate = useNavigate();
 
+  const getUser = async (token) => {
+    try {
+      const res = await axios.get(
+        `${REACT_APP_API_KEY}/api/v1/mmu/auth/user/getDetails`,
+        {
+          params: {},
+          headers: {
+            Authorization: `Bearer ${token}`,
+            "ngrok-skip-browser-warning": "hgs",
+          },
+        }
+      );
+      return res.data;
+    } catch (error) {
+      console.log(error, "error");
+    }
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -27,9 +45,14 @@ const useLogin = ({ formData }) => {
       setLoginData(res.data);
       initializeSocket(token);
       toast.success("Login successfully !");
-      setTimeout(() => {
-        navigate("/welcome");
-      }, 200);
+      const userData = await getUser(token);
+      // Save user data in sessionStorage
+      sessionStorage.setItem("userDetails", JSON.stringify(userData)); // Store user data as a string
+
+      navigate("/welcome");
+      // setTimeout(() => {
+      //   navigate("/welcome");
+      // }, 300);
     } catch (err) {
       console.log(err, "err");
       setLoginError(err);

@@ -4,16 +4,16 @@ import ParchaaHip from "../../../images/parchaaHip.svg";
 import Bell from "../../../images/bell.svg";
 import { useSelector } from "react-redux";
 import { clearNotifications } from "../../../redux-store/slice/notificationSlice";
-// import Profile from "./Profile";
 import { useDispatch } from "react-redux";
+import { useState } from "react";
+import UserProfile from "../user-profile/UserProfile";
 // import SearchInput from "../../common-components/SearchInput";
 
 const CommunicationHeader = () => {
   const { t } = useTranslation();
   const unreadCount = useSelector((state) => state.allNotification.unreadCount);
   const dispatch = useDispatch();
-  // const [openProfile, setOpenProfile] = useState(false);
-
+  const [openProfile, setOpenProfile] = useState(false);
   const onClear = () => {
     dispatch(clearNotifications());
   };
@@ -42,14 +42,17 @@ const CommunicationHeader = () => {
           </button>
           <button
             className=" cursor-pointer"
-            // onClick={() => {
-            //   setOpenProfile((prev) => !prev);
-            // }}
+            onClick={() => {
+              setOpenProfile((prev) => !prev);
+            }}
           >
             <img src={ParchaaHip} alt="ParchaaHip" />
           </button>
         </div>
-        {/* <Profile openProfile={openProfile} setOpenProfile={setOpenProfile} /> */}
+        <UserProfile
+          openProfile={openProfile}
+          setOpenProfile={setOpenProfile}
+        />
       </div>
     </div>
   );

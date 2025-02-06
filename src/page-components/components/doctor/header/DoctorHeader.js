@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import ArrowBack from "../../../../images/back_arrow.svg";
 import { useDispatch, useSelector } from "react-redux";
@@ -11,12 +11,14 @@ import { faVideo } from "@fortawesome/free-solid-svg-icons";
 import { useTranslation } from "react-i18next";
 import { setActiveNavbarTab } from "../../../../redux-store/slice/activeNavbarSlice";
 import { clearNotifications } from "../../../../redux-store/slice/notificationSlice";
+import UserProfile from "../../user-profile/UserProfile";
 
 const DoctorHeader = ({ setReferalModal = () => {} }) => {
   const navigate = useNavigate();
   const { t } = useTranslation();
   const patientData = useSelector((state) => state.patientDetails);
   const unreadCount = useSelector((state) => state.allNotification.unreadCount);
+  const [openProfile, setOpenProfile] = useState(false);
 
   const dispatch = useDispatch();
 
@@ -87,10 +89,14 @@ const DoctorHeader = ({ setReferalModal = () => {} }) => {
             </span>
           ) : null}
         </button>
-        <button className="flex justify-center">
+        <button
+          className=" cursor-pointer"
+          onClick={() => setOpenProfile((prev) => !prev)}
+        >
           <img src={ParchaaHip} alt="ParchaaHip" height={28} width={28} />
         </button>
       </div>
+      <UserProfile openProfile={openProfile} setOpenProfile={setOpenProfile} />
     </div>
   );
 };

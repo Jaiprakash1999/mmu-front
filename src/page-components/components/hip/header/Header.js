@@ -3,7 +3,6 @@ import SecondaryButton from "../../../common-components/Buttons/SecondaryButton"
 import ParchaaHip from "../../../../images/parchaaHip.svg";
 import DatePicker from "../../../common-components/DatePicker";
 import Bell from "../../../../images/bell.svg";
-// import Profile from "./Profile";
 import { useDispatch, useSelector } from "react-redux";
 import { setPatientVisitDate } from "../../../../redux-store/slice/patientVisitDate";
 import moment from "moment";
@@ -13,10 +12,12 @@ import { fetchLocation } from "./fetchLocation";
 import { useTranslation } from "react-i18next";
 import { setActiveNavbarTab } from "../../../../redux-store/slice/activeNavbarSlice";
 import { clearNotifications } from "../../../../redux-store/slice/notificationSlice";
+import { useState } from "react";
+import UserProfile from "../../user-profile/UserProfile";
 
 const Header = () => {
   const dispatch = useDispatch();
-  // const [openProfile, setOpenProfile] = useState(false);
+  const [openProfile, setOpenProfile] = useState(false);
   const currentDate = useSelector((state) => state.patientVisitDate);
   const globalSearch = useSelector((state) => state.globalSearch);
   const unreadCount = useSelector((state) => state.allNotification.unreadCount);
@@ -112,11 +113,17 @@ const Header = () => {
               ) : null}
             </button>
           </div>
-          <button className=" cursor-pointer">
+          <button
+            className=" cursor-pointer"
+            onClick={() => setOpenProfile((prev) => !prev)}
+          >
             <img src={ParchaaHip} alt="ParchaaHip" />
           </button>
         </div>
-        {/* <Profile openProfile={openProfile} setOpenProfile={setOpenProfile} /> */}
+        <UserProfile
+          openProfile={openProfile}
+          setOpenProfile={setOpenProfile}
+        />
       </div>
     </div>
   );

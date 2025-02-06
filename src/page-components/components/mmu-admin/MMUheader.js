@@ -9,6 +9,8 @@ import { clearNotifications } from "../../../redux-store/slice/notificationSlice
 import { setGlobalSearch } from "../../../redux-store/slice/globalSearchSlice";
 import { fetchLocation } from "../hip/header/fetchLocation";
 import { FaLocationDot } from "react-icons/fa6";
+import { useState } from "react";
+import UserProfile from "../user-profile/UserProfile";
 
 const MMUheader = () => {
   const { t } = useTranslation();
@@ -25,7 +27,7 @@ const MMUheader = () => {
     dispatch(setGlobalSearch(value));
   };
 
-  // const [openProfile, setOpenProfile] = useState(false);
+  const [openProfile, setOpenProfile] = useState(false);
 
   return (
     <div className="fixed border-b w-full bg-white p-1">
@@ -74,14 +76,17 @@ const MMUheader = () => {
 
           <button
             className=" cursor-pointer"
-            // onClick={() => {
-            //   setOpenProfile((prev) => !prev);
-            // }}
+            onClick={() => {
+              setOpenProfile((prev) => !prev);
+            }}
           >
             <img src={ParchaaHip} alt="ParchaaHip" />
           </button>
         </div>
-        {/* <Profile openProfile={openProfile} setOpenProfile={setOpenProfile} /> */}
+        <UserProfile
+          openProfile={openProfile}
+          setOpenProfile={setOpenProfile}
+        />
       </div>
     </div>
   );
