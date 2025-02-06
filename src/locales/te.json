@@ -283,5 +283,18 @@
   "Username": "వినియోగదారు పేరు",
   "Mobile No.": "మొబైల్ నంబర్",
   "Email ID": "ఈమెయిల్ ఐడి",
-  "Switch Account": "ఖాతా మార్చండి"
+  "Switch Account": "ఖాతా మార్చండి",
+
+  "Managed by": "నిర్వహించిన వారు",
+  "Patients Managed": "నిర్వహించిన రోగులు",
+  "username": "వినియోగదారు పేరు",
+  "Log Out": "లాగ్ అవుట్",
+  "Add MMU Head": "MMU అధికారిని జోడించండి",
+  "Add MMU Staff": "MMU సిబ్బందిని జోడించండి",
+  "Sign in with your username and password.": "మీ వినియోగదారు పేరు మరియు సంకేతపదంతో సైన్ ఇన్ చేయండి.",
+  "Enter your username": "మీ వినియోగదారు పేరును నమోదు చేయండి",
+  "Enter your password": "మీ సంకేతపదాన్ని నమోదు చేయండి",
+  "Anywhere": "ఎక్కడైనా",
+  "Digital": "డిజిటల్",
+  "Care": "సంరక్షణ"
 }

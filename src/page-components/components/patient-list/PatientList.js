@@ -47,7 +47,7 @@ const PatientList = () => {
         </div>
 
         <div className="border mb-16 mt-5">
-          <div className="grid text-base border-b uppercase items-center grid-cols-6 bg-[#F9FAFB] text-[#6B7280]">
+          <div className="grid text-base border-b uppercase items-center grid-cols-7 bg-[#F9FAFB] text-[#6B7280]">
             <div className="border-r p-2 border-[#D7D7D7]">
               {t("Patient ID")}
             </div>
@@ -73,14 +73,9 @@ const PatientList = () => {
                   name,
                   gender,
                   age,
-                  thumbnail,
-                  latitude,
-                  longitude,
-                  state,
+
                   address,
-                  district,
-                  city,
-                  tehsil,
+
                   bloodGroup,
                   registrationTag,
                   registrationDate,
@@ -98,7 +93,7 @@ const PatientList = () => {
                   >
                     <div
                       key={index}
-                      className="grid hover:bg-[#F9FAFF] grid-cols-6  items-center"
+                      className="grid hover:bg-[#F9FAFF] grid-cols-7  items-center"
                     >
                       <div className="p-3">{id}</div>
                       <div className="p-3">{name || "--"}</div>
@@ -107,6 +102,7 @@ const PatientList = () => {
                         {gender} ({age || "--"})
                       </div>
                       <div className="p-3  ">{bloodGroup || "--"}</div>
+                      <div className="p-3  ">{registrationTag || "--"}</div>
                       <div className="p-3 flex  justify-between items-center">
                         <AlertButton
                           onClick={() => {

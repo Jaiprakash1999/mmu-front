@@ -1,13 +1,14 @@
 import React, { useCallback, useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
+import { USER_TYPE } from "../../utils/userType";
 
 const UserProfile = ({ setOpenProfile = () => {}, openProfile = false }) => {
   const { t } = useTranslation();
   const userDeatils = JSON.parse(sessionStorage.getItem("userDetails"));
   const {
     age,
-    id,
+    // id,
     email,
     name,
     mobileNumber,
@@ -57,12 +58,14 @@ const UserProfile = ({ setOpenProfile = () => {}, openProfile = false }) => {
           <span className="text-[#1F2A37] font-semibold">
             {name} <span className="font-light">({age})</span>
           </span>
-          <span className="cursor-pointer font-normal">{userType}</span>
+          <span className="cursor-pointer font-normal">
+            {USER_TYPE[userType]}
+          </span>
         </div>
-        <div className="grid px-3 mb-2 grid-cols-2">
+        {/* <div className="grid px-3 mb-2 grid-cols-2">
           <div className="text-secondary">{t("ID")}:</div>
           <div>{id}</div>
-        </div>
+        </div> */}
         <div className="grid px-3 mb-2 grid-cols-2">
           <div className="text-secondary">{t("Username")}:</div>
           <div>{username}</div>
@@ -96,7 +99,7 @@ const UserProfile = ({ setOpenProfile = () => {}, openProfile = false }) => {
           </div>
         </div>
         <div className="border-t py-2 hover:underline text-center text-[#F05252] cursor-pointer px-3">
-          <button onClick={() => onLogout()}> {t("Switch Account")}</button>
+          <button onClick={() => onLogout()}> {t("Log Out")}</button>
         </div>
       </div>
     )

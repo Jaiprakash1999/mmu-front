@@ -264,5 +264,17 @@
   "Username": "Username",
   "Mobile No.": "Mobile No.",
   "Email ID": "Email ID",
-  "Switch Account": "Switch Account"
+  "Switch Account": "Switch Account",
+  "Managed by": "Managed by",
+  "Patients Managed": "Patients Managed",
+  "username": "username",
+  "Log Out": "Log Out",
+  "Add MMU Head": "Add MMU Head",
+  "Add MMU Staff": "Add MMU Staff",
+  "Sign in with your username and password.": "Sign in with your username and password.",
+  "Enter your username": "Enter your username",
+  "Enter your password": "Enter your password",
+  "Anywhere": "Anywhere",
+  "Digital": "Digital",
+  "Care": "Care"
 }
