@@ -1,7 +1,9 @@
 import React, { useCallback, useEffect, useRef } from "react";
+import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 
 const UserProfile = ({ setOpenProfile = () => {}, openProfile = false }) => {
+  const { t } = useTranslation();
   const userDeatils = JSON.parse(sessionStorage.getItem("userDetails"));
   const {
     age,
@@ -58,24 +60,24 @@ const UserProfile = ({ setOpenProfile = () => {}, openProfile = false }) => {
           <span className="cursor-pointer font-normal">{userType}</span>
         </div>
         <div className="grid px-3 mb-2 grid-cols-2">
-          <div className="text-secondary">ID:</div>
+          <div className="text-secondary">{t("ID")}:</div>
           <div>{id}</div>
         </div>
         <div className="grid px-3 mb-2 grid-cols-2">
-          <div className="text-secondary">Username:</div>
+          <div className="text-secondary">{t("Username")}:</div>
           <div>{username}</div>
         </div>
         <div className="grid px-3 mb-2 grid-cols-2">
-          <div className="text-secondary">Mobile No.:</div>
+          <div className="text-secondary">{t("Mobile No.")}:</div>
           <div>{mobileNumber}</div>
         </div>
         <div className="grid px-3 mb-2 grid-cols-2">
-          <div className="text-secondary">Email ID:</div>
+          <div className="text-secondary">{t("Email ID")}:</div>
           <div>{email}</div>
         </div>
         <div className="grid px-3 mb-2 grid-cols-2">
           <div>
-            <div className="text-secondary">Signature</div>
+            <div className="text-secondary">{t("Signature")}</div>
             <img
               src={`data:image/jpeg;base64,${signature}`}
               alt="signature"
@@ -84,7 +86,7 @@ const UserProfile = ({ setOpenProfile = () => {}, openProfile = false }) => {
             />
           </div>
           <div>
-            <div className="text-secondary">Stamp</div>
+            <div className="text-secondary">{t("Stamp")}</div>
             <img
               src={`data:image/jpeg;base64,${stamp}`}
               alt="signature"
@@ -94,7 +96,7 @@ const UserProfile = ({ setOpenProfile = () => {}, openProfile = false }) => {
           </div>
         </div>
         <div className="border-t py-2 hover:underline text-center text-[#F05252] cursor-pointer px-3">
-          <button onClick={() => onLogout()}> Switch Account</button>
+          <button onClick={() => onLogout()}> {t("Switch Account")}</button>
         </div>
       </div>
     )
