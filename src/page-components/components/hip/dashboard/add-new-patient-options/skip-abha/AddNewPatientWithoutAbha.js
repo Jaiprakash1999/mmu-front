@@ -3,10 +3,12 @@ import { FaCamera, FaCloudUploadAlt } from "react-icons/fa";
 import moment from "moment";
 import { useDispatch, useSelector } from "react-redux";
 import Select from "../../../../../common-components/Select";
+import MultiSelectWithSearch from "../../../../../common-components/MultiSelectWithSearch";
 import {
   BLOOD_GROUP_OPTIONS,
   GENDER,
   MONDAL_NAME,
+  TAGS,
 } from "../../../../../constants/Constant";
 import { formatArray } from "../../../../../utils/formateArray";
 import PrimaryButton from "../../../../../common-components/Buttons/PrimaryButton";
@@ -15,6 +17,7 @@ import {
   faAngleDown,
   faAngleUp,
   faCircleUser,
+  faXmark,
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import useAddPatientWithoutAbha from "./hooks/useAddPatientWithoutAbha";
@@ -289,7 +292,7 @@ const AddNewPatientWithoutAbha = ({ setPatient = () => {} }) => {
         />
       </div>
       <div className="text-sm text-[#2D2E33] mb-2 flex-col">
-        <label className="mb-1">{t("Mondal")}</label>
+        <label className="mb-1">{t("Mandal")}</label>
         <Select
           options={formatArray(MONDAL_NAME)}
           readOnly
@@ -312,7 +315,33 @@ const AddNewPatientWithoutAbha = ({ setPatient = () => {} }) => {
         />
       </div>
 
-      <div className="flex bg-white py-2 mt-5  gap-3 justify-center">
+      <div className="flex flex-col">
+        <label className="text-sm mb-0.5 text-[#111928]">{t("Tags")}</label>
+        <MultiSelectWithSearch
+          options={TAGS}
+          multiple={true}
+          showIcon={true}
+          readOnly={false}
+          required={false}
+          onChange={handleChange}
+          placeholder={t("Select")}
+          name="tags"
+          labelKey="label"
+          valueKey="value"
+          // isOnClear={isOnClear}
+          // setIsOnClear={setIsOnClear}
+          showPrefixIcon={false}
+          upIcon={faAngleUp}
+          downIcon={faAngleDown}
+          deleteIcon={faXmark}
+          defaultOptions={[]}
+          openTopPosition="top-2"
+          closeTopPosition="top-2"
+          className="focus:outline-none text-[#2D2E33] bg-[#F9FAFB] font-normal rounded-lg ps-4 border placeholder:text-[#9CA3AF] placeholder:font-normal  border-[#D1D5DB] text-sm py-2 w-full focus:border-[#2D2E33]"
+        />
+      </div>
+
+      <div className="flex bg-white py-2  gap-3 justify-center">
         <PrimaryButton
           onClick={(e) => onAddNew(e)}
           disabled={!isFormValid() || isAddPatientLoading}

@@ -5,28 +5,36 @@ import PrimaryButton from "../../common-components/Buttons/PrimaryButton";
 import { useTranslation } from "react-i18next";
 import ListLoader from "../../common-components/ListLoader";
 import moment from "moment";
+import AlertButton from "../../common-components/Buttons/AlertButton";
+import useDeleteUser from "./hooks/useDeleteUser";
+import { USER_TYPE } from "../../utils/userType";
+import { ToastContainer } from "react-toastify";
 
 const UsersManagement = () => {
   const { t } = useTranslation();
   const [isCreateUserModal, setIsCreateUserModal] = useState(null);
+  const [selectedId, setSelectedId] = useState(null);
   const { allUsers, isUserLoading, getAllUsers } = useGetAllUser();
+  const { onDelete, isUserDeleting } = useDeleteUser({ getAllUsers });
 
   const onOpenModal = (value) => {
     // setUserType(value);
     setIsCreateUserModal(value);
   };
+
   return (
     <div className="m-5 text-sm text-primary">
+      <ToastContainer />
       <div className="my-5">
         <div className="flex items-center justify-between">
           <div>{t("MMU Heads")}</div>
           <div className="gap-5 flex items-center">
             <PrimaryButton
-              buttonName={t("New MMU Staff")}
+              buttonName={t("Add MMU Staff")}
               onClick={() => onOpenModal("MMUSTAFF")}
             />
             <PrimaryButton
-              buttonName={t("New MMU Head")}
+              buttonName={t("Add MMU Head")}
               onClick={() => onOpenModal("MMUHEAD")}
             />
           </div>
@@ -60,14 +68,26 @@ const UsersManagement = () => {
                   return (
                     <div
                       key={id}
-                      className="grid grid-cols-5 border-b last:border-b-0 p-2"
+                      className="grid grid-cols-5 border-b items-center last:border-b-0 p-2"
                     >
                       <div>{username}</div>
                       <div>{name}</div>
                       <div>{mobileNumber}</div>
-                      <div>{userType}</div>
-                      <div>
+                      <div>{USER_TYPE[userType] || "--"}</div>
+                      <div className="flex items-center justify-between">
                         {moment(createdAt).format("DD-MM-yyyy | hh:mm A")}
+                        <AlertButton
+                          buttonName={
+                            isUserDeleting && selectedId === id
+                              ? "Deleting"
+                              : "Delete"
+                          }
+                          onClick={() => {
+                            setSelectedId(id);
+                            onDelete(id);
+                          }}
+                          disabled={isUserDeleting && selectedId === id}
+                        />
                       </div>
                     </div>
                   );

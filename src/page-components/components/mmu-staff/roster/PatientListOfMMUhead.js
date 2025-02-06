@@ -5,6 +5,7 @@ import Pagination from "../../../common-components/Pagination";
 import { useTranslation } from "react-i18next";
 import { firstLetterCapital } from "../../../utils/firstLetterCapital";
 import moment from "moment";
+import { USER_TYPE } from "../../../utils/userType";
 
 const PatientListOfMMUhead = ({
   setActiveComponent = () => {},
@@ -33,7 +34,7 @@ const PatientListOfMMUhead = ({
           <div className="flex items-center">
             <div className="text-secondary">{t("MMU Name")} : </div>
             <div className="ms-2">
-              {name} ({userType})
+              {name} ({USER_TYPE[userType] || "--"})
             </div>
           </div>
         </div>
@@ -44,7 +45,7 @@ const PatientListOfMMUhead = ({
             </div>
             <div className="border-r p-2 border-[#D7D7D7]">{t("Address")}</div>
             <div className="border-r p-2 border-[#D7D7D7]">
-              {t("Booked by")}
+              {t("Managed by")}
             </div>
             <div className="border-r p-2 border-[#D7D7D7]">
               {t("Booked at")}
@@ -97,7 +98,7 @@ const PatientListOfMMUhead = ({
         </div>
       </div>
       <div
-        className="bg-white w-[85%] fixed bottom-0 p-3"
+        className="bg-white w-[95.6%] fixed bottom-0 p-3"
         style={{ boxShadow: "0px 0px 1px rgba(0,0,0,0.2)" }}
       >
         <Pagination

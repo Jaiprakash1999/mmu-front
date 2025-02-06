@@ -7,7 +7,7 @@ const Home = () => {
   const { t } = useTranslation();
   return (
     <div>
-      <div className="flex items-center justify-center text-3xl gap-5">
+      <div className="flex items-center justify-center text-3xl gap-2">
         <img src={ParchaaLogo} alt="ParchaaLogo" height={70} width={70} />
         <span className="text-[#4B6AF5]">{t("parchaa")}</span>
         <span className="text-[#14C4D9]">
@@ -16,10 +16,7 @@ const Home = () => {
       </div>
       <div className="mt-7 text-center text-4xl font-medium">
         <div className="text-primary mb-5 text-center ">
-          {t("Bringing")} {t("Healthcare")} {t("Within")}
-        </div>
-        <div className="">
-          {t("Reach")} {t("Everywhere")}
+          {t("Digital")} {t("Care")}, {t("Anywhere")}
         </div>
       </div>
 

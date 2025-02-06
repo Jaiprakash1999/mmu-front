@@ -7,7 +7,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faEye, faEyeSlash } from "@fortawesome/free-solid-svg-icons";
 import { useTranslation } from "react-i18next";
 
-const Login = ({ setIsLogin = () => {}, setIsResetPassword = () => {} }) => {
+const Login = () => {
   const { t } = useTranslation();
   const [formData, setFormData] = useState({ username: "", password: "" });
   const [showPassword, setShowPassword] = useState(false);
@@ -37,20 +37,20 @@ const Login = ({ setIsLogin = () => {}, setIsResetPassword = () => {} }) => {
           {t("Welcome back")}
         </div>
         <div className="text-[#6B7280] font-normal text-base">
-          {t("Sign in with your email and password.")}
+          {t("Sign in with your username and password.")}
         </div>
       </div>
       <form>
         <div className="my-4">
           <label className="text-[#111928] text-sm font-medium">
-            {t("Your email")}
+            {t("Enter your username")}
           </label>
           <input
             type="text"
             name="username"
             value={formData.username}
             onChange={handleInputChange}
-            placeholder="Enter your email"
+            placeholder={t("Enter your username")}
             className={
               userDetails.emailError !== ""
                 ? "w-full text-sm font-normal text-[#C81E1E] p-2.5 bg-[#FDF2F2] border border-[#F05252] rounded-lg mt-1 focus:outline-none"
@@ -65,14 +65,14 @@ const Login = ({ setIsLogin = () => {}, setIsResetPassword = () => {} }) => {
         </div>
         <div className="my-4 relative flex flex-col">
           <label className="text-[#111928] text-sm font-medium">
-            {t("Password")}
+            {t("Enter your password")}
           </label>
           <input
             type={showPassword ? "text" : "password"}
             name="password"
             value={formData.password}
             onChange={handleInputChange}
-            placeholder="Enter your password"
+            placeholder={t("Enter your password")}
             className={
               userDetails.passwordError !== ""
                 ? "w-full text-sm font-normal text-[#C81E1E] p-2.5 bg-[#FDF2F2] border border-[#F05252] rounded-lg mt-1 focus:outline-none"
@@ -99,7 +99,7 @@ const Login = ({ setIsLogin = () => {}, setIsResetPassword = () => {} }) => {
             </p>
           )}
         </div>
-        <div className="flex justify-between item-center">
+        {/* <div className="flex justify-between item-center">
           <div className="flex item-center gap-1">
             <div>
               <input type="checkbox" />
@@ -119,14 +119,15 @@ const Login = ({ setIsLogin = () => {}, setIsResetPassword = () => {} }) => {
                 setIsLogin(false);
                 setIsResetPassword(false);
               }}
-              // onClick={forgotPassword}
-              // disabled={isForgotPasswordLoading}
+              onClick={forgotPassword}
+              disabled={isForgotPasswordLoading}
             >
-              {t("Forgot password?")}
-              {/* {isForgotPasswordLoading ? "Loading..." : "Forgot password?"} */}
+              {isForgotPasswordLoading
+                ? t("Loading...")
+                : t("Forgot password?")}
             </button>
           </div>
-        </div>
+        </div> */}
 
         <button
           onClick={(e) => handleSubmit(e)}
