@@ -32,11 +32,8 @@ const useAddPatientWithoutAbha = ({
           yearOfBirth: +patientInfo?.yearOfBirth,
           gender: patientInfo?.gender,
           address: patientInfo?.address,
-<<<<<<< HEAD
           habitat: patientInfo?.habitatId,
-=======
-          // mondal: patientInfo?.mondal,
->>>>>>> 6bc4224a530a11fcaed11c0c3bc6cc752de1da6c
+
           district: patientInfo?.district,
           state: patientInfo?.state,
           pincode: patientInfo?.pincode,
