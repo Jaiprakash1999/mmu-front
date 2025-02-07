@@ -94,9 +94,18 @@ const AddNewPatientWithoutAbha = ({ setPatient = () => {} }) => {
 
   const handleChange = (e) => {
     const { name, value, id } = e.target || {};
-    if (name === "phoneNumber" || name === "pincode") {
+    if (name === "pincode") {
       const numericValue = value.replace(/\D/g, "");
       // Limit to maximum 10 characters
+      const maxLengthValue = numericValue.slice(0, 10);
+      setPatientInfo((prev) => ({ ...prev, [name]: maxLengthValue }));
+    } else if (name === "phoneNumber") {
+      const numericValue = value.replace(/\D/g, "");
+      // Limit to maximum 10 characters
+      if (numericValue.length > 0 && "012345".includes(numericValue[0])) {
+        // If the first character is restricted, do not update the state
+        return;
+      }
       const maxLengthValue = numericValue.slice(0, 10);
       setPatientInfo((prev) => ({ ...prev, [name]: maxLengthValue }));
     } else if (name === "age") {
