@@ -16,12 +16,17 @@ const useDeleteUser = ({ getAllUsers }) => {
           "ngrok-skip-browser-warning": "hgs",
         },
       });
-      toast.success("Patient Deleted Successfully !");
+      toast.success("User Deleted Successfully !");
       setTimeout(() => {
         getAllUsers();
       }, 500);
     } catch (error) {
       console.log(error, "error");
+      if (error.response === undefined) {
+        toast.error("Oops somthing went wrong");
+      } else {
+        toast.error(error?.response?.data?.message);
+      }
     } finally {
       setIsUserDeleting(false);
     }

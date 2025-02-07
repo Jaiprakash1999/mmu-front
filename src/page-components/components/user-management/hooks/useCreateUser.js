@@ -7,6 +7,7 @@ const useCreateUser = ({
   userInfo = {},
   getAllUsers = () => {},
   setIsCreateUserModal = () => {},
+  onReset = () => {},
 }) => {
   const [isUserCreating, setIsUserCreating] = useState(false);
   const {
@@ -50,10 +51,15 @@ const useCreateUser = ({
       );
       getAllUsers();
       setTimeout(() => {
-        setIsCreateUserModal();
+        setIsCreateUserModal(null);
+        onReset();
       }, 1000);
     } catch (error) {
-      toast.error(error?.response?.data?.message);
+      if (error.response === undefined) {
+        toast.error("Oops somthing went wrong");
+      } else {
+        toast.error(error?.response?.data?.message);
+      }
       console.log(error, "error");
     } finally {
       setIsUserCreating(false);

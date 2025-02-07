@@ -7,6 +7,8 @@ import ListLoader from "../../common-components/ListLoader";
 import { DATA } from "./dummyData";
 import AlertButton from "../../common-components/Buttons/AlertButton";
 import { FaAngleDown, FaAngleUp } from "react-icons/fa6";
+import useDeletePatient from "./hooks/useDeletePatient";
+import { ToastContainer } from "react-toastify";
 
 const PatientList = () => {
   const [currentPage, setCurrentPage] = useState(1);
@@ -32,12 +34,15 @@ const PatientList = () => {
     const { value } = e.target | {};
     setInputValue(value);
   };
-  const { patientList, isPatientListLoading } = useGetAllPatient({
-    inputValue,
-  });
+  const { patientList, isPatientListLoading, getPatientList } =
+    useGetAllPatient({
+      inputValue,
+    });
+  const { onDelete, isPatientDeleting } = useDeletePatient({ getPatientList });
 
   return (
     <div>
+      <ToastContainer />
       <div className="p-5 text-primary text-sm">
         <div className="flex text-base items-center justify-between mb-2">
           <h1 className="ms-5">{t("Patient List")}</h1>
@@ -67,13 +72,13 @@ const PatientList = () => {
             {isPatientListLoading ? (
               <ListLoader />
             ) : (
-              DATA.map((item, index) => {
+              patientList.map((item, index) => {
                 const {
                   id,
                   name,
                   gender,
                   age,
-
+                  patientTag,
                   address,
 
                   bloodGroup,
@@ -102,15 +107,18 @@ const PatientList = () => {
                         {gender} ({age || "--"})
                       </div>
                       <div className="p-3  ">{bloodGroup || "--"}</div>
-                      <div className="p-3  ">{registrationTag || "--"}</div>
+                      <div className="p-3  ">{patientTag || "--"}</div>
                       <div className="p-3 flex  justify-between items-center">
                         <AlertButton
+                          disabled={isPatientDeleting}
                           onClick={() => {
                             setSelectedId(id);
-                            // onCheckIn(appointments);
+                            onDelete(id);
                           }}
                           buttonName={
-                            selectedId === id ? "Deleting..." : `${t("Delete")}`
+                            selectedId === id && isPatientDeleting
+                              ? "Deleting..."
+                              : `${t("Delete")}`
                           }
                           width="w-1/2"
                         />

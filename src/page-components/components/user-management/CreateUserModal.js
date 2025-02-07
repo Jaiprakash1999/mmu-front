@@ -38,7 +38,18 @@ const CreateUserModal = ({
 
   const handleInputChange = (e) => {
     const { name, value } = e.target || {};
-    setUserInfo((prev) => ({ ...prev, [name]: value }));
+    if (name === "mobileNumber") {
+      const numericValue = value.replace(/\D/g, "");
+      // Limit to maximum 10 characters
+      if (numericValue.length > 0 && "012345".includes(numericValue[0])) {
+        // If the first character is restricted, do not update the state
+        return;
+      }
+      const maxLengthValue = numericValue.slice(0, 10);
+      setUserInfo((prev) => ({ ...prev, [name]: maxLengthValue }));
+    } else {
+      setUserInfo((prev) => ({ ...prev, [name]: value }));
+    }
   };
 
   const onReset = () => {
@@ -128,6 +139,28 @@ const CreateUserModal = ({
     setWebcamOpen((prevState) => !prevState);
   };
 
+  const isFormValid = () => {
+    const requiredFields = [
+      "username",
+      "password",
+      "confirmPassword",
+      "userType",
+      "name",
+      "mobileNumber",
+      "age",
+      "signature",
+      "stamp",
+    ];
+    if (userInfo.mobileNumber.length > 0) {
+      return (
+        userInfo.mobileNumber.length === 10 &&
+        requiredFields.every((field) => userInfo[field] !== "")
+      );
+    } else {
+      return requiredFields.every((field) => userInfo[field] !== "");
+    }
+  };
+
   const capture = useCallback(() => {
     if (webcamRef.current) {
       const imageSrc = webcamRef.current.getScreenshot();
@@ -141,9 +174,8 @@ const CreateUserModal = ({
     getAllUsers,
     setIsCreateUserModal,
     isCreateUserModal,
+    onReset,
   });
-
-  console.log(userInfo, "userInfo");
 
   return (
     <div>
@@ -202,7 +234,7 @@ const CreateUserModal = ({
           </div>
           <div className="grid gap-5 grid-cols-3">
             <div className="my-2">
-              <div className="text-[#5E6066] mb-2.5">{t("Full Name")}</div>
+              <div className="text-[#5E6066] mb-2.5">{t("Full Name")}*</div>
               <div className="flex">
                 <input
                   type="text"
@@ -215,7 +247,7 @@ const CreateUserModal = ({
               </div>
             </div>
             <div className="my-2">
-              <div className="text-[#5E6066] mb-2.5">{t("Age")}</div>
+              <div className="text-[#5E6066] mb-2.5">{t("Age")}*</div>
               <div className="flex">
                 <input
                   type="text"
@@ -228,7 +260,7 @@ const CreateUserModal = ({
               </div>
             </div>
             <div className="my-2">
-              <div className="text-[#5E6066] mb-2.5">{t("Mobile Number")}</div>
+              <div className="text-[#5E6066] mb-2.5">{t("Mobile Number")}*</div>
               <div className="flex">
                 <input
                   type="text"
@@ -242,7 +274,7 @@ const CreateUserModal = ({
             </div>
 
             <div className="my-2">
-              <div className="text-[#5E6066] mb-2.5">{t("User Name")}</div>
+              <div className="text-[#5E6066] mb-2.5">{t("User Name")}*</div>
               <div className="flex">
                 <input
                   type="text"
@@ -270,7 +302,7 @@ const CreateUserModal = ({
             </div>
 
             <div className="my-2">
-              <div className="text-[#5E6066] mb-2.5">{t("Password")}</div>
+              <div className="text-[#5E6066] mb-2.5">{t("Password")}*</div>
               <div className="flex">
                 <input
                   type="text"
@@ -284,7 +316,7 @@ const CreateUserModal = ({
             </div>
             <div className="my-2">
               <div className="text-[#5E6066] mb-2.5">
-                {t("Confirm Password")}
+                {t("Confirm Password")}*
               </div>
               <div className="flex">
                 <input
@@ -299,21 +331,21 @@ const CreateUserModal = ({
             </div>
           </div>
 
-          <div className="mt-5 flex justify-between w-1/2">
+          <div className="mt-5 flex justify-between w-[60%]">
             <div className="">
               {userInfo.signature && (
-                <div className="w-1/2">
+                <div className="w-full">
                   <div className="flex w-full flex-shrink-0">
                     Uploaded Signature
                   </div>
                   <img
                     src={`data:image/jpeg;base64,${userInfo.signature}`}
                     alt="signature Preview"
-                    className="w-full h-full object-cover"
+                    className="w-1/2 h-1/2 object-cover"
                   />
                 </div>
               )}
-              <div className="text-[#5E6066] mb-2.5">Upload Signature</div>
+              <div className="text-[#5E6066] mb-2.5">Upload Signature*</div>
               <div className="border-dashed h-fit border gap-3 flex flex-col rounded-lg py-6 px-12 bg-[#F9FAFB] border-[#C6C7C9] justify-center items-center">
                 <div className="flex gap-2 justify-center flex-col">
                   <img
@@ -337,18 +369,18 @@ const CreateUserModal = ({
             </div>
             <div className="">
               {userInfo.stamp && (
-                <div className="w-1/2">
+                <div className="w-full">
                   <div className="flex w-full flex-shrink-0">
                     Uploaded Stamp
                   </div>
                   <img
                     src={`data:image/jpeg;base64,${userInfo.stamp}`}
                     alt="stamp Preview"
-                    className="w-full h-full object-cover"
+                    className="w-1/2 h-1/2 object-cover"
                   />
                 </div>
               )}
-              <div className="text-[#5E6066] mb-2.5">Upload Stamp</div>
+              <div className="text-[#5E6066] mb-2.5">Upload Stamp*</div>
               <div className="border-dashed h-fit border gap-3 flex flex-col rounded-lg py-6 px-12 bg-[#F9FAFB] border-[#C6C7C9] justify-center items-center">
                 <div className="flex gap-2 justify-center flex-col">
                   <img
@@ -381,7 +413,7 @@ const CreateUserModal = ({
               buttonName={t("Submit")}
               width="w-fit"
               onClick={onAddUser}
-              disabled={isUserCreating}
+              disabled={isUserCreating || !isFormValid()}
             />
           </div>
         </div>
