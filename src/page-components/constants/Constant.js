@@ -32,23 +32,10 @@ export const MONDAL_NAME = [
 ];
 
 export const TAGS = [
-  { label: "Care", value: "CARE" },
-  // { label: "Follow Up", value: "FOLLOWUP" },
+  { label: "Pregnancy", value: "Pregnancy" },
   {
-    label: "Undergoing Procedure",
-    value: "UNDERGOINGPROCEDURE",
-  },
-  {
-    label: "Baby delivery",
-    value: "BABYDELIVERY",
-  },
-  {
-    label: "To show report",
-    value: "TOSHOWREPORT",
-  },
-  {
-    label: "Emergency",
-    value: "EMERGENCY",
+    label: "Others",
+    value: "Others",
   },
 ];
 

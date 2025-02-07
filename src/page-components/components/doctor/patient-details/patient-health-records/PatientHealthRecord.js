@@ -37,6 +37,12 @@ const PatientHealthRecord = ({
   const [selectedRecord, setSelectedRecord] = useState({});
   const [isEditable, setIsEditable] = useState(true);
 
+  const [mcpRecordCount, setMcpRecordCount] = useState(0);
+  const [ancCardCount, setAncCardCount] = useState(0);
+  const [mcpCardClicked, setMcpCardClicked] = useState(false);
+  const [mcpRecord, setMcpRecord] = useState({
+    patientId: 1,
+  });
   const MODAL_COMPONENT_MAPPING = {
     vitals_record: AddWellnessRecord,
     prescription: SelectedPrescription,
