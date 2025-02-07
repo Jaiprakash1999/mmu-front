@@ -16,7 +16,6 @@ import {
   faAngleDown,
   faAngleUp,
   faCircleUser,
-  faXmark,
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import useAddPatientWithoutAbha from "./hooks/useAddPatientWithoutAbha";
@@ -355,27 +354,17 @@ const AddNewPatientWithoutAbha = ({ setPatient = () => {} }) => {
         <label className="text-sm mb-0.5 text-[#111928]">{t("Tags")}</label>
         <Select
           options={TAGS}
-          multiple={true}
-          showIcon={true}
-          readOnly={true}
-          required={false}
-          onChange={handleChange}
-          placeholder={t("Select")}
+          readOnly
           name="patientTag"
-          labelKey="label"
-          valueKey="value"
-          isOnClear={isOnClear}
-          setIsOnClear={setIsOnClear}
-          showPrefixIcon={false}
           upIcon={faAngleUp}
           downIcon={faAngleDown}
-          deleteIcon={faXmark}
-          defaultOptions={{
+          openTopPosition="top-2"
+          closeTopPosition="top-2"
+          onChange={handleChange}
+          defaultOption={{
             label: patientInfo.patientTag,
             value: patientInfo.patientTag,
           }}
-          openTopPosition="top-2"
-          closeTopPosition="top-1.5"
           className="focus:outline-none text-[#2D2E33] bg-[#F9FAFB] font-normal rounded-lg ps-4 border placeholder:text-[#9CA3AF] placeholder:font-normal  border-[#D1D5DB] text-sm py-2 w-full focus:border-[#2D2E33]"
         />
       </div>

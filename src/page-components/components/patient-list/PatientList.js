@@ -4,11 +4,12 @@ import useGetAllPatient from "./hooks/useGetAllPatient";
 import SearchInput from "../../common-components/SearchInput";
 import Pagination from "../../common-components/Pagination";
 import ListLoader from "../../common-components/ListLoader";
-import { DATA } from "./dummyData";
 import AlertButton from "../../common-components/Buttons/AlertButton";
-import { FaAngleDown, FaAngleUp } from "react-icons/fa6";
+import { FaAngleDown, FaAngleUp, FaPen } from "react-icons/fa6";
 import useDeletePatient from "./hooks/useDeletePatient";
+import useUpdatePatientDetail from "./hooks/useUpdatePatientDetail";
 import { ToastContainer } from "react-toastify";
+import EditableForm from "./EditableForm";
 
 const PatientList = () => {
   const [currentPage, setCurrentPage] = useState(1);
@@ -16,6 +17,19 @@ const PatientList = () => {
   const { t } = useTranslation();
   const [isAccordian, setIsAccordian] = useState([]);
   const [selectedId, setSelectedId] = useState(null);
+  const [isEditable, setIsEditable] = useState(false);
+  const [currentItem, setCurrentItem] = useState({});
+  const [editAbleForm, setEditAbleForm] = useState({
+    id: 1,
+    name: "John Doe",
+    address: "",
+    age: 27,
+    gender: "Male",
+    bloodGroup: "AB-",
+    habitat: "string",
+    patientTag: "string",
+    habitatId: 0,
+  });
 
   const handleMultipleAccordian = async (id) => {
     const newIsAccordian = [...isAccordian];
@@ -30,8 +44,17 @@ const PatientList = () => {
     }
   };
 
+  const onEdit = async (item) => {
+    const { id } = item || {};
+    setSelectedId(id);
+    setIsEditable(true);
+    setCurrentItem(item);
+    setEditAbleForm(item);
+  };
+
+  console.log(editAbleForm, "'editableForm");
   const handleChange = (e) => {
-    const { value } = e.target | {};
+    const { value } = e.target || {};
     setInputValue(value);
   };
   const { patientList, isPatientListLoading, getPatientList } =
@@ -39,6 +62,11 @@ const PatientList = () => {
       inputValue,
     });
   const { onDelete, isPatientDeleting } = useDeletePatient({ getPatientList });
+  const { onUpdate, isUpdating } = useUpdatePatientDetail({
+    editAbleForm,
+    getPatientList,
+    setIsEditable,
+  });
 
   return (
     <div>
@@ -80,7 +108,6 @@ const PatientList = () => {
                   age,
                   patientTag,
                   address,
-
                   bloodGroup,
                   registrationTag,
                   registrationDate,
@@ -98,7 +125,7 @@ const PatientList = () => {
                   >
                     <div
                       key={index}
-                      className="grid hover:bg-[#F9FAFF] grid-cols-7  items-center"
+                      className="grid  grid-cols-7  items-center"
                     >
                       <div className="p-3">{id}</div>
                       <div className="p-3">{name || "--"}</div>
@@ -107,10 +134,15 @@ const PatientList = () => {
                         {gender} ({age || "--"})
                       </div>
                       <div className="p-3  ">{bloodGroup || "--"}</div>
-                      <div className="p-3  ">{patientTag || "--"}</div>
+                      <div className="p-3  ">
+                        {patientTag || registrationTag || "--"}
+                      </div>
                       <div className="p-3 flex  justify-between items-center">
+                        <button onClick={() => onEdit(item)}>
+                          <FaPen color="#4C6AF7" />
+                        </button>
                         <AlertButton
-                          disabled={isPatientDeleting}
+                          disabled={isPatientDeleting && selectedId === id}
                           onClick={() => {
                             setSelectedId(id);
                             onDelete(id);
@@ -120,8 +152,8 @@ const PatientList = () => {
                               ? "Deleting..."
                               : `${t("Delete")}`
                           }
-                          width="w-1/2"
                         />
+
                         <button onClick={() => handleMultipleAccordian(id)}>
                           {isAccordian.includes(id) ? (
                             <FaAngleUp />
@@ -181,6 +213,17 @@ const PatientList = () => {
           </div>
         </div>
       </div>
+      {isEditable && (
+        <EditableForm
+          editAbleForm={editAbleForm}
+          setEditAbleForm={setEditAbleForm}
+          isEditable={isEditable}
+          setIsEditable={setIsEditable}
+          item={currentItem}
+          onUpdate={onUpdate}
+          isUpdating={isUpdating}
+        />
+      )}
       <div
         className="bg-white w-[95.6%] fixed bottom-0 p-3"
         style={{ boxShadow: "0px 0px 1px rgba(0,0,0,0.2)" }}

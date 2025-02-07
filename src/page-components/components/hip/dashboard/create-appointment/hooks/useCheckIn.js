@@ -4,7 +4,7 @@ import { toast } from "react-toastify";
 import useGetAllVisit from "../../visit-list/hooks/useGetAllVisit";
 import "react-toastify/dist/ReactToastify.css";
 import { useSelector } from "react-redux";
-const { REACT_APP_API_KEY } = process.env;
+const { REACT_APP_API_KEY, REACT_APP_MMU_UNIT } = process.env;
 
 const useCheckIn = ({
   appointmentData = {},
@@ -17,8 +17,6 @@ const useCheckIn = ({
   const { lat, lon, address } = globalSearch || {};
   const { state, suburb, town, state_district, county, postcode } =
     address || {};
-
-  console.log(globalSearch, "global;");
 
   const { getAllPatientVisit } = useGetAllVisit();
   const onCheckIn = async (e) => {
@@ -61,7 +59,7 @@ const useCheckIn = ({
         tags: [],
         chiefComplaint: [],
         visitType: "INPERSON",
-        mmuUnit: "AIRAWAT",
+        mmuUnit: REACT_APP_MMU_UNIT,
         bloodGroup: "",
       });
       setIsOnClear(true);

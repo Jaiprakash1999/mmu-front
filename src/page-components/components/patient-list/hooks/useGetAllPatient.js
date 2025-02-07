@@ -2,7 +2,7 @@ import axios from "axios";
 import { useCallback, useEffect, useState } from "react";
 const { REACT_APP_API_KEY } = process.env;
 
-const useGetAllPatient = ({ inputValue }) => {
+const useGetAllPatient = ({ inputValue = "" }) => {
   const [patientList, setPatientList] = useState([]);
   const [isPatientListLoading, setIsPatientListLoading] = useState(false);
 
