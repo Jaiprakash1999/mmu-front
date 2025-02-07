@@ -36,9 +36,11 @@ const SearchSelectFromAPI = ({
     debounceQuery(inputValue);
   }, [debounceQuery, inputValue]);
 
-  const handleOptionClick = (label) => {
-    setInputValue(label);
-    onChange({ target: { name: name, value: startCase(label) } });
+  const handleOptionClick = (item) => {
+    setInputValue(item?.label);
+    onChange({
+      target: { name: name, value: startCase(item?.label), id: item?.id },
+    });
     setIsOpen(false);
   };
 
@@ -67,7 +69,7 @@ const SearchSelectFromAPI = ({
     } else if (e.key === "Enter" && allowPressEnter) {
       e.preventDefault();
       if (selectedIndex >= 0) {
-        handleOptionClick(options[selectedIndex].label);
+        handleOptionClick(options[selectedIndex]);
       } else if (e.target.value.trim() !== "") {
         const value = startCase(e.target.value);
         setInputValue(value);
@@ -90,7 +92,11 @@ const SearchSelectFromAPI = ({
     if (defaultOptions.label !== undefined) {
       setInputValue(defaultOptions.label);
       onChange({
-        target: { name: name, value: startCase(defaultOptions.label) },
+        target: {
+          name: name,
+          value: startCase(defaultOptions.label),
+          id: defaultOptions.id,
+        },
       });
     }
     // eslint-disable-next-line
@@ -166,7 +172,7 @@ const SearchSelectFromAPI = ({
                         key={index}
                         ref={(el) => (optionRefs.current[index] = el)} // Assign ref to each option
                         style={{ boxShadow: "0 0 2px rgb(44 62 80 / 20%)" }}
-                        onClick={() => handleOptionClick(label)}
+                        onClick={() => handleOptionClick(item)}
                         className={`px-4 py-2 border-b overflow-y-scroll text-gray-600 last:border-none cursor-pointer hover:bg-blue-100 text-sm ${
                           selectedIndex === index ? "bg-blue-100" : ""
                         }`}

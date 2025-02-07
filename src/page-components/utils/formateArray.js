@@ -13,6 +13,14 @@ export const formatArrayOfObject = (options = []) => {
   }));
   return newOptions;
 };
+export const formatArrayForHabitations = (options = []) => {
+  const newOptions = options.map((option) => ({
+    label: option.habitat,
+    value: option.value,
+    id: option.id,
+  }));
+  return newOptions;
+};
 
 export const formatArrayOfObjectForHandoubts = (options = []) => {
   const newOptions = options.map((option) => ({

@@ -25,21 +25,20 @@ const useAddPatientWithoutAbha = ({
         {
           name: patientInfo?.name,
           bloodGroup: patientInfo?.bloodGroup,
-          photo: patientInfo.photo,
+          photo: patientInfo?.photo,
           phoneNumber: patientInfo?.phoneNumber,
           dateOfBirth: +patientInfo?.dateOfBirth,
           monthOfBirth: +patientInfo?.monthOfBirth,
           yearOfBirth: +patientInfo?.yearOfBirth,
           gender: patientInfo?.gender,
           address: patientInfo?.address,
-          mondal: patientInfo?.mondal,
+          habitat: patientInfo?.habitatId,
           district: patientInfo?.district,
           state: patientInfo?.state,
           pincode: patientInfo?.pincode,
           tehsil: patientInfo?.tehsil,
           city: patientInfo?.city,
-          latitude: +patientInfo?.latitude,
-          longitude: +patientInfo?.longitude,
+          patientTag: patientInfo?.patientTag,
           warning: value,
         },
         {
@@ -79,7 +78,11 @@ const useAddPatientWithoutAbha = ({
       }
     } catch (error) {
       console.error(error, "error");
-      toast.error("Opps somthing went wrong");
+      if (error.response === undefined) {
+        toast.error("Oops somthing went wrong");
+      } else {
+        toast.error(error?.response?.data?.message);
+      }
     }
     setIsAddPatientLoading(false);
   };
