@@ -285,3 +285,26 @@ export const OBSTETRIC_COMPLICATION_PAST_HISTORY = [
   "Asthma",
   "Others"
 ]
+
+export const ANS_VISIT_DETAILS_KEYS = {
+  visitDate: "",
+  ancCheckup: "",
+  monthsOfPregnancy: "",
+  complaints: "",
+  weight: "",
+  pallor: "",
+  urinaryParams: "",
+  temprature: "",
+  pr: "",
+  bp: "",
+  sfhAgInCm: "",
+  fhr: "",
+  hb: "",
+  scanEddReport: "",
+  diagnosis: "",
+  ironTablet: "",
+  calciumTablet: "",
+  neurocanForteTablet: "",
+  ironSucroseDetails: "",
+  referral: ""
+};

@@ -18,19 +18,141 @@ import ExaminationTable from "../../../../../common-components/ExaminationTable"
 import AntenatalVisitsTable from "../../../../../common-components/AntenatalVisitsTable";
 import AbdominalExaminationTable from "../../../../../common-components/AbdominalExaminationTable";
 import EssentialInvestigationsTable from "../../../../../common-components/EssentialInvestigationsTable";
+import PreviousChildrenTable from "../../../../../common-components/PreviousChildrenTable";
+import VisitDetailsTable from "../../../../../common-components/VisitDetailsTable";
+import useInitiateAnsCard from "../hooks/useInitiateAnsCard";
 
 const AddAncCard = ({ setActiveHealthTab = () => {}, activeHealthTab }) => {
-  const [antenatalCareDetails, setAntenatalCareDetails] = useState({});
-
-  const columns = ["Heart", "Lungs", "Breasts(chek for  inverted nipple) "];
-  const row = [[]];
-
-  const onReset = () => {};
-
-  const handleAntenatalCareDetails = (e) => {
-    const { name, value } = e.target || {};
-    setAntenatalCareDetails((prev) => ({ ...prev, [name]: value }));
+  const { ansCardInitiate, isInitiatingAns } = useInitiateAnsCard();
+  const initialState = {
+    // patientId: null,
+    dateOfRegistration: "",
+    firstExamTime: "",
+    uptPositiveDate: "",
+    doneBy: "",
+    idNo: "",
+    pregnantName: "",
+    age: "",
+    husbandName: "",
+    hamletMandal: "",
+    contactNo: "",
+    chwSupervisorName: "",
+    pregnantGPLAD: "",
+    prevDelNormal: "",
+    prevDelLSCS: "",
+    prevChildren: [{ name: "" }],
+    lmp: "",
+    edd: "",
+    scanEdd: "",
+    visitDetails: [
+      {
+        visitDate: "",
+        ancCheckup: "",
+        monthsOfPregnancy: "",
+        complaints: "",
+        weight: "",
+        pallor: "",
+        urinaryParams: "",
+        temprature: "",
+        pr: "",
+        bp: "",
+        sfhAgInCm: "",
+        fhr: "",
+        hb: "",
+        scanEddReport: "",
+        diagnosis: "",
+        ironTablet: "",
+        calciumTablet: "",
+        neurocanForteTablet: "",
+        ironSucroseDetails: "",
+        referral: "",
+      },
+    ],
+    deliveryBabyDetails: {
+      dileveryDate: "",
+      dileveryTime: "",
+      place: "",
+      gender: "",
+      age: null,
+      weight: null,
+      cry: null,
+      familyPlanning: "",
+      remarks: "",
+    },
   };
+
+  const [ancDetails, setAncDetails] = useState(initialState);
+
+  const handleGeneralDetailsChange = (field, value) => {
+    setAncDetails((prev) => ({
+      ...prev,
+      [field]: value,
+    }));
+  };
+
+  const handleDeliveryDetailsChange = (field, value) => {
+    setAncDetails((prev) => ({
+      ...prev,
+      deliveryBabyDetails: {
+        ...prev.deliveryBabyDetails,
+        [field]: value,
+      },
+    }));
+  };
+
+  const handlePreviousChildrenChange = (index, field, value) => {
+    setAncDetails((prev) => {
+      if (field === "new") {
+        return {
+          ...prev,
+          prevChildren: [...prev.prevChildren, value],
+        };
+      }
+  
+      const updatedChildren = [...prev.prevChildren];
+      updatedChildren[index] = {
+        ...updatedChildren[index],
+        [field]: value,
+      };
+  
+      return {
+        ...prev,
+        prevChildren: updatedChildren,
+      };
+    });
+  };
+  
+  const handleVisitsChange = (index, field, value) => {
+    setAncDetails((prev) => {
+      if (field === "new") {
+        return {
+          ...prev,
+          visitDetails: [...prev.visitDetails, value],
+        };
+      }
+  
+      const updatedVisits = [...prev.visitDetails];
+      updatedVisits[index] = {
+        ...updatedVisits[index],
+        [field]: value,
+      };
+  
+      return {
+        ...prev,
+        visitDetails: updatedVisits,
+      };
+    });
+  };
+
+  const onReset = () => {
+    setAncDetails(initialState);
+  };
+
+  const handleSubmitClick = () => {
+      ansCardInitiate(ancDetails);
+      setActiveHealthTab("");
+      setAncDetails(initialState)
+    };
 
   return (
     <div className="text-sm text-primary">
@@ -51,10 +173,8 @@ const AddAncCard = ({ setActiveHealthTab = () => {}, activeHealthTab }) => {
                 <div>Date of Registration</div>
                 <input
                   type="date"
-                  name="motherName"
-                  //   value={baselineDetails.birthRecord.dateOfBirth}
-                  //   onChange={handleBaselineDetailChange}
-                  placeholder="Date of Delivery"
+                  value={ancDetails.dateOfRegistration}
+                  onChange={(e) => handleGeneralDetailsChange("dateOfRegistration", e.target.value)}
                   className="border rounded w-[90%] bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
                 />
               </div>
@@ -62,10 +182,8 @@ const AddAncCard = ({ setActiveHealthTab = () => {}, activeHealthTab }) => {
                 <div>Time of first examination</div>
                 <input
                   type="time"
-                  name="motherName"
-                  //   value={baselineDetails.birthRecord.childName}
-                  //   onChange={handleBaselineDetailChange}
-                  placeholder="Place of Delivery"
+                  value={ancDetails.firstExamTime}
+                  onChange={(e) => handleGeneralDetailsChange("firstExamTime", e.target.value)}
                   className="border rounded w-[90%] bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
                 />
               </div>
@@ -75,10 +193,8 @@ const AddAncCard = ({ setActiveHealthTab = () => {}, activeHealthTab }) => {
                 <div>UPT +ve Date</div>
                 <input
                   type="date"
-                  name="motherName"
-                  //   value={baselineDetails.birthRecord.dateOfBirth}
-                  //   onChange={handleBaselineDetailChange}
-                  placeholder="Date of Delivery"
+                  value={ancDetails.uptPositiveDate}
+                  onChange={(e) => handleGeneralDetailsChange("uptPositiveDate", e.target.value)}
                   className="border rounded w-[90%] bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
                 />
               </div>
@@ -86,10 +202,9 @@ const AddAncCard = ({ setActiveHealthTab = () => {}, activeHealthTab }) => {
                 <div>Done By</div>
                 <input
                   type="text"
-                  name="motherName"
-                  //   value={baselineDetails.birthRecord.childName}
-                  //   onChange={handleBaselineDetailChange}
-                  placeholder="First breastfeed Date"
+                  value={ancDetails.doneBy}
+                  onChange={(e) => handleGeneralDetailsChange("doneBy", e.target.value)}
+                  placeholder="Done By"
                   className="border rounded w-[90%] bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
                 />
               </div>
@@ -99,9 +214,8 @@ const AddAncCard = ({ setActiveHealthTab = () => {}, activeHealthTab }) => {
                 <div>ID Number</div>
                 <input
                   type="text"
-                  name="motherName"
-                  //   value={baselineDetails.birthRecord.dateOfBirth}
-                  //   onChange={handleBaselineDetailChange}
+                  value={ancDetails.idNo}
+                  onChange={(e) => handleGeneralDetailsChange("idNo", e.target.value)}
                   placeholder="ID Number"
                   className="border rounded w-[90%] bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
                 />
@@ -110,9 +224,8 @@ const AddAncCard = ({ setActiveHealthTab = () => {}, activeHealthTab }) => {
                 <div>Pregnant Name</div>
                 <input
                   type="text"
-                  name="motherName"
-                  //   value={baselineDetails.birthRecord.childName}
-                  //   onChange={handleBaselineDetailChange}
+                  value={ancDetails.pregnantName}
+                  onChange={(e) => handleGeneralDetailsChange("pregnantName", e.target.value)}
                   placeholder="Pregnant Name"
                   className="border rounded w-[90%] bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
                 />
@@ -121,9 +234,8 @@ const AddAncCard = ({ setActiveHealthTab = () => {}, activeHealthTab }) => {
                 <div>Age</div>
                 <input
                   type="text"
-                  name="motherName"
-                  //   value={baselineDetails.birthRecord.childName}
-                  //   onChange={handleBaselineDetailChange}
+                  value={ancDetails.age}
+                  onChange={(e) => handleGeneralDetailsChange("age", e.target.value)}
                   placeholder="Age"
                   className="border rounded w-[90%] bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
                 />
@@ -134,9 +246,8 @@ const AddAncCard = ({ setActiveHealthTab = () => {}, activeHealthTab }) => {
                 <div>Husband Name</div>
                 <input
                   type="text"
-                  name="motherName"
-                  //   value={baselineDetails.birthRecord.dateOfBirth}
-                  //   onChange={handleBaselineDetailChange}
+                  value={ancDetails.husbandName}
+                  onChange={(e) => handleGeneralDetailsChange("husbandName", e.target.value)}
                   placeholder="Husband Name"
                   className="border rounded w-[90%] bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
                 />
@@ -145,10 +256,9 @@ const AddAncCard = ({ setActiveHealthTab = () => {}, activeHealthTab }) => {
                 <div>Hamlet, Mandal</div>
                 <input
                   type="text"
-                  name="motherName"
-                  //   value={baselineDetails.birthRecord.childName}
-                  //   onChange={handleBaselineDetailChange}
-                  placeholder="Name"
+                  value={ancDetails.hamletMandal}
+                  onChange={(e) => handleGeneralDetailsChange("hamletMandal", e.target.value)}
+                  placeholder="Hamlet, Mandal"
                   className="border rounded w-[90%] bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
                 />
               </div>
@@ -156,32 +266,22 @@ const AddAncCard = ({ setActiveHealthTab = () => {}, activeHealthTab }) => {
                 <div>Contact Number</div>
                 <input
                   type="text"
-                  name="motherName"
-                  //   value={baselineDetails.birthRecord.childName}
-                  //   onChange={handleBaselineDetailChange}
+                  value={ancDetails.contactNo}
+                  onChange={(e) => handleGeneralDetailsChange("contactNo", e.target.value)}
                   placeholder="Contact Number"
                   className="border rounded w-[90%] bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
                 />
               </div>
             </div>
           </div>
-          {/* <div className="flex gap-5 justify-end py-5">
-            <TertiaryButton
-              buttonName="Reset"
-              width="w-fit"
-              onClick={onReset}
-            />
-            <PrimaryButton buttonName="Submit" width="w-fit" />
-          </div> */}
           <div className="flex w-full gap-x-1 pt-2">
             <div className="flex flex-col w-[33%] gap-y-1">
               <div>CHW & Supervisor Name</div>
               <input
                 type="text"
-                name="motherName"
-                //   value={baselineDetails.birthRecord.childName}
-                //   onChange={handleBaselineDetailChange}
-                placeholder="Name"
+                value={ancDetails.chwSupervisorName}
+                onChange={(e) => handleGeneralDetailsChange("chwSupervisorName", e.target.value)}
+                placeholder="CHW & Supervisor Name"
                 className="border rounded w-[90%] bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
               />
             </div>
@@ -189,9 +289,8 @@ const AddAncCard = ({ setActiveHealthTab = () => {}, activeHealthTab }) => {
               <div>Pregnant (GPLAD)</div>
               <input
                 type="text"
-                name="motherName"
-                //   value={baselineDetails.birthRecord.childName}
-                //   onChange={handleBaselineDetailChange}
+                value={ancDetails.pregnantGPLAD}
+                onChange={(e) => handleGeneralDetailsChange("pregnantGPLAD", e.target.value)}
                 placeholder="Pregnant (GPLAD)"
                 className="border rounded w-[90%] bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
               />
@@ -202,9 +301,8 @@ const AddAncCard = ({ setActiveHealthTab = () => {}, activeHealthTab }) => {
               <div>Previous Delivery- Normal</div>
               <input
                 type="text"
-                name="motherName"
-                //   value={baselineDetails.birthRecord.childName}
-                //   onChange={handleBaselineDetailChange}
+                value={ancDetails.prevDelNormal}
+                onChange={(e) => handleGeneralDetailsChange("prevDelNormal", e.target.value)}
                 placeholder="Previous Delivery- Normal"
                 className="border rounded w-[90%] bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
               />
@@ -213,26 +311,27 @@ const AddAncCard = ({ setActiveHealthTab = () => {}, activeHealthTab }) => {
               <div>Previous Delivery- LSCS</div>
               <input
                 type="text"
-                name="motherName"
-                //   value={baselineDetails.birthRecord.childName}
-                //   onChange={handleBaselineDetailChange}
+                value={ancDetails.prevDelLSCS}
+                onChange={(e) => handleGeneralDetailsChange("prevDelLSCS", e.target.value)}
                 placeholder="Previous Delivery- LSCS"
                 className="border rounded w-[90%] bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
               />
             </div>
           </div>
-          <div className="text-medium font-semibold py-2">
-            Previous Children
-          </div>
+          <div className="text-medium font-semibold py-2">Previous Children</div>
+          <PreviousChildrenTable
+            examinations={ancDetails?.prevChildren}
+            handleExamChange={handlePreviousChildrenChange}
+            existingExamsCount={0}
+          />
           <div className="flex w-full gap-x-1 pt-2">
             <div className="flex flex-col w-[33%] gap-y-1">
               <div>LMP</div>
               <input
                 type="text"
-                name="motherName"
-                //   value={baselineDetails.birthRecord.dateOfBirth}
-                //   onChange={handleBaselineDetailChange}
-                placeholder="ID Number"
+                value={ancDetails.lmp}
+                onChange={(e) => handleGeneralDetailsChange("lmp", e.target.value)}
+                placeholder="LMP"
                 className="border rounded w-[90%] bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
               />
             </div>
@@ -240,10 +339,9 @@ const AddAncCard = ({ setActiveHealthTab = () => {}, activeHealthTab }) => {
               <div>EDD</div>
               <input
                 type="text"
-                name="motherName"
-                //   value={baselineDetails.birthRecord.childName}
-                //   onChange={handleBaselineDetailChange}
-                placeholder="Name"
+                value={ancDetails.edd}
+                onChange={(e) => handleGeneralDetailsChange("edd", e.target.value)}
+                placeholder="EDD"
                 className="border rounded w-[90%] bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
               />
             </div>
@@ -251,56 +349,22 @@ const AddAncCard = ({ setActiveHealthTab = () => {}, activeHealthTab }) => {
               <div>Scan EDD</div>
               <input
                 type="text"
-                name="motherName"
-                //   value={baselineDetails.birthRecord.childName}
-                //   onChange={handleBaselineDetailChange}
-                placeholder="Age"
+                value={ancDetails.scanEdd}
+                onChange={(e) => handleGeneralDetailsChange("scanEdd", e.target.value)}
+                placeholder="Scan EDD"
                 className="border rounded w-[90%] bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
               />
             </div>
           </div>
-          {/* <div className="text-medium font-semibold py-2">
-            Medical History and Current Status
-            </div>
-            <div className="flex w-full gap-x-1 pt-2">
-              <div className="flex flex-col w-[33%] gap-y-1">
-                <div>Weight</div>
-                <input
-                  type="text"
-                  name="motherName"
-                  //   value={baselineDetails.birthRecord.dateOfBirth}
-                  //   onChange={handleBaselineDetailChange}
-                  placeholder="Weight"
-                  className="border rounded w-[90%] bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
-                />
-              </div>
-              <div className="flex flex-col w-[33%] gap-y-1">
-                <div>Height</div>
-                <input
-                  type="text"
-                  name="motherName"
-                  //   value={baselineDetails.birthRecord.childName}
-                  //   onChange={handleBaselineDetailChange}
-                  placeholder="Height"
-                  className="border rounded w-[90%] bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
-                />
-              </div>
-              <div className="flex flex-col w-[33%] gap-y-1">
-                <div>Temperature</div>
-                <input
-                  type="text"
-                  name="motherName"
-                  //   value={baselineDetails.birthRecord.childName}
-                  //   onChange={handleBaselineDetailChange}
-                  placeholder="Temperature"
-                  className="border rounded w-[90%] bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
-                />
-              </div>
-            </div> */}
 
           <div className="text-large font-semibold py-2">
             Visit Details & Follow-Up
           </div>
+          <VisitDetailsTable 
+            examinations={ancDetails.visitDetails} 
+            handleExamChange={handleVisitsChange}
+          />
+
           <div className="text-large font-semibold py-2">
             Delivery & Baby Details
           </div>
@@ -309,9 +373,8 @@ const AddAncCard = ({ setActiveHealthTab = () => {}, activeHealthTab }) => {
               <div>Delivery Date</div>
               <input
                 type="date"
-                name="motherName"
-                //   value={baselineDetails.birthRecord.dateOfBirth}
-                //   onChange={handleBaselineDetailChange}
+                value={ancDetails.deliveryBabyDetails.dileveryDate}
+                onChange={(e) => handleDeliveryDetailsChange("dileveryDate", e.target.value)}
                 placeholder="date"
                 className="border rounded w-[90%] bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
               />
@@ -320,9 +383,8 @@ const AddAncCard = ({ setActiveHealthTab = () => {}, activeHealthTab }) => {
               <div>Delivery Time</div>
               <input
                 type="time"
-                name="motherName"
-                //   value={baselineDetails.birthRecord.childName}
-                //   onChange={handleBaselineDetailChange}
+                value={ancDetails.deliveryBabyDetails.dileveryTime}
+                onChange={(e) => handleDeliveryDetailsChange("dileveryTime", e.target.value)}
                 placeholder="time"
                 className="border rounded w-[90%] bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
               />
@@ -331,9 +393,8 @@ const AddAncCard = ({ setActiveHealthTab = () => {}, activeHealthTab }) => {
               <div>Place</div>
               <input
                 type="text"
-                name="motherName"
-                //   value={baselineDetails.birthRecord.childName}
-                //   onChange={handleBaselineDetailChange}
+                value={ancDetails.deliveryBabyDetails.place}
+                onChange={(e) => handleDeliveryDetailsChange("place", e.target.value)}
                 placeholder="Place"
                 className="border rounded w-[90%] bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
               />
@@ -343,25 +404,24 @@ const AddAncCard = ({ setActiveHealthTab = () => {}, activeHealthTab }) => {
             <div className="flex flex-col w-[33%] gap-y-1">
               <div>Gender</div>
               <Select
-                options={formatArray(GENDER)}
-                name="lungs"
+                options={GENDER}
+                value={ancDetails.deliveryBabyDetails.gender}
+                onChange={(value) => handleDeliveryDetailsChange("gender", value.target.value)}
+                name="gender"
                 openTopPosition="top-2"
                 closeTopPosition="top-2"
-                // onChange={handleBaselineDetailChange}
-                placeholder="Lungs "
+                placeholder="Select Gender"
                 upIcon={faAngleUp}
-                readOnly
                 downIcon={faAngleDown}
-                className="border  w-full bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
+                className="border w-full bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
               />
             </div>
             <div className="flex flex-col w-[33%] gap-y-1">
               <div>Age</div>
               <input
-                type="text"
-                name="motherName"
-                //   value={baselineDetails.birthRecord.childName}
-                //   onChange={handleBaselineDetailChange}
+                type="number"
+                value={ancDetails.deliveryBabyDetails.age}
+                onChange={(e) => handleDeliveryDetailsChange("age", e.target.value)}
                 placeholder="Age"
                 className="border rounded w-[90%] bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
               />
@@ -371,9 +431,9 @@ const AddAncCard = ({ setActiveHealthTab = () => {}, activeHealthTab }) => {
               <div className="flex">
                 <input
                   name="weight"
-                  // value={baselineDetails.birthRecord.birthWeight}
-                  // onChange={handleBaselineDetailChange}
-                  type="text"
+                  value={ancDetails.deliveryBabyDetails.weight}
+                  onChange={(e) => handleDeliveryDetailsChange("weight", e.target.value)}
+                  type="number"
                   placeholder="Weight"
                   className="border border-r-0 rounded-r-none w-[90%] bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
                 />
@@ -390,11 +450,19 @@ const AddAncCard = ({ setActiveHealthTab = () => {}, activeHealthTab }) => {
             <div className="pt-3 pb-1">Cry?</div>
             <div className="flex gap-x-2">
               <div className="flex gap-x-1">
-                <input type="radio" />
+                <input 
+                  type="radio" 
+                  checked={ancDetails.deliveryBabyDetails.cry === true}
+                  onChange={() => handleDeliveryDetailsChange("cry", true)}
+                />
                 <label>Yes</label>
               </div>
               <div className="flex gap-x-1">
-                <input type="radio" />
+                <input 
+                  type="radio" 
+                  checked={ancDetails.deliveryBabyDetails.cry === false}
+                  onChange={() => handleDeliveryDetailsChange("cry", false)}
+                />
                 <label>No</label>
               </div>
             </div>
@@ -405,9 +473,8 @@ const AddAncCard = ({ setActiveHealthTab = () => {}, activeHealthTab }) => {
               <div className="flex gap-x-1 w-full">
                 <input
                   type="text"
-                  name="motherName"
-                  //   value={baselineDetails.birthRecord.childName}
-                  //   onChange={handleBaselineDetailChange}
+                  value={ancDetails.deliveryBabyDetails.familyPlanning}
+                  onChange={(e) => handleDeliveryDetailsChange("familyPlanning", e.target.value)}
                   placeholder="Family Planning"
                   className="border rounded w-full bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
                 />
@@ -420,14 +487,21 @@ const AddAncCard = ({ setActiveHealthTab = () => {}, activeHealthTab }) => {
               <div className="flex gap-x-1 w-full">
                 <input
                   type="text"
-                  name="motherName"
-                  //   value={baselineDetails.birthRecord.childName}
-                  //   onChange={handleBaselineDetailChange}
+                  value={ancDetails.deliveryBabyDetails.remarks}
+                  onChange={(e) => handleDeliveryDetailsChange("remarks", e.target.value)}
                   placeholder="Remarks"
                   className="border rounded w-full bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
                 />
               </div>
             </div>
+          </div>
+          <div className="flex gap-5 justify-end py-5">
+            <TertiaryButton
+              buttonName="Reset"
+              width="w-fit"
+              onClick={onReset}
+            />
+            <PrimaryButton buttonName="Submit" width="w-fit" onClick={handleSubmitClick} />
           </div>
         </div>
       </Modal>
