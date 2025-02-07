@@ -3,6 +3,8 @@ import { useCallback, useState } from "react";
 import { useSelector } from "react-redux";
 import { toast } from "react-toastify";
 import html2pdf from "html2pdf.js";
+import { PDFDocument } from "pdf-lib";
+
 const { REACT_APP_API_KEY } = process.env || {};
 
 const useSavePrescription = ({ method = "post", contentRef }) => {
@@ -11,7 +13,6 @@ const useSavePrescription = ({ method = "post", contentRef }) => {
   const [pastPrescription, setPastPrescription] = useState([]);
 
   const patientData = useSelector((state) => state.patientDetails);
-
   const { name } = patientData || {};
 
   const {
@@ -19,12 +20,34 @@ const useSavePrescription = ({ method = "post", contentRef }) => {
     diagnosis = [],
     rxList = [],
     labInvestigations = [],
-    // medicalHandoubts = [],
+    medicalHandoubts = [],
     instructions,
     lifeStyleRecommendations,
-    // followUpDate,
-    followUp,
+    followUpDate,
+    // followUp,
   } = prescriptionData || {};
+
+  const getAllHandoubts = useCallback(async () => {
+    try {
+      const token = localStorage.getItem("authToken");
+      const res = await axios.get(
+        `${REACT_APP_API_KEY}/api/v1/mmu/cortex/handout`,
+
+        {
+          params: { id: medicalHandoubts[0]?.id },
+          headers: {
+            Authorization: `Bearer ${token}`,
+            "ngrok-skip-browser-warning": "hgs",
+          },
+          responseType: "blob",
+        }
+      );
+      const pdfUrl = URL.createObjectURL(res.data);
+      return pdfUrl;
+    } catch (error) {
+      console.error("Error fetching handouts:", error); // Log the error more clearly
+    }
+  }, [medicalHandoubts]);
 
   const onSavePrescription = useCallback(
     async (id) => {
@@ -36,18 +59,16 @@ const useSavePrescription = ({ method = "post", contentRef }) => {
           method === "post"
             ? {
                 chiefComplaint: chiefComplaint,
-                followUp: followUp,
+                followUp: followUpDate,
                 lifeStyleRecommendations: lifeStyleRecommendations,
                 instructions: instructions,
                 diagnosis: diagnosis,
                 labInvestigations: labInvestigations,
                 rxList: rxList,
                 visitId: id,
-                // medicalHandoubts: medicalHandoubts,
               }
             : {
                 params: {
-                  // visitId: id,
                   patientId: id,
                 },
                 headers: {
@@ -68,6 +89,8 @@ const useSavePrescription = ({ method = "post", contentRef }) => {
             className: "w-max",
             position: "top-center",
           });
+
+          // Generate PDF from HTML
           const element = contentRef.current;
           const opt = {
             margin: 6,
@@ -79,21 +102,62 @@ const useSavePrescription = ({ method = "post", contentRef }) => {
               unit: "mm",
               format: "a4",
               putOnlyUsedFonts: true,
-              floatPrecision: 16, // or "smart", default is 16
+              floatPrecision: 16,
             },
           };
+          if (medicalHandoubts.length === 0) {
+            html2pdf().set(opt).from(element).save();
+          } else {
+            const pdfUrl = await getAllHandoubts();
+            const pdfBlob = await html2pdf()
+              .set(opt)
+              .from(element)
+              .outputPdf("blob");
 
-          html2pdf().set(opt).from(element).save();
+            // Load the existing PDF
+            const existingPdfBytes = await fetch(pdfUrl).then((res) =>
+              res.arrayBuffer()
+            );
+            const existingPdfDoc = await PDFDocument.load(existingPdfBytes);
+            const newPdfDoc = await PDFDocument.load(
+              await pdfBlob.arrayBuffer()
+            );
+
+            // Copy pages from the new PDF to the existing PDF
+            const copiedPages = await existingPdfDoc.copyPages(
+              newPdfDoc,
+              newPdfDoc.getPageIndices()
+            );
+            copiedPages.forEach((page) => existingPdfDoc.addPage(page));
+
+            // Save the merged PDF
+            const mergedPdfBytes = await existingPdfDoc.save();
+            const mergedPdfBlob = new Blob([mergedPdfBytes], {
+              type: "application/pdf",
+            });
+
+            // Create a link to download the merged PDF
+            const url = URL.createObjectURL(mergedPdfBlob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = `${name}_prescription.pdf`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+          }
         }
+
         const newData = await res.data?.reverse();
         setPastPrescription(newData);
       } catch (error) {
         console.log(error, "error");
+        toast.error(error?.response?.data?.message);
+      } finally {
+        setIsPrescriptionSaving(false);
       }
-      setIsPrescriptionSaving(false);
     },
     // eslint-disable-next-line
-    [method]
+    [method] // Add allHandoubts to dependencies
   );
 
   return { onSavePrescription, isPrescriptionSaving, pastPrescription };

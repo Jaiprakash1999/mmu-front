@@ -7,6 +7,8 @@ import Bell from "../../../images/bell.svg";
 import { useDispatch } from "react-redux";
 import { setActiveNavbarTab } from "../../../redux-store/slice/activeNavbarSlice";
 import { clearNotifications } from "../../../redux-store/slice/notificationSlice";
+import { useState } from "react";
+import UserProfile from "../user-profile/UserProfile";
 
 // import { FaLocationDot } from "react-icons/fa6";
 
@@ -17,7 +19,7 @@ import { clearNotifications } from "../../../redux-store/slice/notificationSlice
 const SettingsHeader = () => {
   const unreadCount = useSelector((state) => state.allNotification.unreadCount);
   const dispatch = useDispatch();
-  // const [openProfile, setOpenProfile] = useState(false);
+  const [openProfile, setOpenProfile] = useState(false);
 
   const handleActiveNavbar = (value) => {
     dispatch(setActiveNavbarTab(value));
@@ -52,14 +54,17 @@ const SettingsHeader = () => {
           </button>
           <button
             className=" cursor-pointer"
-            // onClick={() => {
-            //   setOpenProfile((prev) => !prev);
-            // }}
+            onClick={() => {
+              setOpenProfile((prev) => !prev);
+            }}
           >
             <img src={ParchaaHip} alt="ParchaaHip" />
           </button>
         </div>
-        {/* <Profile openProfile={openProfile} setOpenProfile={setOpenProfile} /> */}
+        <UserProfile
+          openProfile={openProfile}
+          setOpenProfile={setOpenProfile}
+        />
       </div>
     </div>
   );

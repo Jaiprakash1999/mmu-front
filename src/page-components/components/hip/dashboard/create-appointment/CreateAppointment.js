@@ -22,6 +22,8 @@ import closeCross from "../../../../../images/close_cross.svg";
 import { useTranslation } from "react-i18next";
 import MultiSelectWithAPIsearch from "../../../../common-components/MultiSelectWithAPIsearch";
 
+const { REACT_APP_MMU_UNIT } = process.env || {};
+
 const CreateAppointment = ({ patient = {} }) => {
   const { t } = useTranslation();
   const dashboardDrawer = useSelector((state) => state.dashboardDrawer);
@@ -32,7 +34,7 @@ const CreateAppointment = ({ patient = {} }) => {
     tags: [],
     chiefComplaint: [],
     bloodGroup: patient.bloodGroup,
-    mmuUnit: "UNIT_A",
+    mmuUnit: REACT_APP_MMU_UNIT,
     visitType: "INPERSON",
   });
 

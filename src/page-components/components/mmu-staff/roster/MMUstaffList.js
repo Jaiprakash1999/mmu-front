@@ -5,6 +5,7 @@ import { useDispatch } from "react-redux";
 import { setActiveNavbarTab } from "../../../../redux-store/slice/activeNavbarSlice";
 import { setSelectedUser } from "../../../../redux-store/slice/selectedUserSlice";
 import { useTranslation } from "react-i18next";
+import { USER_TYPE } from "../../../utils/userType";
 
 const MMUstaffList = ({
   setActiveComponent = () => {},
@@ -39,7 +40,7 @@ const MMUstaffList = ({
             {t("Mobile Number")}
           </div>
           <div className="border-r p-2 border-[#D7D7D7]">
-            {t("Patients Booked")}
+            {t("Patients Managed")}
           </div>
           <div className="p-2">{t("Contact")}</div>
         </div>
@@ -54,7 +55,7 @@ const MMUstaffList = ({
                   key={index}
                   className="grid hover:bg-[#F9FAFF] grid-cols-5 border-b last:border-b-0 items-center"
                 >
-                  <div className="p-2">{userType}</div>
+                  <div className="p-2">{USER_TYPE[userType] || "--"}</div>
 
                   <div className="p-2">{name}</div>
                   <div className="p-2">{mobileNumber} </div>

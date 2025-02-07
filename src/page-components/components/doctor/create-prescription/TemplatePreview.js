@@ -25,7 +25,6 @@ const TemplatePreview = () => {
   const navigate = useNavigate();
   const prescriptionData = useSelector((state) => state.prescriptionData);
   const contentRef = useRef(null);
-  console.log(prescriptionData, "");
 
   const {
     chiefComplaint = "",
@@ -45,12 +44,12 @@ const TemplatePreview = () => {
 
   const { age, patientId, gender, name, id } = patientData || {};
 
+  const { allHandoubts, isAllHandoubtsLoading } = useGetAllHandoubt();
+
   const { onSavePrescription, isPrescriptionSaving } = useSavePrescription({
     method: "post",
     contentRef,
   });
-
-  const { allHandoubts, isAllHandoubtsLoading } = useGetAllHandoubt();
 
   return (
     <div className="bg-[#111928] w-full overflow-y-scroll flex flex-col items-center justify-center">

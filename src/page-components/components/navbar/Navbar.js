@@ -12,6 +12,7 @@ import { setActiveNavbarTab } from "../../../redux-store/slice/activeNavbarSlice
 import { BsChatDotsFill } from "react-icons/bs";
 import { TiDocumentText } from "react-icons/ti";
 import { useTranslation } from "react-i18next";
+import { FaHospitalUser, FaUserSecret } from "react-icons/fa6";
 
 const Navbar = () => {
   const activeNavbar = useSelector((state) => state.activeNavbar);
@@ -103,6 +104,38 @@ const Navbar = () => {
             </Tooltip>
           </li>
           <li
+            onClick={() => handleActiveNavbar("patient_list")}
+            className={`m-3 p-2 items-center flex justify-center rounded-lg ${
+              activeNavbar === "patient_list" ? "bg-[#E1EFFE]" : ""
+            }`}
+          >
+            <Tooltip content={t("Patient List")} placement="left" width="w-20">
+              <FaHospitalUser
+                color={activeNavbar === "patient_list" ? "#1A56DB" : "#6B7280"}
+              />
+            </Tooltip>
+          </li>
+
+          <li
+            onClick={() => handleActiveNavbar("user_management")}
+            className={`m-3 p-2 items-center flex justify-center rounded-lg ${
+              activeNavbar === "user_management" ? "bg-[#E1EFFE]" : ""
+            }`}
+          >
+            <Tooltip
+              content={t("User Management")}
+              placement="left"
+              width="w-28"
+            >
+              <FaUserSecret
+                color={
+                  activeNavbar === "user_management" ? "#1A56DB" : "#6B7280"
+                }
+              />
+            </Tooltip>
+          </li>
+
+          <li
             onClick={() => handleActiveNavbar("setting")}
             className={`m-3 p-2 items-center flex justify-center rounded-lg ${
               activeNavbar === "setting" ? "bg-[#E1EFFE]" : ""
@@ -193,6 +226,36 @@ const Navbar = () => {
               }
             />
             {t("Medical Handouts")}
+          </li>
+
+          <li
+            onClick={() => handleActiveNavbar("patient_list")}
+            className={`m-3 pe-2 ps-3 py-2 flex items-center rounded-lg ${
+              activeNavbar === "patient_list"
+                ? "bg-[#E1EFFE] text-[#4C6AF7]"
+                : "text-[#6B7280]"
+            }`}
+          >
+            <FaHospitalUser
+              className="w-5 h-5 me-3"
+              color={activeNavbar === "patient_list" ? "#1A56DB" : "#6B7280"}
+            />
+            {t("Patient List")}
+          </li>
+
+          <li
+            onClick={() => handleActiveNavbar("user_management")}
+            className={`m-3 pe-2 ps-3 py-2 flex items-center rounded-lg ${
+              activeNavbar === "user_management"
+                ? "bg-[#E1EFFE] text-[#4C6AF7]"
+                : "text-[#6B7280]"
+            }`}
+          >
+            <FaUserSecret
+              className="w-5 h-5 me-3"
+              color={activeNavbar === "user_management" ? "#1A56DB" : "#6B7280"}
+            />
+            {t("User Management")}
           </li>
 
           <li
