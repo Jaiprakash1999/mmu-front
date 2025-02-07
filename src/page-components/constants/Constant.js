@@ -245,3 +245,43 @@ export const DOCTOR_LIST = [
   "Dr. Rajesh Parikh",
   "Dr. N. S. Laud",
 ];
+
+export const CATEGORY = [
+  "Progress Note",
+  "Lab Results",
+  "Diagnosis",
+  "Prescription",
+  "Consultation Notes",
+  "Follow-up instructions",
+  "Surgical notes",
+  "Discharge Summary",
+];
+export const VIEW_ABLE_PERSON_LIST = [
+  "Doctors",
+  "Nurses",
+  "Lab Technicians",
+  "Patient",
+  "Admins",
+  "All Medical Staff",
+];
+
+export const OBSTETRIC_COMPLICATION = [
+  "APH",
+  "Eclampsia",
+  "PIH",
+  "Anaemia",
+  "Obstructed Labor",
+  "PPH",
+  "LSCS",
+  "Congential anomaly in baby",
+  "Others",
+]
+
+export const OBSTETRIC_COMPLICATION_PAST_HISTORY = [
+  "Tuberculosis",
+  "Hypertension",
+  "Heart Disease",
+  "Diabetes",
+  "Asthma",
+  "Others"
+]
