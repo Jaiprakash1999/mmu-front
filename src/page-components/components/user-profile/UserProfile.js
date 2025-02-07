@@ -7,7 +7,7 @@ const UserProfile = ({ setOpenProfile = () => {}, openProfile = false }) => {
   const { t } = useTranslation();
   const userDeatils = JSON.parse(sessionStorage.getItem("userDetails"));
   const {
-    age,
+    // age,
     // id,
     email,
     name,
@@ -55,17 +55,12 @@ const UserProfile = ({ setOpenProfile = () => {}, openProfile = false }) => {
         className="text-[#374151] bg-white text-sm right-0 top-10 rounded-md absolute"
       >
         <div className="py-2 px-3 flex flex-col">
-          <span className="text-[#1F2A37] font-semibold">
-            {name} <span className="font-light">({age})</span>
-          </span>
+          <span className="text-[#1F2A37] font-semibold">{name}</span>
           <span className="cursor-pointer font-normal">
             {USER_TYPE[userType]}
           </span>
         </div>
-        {/* <div className="grid px-3 mb-2 grid-cols-2">
-          <div className="text-secondary">{t("ID")}:</div>
-          <div>{id}</div>
-        </div> */}
+
         <div className="grid px-3 mb-2 grid-cols-2">
           <div className="text-secondary">{t("Username")}:</div>
           <div>{username}</div>
