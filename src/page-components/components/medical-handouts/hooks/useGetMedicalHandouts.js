@@ -27,7 +27,22 @@ const useGetMedicalHandouts = ({ searchValue }) => {
       );
       setAllMedicalTags(res.data);
     } catch (error) {
-      console.log(error, "error");
+      console.error(error, "error");
+      const errorMessage = error.response?.data?.message;
+      if (!error.response) {
+        toast.error("Oops, something went wrong");
+      } else {
+        const messageContent = Array.isArray(errorMessage) ? (
+          <ul className="ms-2 list-disc">
+            {errorMessage.map((msg, index) => (
+              <li key={index}>{msg}</li>
+            ))}
+          </ul>
+        ) : (
+          errorMessage || "An unknown error occurred"
+        );
+        toast.error(messageContent);
+      }
     } finally {
       setIsTagLoading(false);
     }
@@ -51,7 +66,22 @@ const useGetMedicalHandouts = ({ searchValue }) => {
       const pdfUrl = URL.createObjectURL(res.data);
       window.open(pdfUrl, "_blank");
     } catch (error) {
-      console.log(error, "error");
+      console.error(error, "error");
+      const errorMessage = error.response?.data?.message;
+      if (!error.response) {
+        toast.error("Oops, something went wrong");
+      } else {
+        const messageContent = Array.isArray(errorMessage) ? (
+          <ul className="ms-2 list-disc">
+            {errorMessage.map((msg, index) => (
+              <li key={index}>{msg}</li>
+            ))}
+          </ul>
+        ) : (
+          errorMessage || "An unknown error occurred"
+        );
+        toast.error(messageContent);
+      }
     }
   }, []);
 
@@ -106,7 +136,22 @@ const useGetMedicalHandouts = ({ searchValue }) => {
       );
       setAllHandouts(res.data);
     } catch (error) {
-      console.log(error, "error");
+      console.error(error, "error");
+      const errorMessage = error.response?.data?.message;
+      if (!error.response) {
+        toast.error("Oops, something went wrong");
+      } else {
+        const messageContent = Array.isArray(errorMessage) ? (
+          <ul className="ms-2 list-disc">
+            {errorMessage.map((msg, index) => (
+              <li key={index}>{msg}</li>
+            ))}
+          </ul>
+        ) : (
+          errorMessage || "An unknown error occurred"
+        );
+        toast.error(messageContent);
+      }
     } finally {
       setIsHandoutsLoading(false);
     }

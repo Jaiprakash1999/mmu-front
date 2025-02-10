@@ -3,6 +3,7 @@ import { useCallback, useContext, useMemo, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { setPatientVisitList } from "../../../../../../redux-store/slice/patientVisitList";
 import { filterListContext } from "../HIPdashboard";
+import { toast } from "react-toastify";
 const { REACT_APP_API_KEY } = process.env || {};
 
 const useGetAllVisit = () => {
@@ -51,7 +52,22 @@ const useGetAllVisit = () => {
       );
       dispatch(setPatientVisitList(res.data));
     } catch (error) {
-      console.log(error, "error");
+      console.error(error, "error");
+      const errorMessage = error.response?.data?.message;
+      if (!error.response) {
+        toast.error("Oops, something went wrong");
+      } else {
+        const messageContent = Array.isArray(errorMessage) ? (
+          <ul className="ms-2 list-disc">
+            {errorMessage.map((msg, index) => (
+              <li key={index}>{msg}</li>
+            ))}
+          </ul>
+        ) : (
+          errorMessage || "An unknown error occurred"
+        );
+        toast.error(messageContent);
+      }
       dispatch(setPatientVisitList([]));
     }
     setIsPatientVisitLoading(false);
