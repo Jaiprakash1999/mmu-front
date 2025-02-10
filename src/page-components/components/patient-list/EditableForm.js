@@ -169,11 +169,11 @@ const EditableForm = ({
             />
           </div>
           <div className="flex gap-5 mt-5 justify-end ">
-            <SecondaryButton buttonName="Undo" onClick={onUndo} />
+            <SecondaryButton buttonName={t("Reset")} onClick={onUndo} />
             <PrimaryButton
               onClick={onUpdate}
               disabled={!isFormValid() || isUpdating}
-              type="submit"
+              type={t("submit")}
               buttonName={t("Update")}
               className="bg-[#4C6AF7] hover:border-[#D8E3FF] disabled:bg-[#F9FAFB] disabled:border-[#C6C7C9] disabled:text-[#A2A3A7] flex justify-center border border-[#1A56DB] item-center px-6 py-2 rounded-lg text-sm text-[#FFFFFF]"
             />

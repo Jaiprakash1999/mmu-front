@@ -9,6 +9,7 @@ import AlertButton from "../../common-components/Buttons/AlertButton";
 import useDeleteUser from "./hooks/useDeleteUser";
 import { USER_TYPE } from "../../utils/userType";
 import { ToastContainer } from "react-toastify";
+import { FaPen } from "react-icons/fa6";
 
 const UsersManagement = () => {
   const { t } = useTranslation();
@@ -40,7 +41,7 @@ const UsersManagement = () => {
           </div>
         </div>
         <div className="mt-5 border">
-          <div className="grid px-2 py-2 text-base border-b uppercase items-center grid-cols-5 bg-[#F9FAFB] text-[#6B7280]">
+          <div className="grid px-2 py-2 text-base border-b uppercase items-center grid-cols-6 bg-[#F9FAFB] text-[#6B7280]">
             <div>{t("Username")}</div>
             <div>{t("Name")}</div>
             <div>{t("Mobile Number")}</div>
@@ -68,14 +69,23 @@ const UsersManagement = () => {
                   return (
                     <div
                       key={id}
-                      className="grid grid-cols-5 border-b items-center last:border-b-0 p-2"
+                      className="grid grid-cols-6 border-b items-center last:border-b-0 p-2"
                     >
                       <div>{username}</div>
                       <div>{name}</div>
                       <div>{mobileNumber}</div>
                       <div>{USER_TYPE[userType] || "--"}</div>
-                      <div className="flex items-center justify-between">
+                      <div>
                         {moment(createdAt).format("DD-MM-yyyy | hh:mm A")}
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <button
+
+                        // onClick={() => onEdit(user)}
+                        >
+                          <FaPen color="#4C6AF7" />
+                        </button>
+
                         <AlertButton
                           buttonName={
                             isUserDeleting && selectedId === id

@@ -318,7 +318,7 @@ const AddNewPatientWithoutAbha = ({ setPatient = () => {} }) => {
         />
       </div>
       <div className="text-sm text-[#2D2E33] mb-2 flex-col">
-        <label className="mb-1">{t("Habitations")}</label>
+        <label className="mb-1">{t("Habitation")}</label>
         <SearchSelectFromAPI
           getData={getHabiations}
           options={formatArrayForHabitations(habitation)}

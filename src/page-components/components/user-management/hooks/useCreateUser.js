@@ -23,11 +23,11 @@ const useCreateUser = ({
     photo,
   } = userInfo || {};
 
-  const onAddUser = async () => {
+  const onAddUser = async (method = "post") => {
     setIsUserCreating(true);
     const token = localStorage.getItem("authToken");
     try {
-      await axios.post(
+      await axios[method](
         `${REACT_APP_API_KEY}/api/v1/mmu/auth/user`,
         {
           username,

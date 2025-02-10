@@ -33,7 +33,6 @@ const useCheckIn = ({
           doctorId: null,
           chiefComplaint: appointmentData?.chiefComplaint,
           visitType: "INPERSON",
-          mandal: "Example",
           visitDate: new Date(),
           tags: appointmentData?.tags,
           mmuUnit: appointmentData?.mmuUnit,

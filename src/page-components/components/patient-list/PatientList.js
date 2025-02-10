@@ -106,6 +106,7 @@ const PatientList = () => {
                   name,
                   gender,
                   age,
+                  habitat,
                   patientTag,
                   address,
                   bloodGroup,
