@@ -57,9 +57,25 @@ const useAddWellnessRecord = ({
         setActiveHealthTab("");
       }, 1000);
     } catch (error) {
-      toast.error(error?.response?.data?.message);
+      console.error(error, "error");
+      const errorMessage = error.response?.data?.message;
+      if (!error.response) {
+        toast.error("Oops, something went wrong");
+      } else {
+        const messageContent = Array.isArray(errorMessage) ? (
+          <ul className="ms-2 list-disc">
+            {errorMessage.map((msg, index) => (
+              <li key={index}>{msg}</li>
+            ))}
+          </ul>
+        ) : (
+          errorMessage || "An unknown error occurred"
+        );
+        toast.error(messageContent);
+      }
+    } finally {
+      setIsAddingWellness(false);
     }
-    setIsAddingWellness(false);
   };
 
   return { isAddingWellness, onSubmittingWellness };

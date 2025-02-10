@@ -25,14 +25,20 @@ const useGetAllPatient = ({ inputValue = "" }) => {
       setPatientList(res.data);
     } catch (error) {
       console.error(error, "error");
-      if (error.response === undefined) {
-        toast.error("Oops somthing went wrong");
+      const errorMessage = error.response?.data?.message;
+      if (!error.response) {
+        toast.error("Oops, something went wrong");
       } else {
-        toast.error(
-          Array.isArray(error?.response?.data?.message)
-            ? error?.response?.data?.message.map((item) => item)
-            : error?.response?.data?.message
+        const messageContent = Array.isArray(errorMessage) ? (
+          <ul className="ms-2 list-disc">
+            {errorMessage.map((msg, index) => (
+              <li key={index}>{msg}</li>
+            ))}
+          </ul>
+        ) : (
+          errorMessage || "An unknown error occurred"
         );
+        toast.error(messageContent);
       }
     }
     setIsPatientListLoading(false);
@@ -60,14 +66,20 @@ const useGetAllPatient = ({ inputValue = "" }) => {
       });
     } catch (error) {
       console.error(error, "error");
-      if (error.response === undefined) {
-        toast.error("Oops somthing went wrong");
+      const errorMessage = error.response?.data?.message;
+      if (!error.response) {
+        toast.error("Oops, something went wrong");
       } else {
-        toast.error(
-          Array.isArray(error?.response?.data?.message)
-            ? error?.response?.data?.message.map((item) => item)
-            : error?.response?.data?.message
+        const messageContent = Array.isArray(errorMessage) ? (
+          <ul className="ms-2 list-disc">
+            {errorMessage.map((msg, index) => (
+              <li key={index}>{msg}</li>
+            ))}
+          </ul>
+        ) : (
+          errorMessage || "An unknown error occurred"
         );
+        toast.error(messageContent);
       }
     }
   };

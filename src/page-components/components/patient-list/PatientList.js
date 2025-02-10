@@ -34,6 +34,8 @@ const PatientList = () => {
     habitatId: 0,
   });
 
+  const userDetails = JSON.parse(sessionStorage.getItem("userDetails"));
+  const { userType } = userDetails || {};
   const handleMultipleAccordian = async (id) => {
     const newIsAccordian = [...isAccordian];
     if (newIsAccordian.includes(id)) {
@@ -144,34 +146,39 @@ const PatientList = () => {
                         {patientTag || registrationTag || "--"}
                       </div>
                       <div className="p-3 flex  justify-between items-center">
-                        <button onClick={() => onEdit(item)}>
-                          <FaPen color="#4C6AF7" />
-                        </button>
-                        <AlertButton
-                          disabled={isPatientDeleting && selectedId === id}
-                          onClick={() => {
-                            setSelectedId(id);
-                            onDelete(id);
-                          }}
-                          buttonName={
-                            selectedId === id && isPatientDeleting
-                              ? "Deleting..."
-                              : `${t("Delete")}`
-                          }
-                        />
-
-                        <button
-                          onClick={async () => {
-                            await onShowMore(id);
-                            handleMultipleAccordian(id);
-                          }}
-                        >
-                          {isAccordian.includes(id) ? (
-                            <FaAngleUp />
-                          ) : (
-                            <FaAngleDown />
-                          )}
-                        </button>
+                        {userType === "ADMIN" ? (
+                          <>
+                            {" "}
+                            <button onClick={() => onEdit(item)}>
+                              <FaPen color="#4C6AF7" />
+                            </button>
+                            <AlertButton
+                              disabled={isPatientDeleting && selectedId === id}
+                              onClick={() => {
+                                setSelectedId(id);
+                                onDelete(id);
+                              }}
+                              buttonName={
+                                selectedId === id && isPatientDeleting
+                                  ? "Deleting..."
+                                  : `${t("Delete")}`
+                              }
+                            />
+                          </>
+                        ) : (
+                          <button
+                            onClick={async () => {
+                              await onShowMore(id);
+                              handleMultipleAccordian(id);
+                            }}
+                          >
+                            {isAccordian.includes(id) ? (
+                              <FaAngleUp />
+                            ) : (
+                              <FaAngleDown />
+                            )}
+                          </button>
+                        )}
                       </div>
                     </div>
                     {isAccordian.includes(id) ? (

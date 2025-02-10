@@ -4,6 +4,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { useLocation } from "react-router-dom";
 import { setPatientDetails } from "../../../../redux-store/slice/patientDetails";
 import { setPrescriptionData } from "../../../../redux-store/slice/prescriptionDataSlice";
+import { toast } from "react-toastify";
 const { REACT_APP_API_KEY } = process.env;
 
 const useGetPatientDetails = () => {
@@ -36,6 +37,22 @@ const useGetPatientDetails = () => {
       setIsPatientDetailsLoading(false);
     } catch (error) {
       console.error(error, "error");
+      const errorMessage = error.response?.data?.message;
+      if (!error.response) {
+        toast.error("Oops, something went wrong");
+      } else {
+        const messageContent = Array.isArray(errorMessage) ? (
+          <ul className="ms-2 list-disc">
+            {errorMessage.map((msg, index) => (
+              <li key={index}>{msg}</li>
+            ))}
+          </ul>
+        ) : (
+          errorMessage || "An unknown error occurred"
+        );
+        toast.error(messageContent);
+      }
+    } finally {
       setIsPatientDetailsLoading(false);
     }
     // eslint-disable-next-line
