@@ -288,6 +288,12 @@ export const OBSTETRIC_COMPLICATION_PAST_HISTORY = [
 
 export const VISIT_TAGS = ["BABYDELIVERY", "CARE", "EMERGENCY", "TOSHOWREPORT"];
 
+export const USER_TYPE_OPTIONS = [
+  { label: "MMU Head", value: "MMUHEAD" },
+  { label: "MMU Staff", value: "MMUSTAFF" },
+  { label: "Admin", value: "ADMIN" },
+];
+
 export const ANS_VISIT_DETAILS_KEYS = {
   visitDate: "",
   ancCheckup: "",

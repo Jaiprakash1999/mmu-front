@@ -10,6 +10,9 @@ import useDeletePatient from "./hooks/useDeletePatient";
 import useUpdatePatientDetail from "./hooks/useUpdatePatientDetail";
 import { ToastContainer } from "react-toastify";
 import EditableForm from "./EditableForm";
+import { firstLetterCapital } from "../../utils/firstLetterCapital";
+import moment from "moment";
+import Avatar from "react-avatar";
 
 const PatientList = () => {
   const [currentPage, setCurrentPage] = useState(1);
@@ -57,7 +60,7 @@ const PatientList = () => {
     const { value } = e.target || {};
     setInputValue(value);
   };
-  const { patientList, isPatientListLoading, getPatientList } =
+  const { patientList, onShowMore, isPatientListLoading, getPatientList } =
     useGetAllPatient({
       inputValue,
     });
@@ -67,6 +70,8 @@ const PatientList = () => {
     getPatientList,
     setIsEditable,
   });
+
+  console.log(patientList, "pad");
 
   return (
     <div>
@@ -109,14 +114,14 @@ const PatientList = () => {
                   habitat,
                   patientTag,
                   address,
+                  lastVisitCheifComplaint = [],
                   bloodGroup,
                   registrationTag,
-                  registrationDate,
+                  registeredAt,
                   registeredBy,
-                  lastAppointmentDate,
-                  upcomingAppointmentDate,
-                  lastChiefComplaint,
-                  currentChiefComplaint,
+                  lastVisitDate,
+                  upcomingVisitDate,
+                  thumbnail,
                 } = item || {};
 
                 return (
@@ -155,7 +160,12 @@ const PatientList = () => {
                           }
                         />
 
-                        <button onClick={() => handleMultipleAccordian(id)}>
+                        <button
+                          onClick={async () => {
+                            await onShowMore(id);
+                            handleMultipleAccordian(id);
+                          }}
+                        >
                           {isAccordian.includes(id) ? (
                             <FaAngleUp />
                           ) : (
@@ -165,12 +175,29 @@ const PatientList = () => {
                       </div>
                     </div>
                     {isAccordian.includes(id) ? (
-                      <div className="grid grid-cols-6">
+                      <div className="grid grid-cols-7">
+                        <div className="px-2 py-3">
+                          {thumbnail === undefined ||
+                          thumbnail === "" ||
+                          thumbnail === null ? (
+                            <Avatar name={name} size="30" round={true} />
+                          ) : (
+                            <img
+                              src={`data:image/jpeg;base64,${thumbnail}`}
+                              alt="thumbnail"
+                              className="h-10 w-10 rounded-full"
+                            />
+                          )}
+                        </div>
                         <div className=" px-2   py-3">
                           <div className="text-sm text-secondary">
                             {t("Registered At")}
                           </div>
-                          <div className="">{registrationDate || "--"}</div>
+                          <div className="">
+                            {moment(registeredAt).format(
+                              "DD-MM-yyyy | hh:mm A"
+                            ) || "--"}
+                          </div>
                         </div>
                         <div className="px-2 py-3">
                           <div className="text-sm text-secondary">
@@ -178,31 +205,52 @@ const PatientList = () => {
                           </div>
                           <div className="">{registeredBy || "--"}</div>
                         </div>
+                        <div className="px-2 py-3">
+                          <div className="text-sm text-secondary">
+                            {t("Habitation")}
+                          </div>
+                          <div className="">{habitat || "--"}</div>
+                        </div>
 
+                        <div className=" px-2 py-3">
+                          <div className="text-sm text-secondary">
+                            {t("Last")} {t("Visit Date")}
+                          </div>
+                          <div>
+                            {moment(lastVisitDate).format(
+                              "DD-MM-yyyy | hh:mm A"
+                            ) || "--"}
+                          </div>
+                        </div>
+                        <div className="px-2 gap-1 py-3">
+                          <div className="text-sm text-secondary">
+                            {t("Upcoming")} {t("Visit Date")}
+                          </div>
+                          <div className="">
+                            {moment(upcomingVisitDate).format(
+                              "DD-MM-yyyy | hh:mm A"
+                            ) || "--"}
+                          </div>
+                        </div>
                         <div className="px-2 py-3">
                           <div className="text-sm text-secondary">
                             {t("Last")} {t("Chief Complaint")}
                           </div>
-                          <div>{lastChiefComplaint || "--"}</div>
-                        </div>
-                        <div className="px-2 py-3">
-                          <div className="text-sm text-secondary">
-                            {t("Current")} {t("Chief Complaint")}
-                          </div>
-                          <div>{currentChiefComplaint || "--"}</div>
-                        </div>
-                        <div className=" px-2 py-3">
-                          <div className="text-sm text-secondary">
-                            {t("Last")} {t("Appointment Date")}
-                          </div>
-                          <div>{lastAppointmentDate || "--"}</div>
-                        </div>
-                        <div className="px-2 gap-1 py-3">
-                          <div className="text-sm text-secondary">
-                            {t("Upcoming")} {t("Appointment Date")}
-                          </div>
-                          <div className="">
-                            {upcomingAppointmentDate || "--"}
+                          <div>
+                            {lastVisitCheifComplaint === null ||
+                            lastVisitCheifComplaint.length === 0
+                              ? "--"
+                              : lastVisitCheifComplaint.map((item, index) => {
+                                  return (
+                                    <div key={index} className="me-1">
+                                      {firstLetterCapital(item)}
+                                      {index ===
+                                      lastVisitCheifComplaint.length - 1
+                                        ? null
+                                        : ","}
+                                    </div>
+                                  );
+                                })}
                           </div>
                         </div>
                       </div>

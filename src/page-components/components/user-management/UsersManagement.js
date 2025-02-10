@@ -120,6 +120,8 @@ const UsersManagement = () => {
         getAllUsers={getAllUsers}
         isEditable={isEditable}
         currentItem={currentItem}
+        setCurrentItem={setCurrentItem}
+        setIsEditable={setIsEditable}
       />
     </div>
   );
