@@ -18,6 +18,7 @@ import profilePhotoUploadSlice from "../slice/profilePhotoUplaodSlice";
 import activeNavbarSlice from "../slice/activeNavbarSlice";
 import selectedUserSlice from "../slice/selectedUserSlice";
 import notificationSlice from "../slice/notificationSlice";
+import searchRosterSlice from "../slice/searchRosterSlice";
 
 export const store = configureStore({
   reducer: {
@@ -40,5 +41,6 @@ export const store = configureStore({
     activeNavbar: activeNavbarSlice,
     selectedUser: selectedUserSlice,
     allNotification: notificationSlice,
+    searchRoster: searchRosterSlice,
   },
 });
