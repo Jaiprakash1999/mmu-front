@@ -1,6 +1,6 @@
 import React, { memo, useState } from "react";
 import PrimaryButton from "../../../../common-components/Buttons/PrimaryButton";
-import { TAGS } from "../../../../constants/Constant";
+import { VISIT_TAGS } from "../../../../constants/Constant";
 import useCheckIn from "./hooks/useCheckIn";
 import useGetPatientList from "./hooks/useGetPatientList";
 import useGetAllCompliants from "../../../doctor/create-prescription/hooks/useGetAllCompliants";
@@ -167,7 +167,7 @@ const CreateAppointment = ({ patient = {} }) => {
           <div className="flex mb-10 flex-col">
             <label className="text-sm mb-0.5 text-[#111928]">{t("Tags")}</label>
             <MultiSelectWithSearch
-              options={TAGS}
+              options={formatArray(VISIT_TAGS)}
               multiple={true}
               showIcon={true}
               readOnly={false}
