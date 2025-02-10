@@ -6,8 +6,6 @@ const fetchAddressFromCoordinates = async (latitude, longitude) => {
       `https://nominatim.openstreetmap.org/reverse?lat=${latitude}&lon=${longitude}&format=json`
     );
 
-    console.log(resp.data, "kp");
-
     return resp.data;
   } catch (error) {
     console.log("Failed to fetch address:", error);
@@ -18,8 +16,6 @@ export const fetchLocation = (getLocation) => {
     navigator.geolocation.getCurrentPosition(
       async (position) => {
         const { latitude, longitude } = position.coords;
-        console.log(latitude, longitude, "sk");
-
         const res = await fetchAddressFromCoordinates(latitude, longitude);
         getLocation(res);
       },
