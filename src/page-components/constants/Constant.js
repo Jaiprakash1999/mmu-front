@@ -275,7 +275,7 @@ export const OBSTETRIC_COMPLICATION = [
   "LSCS",
   "Congential anomaly in baby",
   "Others",
-]
+];
 
 export const OBSTETRIC_COMPLICATION_PAST_HISTORY = [
   "Tuberculosis",
@@ -283,8 +283,10 @@ export const OBSTETRIC_COMPLICATION_PAST_HISTORY = [
   "Heart Disease",
   "Diabetes",
   "Asthma",
-  "Others"
-]
+  "Others",
+];
+
+export const VISIT_TAGS = ["BABYDELIVERY", "CARE", "EMERGENCY", "TOSHOWREPORT"];
 
 export const ANS_VISIT_DETAILS_KEYS = {
   visitDate: "",
@@ -306,5 +308,5 @@ export const ANS_VISIT_DETAILS_KEYS = {
   calciumTablet: "",
   neurocanForteTablet: "",
   ironSucroseDetails: "",
-  referral: ""
+  referral: "",
 };

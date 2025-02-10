@@ -17,10 +17,19 @@ const UsersManagement = () => {
   const [selectedId, setSelectedId] = useState(null);
   const { allUsers, isUserLoading, getAllUsers } = useGetAllUser();
   const { onDelete, isUserDeleting } = useDeleteUser({ getAllUsers });
+  const [currentItem, setCurrentItem] = useState({});
+  const [isEditable, setIsEditable] = useState(false);
 
   const onOpenModal = (value) => {
-    // setUserType(value);
+    setCurrentItem({});
     setIsCreateUserModal(value);
+  };
+
+  const onEdit = (item) => {
+    const { userType } = item || {};
+    setIsEditable(true);
+    setCurrentItem(item);
+    setIsCreateUserModal(userType);
   };
 
   return (
@@ -79,10 +88,7 @@ const UsersManagement = () => {
                         {moment(createdAt).format("DD-MM-yyyy | hh:mm A")}
                       </div>
                       <div className="flex items-center justify-between">
-                        <button
-
-                        // onClick={() => onEdit(user)}
-                        >
+                        <button onClick={() => onEdit(user)}>
                           <FaPen color="#4C6AF7" />
                         </button>
 
@@ -112,6 +118,8 @@ const UsersManagement = () => {
         isCreateUserModal={isCreateUserModal}
         setIsCreateUserModal={setIsCreateUserModal}
         getAllUsers={getAllUsers}
+        isEditable={isEditable}
+        currentItem={currentItem}
       />
     </div>
   );

@@ -16,8 +16,22 @@ const CreateUserModal = ({
   isCreateUserModal = null,
   setIsCreateUserModal = () => {},
   getAllUsers = () => {},
+  isEditable = false,
+  currentItem = {},
 }) => {
   const { t } = useTranslation();
+  const {
+    username,
+    userType,
+    name,
+    mobileNumber,
+    email,
+    age,
+    signature,
+    stamp,
+    photo,
+  } = currentItem || {};
+
   const [userInfo, setUserInfo] = useState({
     username: "",
     password: "",
@@ -33,8 +47,31 @@ const CreateUserModal = ({
   });
 
   useEffect(() => {
-    setUserInfo((prev) => ({ ...prev, userType: isCreateUserModal }));
-  }, [isCreateUserModal]);
+    setUserInfo((prev) => ({
+      ...prev,
+      userType: userType || isCreateUserModal,
+      name: name,
+      username: username,
+      email: email,
+      age: age,
+      signature: signature,
+      photo: photo,
+      stamp: stamp,
+      mobileNumber: mobileNumber,
+    }));
+  }, [
+    isCreateUserModal,
+    age,
+    email,
+    mobileNumber,
+    name,
+    photo,
+    signature,
+    stamp,
+    userType,
+    username,
+    isEditable,
+  ]);
 
   const handleInputChange = (e) => {
     const { name, value } = e.target || {};
@@ -151,7 +188,7 @@ const CreateUserModal = ({
       "signature",
       "stamp",
     ];
-    if (userInfo.mobileNumber.length > 0) {
+    if (userInfo.mobileNumber?.length > 0) {
       return (
         userInfo.mobileNumber.length === 10 &&
         requiredFields.every((field) => userInfo[field] !== "")
@@ -300,35 +337,38 @@ const CreateUserModal = ({
                 />
               </div>
             </div>
-
-            <div className="my-2">
-              <div className="text-[#5E6066] mb-2.5">{t("Password")}*</div>
-              <div className="flex">
-                <input
-                  type="text"
-                  name="password"
-                  value={userInfo.password}
-                  onChange={handleInputChange}
-                  placeholder={t("password")}
-                  className="border w-full bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
-                />
-              </div>
-            </div>
-            <div className="my-2">
-              <div className="text-[#5E6066] mb-2.5">
-                {t("Confirm Password")}*
-              </div>
-              <div className="flex">
-                <input
-                  type="text"
-                  name="confirmPassword"
-                  value={userInfo.confirmPassword}
-                  onChange={handleInputChange}
-                  placeholder={t("Confirm Password")}
-                  className="border w-full bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
-                />
-              </div>
-            </div>
+            {isEditable ? null : (
+              <>
+                <div className="my-2">
+                  <div className="text-[#5E6066] mb-2.5">{t("Password")}*</div>
+                  <div className="flex">
+                    <input
+                      type="text"
+                      name="password"
+                      value={userInfo.password}
+                      onChange={handleInputChange}
+                      placeholder={t("password")}
+                      className="border w-full bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
+                    />
+                  </div>
+                </div>
+                <div className="my-2">
+                  <div className="text-[#5E6066] mb-2.5">
+                    {t("Confirm Password")}*
+                  </div>
+                  <div className="flex">
+                    <input
+                      type="text"
+                      name="confirmPassword"
+                      value={userInfo.confirmPassword}
+                      onChange={handleInputChange}
+                      placeholder={t("Confirm Password")}
+                      className="border w-full bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
+                    />
+                  </div>
+                </div>
+              </>
+            )}
           </div>
 
           <div className="mt-5 flex justify-between w-[60%]">
