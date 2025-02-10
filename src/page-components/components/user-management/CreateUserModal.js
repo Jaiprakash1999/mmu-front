@@ -6,11 +6,18 @@ import TertiaryButton from "../../common-components/Buttons/TertiaryButton";
 import PrimaryButton from "../../common-components/Buttons/PrimaryButton";
 import Webcam from "react-webcam";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faCircleUser } from "@fortawesome/free-solid-svg-icons";
+import {
+  faAngleDown,
+  faAngleUp,
+  faCircleUser,
+} from "@fortawesome/free-solid-svg-icons";
 import { FaCamera } from "react-icons/fa6";
 import { FaCloudUploadAlt } from "react-icons/fa";
 import SecondaryButton from "../../common-components/Buttons/SecondaryButton";
 import FileUpload from "../../../images/file_upload.svg";
+import Select from "../../common-components/Select";
+import { USER_TYPE_OPTIONS } from "../../constants/Constant";
+import { USER_TYPE } from "../../utils/userType";
 
 const CreateUserModal = ({
   isCreateUserModal = null,
@@ -18,6 +25,8 @@ const CreateUserModal = ({
   getAllUsers = () => {},
   isEditable = false,
   currentItem = {},
+  setCurrentItem = () => {},
+  setIsEditable = () => {},
 }) => {
   const { t } = useTranslation();
   const {
@@ -30,9 +39,11 @@ const CreateUserModal = ({
     signature,
     stamp,
     photo,
+    id,
   } = currentItem || {};
 
   const [userInfo, setUserInfo] = useState({
+    id: 0,
     username: "",
     password: "",
     confirmPassword: "",
@@ -51,6 +62,7 @@ const CreateUserModal = ({
       ...prev,
       userType: userType || isCreateUserModal,
       name: name,
+      id: id,
       username: username,
       email: email,
       age: age,
@@ -70,8 +82,15 @@ const CreateUserModal = ({
     stamp,
     userType,
     username,
+    id,
     isEditable,
   ]);
+
+  useEffect(() => {
+    if (!isEditable) {
+      setCurrentItem({});
+    }
+  }, [isEditable, setCurrentItem]);
 
   const handleInputChange = (e) => {
     const { name, value } = e.target || {};
@@ -90,20 +109,24 @@ const CreateUserModal = ({
   };
 
   const onReset = () => {
-    setUserInfo({
-      username: "",
-      password: "",
-      userType: "",
-      headId: 0,
-      name: "",
-      mobileNumber: "",
-      email: "",
-      age: 0,
-      signature: "",
-      stamp: "",
-      photo: "",
-      confirmPassword: "",
-    });
+    if (isEditable) {
+      setUserInfo(currentItem);
+    } else {
+      setUserInfo({
+        username: "",
+        password: "",
+        userType: "",
+        headId: 0,
+        name: "",
+        mobileNumber: "",
+        email: "",
+        age: 0,
+        signature: "",
+        stamp: "",
+        photo: "",
+        confirmPassword: "",
+      });
+    }
   };
   const fileInputRef = useRef(null);
   const signatureRef = useRef(null);
@@ -177,7 +200,7 @@ const CreateUserModal = ({
   };
 
   const isFormValid = () => {
-    const requiredFields = [
+    let requiredFields = [
       "username",
       "password",
       "confirmPassword",
@@ -188,6 +211,17 @@ const CreateUserModal = ({
       "signature",
       "stamp",
     ];
+    if (isEditable) {
+      requiredFields = [
+        "username",
+        "userType",
+        "name",
+        "mobileNumber",
+        "age",
+        "signature",
+        "stamp",
+      ];
+    }
     if (userInfo.mobileNumber?.length > 0) {
       return (
         userInfo.mobileNumber.length === 10 &&
@@ -206,19 +240,27 @@ const CreateUserModal = ({
     }
   }, [webcamRef]);
 
+  const onCloseModal = () => {
+    setIsEditable(false);
+    setIsCreateUserModal(null);
+  };
+
   const { onAddUser, isUserCreating } = useCreateUser({
     userInfo,
     getAllUsers,
     setIsCreateUserModal,
     isCreateUserModal,
     onReset,
+    onCloseModal,
   });
+
+  console.log(userInfo, "userInfo");
 
   return (
     <div>
       <Modal
         showModal={isCreateUserModal !== null}
-        onClose={() => setIsCreateUserModal(null)}
+        onClose={onCloseModal}
         modalHeight="h-[90%]"
         modalWidth="w-[80%]"
       >
@@ -337,7 +379,29 @@ const CreateUserModal = ({
                 />
               </div>
             </div>
-            {isEditable ? null : (
+            {isEditable ? (
+              <div className="my-2">
+                <div className="text-[#5E6066] mb-2.5">{t("User Type")}*</div>
+                <div className="flex">
+                  <Select
+                    options={USER_TYPE_OPTIONS}
+                    readOnly
+                    name="userType"
+                    upIcon={faAngleUp}
+                    downIcon={faAngleDown}
+                    openTopPosition="top-2"
+                    closeTopPosition="top-2"
+                    onChange={handleInputChange}
+                    defaultOption={{
+                      label: USER_TYPE[userInfo?.userType],
+                      value: userInfo?.userType,
+                    }}
+                    placeholder={t("User Type")}
+                    className="border w-full bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
+                  />
+                </div>
+              </div>
+            ) : (
               <>
                 <div className="my-2">
                   <div className="text-[#5E6066] mb-2.5">{t("Password")}*</div>
@@ -452,7 +516,7 @@ const CreateUserModal = ({
             <PrimaryButton
               buttonName={t("Submit")}
               width="w-fit"
-              onClick={onAddUser}
+              onClick={() => onAddUser(isEditable ? "put" : "post")}
               disabled={isUserCreating || !isFormValid()}
             />
           </div>
