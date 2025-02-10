@@ -146,7 +146,7 @@ const PatientList = () => {
                         {patientTag || registrationTag || "--"}
                       </div>
                       <div className="p-3 flex  justify-between items-center">
-                        {userType === "ADMIN" ? (
+                        {userType === "ADMIN" && (
                           <>
                             {" "}
                             <button onClick={() => onEdit(item)}>
@@ -165,20 +165,20 @@ const PatientList = () => {
                               }
                             />
                           </>
-                        ) : (
-                          <button
-                            onClick={async () => {
-                              await onShowMore(id);
-                              handleMultipleAccordian(id);
-                            }}
-                          >
-                            {isAccordian.includes(id) ? (
-                              <FaAngleUp />
-                            ) : (
-                              <FaAngleDown />
-                            )}
-                          </button>
                         )}
+
+                        <button
+                          onClick={async () => {
+                            await onShowMore(id);
+                            handleMultipleAccordian(id);
+                          }}
+                        >
+                          {isAccordian.includes(id) ? (
+                            <FaAngleUp />
+                          ) : (
+                            <FaAngleDown />
+                          )}
+                        </button>
                       </div>
                     </div>
                     {isAccordian.includes(id) ? (
@@ -224,9 +224,11 @@ const PatientList = () => {
                             {t("Last")} {t("Visit Date")}
                           </div>
                           <div>
-                            {moment(lastVisitDate).format(
-                              "DD-MM-yyyy | hh:mm A"
-                            ) || "--"}
+                            {lastVisitDate === null
+                              ? "--"
+                              : moment(lastVisitDate).format(
+                                  "DD-MM-yyyy | hh:mm A"
+                                ) || "--"}
                           </div>
                         </div>
                         <div className="px-2 gap-1 py-3">
@@ -234,9 +236,11 @@ const PatientList = () => {
                             {t("Upcoming")} {t("Visit Date")}
                           </div>
                           <div className="">
-                            {moment(upcomingVisitDate).format(
-                              "DD-MM-yyyy | hh:mm A"
-                            ) || "--"}
+                            {upcomingVisitDate === null
+                              ? "--"
+                              : moment(upcomingVisitDate).format(
+                                  "DD-MM-yyyy | hh:mm A"
+                                ) || "--"}
                           </div>
                         </div>
                         <div className="px-2 py-3">

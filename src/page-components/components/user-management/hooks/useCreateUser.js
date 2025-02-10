@@ -54,6 +54,11 @@ const useCreateUser = ({
           },
         }
       );
+      if (method === "put") {
+        toast.success("User Updated Successfully !");
+      } else {
+        toast.success("User created successfully !");
+      }
       getAllUsers();
       setTimeout(() => {
         onCloseModal();

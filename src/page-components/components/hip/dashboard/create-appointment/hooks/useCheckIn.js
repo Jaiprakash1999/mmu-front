@@ -13,8 +13,11 @@ const useCheckIn = ({
 }) => {
   const [isCheckInLoading, setIsCheckInLoading] = useState(false);
   const globalSearch = useSelector((state) => state.globalSearch);
+  const currentCoordinate = useSelector((state) => state.currentCoordinate);
 
-  const { lat, lon, address } = globalSearch || {};
+  const { latitude, longitude } = currentCoordinate || {};
+
+  const { address } = globalSearch || {};
   const { state, suburb, town, state_district, county, postcode } =
     address || {};
 
@@ -36,8 +39,10 @@ const useCheckIn = ({
           visitDate: new Date(),
           tags: appointmentData?.tags,
           mmuUnit: appointmentData?.mmuUnit,
-          latitude: +lat,
-          longitude: +lon,
+          // latitude: +lat,
+          latitude: latitude,
+          longitude: longitude,
+          // longitude: +lon,
 
           district: state_district,
           pincode: postcode,

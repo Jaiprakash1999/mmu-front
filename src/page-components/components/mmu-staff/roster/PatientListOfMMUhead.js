@@ -7,6 +7,14 @@ import { firstLetterCapital } from "../../../utils/firstLetterCapital";
 import moment from "moment";
 import { USER_TYPE } from "../../../utils/userType";
 
+const STATUS_COLOR_MAPPING = {
+  UPCOMING: "bg-[#E1EFFE] text-[#1F5084]",
+  COMPLETED: "bg-[#DEF7EC] text-[#03543F]",
+  CANCELLED: "bg-[#FDE8E8] text-[#9B1C1C]",
+  "No Show": "bg-[#FDE8E8] text-[#9B1C1C]",
+  Inprocess: "bg-[#FDF6B2] text-[#723B13]",
+};
+
 const PatientListOfMMUhead = ({
   setActiveComponent = () => {},
   patientList = [],
@@ -39,7 +47,7 @@ const PatientListOfMMUhead = ({
           </div>
         </div>
         <div className="border mb-16">
-          <div className="grid text-base border-b uppercase items-center grid-cols-6 bg-[#F9FAFB] text-[#6B7280]">
+          <div className="grid text-base border-b uppercase items-center grid-cols-7 bg-[#F9FAFB] text-[#6B7280]">
             <div className="border-r p-2 border-[#D7D7D7]">
               {t("Patient Name")}
             </div>
@@ -49,6 +57,9 @@ const PatientListOfMMUhead = ({
             </div>
             <div className="border-r p-2 border-[#D7D7D7]">
               {t("Booked at")}
+            </div>
+            <div className="border-r p-2 border-[#D7D7D7]">
+              {t("Visit Status")}
             </div>
             <div className="border-r p-2 border-[#D7D7D7]">
               {t("Chief Complaint")}
@@ -67,17 +78,25 @@ const PatientListOfMMUhead = ({
                   followUpDate = "",
                   createdBy = "",
                   createdAt,
+                  visitStatus,
                 } = item || {};
                 return (
                   <div
                     key={index}
-                    className="grid hover:bg-[#F9FAFF] grid-cols-6 border-b last:border-b-0 items-center"
+                    className="grid hover:bg-[#F9FAFF] grid-cols-7 border-b last:border-b-0 items-center"
                   >
                     <div className="p-2">{name}</div>
                     <div className="p-2">{address || "--"}</div>
                     <div className="p-2">{createdBy} </div>
                     <div className="p-2">
                       {moment(createdAt).format("DD-MM-YYYY | hh:mm A")}{" "}
+                    </div>
+                    <div className="px-2">
+                      <div
+                        className={`${STATUS_COLOR_MAPPING[visitStatus]} w-fit my-2 rounded-lg p-2`}
+                      >
+                        {visitStatus}
+                      </div>
                     </div>
                     <div className="items-center flex-wrap flex-shrink-0 flex p-2  ">
                       {chiefComplaint.map((item, index) => {

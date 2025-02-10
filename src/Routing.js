@@ -12,6 +12,7 @@ import notificationSound from "./sounds/notify.wav";
 import { getSocket, initializeSocket } from "./page-components/utils/socket";
 import { addNotification } from "./redux-store/slice/notificationSlice";
 import { useDispatch } from "react-redux";
+import { setCurrentCoordinate } from "./redux-store/slice/coordinateSlice";
 
 const Routing = () => {
   const token = localStorage.getItem("authToken");
@@ -39,6 +40,14 @@ const Routing = () => {
 
     const socket = getSocket();
     if (socket) {
+      socket.on("location", (location) => {
+        // console.log(location, "location");
+        if (location.latitude === undefined) {
+          alert("Please connect GPS receivers");
+        }
+        dispatch(setCurrentCoordinate(location));
+      });
+
       socket.on("notification", (notification) => {
         console.log("New notification received:", notification);
         dispatch(addNotification(notification));
@@ -47,6 +56,7 @@ const Routing = () => {
 
       return () => {
         socket.off("notification");
+        socket.off("location");
       };
     }
   }, [token, dispatch]);

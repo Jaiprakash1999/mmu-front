@@ -44,6 +44,9 @@ const AddNewPatientWithoutAbha = ({ setPatient = () => {} }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const globalSearch = useSelector((state) => state.globalSearch);
+  const currentCoordinate = useSelector((state) => state.currentCoordinate);
+
+  const { latitude, longitude } = currentCoordinate || {};
   const { habitation, isHbaitaionLoading, getHabiations } = useGetHabitations();
   const [patientInfo, setPatientInfo] = useState({
     name: "",
@@ -64,8 +67,10 @@ const AddNewPatientWithoutAbha = ({ setPatient = () => {} }) => {
     pincode: globalSearch?.address?.postcode,
     tehsil: globalSearch?.address?.county,
     city: globalSearch?.address?.suburb || globalSearch?.address?.town,
-    latitude: globalSearch?.lat,
-    longitude: globalSearch?.lon,
+    // latitude: globalSearch?.lat,
+    // longitude: globalSearch?.lon,
+    latitude: latitude,
+    longitude: longitude,
     patientTag: "",
   });
 
