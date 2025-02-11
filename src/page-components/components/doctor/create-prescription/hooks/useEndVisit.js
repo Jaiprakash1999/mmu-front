@@ -7,6 +7,7 @@ import {
   initialState,
   setPrescriptionData,
 } from "../../../../../redux-store/slice/prescriptionDataSlice";
+import { firstLetterCapital } from "../../../../utils/firstLetterCapital";
 const { REACT_APP_API_KEY } = process.env;
 
 const useEndVisit = ({ onClose = () => {} }) => {
@@ -31,7 +32,7 @@ const useEndVisit = ({ onClose = () => {} }) => {
           },
         }
       );
-      toast.success("Visit Ended Successfully !");
+      toast.success(`Visit ${firstLetterCapital(status)} Successfully !`);
       setTimeout(() => {
         onClose();
         dispatch(setPrescriptionData(initialState));

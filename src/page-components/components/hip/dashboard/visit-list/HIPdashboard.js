@@ -12,6 +12,7 @@ const HIPdashboard = () => {
   const modalRef = useRef();
   const [selectedFilters, setSelectedFilters] = useState({
     visitType: [],
+    gender: [],
     serviceType: [],
     department: [],
     visitStatus: [],

@@ -12,12 +12,14 @@ const useGetAllVisit = () => {
   const [isPatientVisitLoading, setIsPatientVisitLoading] = useState(true);
   const filterState = useContext(filterListContext);
   const { selectedFilters } = filterState || {};
+
   const {
     visitStatus = [],
     visitType = [],
     tags = [],
     department = [],
     serviceType = [],
+    gender = [],
   } = selectedFilters || {};
 
   const params = useMemo(() => {
@@ -31,11 +33,20 @@ const useGetAllVisit = () => {
     appendArrayToParams("visitStatus", visitStatus);
     appendArrayToParams("visitType", visitType);
     appendArrayToParams("tags", tags);
+    appendArrayToParams("gender", gender);
     appendArrayToParams("department", department);
     appendArrayToParams("serviceType", serviceType);
 
     return searchParams;
-  }, [currentDate, visitStatus, visitType, tags, department, serviceType]);
+  }, [
+    currentDate,
+    visitStatus,
+    visitType,
+    tags,
+    department,
+    gender,
+    serviceType,
+  ]);
 
   const getAllPatientVisit = useCallback(async () => {
     try {
