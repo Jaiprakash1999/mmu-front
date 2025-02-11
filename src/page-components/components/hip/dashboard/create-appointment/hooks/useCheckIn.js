@@ -22,7 +22,7 @@ const useCheckIn = ({
     address || {};
 
   const { getAllPatientVisit } = useGetAllVisit();
-  const onCheckIn = async (e) => {
+  const onCheckIn = async (e, selectedDate = new Date()) => {
     e.preventDefault();
     e.stopPropagation();
     setIsCheckInLoading(true);
@@ -36,9 +36,9 @@ const useCheckIn = ({
           doctorId: null,
           chiefComplaint: appointmentData?.chiefComplaint,
           visitType: "INPERSON",
-          visitDate: new Date(),
+          visitDate: selectedDate,
           tags: appointmentData?.tags,
-          mmuUnit: appointmentData?.mmuUnit,
+          mmuUnit: REACT_APP_MMU_UNIT,
           // latitude: +lat,
           latitude: latitude || +lat,
           longitude: longitude || +lon,

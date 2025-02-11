@@ -12,7 +12,7 @@ const STATUS_COLOR_MAPPING = {
   COMPLETED: "bg-[#DEF7EC] text-[#03543F]",
   CANCELLED: "bg-[#FDE8E8] text-[#9B1C1C]",
   "No Show": "bg-[#FDE8E8] text-[#9B1C1C]",
-  Inprocess: "bg-[#FDF6B2] text-[#723B13]",
+  MODIFIED: "bg-[#FDF6B2] text-[#723B13]",
 };
 
 const PatientListOfMMUhead = ({
@@ -91,9 +91,9 @@ const PatientListOfMMUhead = ({
                     <div className="p-2">
                       {moment(createdAt).format("DD-MM-YYYY | hh:mm A")}{" "}
                     </div>
-                    <div className="px-2">
+                    <div className="p-2">
                       <div
-                        className={`${STATUS_COLOR_MAPPING[visitStatus]} w-fit my-2 rounded-lg p-2`}
+                        className={`${STATUS_COLOR_MAPPING[visitStatus]} w-fit my-2 rounded-lg px-2 py-1`}
                       >
                         {visitStatus}
                       </div>
