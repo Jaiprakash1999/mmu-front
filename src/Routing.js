@@ -11,13 +11,14 @@ import Settings from "./page-components/components/hip/settings/Settings";
 import notificationSound from "./sounds/notify.wav";
 import { getSocket, initializeSocket } from "./page-components/utils/socket";
 import { addNotification } from "./redux-store/slice/notificationSlice";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { setCurrentCoordinate } from "./redux-store/slice/coordinateSlice";
 
 const Routing = () => {
   const token = localStorage.getItem("authToken");
   const dispatch = useDispatch();
   const audioRef = useRef(null);
+  const currentCoordinate = useSelector((state) => state.currentCoordinate);
 
   const playNotificationSound = () => {
     if (!audioRef.current) {
@@ -32,6 +33,10 @@ const Routing = () => {
   useEffect(() => {
     if (token) {
       initializeSocket(token); // Ensure socket initializes if not already
+    }
+
+    if (currentCoordinate.latitude === undefined) {
+      alert("Please connect GPS receivers");
     }
 
     const unlockAutoplay = new Audio();
@@ -59,7 +64,7 @@ const Routing = () => {
         socket.off("location");
       };
     }
-  }, [token, dispatch]);
+  }, [token, dispatch, currentCoordinate.latitude]);
 
   return (
     <div>

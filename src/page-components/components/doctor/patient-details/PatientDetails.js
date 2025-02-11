@@ -55,7 +55,7 @@ const PatientDetails = ({
       <div className="flex items-center">
         <div className="flex">
           <div className="mx-4">
-            {thumbnail === undefined ? (
+            {thumbnail === undefined || thumbnail === null ? (
               <FontAwesomeIcon icon={faCircleUser} size="7x" color="#999999" />
             ) : (
               <img
