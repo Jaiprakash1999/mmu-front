@@ -14,11 +14,12 @@ const STATUS_COLOR_MAPPING = {
   COMPLETED: "bg-[#DEF7EC] text-[#03543F]",
   CANCELLED: "bg-[#FDE8E8] text-[#9B1C1C]",
   "No Show": "bg-[#FDE8E8] text-[#9B1C1C]",
-  Inprocess: "bg-[#FDF6B2] text-[#723B13]",
+  MODIFIED: "bg-[#FDF6B2] text-[#723B13]",
 };
 const FilteredList = ({ patientVisitList = [] }) => {
   const { t } = useTranslation();
-  const [selctedValue, setSelectedValue] = useState("");
+  const [selctedValue, setSelectedValue] = useState(false);
+  const [currentItem, setCurrentItem] = useState({});
 
   const navigate = useNavigate();
 
@@ -27,6 +28,11 @@ const FilteredList = ({ patientVisitList = [] }) => {
     navigate("/doctor", {
       state: { id: id },
     });
+  };
+
+  const onElipsis = (item) => {
+    setCurrentItem(item);
+    setSelectedValue(true);
   };
 
   const { isPatientVisitLoading, getAllPatientVisit, params } =
@@ -82,27 +88,42 @@ const FilteredList = ({ patientVisitList = [] }) => {
                 tags,
                 id,
               } = item || {};
+
               return (
                 <div
                   key={index}
-                  onClick={() => handleRoute(id)}
                   className="flex  cursor-pointer border-b border-[#E7F4FF]"
                 >
-                  <div className="w-[10%] ps-2 items-center flex flex-shrink-0 flex-wrap py-3  border-[#B6B6B6] ">
+                  <div
+                    onClick={() => handleRoute(id)}
+                    className="w-[10%] ps-2 items-center flex flex-shrink-0 flex-wrap py-3  border-[#B6B6B6] "
+                  >
                     {tokenNumber}
                   </div>
 
-                  <div className="w-[20%] items-center flex  flex-shrink-0 flex-wrap gap-1  py-3  border-[#B6B6B6] ">
+                  <div
+                    onClick={() => handleRoute(id)}
+                    className="w-[20%] items-center flex  flex-shrink-0 flex-wrap gap-1  py-3  border-[#B6B6B6] "
+                  >
                     {name}
                   </div>
-                  <div className="w-[8%] items-center flex py-3  border-[#B6B6B6] ">
+                  <div
+                    onClick={() => handleRoute(id)}
+                    className="w-[8%] items-center flex py-3  border-[#B6B6B6] "
+                  >
                     {gender}
                   </div>
 
-                  <div className="w-[7%] items-center py-3  flex flex-wrap flex-shrink-0 border-[#B6B6B6] ">
+                  <div
+                    onClick={() => handleRoute(id)}
+                    className="w-[7%] items-center py-3  flex flex-wrap flex-shrink-0 border-[#B6B6B6] "
+                  >
                     {age}
                   </div>
-                  <div className="w-[20%] items-center flex-wrap flex-shrink-0 flex py-3  border-[#B6B6B6] ">
+                  <div
+                    onClick={() => handleRoute(id)}
+                    className="w-[20%] items-center flex-wrap flex-shrink-0 flex py-3  border-[#B6B6B6] "
+                  >
                     {chiefComplaint.map((item, index) => {
                       return (
                         <div key={index} className="me-1">
@@ -112,7 +133,10 @@ const FilteredList = ({ patientVisitList = [] }) => {
                       );
                     })}
                   </div>
-                  <div className="w-[20%] items-center flex flex-wrap gap-1 py-3  border-[#B6B6B6] ">
+                  <div
+                    onClick={() => handleRoute(id)}
+                    className="w-[20%] items-center flex flex-wrap gap-1 py-3  border-[#B6B6B6] "
+                  >
                     {tags.map((tagName, index) => {
                       return (
                         <div key={index} className="">
@@ -122,7 +146,10 @@ const FilteredList = ({ patientVisitList = [] }) => {
                       );
                     })}
                   </div>
-                  <div className="w-[10%] flex flex-shrink-0 items-center py-3  border-[#B6B6B6] ">
+                  <div
+                    onClick={() => handleRoute(id)}
+                    className="w-[10%] flex flex-shrink-0 items-center py-3  border-[#B6B6B6] "
+                  >
                     <span
                       className={`${STATUS_COLOR_MAPPING[visitStatus]} px-2 py-1 rounded-lg`}
                     >
@@ -130,7 +157,7 @@ const FilteredList = ({ patientVisitList = [] }) => {
                     </span>
                   </div>
                   <div className="w-[5%] flex justify-center items-center">
-                    <button>
+                    <button onClick={() => onElipsis(item)}>
                       <FaEllipsisVertical />
                     </button>
                   </div>
@@ -142,10 +169,11 @@ const FilteredList = ({ patientVisitList = [] }) => {
           )}
         </>
       )}
-      {selctedValue === "cancel_appointment" ? (
+      {selctedValue ? (
         <CancellAppointment
-          showModal={selctedValue === "cancel_appointment" ? true : false}
-          onClose={() => setSelectedValue("")}
+          showModal={selctedValue}
+          onClose={() => setSelectedValue(false)}
+          currentItem={currentItem}
         />
       ) : null}
     </div>

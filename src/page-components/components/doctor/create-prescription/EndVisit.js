@@ -5,10 +5,12 @@ import { faCircleExclamation } from "@fortawesome/free-solid-svg-icons";
 import useEndVisit from "./hooks/useEndVisit";
 import { ToastContainer } from "react-toastify";
 import { useTranslation } from "react-i18next";
+import { useSelector } from "react-redux";
 
 const EndVisit = ({ showModal, onClose }) => {
   const { t } = useTranslation();
   const { onEndVisit, isEndVisitLoading } = useEndVisit({ onClose });
+  const id = useSelector((state) => state.patientDetails.id);
   return (
     <div>
       <ToastContainer />
@@ -27,7 +29,7 @@ const EndVisit = ({ showModal, onClose }) => {
           <div className="my-2 gap-4 flex">
             <button
               onClick={(e) => {
-                onEndVisit(e, "COMPLETED");
+                onEndVisit(e, "COMPLETED", id);
               }}
               disabled={isEndVisitLoading}
               className="bg-[#C81E1E] px-2 py-1 disabled:bg-[#E5E7EB] disabled:border-[#E5E7EA] disabled:text-[#1F2A37] flex justify-center border border-[#C81E1E] item-center rounded-lg text-sm text-[#FFFFFF]"

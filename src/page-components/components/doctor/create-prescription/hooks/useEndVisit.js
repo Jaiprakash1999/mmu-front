@@ -1,6 +1,6 @@
 import axios from "axios";
 import { useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
+import { useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import {
@@ -13,9 +13,8 @@ const useEndVisit = ({ onClose = () => {} }) => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const [isEndVisitLoading, setIsEndVisitLoading] = useState(false);
-  const id = useSelector((state) => state.patientDetails.id);
 
-  const onEndVisit = async (e, status) => {
+  const onEndVisit = async (e, status, id) => {
     e.preventDefault();
     setIsEndVisitLoading(true);
     try {
@@ -23,7 +22,7 @@ const useEndVisit = ({ onClose = () => {} }) => {
       await axios.put(
         `${REACT_APP_API_KEY}/api/v1/mmu/visit/editStatus/${id}`,
         {
-          visitStatus: "COMPLETED",
+          visitStatus: status,
         },
         {
           headers: {
