@@ -79,7 +79,7 @@ const PatientDetailsHeader = ({
           </button>
         </div>
         <div className="ms-4">
-          {thumbnail === undefined ? (
+          {thumbnail === undefined || thumbnail === null ? (
             <FontAwesomeIcon icon={faCircleUser} size="4x" color="#999999" />
           ) : (
             <img

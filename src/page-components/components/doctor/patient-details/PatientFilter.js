@@ -6,12 +6,14 @@ import Setting from "../../../../images/cog.svg";
 import { useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { setPrescriptionData } from "../../../../redux-store/slice/prescriptionDataSlice";
+import { useTranslation } from "react-i18next";
 
 const PatientFilter = ({
   setReferalModal = () => {},
   setNotifications = () => {},
   setSettingModal = () => {},
 }) => {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const patientData = useSelector((state) => state.patientDetails);
 
@@ -39,7 +41,7 @@ const PatientFilter = ({
           onClick={handleNavigate}
           className="bg-[#1A56DB] disabled:bg-[#E5E7EB] disabled:border-[#E5E7EB] disabled:text-[#1F2A37] flex justify-center items-center border border-[#1A56DB] px-4 py-2 rounded-lg text-sm text-[#FFFFFF]"
         >
-          Create Prescription
+          {t("Create Prescription")}
         </button>
       </div>
 
