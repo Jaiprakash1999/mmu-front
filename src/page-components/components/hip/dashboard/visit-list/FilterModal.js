@@ -1,8 +1,13 @@
 import React, { memo, useContext } from "react";
 import MultiSelect from "../../../../common-components/MultiSelect";
-import { GENDER, TAGS, VISIT_STATUS } from "../../../../constants/Constant";
+import {
+  GENDER,
+  VISIT_STATUS,
+  VISIT_TAGS,
+} from "../../../../constants/Constant";
 import { faAngleDown, faAngleUp } from "@fortawesome/free-solid-svg-icons";
 import { filterListContext } from "./HIPdashboard";
+import { formatArray } from "../../../../utils/formateArray";
 const FilterModal = () => {
   const filterState = useContext(filterListContext);
   const {
@@ -34,10 +39,10 @@ const FilterModal = () => {
               upIcon={faAngleUp}
               options={GENDER}
               labelKey="label"
-              name="visitType"
+              name="gender"
               valueKey="value"
               onChange={handleFilterChange}
-              defaultOptions={selectedFilters.visitType}
+              defaultOptions={selectedFilters.gender}
               downIcon={faAngleDown}
               iconTopPositionClose="top-1.5"
               iconTopPositionOpen="top-1.5"
@@ -104,7 +109,7 @@ const FilterModal = () => {
           <div className="w-[70%]">
             <MultiSelect
               upIcon={faAngleUp}
-              options={TAGS}
+              options={formatArray(VISIT_TAGS)}
               labelKey="label"
               valueKey="value"
               name="tags"

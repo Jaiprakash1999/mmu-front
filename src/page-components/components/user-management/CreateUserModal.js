@@ -254,8 +254,6 @@ const CreateUserModal = ({
     onCloseModal,
   });
 
-  console.log(userInfo, "userInfo");
-
   return (
     <div>
       <Modal
@@ -351,7 +349,6 @@ const CreateUserModal = ({
                 />
               </div>
             </div>
-
             <div className="my-2">
               <div className="text-[#5E6066] mb-2.5">{t("User Name")}*</div>
               <div className="flex">
@@ -365,7 +362,6 @@ const CreateUserModal = ({
                 />
               </div>
             </div>
-
             <div className="my-2">
               <div className="text-[#5E6066] mb-2.5">{t("Email")}</div>
               <div className="flex">
@@ -379,7 +375,7 @@ const CreateUserModal = ({
                 />
               </div>
             </div>
-            {isEditable ? (
+            {isEditable && (
               <div className="my-2">
                 <div className="text-[#5E6066] mb-2.5">{t("User Type")}*</div>
                 <div className="flex">
@@ -401,38 +397,35 @@ const CreateUserModal = ({
                   />
                 </div>
               </div>
-            ) : (
-              <>
-                <div className="my-2">
-                  <div className="text-[#5E6066] mb-2.5">{t("Password")}*</div>
-                  <div className="flex">
-                    <input
-                      type="text"
-                      name="password"
-                      value={userInfo.password}
-                      onChange={handleInputChange}
-                      placeholder={t("password")}
-                      className="border w-full bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
-                    />
-                  </div>
-                </div>
-                <div className="my-2">
-                  <div className="text-[#5E6066] mb-2.5">
-                    {t("Confirm Password")}*
-                  </div>
-                  <div className="flex">
-                    <input
-                      type="text"
-                      name="confirmPassword"
-                      value={userInfo.confirmPassword}
-                      onChange={handleInputChange}
-                      placeholder={t("Confirm Password")}
-                      className="border w-full bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
-                    />
-                  </div>
-                </div>
-              </>
             )}
+            <div className="my-2">
+              <div className="text-[#5E6066] mb-2.5">{t("Password")}*</div>
+              <div className="flex">
+                <input
+                  type="text"
+                  name="password"
+                  value={userInfo.password}
+                  onChange={handleInputChange}
+                  placeholder={t("password")}
+                  className="border w-full bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
+                />
+              </div>
+            </div>
+            <div className="my-2">
+              <div className="text-[#5E6066] mb-2.5">
+                {t("Confirm Password")}*
+              </div>
+              <div className="flex">
+                <input
+                  type="text"
+                  name="confirmPassword"
+                  value={userInfo.confirmPassword}
+                  onChange={handleInputChange}
+                  placeholder={t("Confirm Password")}
+                  className="border w-full bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
+                />
+              </div>
+            </div>
           </div>
 
           <div className="mt-5 flex justify-between w-[60%]">
