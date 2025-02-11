@@ -74,8 +74,6 @@ const CreateAppointment = ({ patient = {} }) => {
     );
   };
 
-  console.log(appointmentData, "appointme");
-
   return (
     <div className="mx-3 my-2">
       <div className="flex justify-between">
