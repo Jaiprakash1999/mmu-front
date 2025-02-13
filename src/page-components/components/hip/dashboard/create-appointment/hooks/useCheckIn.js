@@ -17,7 +17,7 @@ const useCheckIn = ({
 
   const { latitude, longitude } = currentCoordinate || {};
 
-  const { address, lat, lon } = globalSearch || {};
+  const { address } = globalSearch || {};
   const { state, suburb, town, state_district, county, postcode } =
     address || {};
 
@@ -40,8 +40,8 @@ const useCheckIn = ({
           tags: appointmentData?.tags,
           mmuUnit: REACT_APP_MMU_UNIT,
           // latitude: +lat,
-          latitude: latitude || +lat,
-          longitude: longitude || +lon,
+          latitude: +latitude,
+          longitude: +longitude,
           // longitude: +lon,
 
           district: state_district,

@@ -36,12 +36,12 @@ const Routing = () => {
     }
 
     if (currentCoordinate.latitude === undefined) {
-      alert("Please connect GPS receivers");
+      console.log("Please connect GPS receivers");
     }
 
-    const unlockAutoplay = new Audio();
-    unlockAutoplay.src = notificationSound;
-    unlockAutoplay.play().catch((err) => console.log("Autoplay error:", err));
+    // const unlockAutoplay = new Audio();
+    // unlockAutoplay.src = notificationSound;
+    // unlockAutoplay.play().catch((err) => console.log("Autoplay error:", err));
 
     const socket = getSocket();
     if (socket) {

@@ -8,6 +8,7 @@ import { ToastContainer } from "react-toastify";
 import useGetAllVisit from "./hooks/useGetAllVisit";
 import { firstLetterCapital } from "../../../../utils/firstLetterCapital";
 import { useTranslation } from "react-i18next";
+import { FORMAT_VISIT_TAGS } from "../../../../utils/userType";
 
 const STATUS_COLOR_MAPPING = {
   UPCOMING: "bg-[#E1EFFE] text-[#1F5084]",
@@ -140,7 +141,7 @@ const FilteredList = ({ patientVisitList = [] }) => {
                     {tags.map((tagName, index) => {
                       return (
                         <div key={index} className="">
-                          {firstLetterCapital(tagName)}
+                          {FORMAT_VISIT_TAGS[tagName]}
                           {index === tags.length - 1 ? null : ","}
                         </div>
                       );
@@ -165,7 +166,9 @@ const FilteredList = ({ patientVisitList = [] }) => {
               );
             })
           ) : (
-            <div className="flex p-2 text-red-600">Oops no results found !</div>
+            <div className="p-2 text-center  text-gray-600">
+              Patient not found !
+            </div>
           )}
         </>
       )}

@@ -71,7 +71,7 @@ const AddNewPatientWithoutAbha = ({ setPatient = () => {} }) => {
     // longitude: globalSearch?.lon,
     latitude: latitude,
     longitude: longitude,
-    patientTag: "",
+    patientTag: "Others",
   });
 
   const fileInputRef = useRef(null);
@@ -103,6 +103,9 @@ const AddNewPatientWithoutAbha = ({ setPatient = () => {} }) => {
       // Limit to maximum 10 characters
       const maxLengthValue = numericValue.slice(0, 10);
       setPatientInfo((prev) => ({ ...prev, [name]: maxLengthValue }));
+    } else if (name === "name") {
+      const textValue = value.replace(/[^A-Za-z]/g, "");
+      setPatientInfo((prev) => ({ ...prev, [name]: textValue }));
     } else if (name === "phoneNumber") {
       const numericValue = value.replace(/\D/g, "");
       // Limit to maximum 10 characters
@@ -113,7 +116,10 @@ const AddNewPatientWithoutAbha = ({ setPatient = () => {} }) => {
       const maxLengthValue = numericValue.slice(0, 10);
       setPatientInfo((prev) => ({ ...prev, [name]: maxLengthValue }));
     } else if (name === "age") {
-      const age = calculateDobFromAge(value);
+      const numericValue = value.replace(/\D/g, "");
+      // Limit to maximum 3 characters
+      const maxLengthValue = numericValue.slice(0, 3);
+      const age = calculateDobFromAge(maxLengthValue);
       const foramatedAge = moment(age).format("yyyy-MM-DD");
       const [year, month, date] = foramatedAge.split("-");
       setPatientInfo((prev) => ({
@@ -122,7 +128,7 @@ const AddNewPatientWithoutAbha = ({ setPatient = () => {} }) => {
         yearOfBirth: year,
         monthOfBirth: month,
         dateOfBirth: date,
-        [name]: value,
+        [name]: maxLengthValue,
       }));
     } else if (name === "dob") {
       const dob = calculateAgeFromDob(value);
@@ -142,7 +148,14 @@ const AddNewPatientWithoutAbha = ({ setPatient = () => {} }) => {
   };
 
   const isFormValid = () => {
-    const requiredFields = ["name", "age", "dob", "gender", "address"];
+    const requiredFields = [
+      "name",
+      "age",
+      "dob",
+      "gender",
+      "habitat",
+      "patientTag",
+    ];
     if (patientInfo.phoneNumber.length > 0) {
       return (
         patientInfo.phoneNumber.length === 10 &&
@@ -249,6 +262,7 @@ const AddNewPatientWithoutAbha = ({ setPatient = () => {} }) => {
         <input
           type="text"
           name="name"
+          pattern="[A-Za-z]+"
           placeholder={t("name")}
           value={patientInfo.name}
           onChange={handleChange}
@@ -282,6 +296,7 @@ const AddNewPatientWithoutAbha = ({ setPatient = () => {} }) => {
             value={patientInfo.dob}
             onChange={handleChange}
             style={{ padding: "7px" }}
+            max={new Date().toISOString().split("T")[0]}
             className="border-[#D1D5DB] bg-[#F9FAFB] uppercase w-32  focus:border-[#2D2E33] text-sm text-gray-800 border placeholder:text-[#6B7280] focus:outline-none rounded-lg px-3"
           />
         </div>
@@ -323,7 +338,7 @@ const AddNewPatientWithoutAbha = ({ setPatient = () => {} }) => {
         />
       </div>
       <div className="text-sm text-[#2D2E33] mb-2 flex-col">
-        <label className="mb-1">{t("Habitation")}</label>
+        <label className="mb-1">{t("Habitation")}*</label>
         <SearchSelectFromAPI
           getData={getHabiations}
           options={formatArrayForHabitations(habitation)}
@@ -343,7 +358,7 @@ const AddNewPatientWithoutAbha = ({ setPatient = () => {} }) => {
         />
       </div>
       <div className="text-sm text-[#2D2E33] flex mt-1 mb-2 flex-col">
-        <label className="mb-1">{t("Address")}*</label>
+        <label className="mb-1">{t("Address")}</label>
         <textarea
           type="text"
           name="address"
@@ -356,7 +371,7 @@ const AddNewPatientWithoutAbha = ({ setPatient = () => {} }) => {
       </div>
 
       <div className="flex flex-col">
-        <label className="text-sm mb-0.5 text-[#111928]">{t("Tags")}</label>
+        <label className="text-sm mb-0.5 text-[#111928]">{t("Tags")}*</label>
         <Select
           options={TAGS}
           readOnly
