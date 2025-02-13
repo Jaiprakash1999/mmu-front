@@ -56,10 +56,10 @@ export const VISIT_TYPE = [
 
 export const VISIT_STATUS = [
   { label: "Upcoming", value: "UPCOMING" },
-  { label: "In-Queue", value: "INQUEUE" },
+  { label: "Modified", value: "MODIFIED" },
   { label: "Cancelled", value: "CANCELLED" },
   { label: "Completed", value: "COMPLETED" },
-  // { label: "No-Show", value: "NOSHOW" },
+  { label: "No-Show", value: "NOTSHOW" },
 ];
 
 export const DEPARTMENT = [

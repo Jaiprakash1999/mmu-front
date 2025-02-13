@@ -25,16 +25,18 @@ const useAddPatientWithoutAbha = ({
         {
           name: patientInfo?.name,
           bloodGroup:
-            patientInfo?.bloodGroup === `Don't Know`
+            patientInfo?.bloodGroup === `Don't Know` ||
+            patientInfo?.bloodGroup === ""
               ? null
               : patientInfo?.bloodGroup,
           photo: patientInfo?.photo,
-          phoneNumber: patientInfo?.phoneNumber,
+          phoneNumber:
+            patientInfo?.phoneNumber === "" ? null : patientInfo?.phoneNumber,
           dateOfBirth: +patientInfo?.dateOfBirth,
           monthOfBirth: +patientInfo?.monthOfBirth,
           yearOfBirth: +patientInfo?.yearOfBirth,
           gender: patientInfo?.gender,
-          address: patientInfo?.address,
+          address: patientInfo?.address === "" ? null : patientInfo?.address,
           habitat: patientInfo?.habitatId,
 
           district: patientInfo?.district,
@@ -42,7 +44,8 @@ const useAddPatientWithoutAbha = ({
           pincode: patientInfo?.pincode,
           tehsil: patientInfo?.tehsil,
           city: patientInfo?.city,
-          patientTag: patientInfo?.patientTag,
+          patientTag:
+            patientInfo?.patientTag === "" ? null : patientInfo?.patientTag,
           warning: value,
         },
         {

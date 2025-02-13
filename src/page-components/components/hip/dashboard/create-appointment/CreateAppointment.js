@@ -8,7 +8,7 @@ import { formatArray } from "../../../../utils/formateArray";
 import SearchAndSelect from "../../../../common-components/SearchAndSelect";
 import { useDispatch, useSelector } from "react-redux";
 import { setDashboardDrawer } from "../../../../../redux-store/slice/checkInDrawerSlice";
-// import SearchSelectFromAPI from "../../../../common-components/SearchSelectFromAPI";
+import { CiWarning } from "react-icons/ci";
 import MultiSelectWithSearch from "../../../../common-components/MultiSelectWithSearch";
 import {
   faAngleDown,
@@ -27,6 +27,8 @@ const { REACT_APP_MMU_UNIT } = process.env || {};
 const CreateAppointment = ({ patient = {} }) => {
   const { t } = useTranslation();
   const dashboardDrawer = useSelector((state) => state.dashboardDrawer);
+  const currentCoordinate = useSelector((state) => state.currentCoordinate);
+
   const dispatch = useDispatch();
   const [appointmentData, setAppointmentData] = useState({
     photo: patient.photo,
@@ -99,6 +101,14 @@ const CreateAppointment = ({ patient = {} }) => {
       </div>
       <div>
         <form className="pb-4">
+          {currentCoordinate.latitude === undefined ? (
+            <div className="flex my-2 items-center text-red-400 font-light">
+              <CiWarning className="text-red-500" />
+              <div className="text-sm ms-1">
+                Either connect your device or fetch the location
+              </div>
+            </div>
+          ) : null}
           <div className="flex flex-col my-2">
             <label className="text-sm mb-1 text-[#111928]">
               {t("Patient")}*
@@ -118,37 +128,10 @@ const CreateAppointment = ({ patient = {} }) => {
             />
           </div>
 
-          <div className="flex text-sm text-[#2D2E33] mb-2 flex-col">
-            <label className="mb-1">{t("MMU Unit")}*</label>
-            <input
-              type="text"
-              id="mmuUnit"
-              className="border bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
-              name="mmuUnit"
-              value={appointmentData.mmuUnit}
-              onChange={handleChange}
-              placeholder="MMU ..."
-              maxLength={10} // Set maximum length to 10 characters
-            />
-          </div>
-
           <div className="flex flex-col mb-2">
             <label className="text-sm mb-1 text-[#111928]">
               {t("Chief Complaints")}*
             </label>
-            {/* 
-            <SearchSelectFromAPI
-              getData={getAllChiefComplaints}
-              options={formatArray(chiefComplaints)}
-              isLoading={isChiefComplaintsLoading}
-              name="chiefComplaint"
-              onChange={handleChange}
-              defaultOptions={{}}
-              isOnClear={isOnClear}
-              setIsOnClear={setIsOnClear}
-              placeholder={t("Type")}
-              className="focus:outline-none text-[#2D2E33] font-normal bg-[#F9FAFB] placeholder:font-normal rounded-lg ps-4 pe-2 border placeholder:text-[#9CA3AF] border-[#D1D5DB] text-sm py-2 w-full focus:border-[#2D2E33]"
-            /> */}
 
             <MultiSelectWithAPIsearch
               getData={getAllChiefComplaints}
@@ -168,7 +151,7 @@ const CreateAppointment = ({ patient = {} }) => {
               options={formatArray(VISIT_TAGS)}
               multiple={true}
               showIcon={true}
-              readOnly={false}
+              readOnly={true}
               required={false}
               onChange={handleChange}
               placeholder={t("Select")}
@@ -191,6 +174,7 @@ const CreateAppointment = ({ patient = {} }) => {
             disabled={
               appointmentData?.patientId === "" ||
               appointmentData?.chiefComplaint.length === 0 ||
+              currentCoordinate.latitude === undefined ||
               isCheckInLoading
             }
             buttonName={t("Check-In")}

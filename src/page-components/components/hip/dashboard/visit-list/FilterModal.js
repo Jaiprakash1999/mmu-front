@@ -50,42 +50,7 @@ const FilterModal = () => {
             />
           </div>
         </div>
-        {/* <div className="flex items-center pb-3 w-full">
-          <div className="w-[30%] text-[#000000] font-normal">Service Type</div>
-          <div className="w-[70%]">
-            <MultiSelect
-              upIcon={faAngleUp}
-              options={SERVICE_TYPE}
-              labelKey="label"
-              valueKey="value"
-              name="serviceType"
-              onChange={handleFilterChange}
-              defaultOptions={selectedFilters.serviceType}
-              downIcon={faAngleDown}
-              iconTopPositionClose="top-1.5"
-              iconTopPositionOpen="top-1.5"
-              multiple
-            />
-          </div>
-        </div>
-        <div className="flex items-center pb-3 w-full">
-          <div className="w-[30%] text-[#000000] font-normal">Department</div>
-          <div className="w-[70%]">
-            <MultiSelect
-              upIcon={faAngleUp}
-              options={DEPARTMENT}
-              labelKey="label"
-              valueKey="value"
-              name="department"
-              onChange={handleFilterChange}
-              defaultOptions={selectedFilters.department}
-              downIcon={faAngleDown}
-              iconTopPositionClose="top-1.5"
-              iconTopPositionOpen="top-1.5"
-              multiple
-            />
-          </div>
-        </div> */}
+
         <div className="flex items-center pb-3 w-full">
           <div className="w-[30%] text-[#000000] font-normal">Visit Status</div>
           <div className="w-[70%]">

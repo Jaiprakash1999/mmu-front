@@ -5,6 +5,8 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import React, { memo, useEffect, useRef, useState } from "react";
+import { FORMAT_VISIT_TAGS } from "../utils/userType";
+import { startCase } from "../utils/startCase";
 
 const MultiSelect = ({
   placeholder = "Select an option",
@@ -98,52 +100,58 @@ const MultiSelect = ({
 
   return (
     <div className="relative w-full" ref={dropDownRef}>
-      <div onClick={() => setIsOpen((prev) => !prev)} className="relative">
-        <input
-          type="text"
-          readOnly={readOnly}
-          value={multiple ? "" : inputValue}
-          placeholder={selectedOptions.length !== 0 ? "" : placeholder}
-          disabled={disabled}
-          required={required}
-          onChange={handleInputChange}
-          className={
-            className === ""
-              ? `border ${width} focus:border-[#2D2E33] text-sm text-gray-800 py-1.5 focus:outline-none bg-[#F9FAFB] rounded-lg placeholder:text-[#D1D5DB] px-2 pr-8`
-              : className
-          }
-        />
-        {showIcon && (
-          <div
-            className={`absolute ${
-              isOpen ? iconTopPositionOpen : iconTopPositionClose
-            } right-2`}
-          >
-            <FontAwesomeIcon
-              color="#6B7280"
-              icon={isOpen ? upIcon : downIcon}
-            />
-          </div>
-        )}
-      </div>
-      {multiple && (
-        <div className="absolute left-2 flex w-[90%] overflow-scroll top-1.5">
-          {selectedOptions.map((option) => (
+      <button onClick={() => setIsOpen((prev) => !prev)} className="w-full">
+        <div className="relative">
+          <input
+            type="text"
+            readOnly={readOnly}
+            value={multiple ? "" : inputValue}
+            placeholder={selectedOptions.length !== 0 ? "" : placeholder}
+            disabled={disabled}
+            required={required}
+            onChange={handleInputChange}
+            className={
+              className === ""
+                ? `border ${width} focus:border-[#2D2E33] text-sm text-gray-800 py-1.5 focus:outline-none bg-[#F9FAFB] rounded-lg placeholder:text-[#D1D5DB] px-2 pr-8`
+                : className
+            }
+          />
+          {showIcon && (
             <div
-              key={option.value}
-              className="bg-[#FDE8E8] text-xs gap-1 text-[#9B1C1C] rounded-md px-1.5  py-0.5 mr-1 mb-1 flex-shrink-0 items-center"
+              className={`absolute ${
+                isOpen ? iconTopPositionOpen : iconTopPositionClose
+              } right-2`}
             >
-              <span className="mr-1">{option.label}</span>
               <FontAwesomeIcon
-                icon={faTimes}
-                onClick={() => handleRemoveOption(option)}
-                className="cursor-pointer"
-                color="#F05252"
+                color="#6B7280"
+                icon={isOpen ? upIcon : downIcon}
               />
             </div>
-          ))}
+          )}
         </div>
-      )}
+        {multiple && (
+          <div className="absolute left-2 flex w-[85%] overflow-scroll top-1.5">
+            {selectedOptions.map((option) => (
+              <div
+                key={option.value}
+                className="bg-[#FDE8E8] text-xs gap-1 text-[#9B1C1C] rounded-md px-1.5  py-0.5 mr-1 mb-1 flex-shrink-0 items-center"
+              >
+                <span className="mr-1">
+                  {name === "tags"
+                    ? FORMAT_VISIT_TAGS[option.label]
+                    : startCase(option.label)}
+                </span>
+                <FontAwesomeIcon
+                  icon={faTimes}
+                  onClick={() => handleRemoveOption(option)}
+                  className="cursor-pointer"
+                  color="#F05252"
+                />
+              </div>
+            ))}
+          </div>
+        )}
+      </button>
       {isOpen && (
         <div
           className={`absolute ${width} max-h-60 overflow-y-auto bg-white border border-gray-300 z-50 rounded-md shadow-md`}
@@ -164,7 +172,12 @@ const MultiSelect = ({
                   checked={isCompleted}
                   onChange={() => handleOptionClick(option)}
                 />{" "}
-                <span>{option.label}</span>
+                <span>
+                  {" "}
+                  {name === "tags"
+                    ? FORMAT_VISIT_TAGS[option.label]
+                    : startCase(option.label)}
+                </span>
               </div>
             );
           })}
