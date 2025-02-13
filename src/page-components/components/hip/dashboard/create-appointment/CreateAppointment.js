@@ -28,7 +28,6 @@ const CreateAppointment = ({ patient = {} }) => {
   const { t } = useTranslation();
   const dashboardDrawer = useSelector((state) => state.dashboardDrawer);
   const currentCoordinate = useSelector((state) => state.currentCoordinate);
-  console.log(currentCoordinate, "c");
 
   const dispatch = useDispatch();
   const [appointmentData, setAppointmentData] = useState({
