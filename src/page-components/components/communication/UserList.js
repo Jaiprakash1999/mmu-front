@@ -22,9 +22,9 @@ const UserList = ({ mmuStaff, isMmuStaffLoading, activeSideBar }) => {
       ) : (
         <div>
           {mmuStaff.map((staff) => {
-            const { name, id, userType, photo } = staff || {};
-            console.log(staff, "staff");
-            if (id === userDetails?.id) {
+            const { name, id, userType, photo, isDelete } = staff || {};
+
+            if (id === userDetails?.id || isDelete) {
               return null;
             }
             return (

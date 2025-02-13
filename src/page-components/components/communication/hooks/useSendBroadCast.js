@@ -99,8 +99,6 @@ const useSendBroadCast = ({
       return;
     }
 
-    console.log("Listening for notifications...");
-
     const handleNotification = (notification) => {
       console.log("Notification received:", notification);
       getNotifications(); // Refresh messages

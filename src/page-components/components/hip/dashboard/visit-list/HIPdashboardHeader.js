@@ -14,21 +14,20 @@ const HIPdashboardHeader = () => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const filterState = useContext(filterListContext);
+
   const {
     selectedFilters,
     setIsFilterModalOpen,
+    handleFilterChange,
     isFilterModalOpen,
     modalRef,
-    handleInputChange,
-    searchInput,
   } = filterState || {};
 
   const {
     visitStatus = [],
-    visitType = [],
     tags = [],
-    department = [],
-    serviceType = [],
+    searchInput,
+    gender = [],
   } = selectedFilters || {};
 
   const onAddPatient = (e) => {
@@ -64,16 +63,13 @@ const HIPdashboardHeader = () => {
       <div className="flex w-1/2 items-center">
         <div className="w-[50%] me-3">
           <SearchInput
+            name="searchInput"
             placeholder={`${t("Search")} ...`}
             inputValue={searchInput}
-            onChange={handleInputChange}
+            onChange={handleFilterChange}
           />
         </div>
-        {visitStatus.length > 0 ||
-        visitType.length > 0 ||
-        tags.length > 0 ||
-        department.length > 0 ||
-        serviceType.length > 0 ? (
+        {visitStatus.length > 0 || tags.length > 0 || gender.length > 0 ? (
           <div className="flex items-center w-[73%]">
             <div className="text-[#6B7280] flex-shrink-0 font-medium">
               Applied Filters:

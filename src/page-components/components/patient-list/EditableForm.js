@@ -36,7 +36,7 @@ const EditableForm = ({
   };
 
   const isFormValid = () => {
-    const requiredFields = ["name", "age", "gender", "address"];
+    const requiredFields = ["name", "age", "gender", "habitat"];
 
     return requiredFields.every((field) => editAbleForm[field] !== "");
   };
@@ -51,17 +51,18 @@ const EditableForm = ({
         onClose={() => setIsEditable(false)}
       >
         <div className="p-5">
-          <div className="flex mt-2 text-sm text-[#2D2E33] flex-col">
-            <label className="mb-1">{t("Patient Name")}*</label>
-            <input
+          <div className="flex mt-2 text-sm text-[#2D2E33] ">
+            <label className="mb-1">{t("Patient Name")} : </label>
+            <div className="font-medium ms-2">{editAbleForm.name}</div>
+            {/* <input
               type="text"
               disabled
               name="name"
               placeholder={t("name")}
               value={editAbleForm.name}
               onChange={handleEdit}
-              className="border  bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
-            />
+              className="border  bg-gray-300 focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
+            /> */}
           </div>
           <div className="grid grid-cols-2 items-center mt-1 space-x-3">
             <div className="text-sm text-[#2D2E33]  py-2 flex flex-col">
@@ -119,7 +120,7 @@ const EditableForm = ({
             </div>
             <div className="flex flex-col">
               <label className="text-sm mb-0.5 text-[#111928]">
-                {t("Tags")}
+                {t("Tags")}*
               </label>
               <Select
                 options={TAGS}
@@ -139,7 +140,7 @@ const EditableForm = ({
             </div>
           </div>
           <div className="text-sm text-[#2D2E33] mb-2 flex-col">
-            <label className="mb-1">{t("Habitations")}</label>
+            <label className="mb-1">{t("Habitations")}*</label>
             <SearchSelectFromAPI
               getData={getHabiations}
               options={formatArrayForHabitations(habitation)}
@@ -157,7 +158,7 @@ const EditableForm = ({
             />
           </div>
           <div className="text-sm text-[#2D2E33] flex mt-1 mb-2 flex-col">
-            <label className="mb-1">{t("Address")}*</label>
+            <label className="mb-1">{t("Address")}</label>
             <textarea
               type="text"
               name="address"

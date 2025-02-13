@@ -101,7 +101,9 @@ const PatientList = () => {
             <div className="border-r p-2 border-[#D7D7D7]">
               {t("Blood Group")}
             </div>
-            <div className="border-r p-2 border-[#D7D7D7]">{t("Tag")}</div>
+            <div className="border-r p-2 border-[#D7D7D7]">
+              {t("Patient Tag")}
+            </div>
           </div>
           <div>
             {isPatientListLoading ? (
@@ -226,9 +228,7 @@ const PatientList = () => {
                           <div>
                             {lastVisitDate === null
                               ? "--"
-                              : moment(lastVisitDate).format(
-                                  "DD-MM-yyyy | hh:mm A"
-                                ) || "--"}
+                              : moment(lastVisitDate).format("DD-MM-yyyy")}
                           </div>
                         </div>
                         <div className="px-2 gap-1 py-3">
@@ -238,9 +238,7 @@ const PatientList = () => {
                           <div className="">
                             {upcomingVisitDate === null
                               ? "--"
-                              : moment(upcomingVisitDate).format(
-                                  "DD-MM-yyyy | hh:mm A"
-                                ) || "--"}
+                              : moment(upcomingVisitDate).format("DD-MM-yyyy")}
                           </div>
                         </div>
                         <div className="px-2 py-3">

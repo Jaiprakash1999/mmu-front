@@ -119,7 +119,7 @@ const UsersManagement = () => {
 
         <hr className="my-5"></hr>
 
-        <div className="text-base font-medium">{t("In Active Users")}</div>
+        <div className="text-base font-medium">{t("Inactive Users")}</div>
 
         <div className="mt-5 border">
           <div className="grid px-2 py-2 text-base border-b uppercase items-center grid-cols-5 bg-[#F9FAFB] text-[#6B7280]">

@@ -17,6 +17,7 @@ const MMUstaffList = ({
   const { mmuStaff, isMmuStaffLoading } = useGetMmuStaffList({
     userType: "MMUHEAD",
   });
+  const userDetails = JSON.parse(sessionStorage.getItem("userDetails"));
 
   const onPatientList = (item) => {
     const { id } = item || {};
@@ -49,11 +50,13 @@ const MMUstaffList = ({
             <ListLoader />
           ) : (
             mmuStaff.map((item, index) => {
-              const { name, userType, mobileNumber } = item || {};
+              const { name, userType, isDelete, mobileNumber, id } = item || {};
               return (
                 <div
                   key={index}
-                  className="grid hover:bg-[#F9FAFF] grid-cols-5 border-b last:border-b-0 items-center"
+                  className={`${
+                    isDelete ? "text-secondary" : "hover:bg-[#F9FAFF]"
+                  } grid  grid-cols-5 border-b last:border-b-0 items-center`}
                 >
                   <div className="p-2">{USER_TYPE[userType] || "--"}</div>
 
@@ -61,7 +64,7 @@ const MMUstaffList = ({
                   <div className="p-2">{mobileNumber} </div>
                   <div className="p-2">
                     <PrimaryButton
-                      buttonName={t("Patients List")}
+                      buttonName={t("Consults")}
                       onClick={() => onPatientList(item)}
                     />
                   </div>
@@ -69,6 +72,7 @@ const MMUstaffList = ({
                     <PrimaryButton
                       buttonName={t("Message")}
                       onClick={() => onMessage(item)}
+                      disabled={userDetails.id === id || isDelete}
                     />
                   </div>
                 </div>
