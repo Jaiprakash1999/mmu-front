@@ -12,6 +12,7 @@ import { fetchLocation } from "./fetchLocation";
 import { useTranslation } from "react-i18next";
 import { setActiveNavbarTab } from "../../../../redux-store/slice/activeNavbarSlice";
 import { clearNotifications } from "../../../../redux-store/slice/notificationSlice";
+import { setCurrentCoordinate } from "../../../../redux-store/slice/coordinateSlice";
 import { useState } from "react";
 import UserProfile from "../../user-profile/UserProfile";
 
@@ -29,7 +30,9 @@ const Header = () => {
 
   const { t } = useTranslation();
   const getLocation = (value) => {
+    const { lat, lon } = value || {};
     dispatch(setGlobalSearch(value));
+    dispatch(setCurrentCoordinate({ latitude: lat, longitude: lon }));
   };
 
   const handleDateChange = (e) => {

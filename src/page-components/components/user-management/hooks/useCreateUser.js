@@ -6,8 +6,8 @@ const { REACT_APP_API_KEY } = process.env || {};
 const useCreateUser = ({
   userInfo = {},
   getAllUsers = () => {},
-  setIsCreateUserModal = () => {},
   onReset = () => {},
+  onCloseModal = () => {},
 }) => {
   const [isUserCreating, setIsUserCreating] = useState(false);
   const {
@@ -21,14 +21,19 @@ const useCreateUser = ({
     signature,
     stamp,
     photo,
+    id,
   } = userInfo || {};
 
-  const onAddUser = async () => {
+  const onAddUser = async (method = "post") => {
     setIsUserCreating(true);
     const token = localStorage.getItem("authToken");
+    let api = `api/v1/mmu/auth/user`;
+    if (method === "put") {
+      api = `api/v1/mmu/auth/user/${id}`;
+    }
     try {
-      await axios.post(
-        `${REACT_APP_API_KEY}/api/v1/mmu/auth/user`,
+      await axios[method](
+        `${REACT_APP_API_KEY}/${api}`,
         {
           username,
           password,
@@ -49,18 +54,33 @@ const useCreateUser = ({
           },
         }
       );
+      if (method === "put") {
+        toast.success("User Updated Successfully !");
+      } else {
+        toast.success("User created successfully !");
+      }
       getAllUsers();
       setTimeout(() => {
-        setIsCreateUserModal(null);
+        onCloseModal();
         onReset();
       }, 1000);
     } catch (error) {
-      if (error.response === undefined) {
-        toast.error("Oops somthing went wrong");
+      console.error(error, "error");
+      const errorMessage = error.response?.data?.message;
+      if (!error.response) {
+        toast.error("Oops, something went wrong");
       } else {
-        toast.error(error?.response?.data?.message);
+        const messageContent = Array.isArray(errorMessage) ? (
+          <ul className="ms-2 list-disc">
+            {errorMessage.map((msg, index) => (
+              <li key={index}>{msg}</li>
+            ))}
+          </ul>
+        ) : (
+          errorMessage || "An unknown error occurred"
+        );
+        toast.error(messageContent);
       }
-      console.log(error, "error");
     } finally {
       setIsUserCreating(false);
     }

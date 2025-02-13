@@ -3,3 +3,10 @@ export const USER_TYPE = {
   ADMIN: "Admin",
   MMUSTAFF: "MMU Staff",
 };
+
+export const FORMAT_VISIT_TAGS = {
+  BABYDELIVERY: "Baby Delivery",
+  CARE: "Care",
+  EMERGENCY: "Emergency",
+  TOSHOWREPORT: "To Show Report",
+};

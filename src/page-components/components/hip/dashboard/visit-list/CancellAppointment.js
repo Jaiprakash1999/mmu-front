@@ -1,39 +1,141 @@
-import React from "react";
+import React, { useState } from "react";
 import Modal from "../../../../common-components/Modal";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCircleExclamation } from "@fortawesome/free-solid-svg-icons";
+import { useTranslation } from "react-i18next";
+import PrimaryButton from "../../../../common-components/Buttons/PrimaryButton";
+import SecondaryButton from "../../../../common-components/Buttons/SecondaryButton";
+import useEndVisit from "../../../doctor/create-prescription/hooks/useEndVisit";
+import useCheckIn from "../create-appointment/hooks/useCheckIn";
+import useGetAllVisit from "./hooks/useGetAllVisit";
+const CancelAppointment = ({
+  showModal = false,
+  onClose = () => {},
+  currentItem = {},
+}) => {
+  const { t } = useTranslation();
+  const [selectedField, setSelectedField] = useState("modifyAppointment");
+  const [selectedDate, setSelectedDate] = useState("");
+  const { onEndVisit, isEndVisitLoading } = useEndVisit({ onClose });
+  const { getAllPatientVisit } = useGetAllVisit();
+  const { isCheckInLoading, onCheckIn } = useCheckIn({
+    appointmentData: currentItem,
+  });
 
-const CancellAppointment = ({ showModal, onClose }) => {
+  const { id } = currentItem || {};
+
+  const onChangeField = (e) => {
+    setSelectedField(e.target.value);
+  };
+
+  const handleDateChange = (e) => {
+    const { value } = e.target || {};
+    console.log(value, "value");
+    setSelectedDate(value);
+  };
+
+  const onModify = async (e) => {
+    await onEndVisit(e, "MODIFIED", id);
+    await onCheckIn(e, selectedDate);
+  };
+  const onCancell = async (e) => {
+    await onEndVisit(e, "CANCELLED", id);
+    getAllPatientVisit();
+  };
+
   return (
-    <div>
-      <Modal showModal={showModal} onClose={onClose} modalHeight="h-1/4">
-        <div className="flex items-center h-full justify-center flex-col">
-          <div className="my-2">
-            <FontAwesomeIcon
-              icon={faCircleExclamation}
-              size="2x"
-              color="#9CA3AF"
+    <Modal
+      showModal={showModal}
+      onClose={onClose}
+      modalHeight="min-h-1/4"
+      modalWidth="min-w-1/2"
+    >
+      <div className="p-5 mt-5">
+        <div className="flex items-center">
+          <div className="me-10 flex items-center">
+            <input
+              type="radio"
+              id="modifyAppointment"
+              name="selectedField"
+              value="modifyAppointment"
+              checked={selectedField === "modifyAppointment"}
+              onChange={onChangeField}
             />
+            <label htmlFor="modifyAppointment" className="ms-2">
+              {t("Modify Appointment")}
+            </label>
           </div>
-          <div className="my-2 text-[#6B7280]">
-            Are you sure you want to
-            <div>cancel the appointment?</div>
-          </div>
-          <div className="my-2 gap-4 flex">
-            <button className="bg-[#C81E1E] px-2 py-1 disabled:bg-[#E5E7EB] disabled:border-[#E5E7EA] disabled:text-[#1F2A37] flex justify-center border border-[#C81E1E] item-center rounded-lg text-sm text-[#FFFFFF]">
-              Yes, I'm sure
-            </button>
-            <button
-              onClick={() => onClose()}
-              className="flex border px-2 py-1 items-center justify-center bg-white border-[#E5E7EB] item-center rounded-lg text-sm text-[#1F2A37]"
-            >
-              No, cancel
-            </button>
+          <div className="flex items-center">
+            <input
+              type="radio"
+              id="cancelVisit"
+              name="selectedField"
+              value="cancelVisit"
+              checked={selectedField === "cancelVisit"}
+              onChange={onChangeField}
+            />
+            <label htmlFor="cancelVisit" className="ms-2">
+              {t("Cancel Appointment")}
+            </label>
           </div>
         </div>
-      </Modal>
-    </div>
+
+        {selectedField === "modifyAppointment" ? (
+          <div className="mt-2">
+            <div className="text-secondary">Please select a date to modify</div>
+            <div className="mt-2">
+              <input
+                type="date"
+                value={selectedDate}
+                onChange={handleDateChange}
+                min={new Date().toISOString().split("T")[0]}
+                className="border-[#D1D5DB] bg-[#F9FAFB] uppercase  focus:border-[#2D2E33] text-sm text-gray-800 border placeholder:text-[#6B7280] focus:outline-none rounded px-3 py-1"
+              />
+            </div>
+            <div className="mt-5 gap-4 flex justify-end">
+              <SecondaryButton buttonName={t("Cancel")} />
+
+              <PrimaryButton
+                onClick={(e) => onModify(e)}
+                buttonName={t("Modify")}
+                disabled={
+                  isCheckInLoading || isEndVisitLoading || selectedDate === ""
+                }
+              />
+            </div>
+          </div>
+        ) : (
+          <div className="flex items-center h-full justify-center flex-col">
+            <div className="my-2">
+              <FontAwesomeIcon
+                icon={faCircleExclamation}
+                size="2x"
+                color="#9CA3AF"
+              />
+            </div>
+            <div className="text-[#6B7280] text-center">
+              Are you sure you want
+            </div>
+            <div className="text-[#6B7280] text-center">
+              to cancel the appointment?
+            </div>
+            <div className="mt-5 gap-4 flex">
+              <button
+                onClick={(e) => onCancell(e)}
+                disabled={isEndVisitLoading}
+                className="bg-[#C81E1E] px-2 py-1 disabled:bg-[#E5E7EB] disabled:border-[#E5E7EA] disabled:text-[#1F2A37] flex justify-center border border-[#C81E1E] items-center rounded-lg text-sm text-[#FFFFFF]"
+              >
+                Yes, I'm sure
+              </button>
+              <button className="flex border px-2 py-1 items-center justify-center bg-white border-[#E5E7EB] rounded-lg text-sm text-[#1F2A37]">
+                No, cancel
+              </button>
+            </div>
+          </div>
+        )}
+      </div>
+    </Modal>
   );
 };
 
-export default CancellAppointment;
+export default CancelAppointment;

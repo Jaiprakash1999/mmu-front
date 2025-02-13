@@ -31,11 +31,11 @@ const MedicalHandout = () => {
           <SearchInput inputValue={searchValue} onChange={handleChange} />
         </div>
       </div>
-      <div className="bg-[#F9FAFB] mt-3 uppercase px-2 text-secondary py-2 grid grid-cols-4">
+      <div className="bg-[#F9FAFB] mt-3 uppercase px-2 text-secondary py-2 grid grid-cols-3">
         <div>{t("Educational Handouts")}</div>
         <div>{t("In English")}</div>
         <div>{t("In Telugu")}</div>
-        <div>{t("In Hindi")}</div>
+        {/* <div>{t("In Hindi")}</div> */}
       </div>
 
       <div className="text-sm text-primary">
@@ -50,7 +50,7 @@ const MedicalHandout = () => {
             ) : (
               allMedicalTags.map((item) => {
                 return (
-                  <div className="grid hover:bg-[#F6F9FF] px-2 py-2 border-b last:border-b-0 grid-cols-4">
+                  <div className="grid hover:bg-[#F6F9FF] px-2 py-2 border-b last:border-b-0 grid-cols-3">
                     <div>{item}</div>
                     <div>
                       <button
@@ -84,7 +84,7 @@ const MedicalHandout = () => {
                           : t("Download")}
                       </button>
                     </div>
-                    <div>
+                    {/* <div>
                       <button
                         disabled={isHandoutsByTag}
                         className={
@@ -99,7 +99,7 @@ const MedicalHandout = () => {
                           ? t("Loading")
                           : t("Download")}
                       </button>
-                    </div>
+                    </div> */}
                   </div>
                 );
               })

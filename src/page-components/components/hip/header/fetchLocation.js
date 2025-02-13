@@ -5,6 +5,7 @@ const fetchAddressFromCoordinates = async (latitude, longitude) => {
     const resp = await axios.get(
       `https://nominatim.openstreetmap.org/reverse?lat=${latitude}&lon=${longitude}&format=json`
     );
+
     return resp.data;
   } catch (error) {
     console.log("Failed to fetch address:", error);

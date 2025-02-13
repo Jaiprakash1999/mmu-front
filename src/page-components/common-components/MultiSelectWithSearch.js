@@ -9,6 +9,7 @@ import React, { memo, useEffect, useRef, useState } from "react";
 // import isEqual from "lodash/isEqual";
 import { startCase } from "../utils/startCase";
 import tagCross from "../../images/tag_cross.svg";
+import { FORMAT_VISIT_TAGS } from "../utils/userType";
 
 const MultiSelectWithSearch = ({
   placeholder = "Select an option",
@@ -226,9 +227,12 @@ const MultiSelectWithSearch = ({
                   className={`px-4 py-2 border-b overflow-y-scroll text-gray-600 last:border-none cursor-pointer hover:bg-blue-100 text-sm ${
                     selectedIndex === index ? "bg-blue-100" : ""
                   }`}
-                  // className={`px-4 py-2 border-b overflow-y-auto text-gray-600 last:border-none cursor-pointer hover:bg-blue-100 text-sm flex justify-between items-center`}
                 >
-                  <span>{startCase(option?.label)}</span>
+                  <span>
+                    {name === "tags"
+                      ? FORMAT_VISIT_TAGS[option?.label]
+                      : startCase(option?.label)}
+                  </span>
                 </div>
               );
             })
@@ -251,7 +255,9 @@ const MultiSelectWithSearch = ({
                   textColor === "" ? "text-[#000000]" : `text-[${textColor}]`
                 }`}
               >
-                {startCase(option?.label)}
+                {name === "tags"
+                  ? FORMAT_VISIT_TAGS[option?.label]
+                  : startCase(option?.label)}
               </div>
               <button
                 className="px-1 rounded border-[#E7F4FF]"

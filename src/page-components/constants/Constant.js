@@ -56,10 +56,10 @@ export const VISIT_TYPE = [
 
 export const VISIT_STATUS = [
   { label: "Upcoming", value: "UPCOMING" },
-  { label: "In-Queue", value: "INQUEUE" },
+  { label: "Modified", value: "MODIFIED" },
   { label: "Cancelled", value: "CANCELLED" },
   { label: "Completed", value: "COMPLETED" },
-  // { label: "No-Show", value: "NOSHOW" },
+  { label: "No-Show", value: "NOTSHOW" },
 ];
 
 export const DEPARTMENT = [
@@ -275,7 +275,7 @@ export const OBSTETRIC_COMPLICATION = [
   "LSCS",
   "Congential anomaly in baby",
   "Others",
-]
+];
 
 export const OBSTETRIC_COMPLICATION_PAST_HISTORY = [
   "Tuberculosis",
@@ -283,8 +283,16 @@ export const OBSTETRIC_COMPLICATION_PAST_HISTORY = [
   "Heart Disease",
   "Diabetes",
   "Asthma",
-  "Others"
-]
+  "Others",
+];
+
+export const VISIT_TAGS = ["BABYDELIVERY", "CARE", "EMERGENCY", "TOSHOWREPORT"];
+
+export const USER_TYPE_OPTIONS = [
+  { label: "MMU Head", value: "MMUHEAD" },
+  { label: "MMU Staff", value: "MMUSTAFF" },
+  { label: "Admin", value: "ADMIN" },
+];
 
 export const ANS_VISIT_DETAILS_KEYS = {
   visitDate: "",
@@ -306,5 +314,5 @@ export const ANS_VISIT_DETAILS_KEYS = {
   calciumTablet: "",
   neurocanForteTablet: "",
   ironSucroseDetails: "",
-  referral: ""
+  referral: "",
 };

@@ -1,8 +1,13 @@
 import React, { memo, useContext } from "react";
 import MultiSelect from "../../../../common-components/MultiSelect";
-import { GENDER, TAGS, VISIT_STATUS } from "../../../../constants/Constant";
+import {
+  GENDER,
+  VISIT_STATUS,
+  VISIT_TAGS,
+} from "../../../../constants/Constant";
 import { faAngleDown, faAngleUp } from "@fortawesome/free-solid-svg-icons";
 import { filterListContext } from "./HIPdashboard";
+import { formatArray } from "../../../../utils/formateArray";
 const FilterModal = () => {
   const filterState = useContext(filterListContext);
   const {
@@ -34,10 +39,10 @@ const FilterModal = () => {
               upIcon={faAngleUp}
               options={GENDER}
               labelKey="label"
-              name="visitType"
+              name="gender"
               valueKey="value"
               onChange={handleFilterChange}
-              defaultOptions={selectedFilters.visitType}
+              defaultOptions={selectedFilters.gender}
               downIcon={faAngleDown}
               iconTopPositionClose="top-1.5"
               iconTopPositionOpen="top-1.5"
@@ -45,42 +50,7 @@ const FilterModal = () => {
             />
           </div>
         </div>
-        {/* <div className="flex items-center pb-3 w-full">
-          <div className="w-[30%] text-[#000000] font-normal">Service Type</div>
-          <div className="w-[70%]">
-            <MultiSelect
-              upIcon={faAngleUp}
-              options={SERVICE_TYPE}
-              labelKey="label"
-              valueKey="value"
-              name="serviceType"
-              onChange={handleFilterChange}
-              defaultOptions={selectedFilters.serviceType}
-              downIcon={faAngleDown}
-              iconTopPositionClose="top-1.5"
-              iconTopPositionOpen="top-1.5"
-              multiple
-            />
-          </div>
-        </div>
-        <div className="flex items-center pb-3 w-full">
-          <div className="w-[30%] text-[#000000] font-normal">Department</div>
-          <div className="w-[70%]">
-            <MultiSelect
-              upIcon={faAngleUp}
-              options={DEPARTMENT}
-              labelKey="label"
-              valueKey="value"
-              name="department"
-              onChange={handleFilterChange}
-              defaultOptions={selectedFilters.department}
-              downIcon={faAngleDown}
-              iconTopPositionClose="top-1.5"
-              iconTopPositionOpen="top-1.5"
-              multiple
-            />
-          </div>
-        </div> */}
+
         <div className="flex items-center pb-3 w-full">
           <div className="w-[30%] text-[#000000] font-normal">Visit Status</div>
           <div className="w-[70%]">
@@ -104,7 +74,7 @@ const FilterModal = () => {
           <div className="w-[70%]">
             <MultiSelect
               upIcon={faAngleUp}
-              options={TAGS}
+              options={formatArray(VISIT_TAGS)}
               labelKey="label"
               valueKey="value"
               name="tags"

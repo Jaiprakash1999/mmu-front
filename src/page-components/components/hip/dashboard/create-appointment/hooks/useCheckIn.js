@@ -13,13 +13,16 @@ const useCheckIn = ({
 }) => {
   const [isCheckInLoading, setIsCheckInLoading] = useState(false);
   const globalSearch = useSelector((state) => state.globalSearch);
+  const currentCoordinate = useSelector((state) => state.currentCoordinate);
 
-  const { lat, lon, address } = globalSearch || {};
+  const { latitude, longitude } = currentCoordinate || {};
+
+  const { address } = globalSearch || {};
   const { state, suburb, town, state_district, county, postcode } =
     address || {};
 
   const { getAllPatientVisit } = useGetAllVisit();
-  const onCheckIn = async (e) => {
+  const onCheckIn = async (e, selectedDate = new Date()) => {
     e.preventDefault();
     e.stopPropagation();
     setIsCheckInLoading(true);
@@ -33,12 +36,13 @@ const useCheckIn = ({
           doctorId: null,
           chiefComplaint: appointmentData?.chiefComplaint,
           visitType: "INPERSON",
-          mandal: "Example",
-          visitDate: new Date(),
+          visitDate: selectedDate,
           tags: appointmentData?.tags,
-          mmuUnit: appointmentData?.mmuUnit,
-          latitude: +lat,
-          longitude: +lon,
+          mmuUnit: REACT_APP_MMU_UNIT,
+          // latitude: +lat,
+          latitude: +latitude,
+          longitude: +longitude,
+          // longitude: +lon,
 
           district: state_district,
           pincode: postcode,
@@ -68,6 +72,26 @@ const useCheckIn = ({
       });
     } catch (error) {
       console.error(error, "error");
+      if (error.response === undefined) {
+        toast.error("Oops somthing went wrong");
+      } else {
+        console.error(error, "error");
+        const errorMessage = error.response?.data?.message;
+        if (!error.response) {
+          toast.error("Oops, something went wrong");
+        } else {
+          const messageContent = Array.isArray(errorMessage) ? (
+            <ul className="ms-2 list-disc">
+              {errorMessage.map((msg, index) => (
+                <li key={index}>{msg}</li>
+              ))}
+            </ul>
+          ) : (
+            errorMessage || "An unknown error occurred"
+          );
+          toast.error(messageContent);
+        }
+      }
     }
     setIsCheckInLoading(false);
   };

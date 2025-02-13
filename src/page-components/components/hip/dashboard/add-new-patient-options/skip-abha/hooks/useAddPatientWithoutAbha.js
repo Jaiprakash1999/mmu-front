@@ -24,14 +24,19 @@ const useAddPatientWithoutAbha = ({
         `${REACT_APP_API_KEY}/api/v1/mmu/patient`,
         {
           name: patientInfo?.name,
-          bloodGroup: patientInfo?.bloodGroup,
+          bloodGroup:
+            patientInfo?.bloodGroup === `Don't Know` ||
+            patientInfo?.bloodGroup === ""
+              ? null
+              : patientInfo?.bloodGroup,
           photo: patientInfo?.photo,
-          phoneNumber: patientInfo?.phoneNumber,
+          phoneNumber:
+            patientInfo?.phoneNumber === "" ? null : patientInfo?.phoneNumber,
           dateOfBirth: +patientInfo?.dateOfBirth,
           monthOfBirth: +patientInfo?.monthOfBirth,
           yearOfBirth: +patientInfo?.yearOfBirth,
           gender: patientInfo?.gender,
-          address: patientInfo?.address,
+          address: patientInfo?.address === "" ? null : patientInfo?.address,
           habitat: patientInfo?.habitatId,
 
           district: patientInfo?.district,
@@ -39,7 +44,8 @@ const useAddPatientWithoutAbha = ({
           pincode: patientInfo?.pincode,
           tehsil: patientInfo?.tehsil,
           city: patientInfo?.city,
-          patientTag: patientInfo?.patientTag,
+          patientTag:
+            patientInfo?.patientTag === "" ? null : patientInfo?.patientTag,
           warning: value,
         },
         {
@@ -79,10 +85,20 @@ const useAddPatientWithoutAbha = ({
       }
     } catch (error) {
       console.error(error, "error");
-      if (error.response === undefined) {
-        toast.error("Oops somthing went wrong");
+      const errorMessage = error.response?.data?.message;
+      if (!error.response) {
+        toast.error("Oops, something went wrong");
       } else {
-        toast.error(error?.response?.data?.message);
+        const messageContent = Array.isArray(errorMessage) ? (
+          <ul className="ms-2 list-disc">
+            {errorMessage.map((msg, index) => (
+              <li key={index}>{msg}</li>
+            ))}
+          </ul>
+        ) : (
+          errorMessage || "An unknown error occurred"
+        );
+        toast.error(messageContent);
       }
     }
     setIsAddPatientLoading(false);

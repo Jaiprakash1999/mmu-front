@@ -23,7 +23,22 @@ const useGetSelectedWellnessRecord = ({ setIsSelectedRecord = () => {} }) => {
       setWellnessData(res.data);
       setIsSelectedRecord(true);
     } catch (error) {
-      toast.error(error?.response?.data?.message);
+      console.error(error, "error");
+      const errorMessage = error.response?.data?.message;
+      if (!error.response) {
+        toast.error("Oops, something went wrong");
+      } else {
+        const messageContent = Array.isArray(errorMessage) ? (
+          <ul className="ms-2 list-disc">
+            {errorMessage.map((msg, index) => (
+              <li key={index}>{msg}</li>
+            ))}
+          </ul>
+        ) : (
+          errorMessage || "An unknown error occurred"
+        );
+        toast.error(messageContent);
+      }
     }
     setIsWellnessDataLoading(false);
   };

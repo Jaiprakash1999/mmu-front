@@ -8,7 +8,6 @@ const { REACT_APP_API_KEY } = process.env || {};
 
 const useLogin = ({ formData }) => {
   const [loginData, setLoginData] = useState({});
-  const [loginError, setLoginError] = useState({});
   const [isLoginLoading, setIsLoginLoading] = useState(false);
 
   const navigate = useNavigate();
@@ -27,7 +26,22 @@ const useLogin = ({ formData }) => {
       );
       return res.data;
     } catch (error) {
-      console.log(error, "error");
+      console.error(error, "error");
+      const errorMessage = error.response?.data?.message;
+      if (!error.response) {
+        toast.error("Oops, something went wrong");
+      } else {
+        const messageContent = Array.isArray(errorMessage) ? (
+          <ul className="ms-2 list-disc">
+            {errorMessage.map((msg, index) => (
+              <li key={index}>{msg}</li>
+            ))}
+          </ul>
+        ) : (
+          errorMessage || "An unknown error occurred"
+        );
+        toast.error(messageContent);
+      }
     }
   };
 
@@ -53,16 +67,23 @@ const useLogin = ({ formData }) => {
       // setTimeout(() => {
       //   navigate("/welcome");
       // }, 300);
-    } catch (err) {
-      console.log(err, "err");
-      setLoginError(err);
-      toast.error(
-        err?.response?.data?.message || "Oops! somthing went wrong !",
-        {
-          className: "w-max",
-          position: "top-center",
-        }
-      );
+    } catch (error) {
+      console.error(error, "error");
+      const errorMessage = error.response?.data?.message;
+      if (!error.response) {
+        toast.error("Oops, something went wrong");
+      } else {
+        const messageContent = Array.isArray(errorMessage) ? (
+          <ul className="ms-2 list-disc">
+            {errorMessage.map((msg, index) => (
+              <li key={index}>{msg}</li>
+            ))}
+          </ul>
+        ) : (
+          errorMessage || "An unknown error occurred"
+        );
+        toast.error(messageContent);
+      }
     }
     setIsLoginLoading(false);
   };
@@ -71,7 +92,6 @@ const useLogin = ({ formData }) => {
     handleSubmit,
     isLoginLoading,
     loginData,
-    loginError,
   };
 };
 

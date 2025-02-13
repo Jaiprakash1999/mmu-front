@@ -1,34 +1,13 @@
 import React, { memo, useContext } from "react";
 import { filterListContext } from "./HIPdashboard";
+import { FORMAT_VISIT_TAGS } from "../../../../utils/userType";
 
 const AppliedFilters = () => {
   const filterState = useContext(filterListContext);
   const { selectedFilters, handleRemoveFilter } = filterState || {};
-  const {
-    visitType = [],
-    serviceType = [],
-    visitStatus = [],
-    tags = [],
-    department = [],
-  } = selectedFilters || {};
+  const { visitStatus = [], tags = [], gender = [] } = selectedFilters || {};
   return (
     <div className="flex ">
-      {serviceType.map((item, index) => {
-        return (
-          <div
-            key={item.value}
-            className="px-3 flex-shrink-0 mx-2 gap-2 py-2 rounded-lg text-[#000000] bg-[#E5E7EB]"
-          >
-            {item.label}{" "}
-            <button
-              className="text-sm font-semibold ms-2"
-              onClick={() => handleRemoveFilter("serviceType", index)}
-            >
-              &#10005;
-            </button>
-          </div>
-        );
-      })}
       {visitStatus.map((item, index) => {
         return (
           <div
@@ -45,7 +24,8 @@ const AppliedFilters = () => {
           </div>
         );
       })}
-      {visitType.map((item, index) => {
+
+      {gender.map((item, index) => {
         return (
           <div
             key={item.value}
@@ -53,23 +33,7 @@ const AppliedFilters = () => {
           >
             {item.label}{" "}
             <button
-              onClick={() => handleRemoveFilter("visitType", index)}
-              className="text-sm font-semibold ms-2"
-            >
-              &#10005;
-            </button>
-          </div>
-        );
-      })}
-      {department.map((item, index) => {
-        return (
-          <div
-            key={item.value}
-            className="px-3 flex-shrink-0 mx-2 gap-2 py-2 rounded-lg text-[#000000] bg-[#E5E7EB]"
-          >
-            {item.label}{" "}
-            <button
-              onClick={() => handleRemoveFilter("department", index)}
+              onClick={() => handleRemoveFilter("gender", index)}
               className="text-sm font-semibold ms-2"
             >
               &#10005;
@@ -83,7 +47,7 @@ const AppliedFilters = () => {
             key={item.value}
             className="px-3 flex-shrink-0 mx-2 gap-2 py-2 rounded-lg text-[#000000] bg-[#E5E7EB]"
           >
-            {item.label}{" "}
+            {FORMAT_VISIT_TAGS[item.label]}
             <button
               onClick={() => handleRemoveFilter("tags", index)}
               className="text-sm font-semibold ms-2"

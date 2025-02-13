@@ -11,6 +11,7 @@ import { setActiveNavbarTab } from "../../../../redux-store/slice/activeNavbarSl
 import { clearNotifications } from "../../../../redux-store/slice/notificationSlice";
 import { useState } from "react";
 import UserProfile from "../../user-profile/UserProfile";
+import { setSearchRoster } from "../../../../redux-store/slice/searchRosterSlice";
 
 const RosterHeader = () => {
   const { t } = useTranslation();
@@ -23,6 +24,12 @@ const RosterHeader = () => {
     dispatch(clearNotifications());
   };
 
+  const searchRoster = useSelector((state) => state.searchRoster);
+
+  const handleSearchChange = (event) => {
+    dispatch(setSearchRoster(event.target.value));
+  };
+
   return (
     <div className="fixed border-b w-full bg-white p-1">
       <div className="flex relative  justify-between mx-4 items-center">
@@ -32,7 +39,11 @@ const RosterHeader = () => {
         </div>
 
         <div className="w-[40%]">
-          <SearchInput placeholder="Search users by Name and Role" />
+          <SearchInput
+            placeholder="Search users by Name and Role"
+            onChange={handleSearchChange}
+            inputValue={searchRoster}
+          />
         </div>
         <div className="flex items-center justify-end">
           <TertiaryButton buttonName="Export User Data CSV" />

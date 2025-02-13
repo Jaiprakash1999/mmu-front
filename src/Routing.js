@@ -11,12 +11,14 @@ import Settings from "./page-components/components/hip/settings/Settings";
 import notificationSound from "./sounds/notify.wav";
 import { getSocket, initializeSocket } from "./page-components/utils/socket";
 import { addNotification } from "./redux-store/slice/notificationSlice";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
+import { setCurrentCoordinate } from "./redux-store/slice/coordinateSlice";
 
 const Routing = () => {
   const token = localStorage.getItem("authToken");
   const dispatch = useDispatch();
   const audioRef = useRef(null);
+  const currentCoordinate = useSelector((state) => state.currentCoordinate);
 
   const playNotificationSound = () => {
     if (!audioRef.current) {
@@ -33,12 +35,24 @@ const Routing = () => {
       initializeSocket(token); // Ensure socket initializes if not already
     }
 
-    const unlockAutoplay = new Audio();
-    unlockAutoplay.src = notificationSound;
-    unlockAutoplay.play().catch((err) => console.log("Autoplay error:", err));
+    if (currentCoordinate.latitude === undefined) {
+      console.log("Please connect GPS receivers");
+    }
+
+    // const unlockAutoplay = new Audio();
+    // unlockAutoplay.src = notificationSound;
+    // unlockAutoplay.play().catch((err) => console.log("Autoplay error:", err));
 
     const socket = getSocket();
     if (socket) {
+      socket.on("location", (location) => {
+        // console.log(location, "location");
+        if (location.latitude === undefined) {
+          alert("Please connect GPS receivers");
+        }
+        dispatch(setCurrentCoordinate(location));
+      });
+
       socket.on("notification", (notification) => {
         console.log("New notification received:", notification);
         dispatch(addNotification(notification));
@@ -47,9 +61,10 @@ const Routing = () => {
 
       return () => {
         socket.off("notification");
+        socket.off("location");
       };
     }
-  }, [token, dispatch]);
+  }, [token, dispatch, currentCoordinate.latitude]);
 
   return (
     <div>

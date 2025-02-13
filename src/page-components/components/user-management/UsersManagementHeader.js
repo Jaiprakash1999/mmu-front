@@ -11,6 +11,7 @@ import { useTranslation } from "react-i18next";
 import SearchInput from "../../common-components/SearchInput";
 import { useState } from "react";
 import UserProfile from "../user-profile/UserProfile";
+import { setSearchRoster } from "../../../redux-store/slice/searchRosterSlice";
 
 // import { FaLocationDot } from "react-icons/fa6";
 
@@ -29,10 +30,10 @@ const UsersManagementHeader = () => {
     dispatch(clearNotifications());
   };
 
-  // const globalSearch = useSelector((state) => state.globalSearch);
-  // const getLocation = (value) => {
-  //   dispatch(setGlobalSearch(value));
-  // };
+  const searchRoster = useSelector((state) => state.searchRoster);
+  const handleSearchChange = (event) => {
+    dispatch(setSearchRoster(event.target.value));
+  };
 
   return (
     <div className="fixed border-b w-full bg-white p-1">
@@ -44,7 +45,10 @@ const UsersManagementHeader = () => {
 
         <div className="flex items-center gap-5 w-[60%]">
           <div className="w-1/2">
-            <SearchInput />
+            <SearchInput
+              onChange={handleSearchChange}
+              inputValue={searchRoster}
+            />
           </div>
         </div>
         <div className="flex items-center justify-end">
