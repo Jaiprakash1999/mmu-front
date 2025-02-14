@@ -425,7 +425,7 @@ const CreateUserModal = ({
                     }));
                   }}
                   className={`px-2 absolute ${
-                    password.password ? "top-9" : "top-9"
+                    password.password ? "top-10" : "top-10"
                   } right-0`}
                 >
                   <FontAwesomeIcon
@@ -439,15 +439,37 @@ const CreateUserModal = ({
               <div className="text-[#5E6066] mb-2.5">
                 {t("Confirm Password")}*
               </div>
-              <div className="flex">
+              <div className="">
                 <input
-                  type="text"
+                  type={password.confirmPassword ? "password" : "text"}
                   name="confirmPassword"
                   value={userInfo.confirmPassword}
                   onChange={handleInputChange}
                   placeholder={t("Confirm Password")}
                   className="border w-full bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
                 />
+                {userInfo?.password !== userInfo.confirmPassword && (
+                  <p className="text-[#E02424] font-normal text-xs m-1">
+                    Password and Confirm Password do not match
+                  </p>
+                )}
+                <button
+                  onClick={(e) => {
+                    e.preventDefault();
+                    setPassword((prev) => ({
+                      ...prev,
+                      confirmPassword: !prev.confirmPassword,
+                    }));
+                  }}
+                  className={`px-2 absolute ${
+                    password.confirmPassword ? "top-10" : "top-10"
+                  } right-0`}
+                >
+                  <FontAwesomeIcon
+                    color="#6B7280"
+                    icon={password.confirmPassword ? faEyeSlash : faEye}
+                  />
+                </button>
               </div>
             </div>
           </div>
