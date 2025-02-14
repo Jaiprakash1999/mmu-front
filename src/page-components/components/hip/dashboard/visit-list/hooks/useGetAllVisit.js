@@ -61,7 +61,7 @@ const useGetAllVisit = () => {
           },
         }
       );
-      dispatch(setPatientVisitList(res.data));
+      dispatch(setPatientVisitList(res.data.visits));
     } catch (error) {
       console.error(error, "error");
       const errorMessage = error.response?.data?.message;
