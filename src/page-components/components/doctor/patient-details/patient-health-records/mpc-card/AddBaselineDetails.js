@@ -8,7 +8,7 @@ import TertiaryButton from "../../../../../common-components/Buttons/TertiaryBut
 import PrimaryButton from "../../../../../common-components/Buttons/PrimaryButton";
 import { useSelector } from "react-redux";
 
-const AddBaselineDetail = ({
+const AddBaselineDetail = ({ 
   setActiveHealthTab = () => {},
   activeHealthTab,
   mcpCardClicked,
@@ -60,14 +60,40 @@ const AddBaselineDetail = ({
     hasSelectedData ? { ...initialState, ...selectedRecord } : initialState
   );
 
+  const [validationErrors, setValidationErrors] = useState({});
+
   useEffect(() => {
     if (hasSelectedData) {
       setBaselineDetails({ ...initialState, ...selectedRecord });
     }
   }, [selectedRecord]);
 
+  const validateField = (name, value) => {
+    switch (name) {
+      case 'fatherName':
+        return /^[A-Za-z\s]+$/.test(value) ? null : 'Only alphabetic characters allowed';
+      case 'fatherAge':
+        return value >= 10 && value <= 150 ? null : 'Age must be between 10 and 150';
+      case 'fatherMobileNumber':
+        return /^[6-9]\d{9}$/.test(value) ? null : 'Mobile number must be 10 digits starting with 6, 7, 8, or 9';
+      case 'accountNumber':
+        return /^\d{11,16}$/.test(value) ? null : 'Account number must be 11-16 digits';
+      case 'ifscCode':
+        return value.length === 11 ? null : 'IFSC code must be exactly 11 characters';
+      default:
+        return null;
+    }
+  };
+
   const updateNestedState = (path, value) => {
     if (hasSelectedData) return; // Prevent updates if data is from selectedRecord
+    
+    const error = validateField(path.split('.').pop(), value);
+    
+    setValidationErrors(prev => ({
+      ...prev,
+      [path]: error
+    }));
     
     setBaselineDetails((prev) => {
       const keys = path.split(".");
@@ -87,17 +113,40 @@ const AddBaselineDetail = ({
   const onReset = () => {
     if (!hasSelectedData) {
       setBaselineDetails(initialState);
+      setValidationErrors({});
     }
   };
 
-  const handleNextClick = () => {
-    setMcpRecord((prevState) => ({
-      ...prevState,  
-      ...baselineDetails
-    }));
-    setActiveHealthTab("i_do_kit");
+   const handleNextClick = () => {
+    // Validate all relevant fields before proceeding
+    const fieldsToValidate = [
+      'fatherName',
+      'fatherAge',
+      'fatherMobileNumber',
+      'accountNumber',
+      'ifscCode'
+    ];
+    
+    const newErrors = {};
+    fieldsToValidate.forEach(field => {
+      let value = baselineDetails[field];
+      if (value !== null && value !== undefined && value !== '') {
+        const error = validateField(field, value);
+        if (error) newErrors[field] = error;
+      }
+    });
+    
+    setValidationErrors(newErrors);
+    
+    // Only proceed if there are no validation errors
+    if (Object.keys(newErrors).length === 0) {
+      setMcpRecord((prevState) => ({
+        ...prevState,  
+        ...baselineDetails
+      }));
+      setActiveHealthTab("i_do_kit");
+    }
   };
-
   // Helper function to determine if a field should be readonly
   const isReadOnly = (fieldPath) => {
     if (!hasSelectedData) return false;
@@ -219,8 +268,11 @@ const AddBaselineDetail = ({
                   }
                   disabled={isReadOnly("fatherName")}
                   placeholder="Father's Name"
-                  className="border rounded w-[90%] bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
-                />
+                   className={`border rounded w-[90%] bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3 ${validationErrors.fatherName ? 'border-red-500' : ''}`}
+                  />
+                  {validationErrors.fatherName && (
+                    <div className="text-red-500 text-xs mt-1">{validationErrors.fatherName}</div>
+                  )}
               </div>
               <div className="flex flex-col w-[33%] gap-y-1">
                 <div>Father's Age</div>
@@ -233,8 +285,11 @@ const AddBaselineDetail = ({
                   }
                   disabled={isReadOnly("fatherAge")}
                   placeholder="Father's Name"
-                  className="border rounded w-[90%] bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
-                />
+                  className={`border rounded w-[90%] bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3 ${validationErrors.fatherAge ? 'border-red-500' : ''}`}
+                  />
+                  {validationErrors.fatherAge && (
+                    <div className="text-red-500 text-xs mt-1">{validationErrors.fatherAge}</div>
+                  )}
               </div>
               <div className="flex flex-col w-[33%] gap-y-1">
                 <div>Father's Mobile Number</div>
@@ -247,8 +302,11 @@ const AddBaselineDetail = ({
                   }
                   disabled={isReadOnly("fatherMobileNumber")}
                   placeholder="Father's Name"
-                  className="border rounded w-[90%] bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
-                />
+                  className={`border rounded w-[90%] bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3 ${validationErrors.fatherMobileNumber ? 'border-red-500' : ''}`}
+                  />
+                  {validationErrors.fatherMobileNumber && (
+                    <div className="text-red-500 text-xs mt-1">{validationErrors.fatherMobileNumber}</div>
+                  )}
               </div>
             </div>
             <div className="flex flex-col w-full gap-y-1 pt-2">
@@ -267,7 +325,7 @@ const AddBaselineDetail = ({
             </div>
             <div className="flex w-full gap-x-1 pt-2">
               <div className="flex flex-col w-[33%] gap-y-1">
-                <div>Mother's I.D. No.</div>
+                <div>Mother's ID No.</div>
                 <input
                   type="text"
                   name="motherId"
@@ -276,7 +334,7 @@ const AddBaselineDetail = ({
                     updateNestedState(e.target.name, e.target.value)
                   }
                   disabled={isReadOnly("motherId")}
-                  placeholder="Mother's I.D. No."
+                  placeholder="Mother's ID No."
                   className="border rounded w-[90%] bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
                 />
               </div>
@@ -304,9 +362,12 @@ const AddBaselineDetail = ({
                   onChange={(e) =>
                     updateNestedState(e.target.name, e.target.value)
                   }
-                  placeholder="Account No. & IFSC Code"
-                  className="border rounded w-[90%] bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
-                />
+                  placeholder="Please enter your Account Number "
+                  className={`border rounded w-[90%] bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3 ${validationErrors.accountNumber ? 'border-red-500' : ''}`}
+                  />
+                  {validationErrors.accountNumber && (
+                    <div className="text-red-500 text-xs mt-1">{validationErrors.accountNumber}</div>
+                  )}
               </div>
               <div className="flex flex-col w-[33%] gap-y-1">
                 <div>IFSC Code</div>
@@ -318,9 +379,12 @@ const AddBaselineDetail = ({
                   onChange={(e) =>
                     updateNestedState(e.target.name, e.target.value)
                   }
-                  placeholder="Account No. & IFSC Code"
-                  className="border rounded w-[90%] bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
-                />
+                  placeholder="Please enter your IFSC code"
+                  className={`border rounded w-[90%] bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3 ${validationErrors.ifscCode ? 'border-red-500' : ''}`}
+                  />
+                  {validationErrors.ifscCode && (
+                    <div className="text-red-500 text-xs mt-1">{validationErrors.ifscCode}</div>
+                  )}
               </div>
             </div>
             <div className="text-normal font-bold py-4">PREGNANCY PERIOD</div>
