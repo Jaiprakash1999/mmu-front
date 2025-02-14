@@ -14,6 +14,7 @@ const useCheckIn = ({
   const [isCheckInLoading, setIsCheckInLoading] = useState(false);
   const globalSearch = useSelector((state) => state.globalSearch);
   const currentCoordinate = useSelector((state) => state.currentCoordinate);
+  const mmuUnitName = useSelector((state) => state.mmuUnitName);
 
   const { latitude, longitude } = currentCoordinate || {};
 
@@ -38,7 +39,7 @@ const useCheckIn = ({
           visitType: "INPERSON",
           visitDate: selectedDate,
           tags: appointmentData?.tags,
-          mmuUnit: REACT_APP_MMU_UNIT,
+          mmuUnit: mmuUnitName || REACT_APP_MMU_UNIT,
           // latitude: +lat,
           latitude: +latitude,
           longitude: +longitude,
