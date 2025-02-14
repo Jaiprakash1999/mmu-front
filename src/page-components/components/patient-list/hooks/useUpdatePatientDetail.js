@@ -28,7 +28,7 @@ const useUpdatePatientDetail = ({
       const [year, month, date] = foramatedAge.split("-");
       const dataToSend = {
         id,
-        address,
+        address: address === "" ? null : address,
         gender,
         bloodGroup,
         patientTag,

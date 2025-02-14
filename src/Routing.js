@@ -8,7 +8,7 @@ import CreatePrescription from "./page-components/components/doctor/create-presc
 import TemplatePreview from "./page-components/components/doctor/create-prescription/TemplatePreview";
 import MyAccount from "./page-components/components/hip/my-account/MyAccount";
 import Settings from "./page-components/components/hip/settings/Settings";
-import notificationSound from "./sounds/notify.wav";
+import notificationSound from "./sounds/notificationSound.mpeg";
 import { getSocket, initializeSocket } from "./page-components/utils/socket";
 import { addNotification } from "./redux-store/slice/notificationSlice";
 import { useDispatch, useSelector } from "react-redux";
@@ -39,9 +39,9 @@ const Routing = () => {
       console.log("Please connect GPS receivers");
     }
 
-    // const unlockAutoplay = new Audio();
-    // unlockAutoplay.src = notificationSound;
-    // unlockAutoplay.play().catch((err) => console.log("Autoplay error:", err));
+    const unlockAutoplay = new Audio();
+    unlockAutoplay.src = notificationSound;
+    unlockAutoplay.play().catch((err) => console.log("Autoplay error:", err));
 
     const socket = getSocket();
     if (socket) {
@@ -64,7 +64,7 @@ const Routing = () => {
         socket.off("location");
       };
     }
-  }, [token, dispatch, currentCoordinate.latitude]);
+  }, [token, dispatch]);
 
   return (
     <div>

@@ -1,11 +1,14 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import backArrow from "../../../images/back_arrow.svg";
 import PrimaryButton from "../../common-components/Buttons/PrimaryButton";
 import TertiaryButton from "../../common-components/Buttons/TertiaryButton";
 import SecondaryButton from "../../common-components/Buttons/SecondaryButton";
 import FileUpload from "../../../images/file_upload.svg";
+import { BsFiletypeXls } from "react-icons/bs";
 import useSendBroadCast from "./hooks/useSendBroadCast";
 import { useTranslation } from "react-i18next";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faXmark } from "@fortawesome/free-solid-svg-icons";
 
 const GenerateNotifications = ({
   setSelectedNotifications = () => {},
@@ -15,11 +18,18 @@ const GenerateNotifications = ({
   const [notificationInfo, setNotificationInfo] = useState({
     subject: "",
     message: "",
+    document: [],
   });
 
+  const inputFileRef = useRef(null);
+
+  const handleClick = () => {
+    inputFileRef.current.click();
+  };
+
   const [selectUser, setSelectUser] = useState({
-    mmuHead: false,
-    mmuStaff: false,
+    mmuHead: true,
+    mmuStaff: true,
   });
 
   const handleCheckbox = (e) => {
@@ -27,9 +37,29 @@ const GenerateNotifications = ({
     setSelectUser((prev) => ({ ...prev, [name]: checked }));
   };
 
+  const onClear = () => {
+    setNotificationInfo({ subject: "", message: "", document: [] });
+  };
+
   const handleChange = (e) => {
-    const { name, value } = e.target || {};
-    setNotificationInfo((prev) => ({ ...prev, [name]: value }));
+    const { name, value, type, files } = e.target || {};
+
+    if (type === "file" && name === "document") {
+      setNotificationInfo((prev) => ({
+        ...prev,
+        document: [...prev.document, ...Array.from(files)],
+      }));
+    } else {
+      setNotificationInfo((prev) => ({ ...prev, [name]: value }));
+    }
+  };
+
+  const handleRemoveFile = (selectedIndex) => {
+    const newDocument = [...notificationInfo.document];
+    const updatedList = newDocument.filter(
+      (_, index) => index !== selectedIndex
+    );
+    setNotificationInfo((prev) => ({ ...prev, document: updatedList }));
   };
 
   const { onSendBroadCast, isBroadCastLoading } = useSendBroadCast({
@@ -53,7 +83,7 @@ const GenerateNotifications = ({
             <div>{t("Generate a Notifications")}</div>
           </div>
           <div className="mt-4">
-            <div className="mb-2 font-medium">{t("Subject")}</div>
+            <div className="mb-2 font-medium">{t("Subject")}*</div>
             <input
               type="text"
               value={notificationInfo.subject}
@@ -63,7 +93,7 @@ const GenerateNotifications = ({
             />
           </div>
           <div className="mt-4">
-            <div className="mb-2 font-medium">{t("Body")}</div>
+            <div className="mb-2 font-medium">{t("Body")}*</div>
             <textarea
               type="text"
               name="message"
@@ -77,21 +107,31 @@ const GenerateNotifications = ({
               buttonName={t("Send")}
               width="w-1/6"
               onClick={onSendBroadCast}
-              disabled={isBroadCastLoading}
+              disabled={
+                isBroadCastLoading ||
+                notificationInfo.message === "" ||
+                notificationInfo.subject === "" ||
+                (!selectUser.mmuHead && !selectUser.mmuStaff)
+              }
             />
-            <TertiaryButton buttonName={t("Clear")} width="w-1/6" />
+            <TertiaryButton
+              buttonName={t("Clear")}
+              onClick={onClear}
+              width="w-1/6"
+            />
           </div>
         </div>
         <div className="h-[60vh] border-r bg-black"></div>
         <div className="w-[35%]">
           <div className="bg-[#ECECED] w-full px-3 rounded py-1">
-            {t("Select receivers")}
+            {t("Select receivers")}*
           </div>
           <div className="m-2">
             <div className="flex items-center gap-2">
               <input
                 type="checkbox"
                 name="mmuHead"
+                checked={selectUser.mmuHead}
                 onChange={(e) => handleCheckbox(e)}
               />
               <div>{t("MMU Heads")}</div>
@@ -100,12 +140,37 @@ const GenerateNotifications = ({
               <input
                 type="checkbox"
                 name="mmuStaff"
+                checked={selectUser.mmuStaff}
                 onChange={(e) => handleCheckbox(e)}
               />
               <div>{t("MMU Staff")}</div>
             </div>
           </div>
           <div className="flex justify-center">
+            <input
+              type="file"
+              name="document"
+              onChange={handleChange}
+              ref={inputFileRef}
+              className=" hidden"
+            />
+            <div className="h-80 py-4 overflow-y-scroll">
+              <div className="flex flex-wrap gap-4 overflow-y-scroll">
+                {notificationInfo.document.map((item, selectedIndex) => {
+                  return (
+                    <div
+                      key={selectedIndex}
+                      className="bg-[#F3F4F6] gap-5 flex items-center px-5 py-3 text-[#6B7280]"
+                    >
+                      <BsFiletypeXls /> {item.name}
+                      <button onClick={() => handleRemoveFile(selectedIndex)}>
+                        <FontAwesomeIcon icon={faXmark} />
+                      </button>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
             <div className="border-dashed h-fit absolute bottom-5 border gap-3 flex flex-col rounded-lg py-6 px-12 bg-[#F9FAFB] border-[#C6C7C9] justify-center items-center">
               <div className="flex gap-2 justify-center flex-col">
                 <img
@@ -114,7 +179,10 @@ const GenerateNotifications = ({
                   className="h-12 w-12 mx-auto"
                 />
               </div>
-              <SecondaryButton buttonName={t("Browse Files")} />
+              <SecondaryButton
+                onClick={handleClick}
+                buttonName={t("Browse Files")}
+              />
             </div>
           </div>
         </div>

@@ -4,7 +4,7 @@ import Bell from "../../../../images/bell.svg";
 import { useDispatch } from "react-redux";
 
 import SearchInput from "../../../common-components/SearchInput";
-import TertiaryButton from "../../../common-components/Buttons/TertiaryButton";
+// import TertiaryButton from "../../../common-components/Buttons/TertiaryButton";
 import { useTranslation } from "react-i18next";
 import { useSelector } from "react-redux";
 import { setActiveNavbarTab } from "../../../../redux-store/slice/activeNavbarSlice";
@@ -46,7 +46,7 @@ const RosterHeader = () => {
           />
         </div>
         <div className="flex items-center justify-end">
-          <TertiaryButton buttonName="Export User Data CSV" />
+          {/* <TertiaryButton buttonName="Export User Data CSV" /> */}
           <button
             className="flex mx-6 justify-center"
             onClick={() => handleActiveNavbar("message")}

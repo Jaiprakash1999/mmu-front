@@ -10,6 +10,8 @@ import {
   faAngleDown,
   faAngleUp,
   faCircleUser,
+  faEye,
+  faEyeSlash,
 } from "@fortawesome/free-solid-svg-icons";
 import { FaCamera } from "react-icons/fa6";
 import { FaCloudUploadAlt } from "react-icons/fa";
@@ -55,6 +57,11 @@ const CreateUserModal = ({
     signature: "",
     stamp: "",
     photo: "",
+  });
+
+  const [password, setPassword] = useState({
+    password: true,
+    confirmPassword: true,
   });
 
   useEffect(() => {
@@ -398,32 +405,71 @@ const CreateUserModal = ({
                 </div>
               </div>
             )}
-            <div className="my-2">
+            <div className="my-2 relative">
               <div className="text-[#5E6066] mb-2.5">{t("Password")}*</div>
               <div className="flex">
                 <input
-                  type="text"
+                  type={password.password ? "password" : "text"}
                   name="password"
                   value={userInfo.password}
                   onChange={handleInputChange}
                   placeholder={t("password")}
                   className="border w-full bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
                 />
+                <button
+                  onClick={(e) => {
+                    e.preventDefault();
+                    setPassword((prev) => ({
+                      ...prev,
+                      password: !prev.password,
+                    }));
+                  }}
+                  className={`px-2 absolute ${
+                    password.password ? "top-10" : "top-10"
+                  } right-0`}
+                >
+                  <FontAwesomeIcon
+                    color="#6B7280"
+                    icon={password.password ? faEyeSlash : faEye}
+                  />
+                </button>
               </div>
             </div>
-            <div className="my-2">
+            <div className="my-2 relative">
               <div className="text-[#5E6066] mb-2.5">
                 {t("Confirm Password")}*
               </div>
-              <div className="flex">
+              <div className="">
                 <input
-                  type="text"
+                  type={password.confirmPassword ? "password" : "text"}
                   name="confirmPassword"
                   value={userInfo.confirmPassword}
                   onChange={handleInputChange}
                   placeholder={t("Confirm Password")}
                   className="border w-full bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
                 />
+                {userInfo?.password !== userInfo.confirmPassword && (
+                  <p className="text-[#E02424] font-normal text-xs m-1">
+                    Password and Confirm Password do not match
+                  </p>
+                )}
+                <button
+                  onClick={(e) => {
+                    e.preventDefault();
+                    setPassword((prev) => ({
+                      ...prev,
+                      confirmPassword: !prev.confirmPassword,
+                    }));
+                  }}
+                  className={`px-2 absolute ${
+                    password.confirmPassword ? "top-10" : "top-10"
+                  } right-0`}
+                >
+                  <FontAwesomeIcon
+                    color="#6B7280"
+                    icon={password.confirmPassword ? faEyeSlash : faEye}
+                  />
+                </button>
               </div>
             </div>
           </div>

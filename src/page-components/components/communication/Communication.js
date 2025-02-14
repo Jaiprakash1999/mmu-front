@@ -4,12 +4,16 @@ import MessageBox from "./MessageBox";
 import useGetMmuStaffList from "../mmu-staff/roster/hooks/useGetMmuStaffList";
 import GenerateNotifications from "./GenerateNotifications";
 import Notifications from "./Notifications";
+import { useSelector } from "react-redux";
 
 const Communication = () => {
   const { mmuStaff, isMmuStaffLoading } = useGetMmuStaffList({
     userType: undefined,
   });
-  const [activeSideBar, setActiveSideBar] = useState("notifications");
+  const selectedUser = useSelector((state) => state.selectedUser);
+  const [activeSideBar, setActiveSideBar] = useState(
+    selectedUser.id === undefined ? "notifications" : "user_list"
+  );
 
   return (
     <div className="p-5">

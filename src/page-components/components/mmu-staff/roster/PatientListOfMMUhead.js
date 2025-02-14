@@ -6,6 +6,7 @@ import { useTranslation } from "react-i18next";
 import { firstLetterCapital } from "../../../utils/firstLetterCapital";
 import moment from "moment";
 import { USER_TYPE } from "../../../utils/userType";
+import TertiaryButton from "../../../common-components/Buttons/TertiaryButton";
 
 const STATUS_COLOR_MAPPING = {
   UPCOMING: "bg-[#E1EFFE] text-[#1F5084]",
@@ -32,11 +33,14 @@ const PatientListOfMMUhead = ({
   return (
     <div>
       <div className="p-5 text-primary text-sm">
-        <div className="flex text-base mb-2">
-          <button onClick={handleBack}>
-            <img src={backArrow} alt="backArrow" />
-          </button>
-          <h1 className="ms-5">{t("Patient List")}</h1>
+        <div className="flex w-full justify-between text-base mb-2">
+          <div className="flex items-center">
+            <button onClick={handleBack}>
+              <img src={backArrow} alt="backArrow" />
+            </button>
+            <h1 className="ms-5">{t("Patient List")}</h1>
+          </div>
+          <TertiaryButton buttonName="Export User Data CSV" />
         </div>
         <div className="flex text-base items-center mb-5">
           <div className="flex items-center">
@@ -89,7 +93,7 @@ const PatientListOfMMUhead = ({
                     <div className="p-2">{address || "--"}</div>
                     <div className="p-2">{createdBy} </div>
                     <div className="p-2">
-                      {moment(createdAt).format("DD-MM-YYYY | hh:mm A")}{" "}
+                      {moment(createdAt).format("DD-MM-YYYY")}{" "}
                     </div>
                     <div className="p-2">
                       <div

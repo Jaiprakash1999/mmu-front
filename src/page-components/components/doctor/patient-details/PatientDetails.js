@@ -118,8 +118,6 @@ const PatientDetails = ({
             <span className="text-sm   text-[#5E6066]">{t("Age")}:</span>
             <span className="text-sm flex gap-1 text-[#2D2E33]">
               {isPatientDetailsLoading ? <Skeleton width={20} /> : age}
-              {t("Years")}
-              {t("Old")}
             </span>
           </div>
           <div className="flex mb-1 gap-2">

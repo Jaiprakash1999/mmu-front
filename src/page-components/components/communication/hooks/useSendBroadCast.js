@@ -5,6 +5,17 @@ import { getSocket } from "../../../utils/socket";
 // import { addNotification } from "../../../../redux-store/slice/notificationSlice";
 const { REACT_APP_API_KEY } = process.env || {};
 
+const convertFileToBase64 = (file) => {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onloadend = () => {
+      resolve(reader.result); // This will be the base64 string
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(file); // Read the file as a data URL (base64)
+  });
+};
+
 const useSendBroadCast = ({
   selectUser = {},
   notificationInfo = {},
@@ -16,6 +27,9 @@ const useSendBroadCast = ({
   const onSendBroadCast = async () => {
     setIsBroadCastLoading(true);
     try {
+      const base64Files = await Promise.all(
+        notificationInfo.document.map((file) => convertFileToBase64(file))
+      );
       const token = localStorage.getItem("authToken");
       const socket = getSocket();
 
@@ -32,6 +46,8 @@ const useSendBroadCast = ({
         {
           subject: notificationInfo.subject,
           message: notificationInfo.message,
+          file:
+            notificationInfo.document.length === 0 ? undefined : base64Files,
           userType:
             selectUser.mmuHead && selectUser.mmuStaff
               ? null
@@ -82,8 +98,6 @@ const useSendBroadCast = ({
       console.log("Socket is not connected");
       return;
     }
-
-    console.log("Listening for notifications...");
 
     const handleNotification = (notification) => {
       console.log("Notification received:", notification);
