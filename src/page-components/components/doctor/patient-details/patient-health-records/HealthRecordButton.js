@@ -10,7 +10,7 @@ const HealthRecordButton = ({ setActiveHealthTab = () => {}, handleMcpRecordClic
     handleMcpRecordClick();
   };
   const handleAncButtonClick = () => {
-    setActiveHealthTab("anc");
+    setActiveHealthTab("anc_card");
     handleAncCardClick();
   }
   return (
@@ -37,7 +37,7 @@ const HealthRecordButton = ({ setActiveHealthTab = () => {}, handleMcpRecordClic
           paddingX=""
         />
         <SecondaryButton
-          onClick={handleAncCardClick}
+          onClick={handleAncButtonClick}
           showIcon
           buttonName={t("ANC Card")}
           width="min-w-40"

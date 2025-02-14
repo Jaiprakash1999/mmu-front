@@ -19,7 +19,7 @@ const useInitiateAnsCard = () => {
     //   }
 
       await axios.post(
-        `${process.env.REACT_APP_API_KEY}api/v1/mmu/records/ans-card/initiate`,
+        `${process.env.REACT_APP_API_KEY}/api/v1/mmu/records/ans-card/initiate`,
         { ...ansRecord },
         {
           headers: {
