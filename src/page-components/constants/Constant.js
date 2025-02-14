@@ -316,3 +316,5 @@ export const ANS_VISIT_DETAILS_KEYS = {
   ironSucroseDetails: "",
   referral: "",
 };
+
+export const MMU_UNIT = ["Pinapaka", "Cherla", "Burgampadu", "AID"];

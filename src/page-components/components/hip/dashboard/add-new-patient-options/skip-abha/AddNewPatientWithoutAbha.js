@@ -104,7 +104,7 @@ const AddNewPatientWithoutAbha = ({ setPatient = () => {} }) => {
       const maxLengthValue = numericValue.slice(0, 10);
       setPatientInfo((prev) => ({ ...prev, [name]: maxLengthValue }));
     } else if (name === "name") {
-      const textValue = value.replace(/[^A-Za-z]/g, "");
+      const textValue = value.replace(/[^A-Za-z ]/g, "");
       setPatientInfo((prev) => ({ ...prev, [name]: textValue }));
     } else if (name === "phoneNumber") {
       const numericValue = value.replace(/\D/g, "");

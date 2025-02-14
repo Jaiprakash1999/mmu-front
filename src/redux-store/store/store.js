@@ -20,6 +20,7 @@ import selectedUserSlice from "../slice/selectedUserSlice";
 import notificationSlice from "../slice/notificationSlice";
 import searchRosterSlice from "../slice/searchRosterSlice";
 import coordinateSlice from "../slice/coordinateSlice";
+import mmuUnitSlice from "../slice/mmuUnitSlice";
 
 export const store = configureStore({
   reducer: {
@@ -44,5 +45,6 @@ export const store = configureStore({
     allNotification: notificationSlice,
     searchRoster: searchRosterSlice,
     currentCoordinate: coordinateSlice,
+    mmuUnitName: mmuUnitSlice,
   },
 });

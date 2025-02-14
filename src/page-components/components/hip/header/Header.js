@@ -5,6 +5,7 @@ import DatePicker from "../../../common-components/DatePicker";
 import Bell from "../../../../images/bell.svg";
 import { useDispatch, useSelector } from "react-redux";
 import { setPatientVisitDate } from "../../../../redux-store/slice/patientVisitDate";
+import { setMmuUnit } from "../../../../redux-store/slice/mmuUnitSlice";
 import moment from "moment";
 import { setGlobalSearch } from "../../../../redux-store/slice/globalSearchSlice";
 import { FaLocationDot } from "react-icons/fa6";
@@ -15,6 +16,10 @@ import { clearNotifications } from "../../../../redux-store/slice/notificationSl
 import { setCurrentCoordinate } from "../../../../redux-store/slice/coordinateSlice";
 import { useState } from "react";
 import UserProfile from "../../user-profile/UserProfile";
+import Select from "../../../common-components/Select";
+import { formatArray } from "../../../utils/formateArray";
+import { MMU_UNIT } from "../../../constants/Constant";
+import { faAngleDown, faAngleUp } from "@fortawesome/free-solid-svg-icons";
 
 const Header = () => {
   const dispatch = useDispatch();
@@ -22,6 +27,7 @@ const Header = () => {
   const currentDate = useSelector((state) => state.patientVisitDate);
   const globalSearch = useSelector((state) => state.globalSearch);
   const unreadCount = useSelector((state) => state.allNotification.unreadCount);
+  const mmuUnitName = useSelector((state) => state.mmuUnitName);
 
   const handleActiveNavbar = (value) => {
     dispatch(setActiveNavbarTab(value));
@@ -52,13 +58,18 @@ const Header = () => {
     dispatch(setPatientVisitDate(newDate));
   };
 
+  const handleMMUunitChange = (e) => {
+    const { value } = e.target || {};
+    dispatch(setMmuUnit(value));
+  };
+
   return (
     <div className="fixed border-b w-full bg-white p-1">
       <div className="flex relative  mx-4 items-center">
         <div className="w-[4%]">
           <img src={ParchaaLogo} alt="parcha-logo" />
         </div>
-        <div className="flex w-[40%]">
+        <div className="flex items-center w-[40%]">
           <div>
             <DatePicker
               onChange={handleDateChange}
@@ -75,6 +86,20 @@ const Header = () => {
                   setPatientVisitDate(moment(new Date()).format("yyyy-MM-DD"))
                 )
               }
+            />
+          </div>
+          <div className="ms-3">
+            <Select
+              options={formatArray(MMU_UNIT)}
+              onChange={handleMMUunitChange}
+              defaultOption={{ label: mmuUnitName, value: mmuUnitName }}
+              readOnly
+              required={false}
+              upIcon={faAngleUp}
+              openTopPosition="top-2"
+              closeTopPosition="top-2"
+              downIcon={faAngleDown}
+              className="border w-full bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2.5 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
             />
           </div>
         </div>
