@@ -71,12 +71,12 @@ const DoctorHeader = ({ setReferalModal = () => {} }) => {
           buttonName={t("Create Prescription")}
         />
       </div>
-      <div className="items-center w-[10%] flex gap-5">
+      <div className="items-center w-[8%] flex  gap-5">
         <button
-          onClick={() => setReferalModal(true)}
+          // onClick={() => setReferalModal(true)}
           className="flex justify-center"
         >
-          <img src={ReferUser} alt="ReferUser" />
+          {/* <img src={ReferUser} alt="ReferUser" /> */}
         </button>
         <button
           className="flex justify-center"
