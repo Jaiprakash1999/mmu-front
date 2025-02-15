@@ -19,6 +19,9 @@ import AddAncCard from "./anc-card/AddAncCard";
 import MpcRecord from "./mpc-card/MpcRecord";
 import AncRecord from "./anc-card/AncRecord";
 import useGetMcpRecord from "./hooks/useGetMcpRecord";
+import ScreeningRecord from "./screening-form/ScreeningRecord";
+import AddScreeningForm from "./screening-form/AddScreeningForm";
+import useGetScreeningRecord from "./hooks/useGetScreeningRecord";
 
 const PatientHealthRecord = ({
   getWellnessRecord = () => {},
@@ -37,8 +40,15 @@ const PatientHealthRecord = ({
   const [mcpRecord, setMcpRecord] = useState({
     patientId: 1,
   });
+
+  const { prescriptionData, isPrescrLoading } = useGetPrescription();
+  const { screeninData, isScreeningDataLoading, getScreeningData } =
+    useGetScreeningRecord();
+  const { mcpRecordData, isMcpLoading } = useGetMcpRecord();
+
   const MODAL_COMPONENT_MAPPING = {
     vitals_record: AddWellnessRecord,
+    screening_form: AddScreeningForm,
     prescription: SelectedPrescription,
     baseline_details: AddBaselineDetail,
     i_do_kit: AddIDoKit,
@@ -54,6 +64,7 @@ const PatientHealthRecord = ({
   };
   const MODAL_COMPONENT_PROPS_MAPPING = {
     vitals_record: { getWellnessRecord },
+    screening_form: { getScreeningData },
     baseline_details: { mcpCardClicked, mcpRecord, setMcpRecord },
     i_do_kit: { mcpCardClicked, mcpRecord, setMcpRecord },
     antenatal_care: { mcpCardClicked, mcpRecord, setMcpRecord },
@@ -71,9 +82,6 @@ const PatientHealthRecord = ({
 
   const submitRecordComponentProps =
     MODAL_COMPONENT_PROPS_MAPPING[activeHealthTab] || null;
-
-  const { prescriptionData, isPrescrLoading } = useGetPrescription();
-  const { mcpRecordData, isMcpLoading } = useGetMcpRecord();
 
   const handleSelectedData = (selectedData, recordName) => {
     setSelectedRecord(selectedData);
@@ -145,6 +153,13 @@ const PatientHealthRecord = ({
                 <PrescriptionRecord
                   prescriptionData={prescriptionData}
                   isRecordLoading={isPrescrLoading}
+                  handleSelectedData={handleSelectedData}
+                />
+              )}
+              {screeninData.length > 0 && (
+                <ScreeningRecord
+                  screeninData={screeninData}
+                  isScreeningDataLoading={isScreeningDataLoading}
                   handleSelectedData={handleSelectedData}
                 />
               )}
