@@ -2,7 +2,12 @@ import React from "react";
 import SecondaryButton from "../../../../common-components/Buttons/SecondaryButton";
 import { useTranslation } from "react-i18next";
 
-const HealthRecordButton = ({ setActiveHealthTab = () => {}, handleMcpRecordClick = () => {} , handleAncCardClick = () => {}, setMcpCardClicked = () => {}}) => {
+const HealthRecordButton = ({
+  setActiveHealthTab = () => {},
+  handleMcpRecordClick = () => {},
+  handleAncCardClick = () => {},
+  setMcpCardClicked = () => {},
+}) => {
   const { t } = useTranslation();
   const handleMcpButtonClick = () => {
     setMcpCardClicked(true);
@@ -12,7 +17,7 @@ const HealthRecordButton = ({ setActiveHealthTab = () => {}, handleMcpRecordClic
   const handleAncButtonClick = () => {
     setActiveHealthTab("anc_card");
     handleAncCardClick();
-  }
+  };
   return (
     <div
       className="bg-white p-4 rounded-lg text-sm overflow-x-scroll"
@@ -22,6 +27,14 @@ const HealthRecordButton = ({ setActiveHealthTab = () => {}, handleMcpRecordClic
         {t("Add New Record")}:
       </div>
       <div className="flex flex-col gap-2">
+        <SecondaryButton
+          onClick={() => setActiveHealthTab("screening_form")}
+          width="min-w-40"
+          showIcon
+          buttonName={t("Screening Form")}
+          paddingX=""
+        />
+
         <SecondaryButton
           onClick={() => setActiveHealthTab("vitals_record")}
           width="min-w-40"

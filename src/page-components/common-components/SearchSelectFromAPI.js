@@ -16,6 +16,7 @@ const SearchSelectFromAPI = ({
   getData = () => {},
   setIsOnClear = () => {},
   isOnClear = false,
+  disabled = false,
 }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [selectedIndex, setSelectedIndex] = useState(-1);
@@ -138,6 +139,7 @@ const SearchSelectFromAPI = ({
           onChange={handleChange}
           placeholder={placeholder}
           value={inputValue || ""}
+          disabled={disabled}
           onKeyDown={handleKeyDown}
           className={
             className === ""

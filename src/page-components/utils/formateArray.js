@@ -54,3 +54,12 @@ export const formatDistricts = (options = []) => {
   }));
   return newOptions;
 };
+
+export const formatLabTest = (options = []) => {
+  const newOptions = options.map((option) => ({
+    labInvestigation: option,
+    result: null,
+    note: "",
+  }));
+  return newOptions;
+};
