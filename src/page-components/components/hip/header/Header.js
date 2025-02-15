@@ -20,6 +20,7 @@ import Select from "../../../common-components/Select";
 import { formatArray } from "../../../utils/formateArray";
 import { MMU_UNIT } from "../../../constants/Constant";
 import { faAngleDown, faAngleUp } from "@fortawesome/free-solid-svg-icons";
+const { REACT_APP_MMU_UNIT } = process.env || {};
 
 const Header = () => {
   const dispatch = useDispatch();
@@ -88,15 +89,18 @@ const Header = () => {
               }
             />
           </div>
+
           <div className="ms-3">
             <Select
               options={formatArray(MMU_UNIT)}
               onChange={handleMMUunitChange}
               defaultOption={{ label: mmuUnitName, value: mmuUnitName }}
               readOnly
+              disabled={REACT_APP_MMU_UNIT === undefined ? false : true}
               required={false}
               upIcon={faAngleUp}
               openTopPosition="top-2"
+              showIcon={REACT_APP_MMU_UNIT === undefined ? true : false}
               closeTopPosition="top-2"
               downIcon={faAngleDown}
               className="border w-full bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2.5 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
