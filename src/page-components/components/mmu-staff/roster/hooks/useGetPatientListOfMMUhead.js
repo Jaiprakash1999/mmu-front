@@ -22,7 +22,7 @@ const useGetPatientListOfMMUhead = () => {
           },
         }
       );
-      setPatientList(res.data);
+      setPatientList(res.data?.visits);
     } catch (error) {
       console.error(error, "error");
       const errorMessage = error.response?.data?.message;
