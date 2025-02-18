@@ -12,7 +12,7 @@ import { useTranslation } from "react-i18next";
 const AddWellnessRecord = ({
   activeHealthTab = "",
   setActiveHealthTab = () => {},
-  getWellnessRecord = () => {},
+  getAllPatientRecord = () => {},
   selectedRecord = {},
   setSelectedRecord = () => {},
   isEditable = true,
@@ -21,26 +21,26 @@ const AddWellnessRecord = ({
   const { t } = useTranslation();
   const {
     bloodPressure,
-    heartRateInBpm,
+    heart,
     heightInCm,
     lungs,
     pulseRateInBpm,
     respiratoryRateInBpm,
     spo2InPercent,
-    tempratureInCelcius,
+    tempInCelsius,
     weightInKg,
   } = selectedRecord || {};
 
   const [wellnessRecordInfo, setWellnessRecordInfo] = useState({
     height: heightInCm,
     weight: weightInKg,
-    temperature: tempratureInCelcius,
+    temperature: tempInCelsius,
     pulseRate: pulseRateInBpm,
     bloodPressure: bloodPressure,
     lungs: lungs,
     respiratoryRate: respiratoryRateInBpm,
     spo2: spo2InPercent,
-    heartRate: heartRateInBpm,
+    heart: heart,
   });
 
   const handleWellnessChange = (e) => {
@@ -58,13 +58,13 @@ const AddWellnessRecord = ({
       lungs: "",
       respiratoryRate: "",
       spo2: "",
-      heartRate: "",
+      heart: "",
     });
   };
 
   const { isAddingWellness, onSubmittingWellness } = useAddWellnessRecord({
     wellnessRecordInfo,
-    getWellnessRecord,
+    getAllPatientRecord,
     setActiveHealthTab,
   });
 
@@ -153,25 +153,23 @@ const AddWellnessRecord = ({
                     </div>
                   </div>
                   <div className="my-2">
-                    <div className="text-[#5E6066] mb-2.5">
-                      {t("Heart Rate")}
-                    </div>
+                    <div className="text-[#5E6066] mb-2.5">{t("Heart")}</div>
                     <div className="flex">
                       <input
                         disabled={!isEditable}
                         type="text"
-                        name="heartRate"
-                        value={wellnessRecordInfo.heartRate}
+                        name="heart"
+                        value={wellnessRecordInfo.heart}
                         onChange={handleWellnessChange}
-                        placeholder={t("Heart Rate")}
-                        className="border border-r-0 rounded-r-none w-full bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
+                        placeholder={t("Heart")}
+                        className="border w-full bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
                       />
-                      <input
+                      {/* <input
                         className="border w-14 border-l-0 rounded-l-none bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
                         type="text"
                         disabled
                         value={t("bpm")}
-                      />
+                      /> */}
                     </div>
                   </div>
                   <div className="my-2">

@@ -9,7 +9,6 @@ import { faAngleDown, faAngleUp } from "@fortawesome/free-solid-svg-icons";
 import SelectedPrescription from "../../patient-details/patient-health-records/prescription/SelectedPrescription";
 import { useTranslation } from "react-i18next";
 import { ToastContainer } from "react-toastify";
-import useGetPrescription from "./hooks/useGetPrescription";
 import AddBaselineDetail from "./mpc-card/AddBaselineDetails";
 import AddIDoKit from "./mpc-card/AddIDoKit";
 import AddAntenatalCare from "./mpc-card/AddAntenatalCare";
@@ -20,13 +19,18 @@ import MpcRecord from "./mpc-card/MpcRecord";
 import AncRecord from "./anc-card/AncRecord";
 import useGetMcpRecord from "./hooks/useGetMcpRecord";
 import ScreeningRecord from "./screening-form/ScreeningRecord";
+import VaccinationRecord from "./vaccination-form/VaccinationRecord";
 import AddScreeningForm from "./screening-form/AddScreeningForm";
-import useGetScreeningRecord from "./hooks/useGetScreeningRecord";
+import AddVaccineForm from "./vaccination-form/AddVaccineForm";
+import useGetSelectedVital from "./wellness-record/hooks/useGetSelectedVital";
+import useGetSelectedPresciption from "./prescription/hooks/useGetSelectedPresciption";
+import useGetSelectedScreening from "./screening-form/hooks/useGetSelectedScreening";
+import useGetSelectedVaccination from "./vaccination-form/hooks/useGetSelectedVaccination";
 
 const PatientHealthRecord = ({
-  getWellnessRecord = () => {},
-  wellnessData = [],
-  isWellDataLoading = false,
+  patientRecord = {},
+  getAllPatientRecord = () => {},
+  isRecordLoading = false,
 }) => {
   const { t } = useTranslation();
   const [isCareDropDown, setIsCareDropDown] = useState(false);
@@ -40,15 +44,24 @@ const PatientHealthRecord = ({
   const [mcpRecord, setMcpRecord] = useState({
     patientId: 1,
   });
-
-  const { prescriptionData, isPrescrLoading } = useGetPrescription();
-  const { screeninData, isScreeningDataLoading, getScreeningData } =
-    useGetScreeningRecord();
   const { mcpRecordData, isMcpLoading } = useGetMcpRecord();
+
+  const { getSelectedVital } = useGetSelectedVital();
+  const { getSelectedPrescription } = useGetSelectedPresciption();
+  const { getSelectedScreening } = useGetSelectedScreening();
+  const { getSelectedVaccine } = useGetSelectedVaccination();
+
+  const {
+    vaccinationForms = {},
+    screeningForms = {},
+    prescriptions = {},
+    vitalForms = {},
+  } = patientRecord || {};
 
   const MODAL_COMPONENT_MAPPING = {
     vitals_record: AddWellnessRecord,
     screening_form: AddScreeningForm,
+    vaccination_form: AddVaccineForm,
     prescription: SelectedPrescription,
     baseline_details: AddBaselineDetail,
     i_do_kit: AddIDoKit,
@@ -57,14 +70,22 @@ const PatientHealthRecord = ({
     care_of_baby: AddCareOfBaby,
     anc_card: AddAncCard,
   };
+
+  const GET_SELECTED_DATA_FUNCTION = {
+    vitals_record: getSelectedVital,
+    screening_form: getSelectedScreening,
+    vaccination_form: getSelectedVaccine,
+    prescription: getSelectedPrescription,
+  };
   const handleCloseMcpCard = () => {
     setMcpRecordCount(mcpRecordCount - 1);
     setMcpCardClicked(false);
     setActiveHealthTab("");
   };
   const MODAL_COMPONENT_PROPS_MAPPING = {
-    vitals_record: { getWellnessRecord },
-    screening_form: { getScreeningData },
+    vitals_record: { getAllPatientRecord },
+    screening_form: { getAllPatientRecord },
+    vaccination_form: { getAllPatientRecord },
     baseline_details: { mcpCardClicked, mcpRecord, setMcpRecord },
     i_do_kit: { mcpCardClicked, mcpRecord, setMcpRecord },
     antenatal_care: { mcpCardClicked, mcpRecord, setMcpRecord },
@@ -83,8 +104,9 @@ const PatientHealthRecord = ({
   const submitRecordComponentProps =
     MODAL_COMPONENT_PROPS_MAPPING[activeHealthTab] || null;
 
-  const handleSelectedData = (selectedData, recordName) => {
-    setSelectedRecord(selectedData);
+  const handleSelectedData = async (id, recordName) => {
+    const data = await GET_SELECTED_DATA_FUNCTION[recordName](id);
+    setSelectedRecord(data);
     setActiveHealthTab(recordName);
     setIsEditable(false);
   };
@@ -138,31 +160,39 @@ const PatientHealthRecord = ({
       </div>
       <div className="text-sm">
         <div>
-          {isPrescrLoading ? (
+          {isRecordLoading ? (
             <Skeleton width={100} />
           ) : (
             <div>
-              {wellnessData.length > 0 && (
+              {vitalForms.forms?.length > 0 && (
                 <WellnessRecords
-                  vitalData={wellnessData}
-                  isWellDataLoading={isWellDataLoading}
+                  vitalForms={vitalForms}
+                  isRecordLoading={isRecordLoading}
                   handleSelectedData={handleSelectedData}
                 />
               )}
-              {prescriptionData.length > 0 && (
+              {prescriptions.forms?.length > 0 && (
                 <PrescriptionRecord
-                  prescriptionData={prescriptionData}
-                  isRecordLoading={isPrescrLoading}
+                  prescriptions={prescriptions}
+                  isRecordLoading={isRecordLoading}
                   handleSelectedData={handleSelectedData}
                 />
               )}
-              {screeninData.length > 0 && (
+              {screeningForms.forms?.length > 0 && (
                 <ScreeningRecord
-                  screeninData={screeninData}
-                  isScreeningDataLoading={isScreeningDataLoading}
+                  screeningForms={screeningForms}
+                  isScreeningDataLoading={isRecordLoading}
                   handleSelectedData={handleSelectedData}
                 />
               )}
+              {vaccinationForms.forms?.length > 0 && (
+                <VaccinationRecord
+                  vaccinationForms={vaccinationForms}
+                  isRecordLoading={isRecordLoading}
+                  handleSelectedData={handleSelectedData}
+                />
+              )}
+
               {mcpRecordData.length > 0 && (
                 <MpcRecord
                   mcpRecordData={mcpRecordData}

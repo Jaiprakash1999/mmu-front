@@ -13,7 +13,7 @@ import MultiSelectLabTestWithAPIsearch from "../../../../../common-components/Mu
 const AddScreeningForm = ({
   activeHealthTab = "",
   setActiveHealthTab = () => {},
-  getScreeningData = () => {},
+  getAllPatientRecord = () => {},
   selectedRecord = {},
   setSelectedRecord = () => {},
   isEditable = true,
@@ -61,7 +61,7 @@ const AddScreeningForm = ({
   const { isAddingScreeing, onSubmitScreeningForm, onUpdateScreeningForm } =
     useAddScreeingForm({
       screeningFormInfo,
-      getScreeningData,
+      getAllPatientRecord,
       setActiveHealthTab,
     });
 
@@ -102,7 +102,7 @@ const AddScreeningForm = ({
                         name="diagnosis"
                         onChange={handleChange}
                         defaultOptions={{ label: diagnosis, value: diagnosis }}
-                        allowPressEnter={false}
+                        allowPressEnter={true}
                         // isOnClear={isOnClear}
                         // setIsOnClear={setIsOnClear}
                         placeholder={t("Type")}

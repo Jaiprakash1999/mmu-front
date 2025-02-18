@@ -13,11 +13,13 @@ import EditableForm from "./EditableForm";
 import { firstLetterCapital } from "../../utils/firstLetterCapital";
 import moment from "moment";
 import Avatar from "react-avatar";
+import { useNavigate } from "react-router-dom";
 
 const PatientList = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const [inputValue, setInputValue] = useState("");
   const { t } = useTranslation();
+  const navigate = useNavigate();
   const [isAccordian, setIsAccordian] = useState([]);
   const [selectedId, setSelectedId] = useState(null);
   const [isEditable, setIsEditable] = useState(false);
@@ -57,7 +59,6 @@ const PatientList = () => {
     setEditAbleForm(item);
   };
 
-  console.log(editAbleForm, "'editableForm");
   const handleChange = (e) => {
     const { value } = e.target || {};
     setInputValue(value);
@@ -73,7 +74,11 @@ const PatientList = () => {
     setIsEditable,
   });
 
-  console.log(patientList, "pad");
+  const handRouteToPatientRecord = (id) => {
+    navigate("/doctor", {
+      state: { patientId: id, visit: false },
+    });
+  };
 
   return (
     <div>
@@ -131,6 +136,7 @@ const PatientList = () => {
                 return (
                   <div
                     key={id}
+                    onClick={() => handRouteToPatientRecord(id)}
                     className="border-b last:border-b-0 border-[#E7F4FF]"
                   >
                     <div

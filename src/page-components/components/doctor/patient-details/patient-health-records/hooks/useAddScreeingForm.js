@@ -6,7 +6,7 @@ const { REACT_APP_API_KEY } = process.env;
 
 const useAddScreeingForm = ({
   screeningFormInfo = {},
-  getScreeningData = () => {},
+  getAllPatientRecord = () => {},
   setActiveHealthTab = () => {},
 }) => {
   const [isAddingScreeing, setIsAddingScreening] = useState(false);
@@ -15,14 +15,12 @@ const useAddScreeingForm = ({
 
   const { labTest, diagnosis } = screeningFormInfo || {};
 
-  console.log(screeningFormInfo, "screeningFormInfo inside custom hook");
-
   const onSubmitScreeningForm = async () => {
     setIsAddingScreening(true);
     try {
       const token = localStorage.getItem("authToken");
       await axios.post(
-        `${REACT_APP_API_KEY}/api/v1/mmu/records/screening-form/initiate`,
+        `${REACT_APP_API_KEY}/api/v1/mmu/records/screening-form`,
         {
           patientId: patientId,
           diagnosis: diagnosis,
@@ -37,7 +35,7 @@ const useAddScreeingForm = ({
       );
 
       toast.success("Screening Form is submitted successfully !");
-      getScreeningData();
+      getAllPatientRecord();
       setTimeout(() => {
         setActiveHealthTab("");
       }, 1000);
@@ -82,7 +80,7 @@ const useAddScreeingForm = ({
       );
 
       toast.success("Screening Form is updated successfully !");
-      getScreeningData();
+      getAllPatientRecord();
       setTimeout(() => {
         setActiveHealthTab("");
       }, 1000);

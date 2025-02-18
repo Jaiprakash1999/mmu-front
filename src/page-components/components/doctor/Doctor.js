@@ -3,14 +3,16 @@ import DoctorHeader from "./header/DoctorHeader";
 import PatientDetails from "./patient-details/PatientDetails";
 import ReferalModal from "./ReferalModal";
 import PatientHealthRecord from "./patient-details/patient-health-records/PatientHealthRecord";
-import useGetWellnessRecord from "./patient-details/patient-health-records/hooks/useGetWellnessRecord";
+import useGetAllRecord from "./patient-details/patient-health-records/hooks/useGetAllRecord";
 
 const Doctor = () => {
   const [referalModal, setReferalModal] = useState(false);
   const [activePatientDetailsTab, setActivePatientDetailsTab] =
     useState("health_records");
-  const { wellnessData, isWellDataLoading, getWellnessRecord } =
-    useGetWellnessRecord();
+
+  const { patientRecord, isRecordLoading, getAllPatientRecord } =
+    useGetAllRecord();
+  const { vitalForms = {} } = patientRecord || {};
 
   return (
     <div className="w-full relative">
@@ -27,16 +29,16 @@ const Doctor = () => {
               <PatientDetails
                 activePatientDetailsTab={activePatientDetailsTab}
                 setActivePatientDetailsTab={setActivePatientDetailsTab}
-                wellnessData={wellnessData}
-                isWellDataLoading={isWellDataLoading}
+                vitalForms={vitalForms}
+                isWellDataLoading={isRecordLoading}
               />
             </div>
             <div className="w-full mt-56 p-8">
               {activePatientDetailsTab === "health_records" && (
                 <PatientHealthRecord
-                  wellnessData={wellnessData}
-                  getWellnessRecord={getWellnessRecord}
-                  isWellDataLoading={isWellDataLoading}
+                  patientRecord={patientRecord}
+                  getAllPatientRecord={getAllPatientRecord}
+                  isRecordLoading={isRecordLoading}
                 />
               )}
             </div>

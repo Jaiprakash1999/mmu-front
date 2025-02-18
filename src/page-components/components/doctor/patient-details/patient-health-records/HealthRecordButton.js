@@ -1,6 +1,7 @@
 import React from "react";
 import SecondaryButton from "../../../../common-components/Buttons/SecondaryButton";
 import { useTranslation } from "react-i18next";
+import { useLocation } from "react-router-dom";
 
 const HealthRecordButton = ({
   setActiveHealthTab = () => {},
@@ -9,6 +10,9 @@ const HealthRecordButton = ({
   setMcpCardClicked = () => {},
 }) => {
   const { t } = useTranslation();
+  const location = useLocation();
+  const { state = {} } = location || {};
+  const { visit } = state || {};
   const handleMcpButtonClick = () => {
     setMcpCardClicked(true);
     setActiveHealthTab("baseline_details");
@@ -34,12 +38,20 @@ const HealthRecordButton = ({
           buttonName={t("Screening Form")}
           paddingX=""
         />
-
+        {visit ? (
+          <SecondaryButton
+            onClick={() => setActiveHealthTab("vitals_record")}
+            width="min-w-40"
+            showIcon
+            buttonName={t("Vitals Form")}
+            paddingX=""
+          />
+        ) : null}
         <SecondaryButton
-          onClick={() => setActiveHealthTab("vitals_record")}
+          onClick={() => setActiveHealthTab("vaccination_form")}
           width="min-w-40"
           showIcon
-          buttonName={t("Vitals Form")}
+          buttonName={t("Vaccination Form")}
           paddingX=""
         />
         <SecondaryButton

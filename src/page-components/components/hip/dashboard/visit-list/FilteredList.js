@@ -27,7 +27,7 @@ const FilteredList = ({ patientVisitList = [] }) => {
   const handleRoute = (id) => {
     // navigate("/doctor");
     navigate("/doctor", {
-      state: { id: id },
+      state: { id: id, visit: true },
     });
   };
 

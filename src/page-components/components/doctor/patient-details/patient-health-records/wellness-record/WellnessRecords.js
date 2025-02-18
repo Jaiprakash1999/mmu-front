@@ -3,29 +3,31 @@ import ListLoader from "../../../../../common-components/ListLoader";
 import { useTranslation } from "react-i18next";
 
 const WellnessRecords = ({
-  vitalData = [],
-  isWellDataLoading = false,
+  vitalForms = {},
+  isRecordLoading = false,
   handleSelectedData = () => {},
 }) => {
   const { t } = useTranslation();
+  const { forms = [] } = vitalForms || {};
+
   return (
     <div className="border-b border-[#4C6AF7]">
-      {isWellDataLoading ? (
+      {isRecordLoading ? (
         <ListLoader />
       ) : (
         <>
-          {vitalData.length === 0 ? (
+          {forms.length === 0 ? (
             <div className="text-red-500 text-center">
               {t("No records found !")}
             </div>
           ) : (
-            vitalData?.map((wellness, index) => {
+            forms?.map((wellness, index) => {
               const { id, createdAt, createdBy } = wellness || {};
               return (
                 <div
                   className="grid grid-cols-5 border-b last:border-b-0 px-5 py-2"
                   key={id}
-                  onClick={() => handleSelectedData(wellness, "vitals_record")}
+                  onClick={() => handleSelectedData(id, "vitals_record")}
                 >
                   <div>{index === 0 ? t("Vitals Record") : null} </div>
                   <div>{index + 1}</div>

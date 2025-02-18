@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCircleUser } from "@fortawesome/free-solid-svg-icons";
 import "react-loading-skeleton/dist/skeleton.css";
@@ -10,17 +10,20 @@ import ActivePatientTab from "./ActivePatientTab";
 import VitalIcon from "../../../../images/Vital.svg";
 import { firstLetterCapital } from "../../../utils/firstLetterCapital";
 import { useTranslation } from "react-i18next";
+import useGetSelectedVital from "./patient-health-records/wellness-record/hooks/useGetSelectedVital";
 
 const PatientDetails = ({
   activePatientDetailsTab = "",
   setActivePatientDetailsTab = () => {},
-  wellnessData = [],
-  isWellDataLoading,
+  vitalForms = {},
+  isWellDataLoading = false,
 }) => {
   const { t } = useTranslation();
   const { isPatientDetailsLoading } = useGetPatientDetails();
+  const [latestVital, setLatestVital] = useState({});
 
   const patientData = useSelector((state) => state.patientDetails);
+  const { getSelectedVital } = useGetSelectedVital();
 
   const {
     tokenNumber,
@@ -29,23 +32,45 @@ const PatientDetails = ({
     gender,
     name,
     patientId,
+    id,
     chiefComplaint = [],
     thumbnail,
   } = patientData || {};
 
-  const lastWellnessData = wellnessData?.[0] || {};
+  const { forms = [] } = vitalForms || {};
+
+  const lastVital = forms?.[0] || {};
+
+  const { id: vitalId } = lastVital || {};
+
+  useEffect(() => {
+    const fetchVital = async () => {
+      if (vitalId !== undefined) {
+        try {
+          const res = await getSelectedVital(vitalId);
+          console.log(res, "response");
+          setLatestVital(res);
+        } catch (error) {
+          console.error("Error fetching vital:", error);
+        }
+      }
+    };
+
+    fetchVital();
+    // eslint-disable-next-line
+  }, [vitalId]); // Include getSelectedVital if it's not from a stable source
 
   const {
     bloodPressure,
-    heartRateInBpm,
+    heart,
     heightInCm,
     lungs,
     pulseRateInBpm,
     respiratoryRateInBpm,
     spo2InPercent,
-    tempratureInCelcius,
+    tempInCelsius,
     weightInKg,
-  } = lastWellnessData;
+  } = latestVital;
 
   return (
     <div
@@ -74,7 +99,11 @@ const PatientDetails = ({
                 {t("Patient ID")} :
               </span>
               <span className="text-sm text-[#2D2E33]">
-                {isPatientDetailsLoading ? <Skeleton width={30} /> : patientId}
+                {isPatientDetailsLoading ? (
+                  <Skeleton width={30} />
+                ) : (
+                  patientId || id
+                )}
               </span>
             </div>
             <div className="flex mb-1 gap-2">
@@ -86,14 +115,16 @@ const PatientDetails = ({
                   <Skeleton width={30} />
                 ) : (
                   <div className="items-center flex  border-[#B6B6B6] ">
-                    {chiefComplaint.map((item, index) => {
-                      return (
-                        <div key={index} className="me-1">
-                          {firstLetterCapital(item)}
-                          {index === chiefComplaint.length - 1 ? null : ","}
-                        </div>
-                      );
-                    })}
+                    {chiefComplaint.length === 0
+                      ? "--"
+                      : chiefComplaint.map((item, index) => {
+                          return (
+                            <div key={index} className="me-1">
+                              {firstLetterCapital(item)}
+                              {index === chiefComplaint.length - 1 ? null : ","}
+                            </div>
+                          );
+                        })}
                   </div>
                 )}
               </span>
@@ -159,7 +190,7 @@ const PatientDetails = ({
                 {isWellDataLoading ? (
                   <Skeleton width={50} />
                 ) : (
-                  tempratureInCelcius || "--"
+                  tempInCelsius || "--"
                 )}
                 <span> {t("C")}</span>
               </span>
@@ -180,9 +211,9 @@ const PatientDetails = ({
             </div>
             <div className="grid grid-cols-2 mb-1 gap-2">
               <span className="text-sm   text-[#5E6066]">{t("Lungs")}:</span>
-              <span className="text-sm bg-[#EBFAFF] py-0.5 rounded-sm text-primary  text-center">
+              <div className="text-sm bg-[#EBFAFF] py-0.5 rounded-sm text-primary  text-center">
                 {isWellDataLoading ? <Skeleton width={50} /> : lungs || "--"}
-              </span>
+              </div>
             </div>
 
             <div className="grid grid-cols-2 mb-1 gap-2">
@@ -237,12 +268,8 @@ const PatientDetails = ({
                 {t("Heart Rate")}:
               </span>
               <span className="text-sm bg-[#EBFAFF] py-0.5 rounded-sm text-primary  text-center">
-                {isWellDataLoading ? (
-                  <Skeleton width={50} />
-                ) : (
-                  heartRateInBpm || "--"
-                )}
-                <span> {t("bpm")}</span>
+                {isWellDataLoading ? <Skeleton width={50} /> : heart || "--"}
+                {/* <span> {t("bpm")}</span> */}
               </span>
             </div>
             <div className="grid grid-cols-2 mb-1 gap-2">
