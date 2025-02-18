@@ -1,30 +1,26 @@
 import axios from "axios";
-import { useCallback, useEffect, useState } from "react";
-import { useSelector } from "react-redux";
+import { useState } from "react";
 import { toast } from "react-toastify";
 const { REACT_APP_API_KEY } = process.env;
 
-const useGetScreeningRecord = () => {
-  const [screeninData, setScreeningData] = useState([]);
-  const [isScreeningDataLoading, setIsScreeningDataLoading] = useState(false);
-  const patientData = useSelector((state) => state.patientDetails);
+const useGetSelectedVital = () => {
+  const [isSelectedVitalLoading, setIsWellnessDataLoading] = useState(false);
 
-  const { patientId } = patientData || {};
-  const getScreeningData = useCallback(async () => {
-    setIsScreeningDataLoading(true);
+  const getSelectedVital = async (vitalFormId) => {
+    setIsWellnessDataLoading(true);
     try {
       const token = localStorage.getItem("authToken");
       const res = await axios.get(
-        `${REACT_APP_API_KEY}/api/v1/mmu/records/screening-form/${patientId}`,
+        `${REACT_APP_API_KEY}/api/v1/mmu/records/vital-form/vital/${vitalFormId}`,
         {
+          params: {},
           headers: {
             Authorization: `Bearer ${token}`,
             "ngrok-skip-browser-warning": "hgs",
           },
         }
       );
-      const newData = await res.data?.reverse();
-      setScreeningData(newData);
+      return res.data;
     } catch (error) {
       console.error(error, "error");
       const errorMessage = error.response?.data?.message;
@@ -43,20 +39,13 @@ const useGetScreeningRecord = () => {
         toast.error(messageContent);
       }
     }
-    setIsScreeningDataLoading(false);
-  }, [patientId]);
-
-  useEffect(() => {
-    if (patientId !== undefined) {
-      getScreeningData();
-    }
-  }, [patientId, getScreeningData]);
+    setIsWellnessDataLoading(false);
+  };
 
   return {
-    screeninData,
-    isScreeningDataLoading,
-    getScreeningData,
+    isSelectedVitalLoading,
+    getSelectedVital,
   };
 };
 
-export default useGetScreeningRecord;
+export default useGetSelectedVital;

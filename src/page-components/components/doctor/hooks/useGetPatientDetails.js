@@ -13,25 +13,35 @@ const useGetPatientDetails = () => {
   const prescriptionData = useSelector((state) => state.prescriptionData);
   const [isPatientDetailsLoading, setIsPatientDetailsLoading] = useState(true);
   const { state } = stateData || {};
-  const { id } = state || {};
+  const { id, patientId } = state || {};
 
   const getPatientDetails = useCallback(async () => {
+    let api = `api/v1/mmu/patient/${patientId}`;
+    if (patientId === undefined) {
+      api = "api/v1/mmu/visit";
+    } else {
+      api = `api/v1/mmu/patient/${patientId}`;
+    }
     try {
       const token = localStorage.getItem("authToken");
-      const res = await axios.get(`${REACT_APP_API_KEY}/api/v1/mmu/visit`, {
+      const res = await axios.get(`${REACT_APP_API_KEY}/${api}`, {
         params: {
-          id: id,
+          id: id === undefined ? undefined : id,
         },
         headers: {
           Authorization: `Bearer ${token}`,
           "ngrok-skip-browser-warning": "hgs",
         },
       });
-      dispatch(setPatientDetails(res.data));
+      let patientData = res.data;
+      if (patientData.patientId === undefined) {
+        patientData = { ...patientData, patientId: patientId };
+      }
+      dispatch(setPatientDetails(patientData));
       dispatch(
         setPrescriptionData({
           ...prescriptionData,
-          chiefComplaint: res.data.chiefComplaint,
+          chiefComplaint: res.data?.chiefComplaint,
         })
       );
       setIsPatientDetailsLoading(false);

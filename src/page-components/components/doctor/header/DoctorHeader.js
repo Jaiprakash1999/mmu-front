@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import ArrowBack from "../../../../images/back_arrow.svg";
 import { useDispatch, useSelector } from "react-redux";
 import { setPrescriptionData } from "../../../../redux-store/slice/prescriptionDataSlice";
@@ -15,6 +15,10 @@ import UserProfile from "../../user-profile/UserProfile";
 
 const DoctorHeader = ({ setReferalModal = () => {} }) => {
   const navigate = useNavigate();
+  const location = useLocation();
+  const { state } = location || {};
+  const { visit } = state;
+
   const { t } = useTranslation();
   const patientData = useSelector((state) => state.patientDetails);
   const unreadCount = useSelector((state) => state.allNotification.unreadCount);
@@ -56,21 +60,22 @@ const DoctorHeader = ({ setReferalModal = () => {} }) => {
         </button>
         <h1 className="text-base ms-10">{t("Patient Details & Records")}</h1>
       </div>
-
-      <div className=" items-center gap-5 flex">
-        <PrimaryButton
-          icon={faVideo}
-          buttonName={t("Video Consultation")}
-          onClick={onVideoMeet}
-          showIcon
-        />
-        <PrimaryButton
-          onClick={handleNavigate}
-          width="w-fit"
-          showIcon
-          buttonName={t("Create Prescription")}
-        />
-      </div>
+      {visit ? (
+        <div className=" items-center gap-5 flex">
+          <PrimaryButton
+            icon={faVideo}
+            buttonName={t("Video Consultation")}
+            onClick={onVideoMeet}
+            showIcon
+          />
+          <PrimaryButton
+            onClick={handleNavigate}
+            width="w-fit"
+            showIcon
+            buttonName={t("Create Prescription")}
+          />
+        </div>
+      ) : null}
       <div className="items-center w-[8%] flex  gap-5">
         <button
           // onClick={() => setReferalModal(true)}

@@ -6,7 +6,7 @@ const { REACT_APP_API_KEY } = process.env;
 
 const useAddScreeingForm = ({
   screeningFormInfo = {},
-  getScreeningData = () => {},
+  getAllPatientRecord = () => {},
   setActiveHealthTab = () => {},
 }) => {
   const [isAddingScreeing, setIsAddingScreening] = useState(false);
@@ -15,14 +15,12 @@ const useAddScreeingForm = ({
 
   const { labTest, diagnosis } = screeningFormInfo || {};
 
-  console.log(labTest, "labTest");
-
   const onSubmitScreeningForm = async () => {
     setIsAddingScreening(true);
     try {
       const token = localStorage.getItem("authToken");
       await axios.post(
-        `${REACT_APP_API_KEY}/api/v1/mmu/records/screening-form/initiate`,
+        `${REACT_APP_API_KEY}/api/v1/mmu/records/screening-form`,
         {
           patientId: patientId,
           diagnosis: diagnosis,
@@ -37,7 +35,7 @@ const useAddScreeingForm = ({
       );
 
       toast.success("Screening Form is submitted successfully !");
-      getScreeningData();
+      getAllPatientRecord();
       setTimeout(() => {
         setActiveHealthTab("");
       }, 1000);
@@ -63,7 +61,52 @@ const useAddScreeingForm = ({
     }
   };
 
-  return { isAddingScreeing, onSubmitScreeningForm };
+  const onUpdateScreeningForm = async (id) => {
+    setIsAddingScreening(true);
+    try {
+      const token = localStorage.getItem("authToken");
+      await axios.put(
+        `${REACT_APP_API_KEY}/api/v1/mmu/records/screening-form/update/${id}`,
+        {
+          diagnosis: diagnosis,
+          labInvestigations: labTest,
+        },
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+            "ngrok-skip-browser-warning": "hgs",
+          },
+        }
+      );
+
+      toast.success("Screening Form is updated successfully !");
+      getAllPatientRecord();
+      setTimeout(() => {
+        setActiveHealthTab("");
+      }, 1000);
+    } catch (error) {
+      console.error(error, "error");
+      const errorMessage = error.response?.data?.message;
+      if (!error.response) {
+        toast.error("Oops, something went wrong");
+      } else {
+        const messageContent = Array.isArray(errorMessage) ? (
+          <ul className="ms-2 list-disc">
+            {errorMessage.map((msg, index) => (
+              <li key={index}>{msg}</li>
+            ))}
+          </ul>
+        ) : (
+          errorMessage || "An unknown error occurred"
+        );
+        toast.error(messageContent);
+      }
+    } finally {
+      setIsAddingScreening(false);
+    }
+  };
+
+  return { isAddingScreeing, onSubmitScreeningForm, onUpdateScreeningForm };
 };
 
 export default useAddScreeingForm;

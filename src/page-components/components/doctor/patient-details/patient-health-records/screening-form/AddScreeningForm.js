@@ -13,7 +13,7 @@ import MultiSelectLabTestWithAPIsearch from "../../../../../common-components/Mu
 const AddScreeningForm = ({
   activeHealthTab = "",
   setActiveHealthTab = () => {},
-  getScreeningData = () => {},
+  getAllPatientRecord = () => {},
   selectedRecord = {},
   setSelectedRecord = () => {},
   isEditable = true,
@@ -29,11 +29,16 @@ const AddScreeningForm = ({
     labInvestigations: selectedLabInvestigation = [],
   } = selectedRecord || {};
 
+  // const [screeningFormInfo, setScreeningFormInfo] = useState({
+  //   labTest:
+  //     selectedLabInvestigation.length === 0
+  //       ? [{ labInvestigation: "", result: null, note: "" }]
+  //       : selectedLabInvestigation,
+  //   diagnosis: selectedDiagnosis,
+  // });
+
   const [screeningFormInfo, setScreeningFormInfo] = useState({
-    labTest:
-      selectedLabInvestigation.length === 0
-        ? [{ labInvestigations: "", result: null, note: "" }]
-        : selectedLabInvestigation,
+    labTest: selectedLabInvestigation,
     diagnosis: selectedDiagnosis,
   });
   const handleChange = (e) => {
@@ -48,23 +53,17 @@ const AddScreeningForm = ({
 
   const onReset = () => {
     setScreeningFormInfo({
-      height: "",
-      weight: "",
-      temperature: "",
-      pulseRate: "",
-      bloodPressure: "",
-      lungs: "",
-      respiratoryRate: "",
-      spo2: "",
-      heartRate: "",
+      diagnosis: selectedDiagnosis,
+      labTest: selectedLabInvestigation,
     });
   };
 
-  const { isAddingScreeing, onSubmitScreeningForm } = useAddScreeingForm({
-    screeningFormInfo,
-    getScreeningData,
-    setActiveHealthTab,
-  });
+  const { isAddingScreeing, onSubmitScreeningForm, onUpdateScreeningForm } =
+    useAddScreeingForm({
+      screeningFormInfo,
+      getAllPatientRecord,
+      setActiveHealthTab,
+    });
 
   const handleClose = () => {
     setActiveHealthTab("");
@@ -103,7 +102,7 @@ const AddScreeningForm = ({
                         name="diagnosis"
                         onChange={handleChange}
                         defaultOptions={{ label: diagnosis, value: diagnosis }}
-                        allowPressEnter={false}
+                        allowPressEnter={true}
                         // isOnClear={isOnClear}
                         // setIsOnClear={setIsOnClear}
                         placeholder={t("Type")}
@@ -133,21 +132,25 @@ const AddScreeningForm = ({
                   </div>
                 </div>
               </div>
-              {isEditable ? (
-                <div className="flex gap-5 justify-end">
-                  <TertiaryButton
-                    buttonName={t("Reset")}
-                    width="w-fit"
-                    onClick={onReset}
-                  />
-                  <PrimaryButton
-                    buttonName={t("Submit")}
-                    width="w-fit"
-                    onClick={onSubmitScreeningForm}
-                    disabled={isAddingScreeing}
-                  />
-                </div>
-              ) : null}
+              {/* {isEditable ? ( */}
+              <div className="flex gap-5 justify-end">
+                <TertiaryButton
+                  buttonName={t("Reset")}
+                  width="w-fit"
+                  onClick={onReset}
+                />
+                <PrimaryButton
+                  buttonName={t("Submit")}
+                  width="w-fit"
+                  onClick={
+                    !isEditable
+                      ? () => onUpdateScreeningForm(selectedRecord?.id)
+                      : () => onSubmitScreeningForm()
+                  }
+                  disabled={isAddingScreeing}
+                />
+              </div>
+              {/* ) : null} */}
             </div>
           </div>
         </div>

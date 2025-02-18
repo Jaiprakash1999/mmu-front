@@ -11,6 +11,9 @@ const useSavePrescription = ({ method = "post", contentRef }) => {
   const [isPrescriptionSaving, setIsPrescriptionSaving] = useState(false);
   const prescriptionData = useSelector((state) => state.prescriptionData);
   const [pastPrescription, setPastPrescription] = useState([]);
+  const userDetails = JSON.parse(sessionStorage.getItem("userDetails"));
+
+  const { signature, stamp } = userDetails || {};
 
   const patientData = useSelector((state) => state.patientDetails);
   const { name } = patientData || {};
@@ -81,6 +84,8 @@ const useSavePrescription = ({ method = "post", contentRef }) => {
                 labInvestigations: labInvestigations,
                 rxList: rxList,
                 visitId: id,
+                signature: signature,
+                stamp: stamp,
               }
             : {
                 params: {

@@ -2,31 +2,30 @@ import { useTranslation } from "react-i18next";
 import ListLoader from "../../../../../common-components/ListLoader";
 import moment from "moment";
 const PrescriptionRecord = ({
-  handleSelectedData = () => {},
-  prescriptionData = [],
+  prescriptions = {},
   isRecordLoading = false,
+  handleSelectedData = () => {},
 }) => {
   const { t } = useTranslation();
+  const { forms = [] } = prescriptions || {};
   return (
     <div className="border-b border-[#4C6AF7]">
       {isRecordLoading ? (
         <ListLoader />
       ) : (
         <>
-          {prescriptionData.length === 0 ? (
+          {forms.length === 0 ? (
             <div className="text-red-500 text-center">
               {t("No records found !")}
             </div>
           ) : (
-            prescriptionData?.map((prescription, index) => {
+            forms?.map((prescription, index) => {
               const { id, createdAt, createdBy } = prescription || {};
               return (
                 <div
                   className="grid grid-cols-5 border-b last:border-b-0 px-5 py-2"
                   key={id}
-                  onClick={() =>
-                    handleSelectedData(prescription, "prescription")
-                  }
+                  onClick={() => handleSelectedData(id, "prescription")}
                 >
                   <div>{index === 0 ? t("Prescription Record") : null} </div>
                   <div>{index + 1}</div>

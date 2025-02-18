@@ -6,7 +6,7 @@ const { REACT_APP_API_KEY } = process.env;
 
 const useAddWellnessRecord = ({
   wellnessRecordInfo = {},
-  getWellnessRecord = () => {},
+  getAllPatientRecord = () => {},
   setActiveHealthTab = () => {},
 }) => {
   const [isAddingWellness, setIsAddingWellness] = useState(false);
@@ -22,7 +22,7 @@ const useAddWellnessRecord = ({
     lungs,
     respiratoryRate,
     spo2,
-    heartRate,
+    heart,
   } = wellnessRecordInfo || {};
 
   const onSubmittingWellness = async () => {
@@ -30,14 +30,14 @@ const useAddWellnessRecord = ({
     try {
       const token = localStorage.getItem("authToken");
       await axios.post(
-        `${REACT_APP_API_KEY}/api/v1/mmu/records/vital`,
+        `${REACT_APP_API_KEY}/api/v1/mmu/records/vital-form/vital`,
         {
           visitId: id,
           weightInKg: +weight,
           heightInCm: +height,
-          heartRateInBpm: +heartRate,
+          heart: heart,
           lungs: lungs,
-          tempratureInCelcuis: +temperature,
+          tempInCelsius: +temperature,
           bloodPressure: bloodPressure,
           spo2InPercent: +spo2,
           respiratoryRateInBpm: +respiratoryRate,
@@ -52,7 +52,7 @@ const useAddWellnessRecord = ({
       );
 
       toast.success("Vital record is submitted successfully !");
-      getWellnessRecord();
+      getAllPatientRecord();
       setTimeout(() => {
         setActiveHealthTab("");
       }, 1000);

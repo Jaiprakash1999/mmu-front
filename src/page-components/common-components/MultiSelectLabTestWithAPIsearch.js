@@ -246,7 +246,7 @@ const MultiSelectLabTestWithAPIsearch = ({
         <div className="mt-3">
           {selectedOptions.map((option, index) => {
             console.log(option, "item");
-            if (option.labInvestigations === "") {
+            if (option.labInvestigation === "") {
               return null;
             }
             return (
