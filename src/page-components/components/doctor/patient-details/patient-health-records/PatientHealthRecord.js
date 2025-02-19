@@ -26,6 +26,7 @@ import useGetSelectedVital from "./wellness-record/hooks/useGetSelectedVital";
 import useGetSelectedPresciption from "./prescription/hooks/useGetSelectedPresciption";
 import useGetSelectedScreening from "./screening-form/hooks/useGetSelectedScreening";
 import useGetSelectedVaccination from "./vaccination-form/hooks/useGetSelectedVaccination";
+import AddBaseLinePergnancy from "./base-line-and-pregnancy-overview/AddBaseLinePergnancy";
 
 const PatientHealthRecord = ({
   patientRecord = {},
@@ -63,6 +64,7 @@ const PatientHealthRecord = ({
     screening_form: AddScreeningForm,
     vaccination_form: AddVaccineForm,
     prescription: SelectedPrescription,
+    pergnancy_overview: AddBaseLinePergnancy,
     baseline_details: AddBaselineDetail,
     i_do_kit: AddIDoKit,
     antenatal_care: AddAntenatalCare,

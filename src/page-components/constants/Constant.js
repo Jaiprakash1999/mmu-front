@@ -318,3 +318,21 @@ export const ANS_VISIT_DETAILS_KEYS = {
 };
 
 export const MMU_UNIT = ["Pinapaka", "Cherla", "Burgampadu", "AID"];
+
+export const PERGNANCY_HIGH_RISK = [
+  "Short stature < 145 cms",
+  "Age < 18 and > 35 years",
+  "Multi Parity (≥ 5 deliveries)",
+  "Anaemia ≤ 7 gm/dl",
+  "Previous Caesarean",
+  "Gestational Diabetes",
+  "RH Negative",
+  "Placental Causes",
+  "Mal Presentation",
+  "3 or more abortions (RPL)",
+  "Pregnancy with tumours",
+  "Twin/Multiple pregnancy",
+  "Pregnancy Induced Hypertension",
+  "Syphilis / HIV / HbsAg",
+  "Bad Obstetric History",
+];
