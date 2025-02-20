@@ -52,7 +52,7 @@ const AddBaseLinePergnancy = ({
   const [pregnancyRecord, setPergnancyRecord] = useState(
     selectedRecord.birthRecord === undefined
       ? {
-          tubectomyDate: new Date(),
+          tubectomyDate: null,
           isTubectomyCompleted: false,
           isPregnancyRiskHigh: [],
           pregnancyOutcome: "", // Adjust based on your enum values
@@ -72,8 +72,8 @@ const AddBaseLinePergnancy = ({
           },
 
           pregnancyPeriod: {
-            dolmp: new Date(),
-            edd: new Date(),
+            dolmp: null,
+            edd: null,
             lastDeliveryAt: "",
             currentDeliveryAt: "",
             gplad: "",
@@ -81,7 +81,7 @@ const AddBaseLinePergnancy = ({
 
           birthRecord: {
             childName: "",
-            dateOfBirth: new Date(),
+            dateOfBirth: null,
             gender: "Male",
             birthRegistrationNumber: "",
             childIdNumber: "",
@@ -126,7 +126,7 @@ const AddBaseLinePergnancy = ({
   };
 
   const onReset = () => {
-    setPergnancyRecord({});
+    setPergnancyRecord(selectedRecord);
   };
 
   const { isPergnancyLoading, onSubmitPergnancy, onUpdatePergnancy } =

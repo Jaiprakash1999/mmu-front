@@ -26,6 +26,7 @@ import useGetSelectedVital from "./wellness-record/hooks/useGetSelectedVital";
 import useGetSelectedPresciption from "./prescription/hooks/useGetSelectedPresciption";
 import useGetSelectedScreening from "./screening-form/hooks/useGetSelectedScreening";
 import useGetSelectedVaccination from "./vaccination-form/hooks/useGetSelectedVaccination";
+import useGetSelectedBaseLine from "./base-line-and-pregnancy-overview/hooks/useGetSelectedBaseLine";
 import AddBaseLinePergnancy from "./base-line-and-pregnancy-overview/AddBaseLinePergnancy";
 
 const PatientHealthRecord = ({
@@ -51,6 +52,7 @@ const PatientHealthRecord = ({
   const { getSelectedPrescription } = useGetSelectedPresciption();
   const { getSelectedScreening } = useGetSelectedScreening();
   const { getSelectedVaccine } = useGetSelectedVaccination();
+  const { getSelectedBaseLine } = useGetSelectedBaseLine();
 
   const {
     vaccinationForms = {},
@@ -78,6 +80,7 @@ const PatientHealthRecord = ({
     screening_form: getSelectedScreening,
     vaccination_form: getSelectedVaccine,
     prescription: getSelectedPrescription,
+    pergnancy_overview: getSelectedBaseLine,
   };
   const handleCloseMcpCard = () => {
     setMcpRecordCount(mcpRecordCount - 1);
@@ -88,6 +91,7 @@ const PatientHealthRecord = ({
     vitals_record: { getAllPatientRecord },
     screening_form: { getAllPatientRecord },
     vaccination_form: { getAllPatientRecord },
+    pergnancy_overview: { getAllPatientRecord },
     baseline_details: { mcpCardClicked, mcpRecord, setMcpRecord },
     i_do_kit: { mcpCardClicked, mcpRecord, setMcpRecord },
     antenatal_care: { mcpCardClicked, mcpRecord, setMcpRecord },
