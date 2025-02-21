@@ -1,0 +1,216 @@
+import React, { useState } from "react";
+import { useTranslation } from "react-i18next";
+import Modal from "../../../../../common-components/Modal";
+import PrimaryButton from "../../../../../common-components/Buttons/PrimaryButton";
+import TertiaryButton from "../../../../../common-components/Buttons/TertiaryButton";
+import useAddPostNatalCare from "./hooks/useAddPostNatalCare";
+import DeliveryInfo from "./DeliveryInfo";
+import PostPartumCare from "./PostPartumCare";
+
+const AddPostNatalCareRecord = ({
+  activeHealthTab = "",
+  setActiveHealthTab = () => {},
+  getAllPatientRecord = () => {},
+  selectedRecord = {},
+  setSelectedRecord = () => {},
+  isEditable = true,
+  setIsEditable = () => {},
+}) => {
+  const { t } = useTranslation();
+
+  const [postNatalCare, setPostNatalCare] = useState(
+    selectedRecord.postpartumCareRecords === undefined
+      ? {
+          deliveryDate: null,
+          deliveryPlace: null,
+          deliveryType: null,
+          babySex: null,
+          babyWeightInKg: null,
+          criedImmediatelyAfterBirth: null,
+          initiatedBreastfeeding: null,
+          vitaminKInjection: null,
+          postpartumCareRecords: [
+            {
+              day: null,
+              date: null,
+              anyComplaints: null,
+              pallor: null,
+              pulseRate: null,
+              bloodPressure: null,
+              temperature: null,
+              breasts: null,
+              nipples: null,
+              uterusTenderness: null,
+              bleedingPV: null,
+              lochia: null,
+              episiotomyTear: null,
+              familyPlanningCounseling: null,
+              otherComplications: null,
+            },
+          ],
+        }
+      : selectedRecord
+  );
+
+  const handlePostNatalCare = (e, index) => {
+    const { name, checked, value, type } = e.target || {};
+
+    if (type === "checkbox") {
+      setPostNatalCare((prev) => ({ ...prev, [name]: checked }));
+    } else if (type === "radio" && (value === "true" || value === "false")) {
+      setPostNatalCare((prev) => ({ ...prev, [name]: value === "true" }));
+    } else if (index !== undefined) {
+      setPostNatalCare((prev) => {
+        const updatedVisits = [...prev.postpartumCareRecords];
+        updatedVisits[index] = {
+          ...updatedVisits[index],
+          [name]: type === "number" ? parseFloat(value) : value,
+        };
+        return { ...prev, postpartumCareRecords: updatedVisits };
+      });
+    } else {
+      setPostNatalCare((prev) => ({
+        ...prev,
+        [name]: type === "number" ? parseFloat(value) : value,
+      }));
+    }
+  };
+
+  const addVisitColumn = () => {
+    setPostNatalCare((prev) => ({
+      ...prev,
+      postpartumCareRecords: [
+        ...prev.postpartumCareRecords,
+        {
+          day: null,
+          date: null,
+          anyComplaints: null,
+          pallor: null,
+          pulseRate: null,
+          bloodPressure: null,
+          temperature: null,
+          breasts: null,
+          nipples: null,
+          uterusTenderness: null,
+          bleedingPV: null,
+          lochia: null,
+          episiotomyTear: null,
+          familyPlanningCounseling: null,
+          otherComplications: null,
+        },
+      ],
+    }));
+  };
+
+  // Delete Visit Column
+  const deleteVisitColumn = (index) => {
+    setPostNatalCare((prev) => ({
+      ...prev,
+      postpartumCareRecords: prev.postpartumCareRecords.filter(
+        (_, i) => i !== index
+      ),
+    }));
+  };
+
+  console.log(selectedRecord, "seel");
+
+  const onReset = () => {
+    setPostNatalCare(
+      selectedRecord.PostPartumCare === undefined
+        ? {
+            deliveryDate: null,
+            deliveryPlace: null,
+            deliveryType: null,
+            babySex: null,
+            babyWeightInKg: null,
+            criedImmediatelyAfterBirth: null,
+            initiatedBreastfeeding: null,
+            vitaminKInjection: null,
+            postpartumCareRecords: [
+              {
+                day: null,
+                date: null,
+                anyComplaints: null,
+                pallor: null,
+                pulseRate: null,
+                bloodPressure: null,
+                temperature: null,
+                breasts: null,
+                nipples: null,
+                uterusTenderness: null,
+                bleedingPV: null,
+                lochia: null,
+                episiotomyTear: null,
+                familyPlanningCounseling: null,
+                otherComplications: null,
+              },
+            ],
+          }
+        : selectedRecord
+    );
+  };
+
+  const { isPostNatalLoading, onSubmitPostNatal, onUpdatePostNatal } =
+    useAddPostNatalCare({
+      postNatalCare,
+      getAllPatientRecord,
+      setActiveHealthTab,
+    });
+
+  const handleClose = () => {
+    setActiveHealthTab("");
+    setSelectedRecord({});
+    setIsEditable(true);
+  };
+
+  console.log(postNatalCare, "postNatalCare");
+
+  return (
+    <div className="text-sm text-primary">
+      <Modal
+        showModal={activeHealthTab === "post_natal_care" ? true : false}
+        onClose={handleClose}
+        modalHeight="h-[97%]"
+        modalWidth="w-[80%]"
+      >
+        <div className="py-4 px-6">
+          <h1 className="text-primary text-base fle text-center  font-medium">
+            {t("Antenatal Care (Periodic Care)")}
+          </h1>
+
+          <div className="w-full">
+            <DeliveryInfo
+              postNatalCare={postNatalCare}
+              handlePostNatalCare={handlePostNatalCare}
+            />
+            <PostPartumCare
+              postNatalCare={postNatalCare}
+              handlePostNatalCare={handlePostNatalCare}
+              addVisitColumn={addVisitColumn}
+              deleteVisitColumn={deleteVisitColumn}
+            />
+          </div>
+          <div className="flex gap-5 mt-5 justify-end">
+            <TertiaryButton
+              buttonName={t("Reset")}
+              width="w-fit"
+              onClick={onReset}
+            />
+            <PrimaryButton
+              buttonName={t("Save")}
+              width="w-fit"
+              onClick={
+                isEditable
+                  ? () => onSubmitPostNatal()
+                  : () => onUpdatePostNatal(selectedRecord?.id)
+              }
+              disabled={isPostNatalLoading}
+            />
+          </div>
+        </div>
+      </Modal>
+    </div>
+  );
+};
+
+export default AddPostNatalCareRecord;

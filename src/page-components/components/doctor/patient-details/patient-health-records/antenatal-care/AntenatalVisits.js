@@ -118,7 +118,8 @@ const AntenatalVisitsForm = ({
                       onChange={(e) => handleAntenatalCare(e, index)}
                       value={item.date}
                       type="date"
-                      className="w-full p-2.5 outline-none  bg-[#F9FAFB] focus:bg-[#ffff]"
+                      style={{ padding: "9px" }}
+                      className="w-full outline-none  bg-[#F9FAFB] focus:bg-[#ffff]"
                     />
                   </div>
                   <div className="border border-[#D1D5DB]">
@@ -153,7 +154,7 @@ const AntenatalVisitsForm = ({
                       name="pulseRateInBpm"
                       onChange={(e) => handleAntenatalCare(e, index)}
                       value={item.pulseRateInBpm}
-                      type="text"
+                      type="number"
                       className="w-full p-2.5 outline-none  bg-[#F9FAFB] focus:bg-[#ffff]"
                     />
                   </div>

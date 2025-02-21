@@ -71,6 +71,14 @@ const HealthRecordButton = ({
         />
 
         <SecondaryButton
+          onClick={() => setActiveHealthTab("post_natal_care")}
+          width="min-w-40"
+          showIcon
+          buttonName={t("Post Natal Care")}
+          paddingX=""
+        />
+
+        <SecondaryButton
           width="min-w-40"
           onClick={handleMcpButtonClick}
           showIcon
