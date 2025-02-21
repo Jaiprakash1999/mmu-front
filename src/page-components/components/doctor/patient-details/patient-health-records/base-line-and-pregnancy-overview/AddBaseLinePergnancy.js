@@ -55,7 +55,7 @@ const AddBaseLinePergnancy = ({
           tubectomyDate: null,
           isTubectomyCompleted: false,
           isPregnancyRiskHigh: [],
-          pregnancyOutcome: "", // Adjust based on your enum values
+          pregnancyOutcome: null,
           pregnancyOutcomeNote: "",
           familyIdentification: {
             motherName: "",
@@ -104,9 +104,11 @@ const AddBaseLinePergnancy = ({
   const handlePergnancyChange = (e, category) => {
     const { name, checked, value } = e.target || {};
 
-    if (category === undefined) {
+    if (category === undefined && name !== "isTubectomyCompleted") {
       setPergnancyRecord((prev) => ({ ...prev, [name]: value }));
     } else if (name === "isTubectomyCompleted") {
+      console.log(checked, "checked");
+
       setPergnancyRecord((prev) => ({ ...prev, [name]: checked }));
     } else {
       setPergnancyRecord((prev) => ({
