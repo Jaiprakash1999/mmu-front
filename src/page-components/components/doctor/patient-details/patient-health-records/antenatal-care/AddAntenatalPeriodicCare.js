@@ -158,7 +158,7 @@ const AddAntenatalPeriodicCare = ({
           date: "",
           complaints: "",
           pogWeeks: "",
-          weightInKg: "",
+          weightInKg: 0,
           pulseRateInBpm: "",
           bloodPressure: "",
           pallor: "",

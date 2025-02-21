@@ -67,6 +67,9 @@ const useAddAntenatalCare = ({
         {
           ...antenatalCare,
           id: undefined,
+          updatedBy: undefined,
+          isDelete: undefined,
+          createdBy: undefined,
         },
         {
           headers: {
