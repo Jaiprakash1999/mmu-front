@@ -20,6 +20,7 @@ import AncRecord from "./anc-card/AncRecord";
 import useGetMcpRecord from "./hooks/useGetMcpRecord";
 import ScreeningRecord from "./screening-form/ScreeningRecord";
 import VaccinationRecord from "./vaccination-form/VaccinationRecord";
+import BaseLinePergnancy from "../../patient-details/patient-health-records/base-line-and-pregnancy-overview/BaseLinePergnancy";
 import AddScreeningForm from "./screening-form/AddScreeningForm";
 import AddVaccineForm from "./vaccination-form/AddVaccineForm";
 import useGetSelectedVital from "./wellness-record/hooks/useGetSelectedVital";
@@ -28,6 +29,9 @@ import useGetSelectedScreening from "./screening-form/hooks/useGetSelectedScreen
 import useGetSelectedVaccination from "./vaccination-form/hooks/useGetSelectedVaccination";
 import useGetSelectedBaseLine from "./base-line-and-pregnancy-overview/hooks/useGetSelectedBaseLine";
 import AddBaseLinePergnancy from "./base-line-and-pregnancy-overview/AddBaseLinePergnancy";
+import AddAntenatalPeriodicCare from "./antenatal-care/AddAntenatalPeriodicCare";
+import AntenatalCare from "./antenatal-care/AntenatalCare";
+import useGetSelectedAntenatalCare from "./antenatal-care/hooks/useGetSelectedAntenatalCare";
 
 const PatientHealthRecord = ({
   patientRecord = {},
@@ -53,12 +57,15 @@ const PatientHealthRecord = ({
   const { getSelectedScreening } = useGetSelectedScreening();
   const { getSelectedVaccine } = useGetSelectedVaccination();
   const { getSelectedBaseLine } = useGetSelectedBaseLine();
+  const { getSelectedAntenatal } = useGetSelectedAntenatalCare();
 
   const {
     vaccinationForms = {},
     screeningForms = {},
     prescriptions = {},
     vitalForms = {},
+    pregnancyOverviews = {},
+    antenatalCares = {},
   } = patientRecord || {};
 
   const MODAL_COMPONENT_MAPPING = {
@@ -68,6 +75,7 @@ const PatientHealthRecord = ({
     prescription: SelectedPrescription,
     pergnancy_overview: AddBaseLinePergnancy,
     baseline_details: AddBaselineDetail,
+    antenatal_periodic_care: AddAntenatalPeriodicCare,
     i_do_kit: AddIDoKit,
     antenatal_care: AddAntenatalCare,
     post_natal_care: AddPostNatalCare,
@@ -81,6 +89,7 @@ const PatientHealthRecord = ({
     vaccination_form: getSelectedVaccine,
     prescription: getSelectedPrescription,
     pergnancy_overview: getSelectedBaseLine,
+    antenatal_periodic_care: getSelectedAntenatal,
   };
   const handleCloseMcpCard = () => {
     setMcpRecordCount(mcpRecordCount - 1);
@@ -92,6 +101,7 @@ const PatientHealthRecord = ({
     screening_form: { getAllPatientRecord },
     vaccination_form: { getAllPatientRecord },
     pergnancy_overview: { getAllPatientRecord },
+    antenatal_periodic_care: { getAllPatientRecord },
     baseline_details: { mcpCardClicked, mcpRecord, setMcpRecord },
     i_do_kit: { mcpCardClicked, mcpRecord, setMcpRecord },
     antenatal_care: { mcpCardClicked, mcpRecord, setMcpRecord },
@@ -194,6 +204,21 @@ const PatientHealthRecord = ({
               {vaccinationForms.forms?.length > 0 && (
                 <VaccinationRecord
                   vaccinationForms={vaccinationForms}
+                  isRecordLoading={isRecordLoading}
+                  handleSelectedData={handleSelectedData}
+                />
+              )}
+
+              {pregnancyOverviews.forms?.length > 0 && (
+                <BaseLinePergnancy
+                  pregnancyOverviews={pregnancyOverviews}
+                  isRecordLoading={isRecordLoading}
+                  handleSelectedData={handleSelectedData}
+                />
+              )}
+              {antenatalCares.forms?.length > 0 && (
+                <AntenatalCare
+                  antenatalCares={antenatalCares}
                   isRecordLoading={isRecordLoading}
                   handleSelectedData={handleSelectedData}
                 />

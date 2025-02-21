@@ -22,10 +22,10 @@ const AddAntenatalCare = ({
   mcpRecord,
   setMcpRecord,
   selectedRecord,
-  setSelectedRecord
+  setSelectedRecord,
 }) => {
   console.log(mcpRecord);
-  console.log(selectedRecord)
+  console.log(selectedRecord);
   // Initialize state with the structure you provided
   const [antenatalCareDetails, setAntenatalCareDetails] = useState({
     obstetricComplications: {
@@ -37,7 +37,7 @@ const AddAntenatalCare = ({
       pPH: false,
       lSCS: false,
       congenitalAnomaly: false,
-      otherComplications: false
+      otherComplications: false,
     },
     pastMedicalHistory: {
       tuberculosis: false,
@@ -45,12 +45,12 @@ const AddAntenatalCare = ({
       heartDisease: false,
       diabetes: false,
       asthma: false,
-      otherPastHistory: false
+      otherPastHistory: false,
     },
     examination: {
       heart: "",
       lungs: "",
-      breasts: ""
+      breasts: "",
     },
     antenatalVisits: [
       {
@@ -62,8 +62,8 @@ const AddAntenatalCare = ({
         bloodPressure: "",
         pallor: "",
         oedema: "",
-        jaundice: ""
-      }
+        jaundice: "",
+      },
     ],
     abdominalExaminations: [
       {
@@ -72,8 +72,8 @@ const AddAntenatalCare = ({
         liePresentation: "",
         fetalMovements: "",
         fetalHeartRatePerMin: "",
-        pvIfDone: ""
-      }
+        pvIfDone: "",
+      },
     ],
     essentialInvestigations: [
       {
@@ -86,15 +86,15 @@ const AddAntenatalCare = ({
         vdrl: "",
         hbsAg: "",
         bloodSugar: "",
-        ultraSonography: ""
-      }
+        ultraSonography: "",
+      },
     ],
     bloodGroupRhTyping: "",
     bloodGroupRhTypingDate: "",
     thyroidStimulatingHormone: "",
     thyroidStimulatingHormoneDate: "",
     bloodSugar: "",
-    bloodSugarDate: ""
+    bloodSugarDate: "",
   });
 
   useEffect(() => {
@@ -107,95 +107,95 @@ const AddAntenatalCare = ({
     return selectedRecord?.antenatalCare && !Array.isArray(field);
   };
 
-  
   // Handle obstetric complications checkbox changes
   const handleObstetricComplicationChange = (complication) => {
-    if (isReadOnly('obstetricComplications')) return;
-    setAntenatalCareDetails(prev => ({
+    if (isReadOnly("obstetricComplications")) return;
+    setAntenatalCareDetails((prev) => ({
       ...prev,
       obstetricComplications: {
         ...prev.obstetricComplications,
-        [complication]: !prev.obstetricComplications[complication]
-      }
+        [complication]: !prev.obstetricComplications[complication],
+      },
     }));
   };
 
   // Handle past medical history checkbox changes
   const handlePastMedicalHistoryChange = (condition) => {
-    setAntenatalCareDetails(prev => ({
+    setAntenatalCareDetails((prev) => ({
       ...prev,
       pastMedicalHistory: {
         ...prev.pastMedicalHistory,
-        [condition]: !prev.pastMedicalHistory[condition]
-      }
+        [condition]: !prev.pastMedicalHistory[condition],
+      },
     }));
   };
 
   // Handle examination changes
   const handleExaminationChange = (field, value) => {
-    setAntenatalCareDetails(prev => ({
+    setAntenatalCareDetails((prev) => ({
       ...prev,
       examination: {
         ...prev.examination,
-        [field]: value
-      }
+        [field]: value,
+      },
     }));
   };
 
   // Handle antenatal visits changes
   const handleAntenatalVisitChange = (index, field, value) => {
     setAntenatalCareDetails((prev) => {
-      const existingVisitsCount = selectedRecord?.antenatalCare?.antenatalVisits?.length || 0;
-      
+      const existingVisitsCount =
+        selectedRecord?.antenatalCare?.antenatalVisits?.length || 0;
+
       // If adding a new row
-      if (field === 'new') {
+      if (field === "new") {
         return {
           ...prev,
-          antenatalVisits: [...prev.antenatalVisits, value]
+          antenatalVisits: [...prev.antenatalVisits, value],
         };
       }
-      
+
       // For existing rows, only allow editing if it's a new record
       const updatedVisits = [...prev.antenatalVisits];
       if (index >= existingVisitsCount) {
         updatedVisits[index] = {
           ...updatedVisits[index],
-          [field]: value
+          [field]: value,
         };
       }
-      
+
       return {
         ...prev,
-        antenatalVisits: updatedVisits
+        antenatalVisits: updatedVisits,
       };
     });
   };
-  
 
   const handleAbdominalExamChange = (index, field, value) => {
-    setAntenatalCareDetails(prev => {
-      const existingExamsCount = selectedRecord?.antenatalCare?.abdominalExaminations?.length || 0;
-      
+    setAntenatalCareDetails((prev) => {
+      const existingExamsCount =
+        selectedRecord?.antenatalCare?.abdominalExaminations?.length || 0;
+
       // If adding a new row
-      if (field === 'new') {
+      if (field === "new") {
         return {
           ...prev,
-          abdominalExaminations: [...prev.abdominalExaminations, value]
+          abdominalExaminations: [...prev.abdominalExaminations, value],
         };
       }
-      
+
       // For existing rows, only allow editing if it's a new record
       const updatedExaminations = [...prev.abdominalExaminations];
       if (index >= existingExamsCount) {
         updatedExaminations[index] = {
           ...updatedExaminations[index],
-          [field]: value
+          [field]: value,
         };
       }
-      
+
       return {
         ...prev,
-        abdominalExaminations: updatedExaminations
+        abdominalExaminations: updatedExaminations,
       };
     });
   };
@@ -210,9 +210,9 @@ const AddAntenatalCare = ({
 
   // Handle blood group and thyroid hormone changes
   const handleGeneralDetailsChange = (field, value) => {
-    setAntenatalCareDetails(prev => ({
+    setAntenatalCareDetails((prev) => ({
       ...prev,
-      [field]: value
+      [field]: value,
     }));
   };
 
@@ -227,7 +227,7 @@ const AddAntenatalCare = ({
         pPH: false,
         lSCS: false,
         congenitalAnomaly: false,
-        otherComplications: false
+        otherComplications: false,
       },
       pastMedicalHistory: {
         tuberculosis: false,
@@ -235,12 +235,12 @@ const AddAntenatalCare = ({
         heartDisease: false,
         diabetes: false,
         asthma: false,
-        otherPastHistory: false
+        otherPastHistory: false,
       },
       examination: {
         heart: "",
         lungs: "",
-        breasts: ""
+        breasts: "",
       },
       antenatalVisits: [
         {
@@ -252,8 +252,8 @@ const AddAntenatalCare = ({
           bloodPressure: "",
           pallor: "",
           oedema: "",
-          jaundice: ""
-        }
+          jaundice: "",
+        },
       ],
       abdominalExaminations: [
         {
@@ -262,8 +262,8 @@ const AddAntenatalCare = ({
           liePresentation: "",
           fetalMovements: "",
           fetalHeartRatePerMin: "",
-          pvIfDone: ""
-        }
+          pvIfDone: "",
+        },
       ],
       essentialInvestigations: [
         {
@@ -276,23 +276,23 @@ const AddAntenatalCare = ({
           vdrl: "",
           hbsAg: "",
           bloodSugar: "",
-          ultraSonography: ""
-        }
+          ultraSonography: "",
+        },
       ],
       bloodGroupRhTyping: "",
       bloodGroupRhTypingDate: "",
       thyroidStimulatingHormone: "",
       thyroidStimulatingHormoneDate: "",
       bloodSugar: "",
-      bloodSugarDate: ""
+      bloodSugarDate: "",
     });
   };
 
   const handleNext = () => {
-    console.log('Antenatal Care Details:', antenatalCareDetails);
+    console.log("Antenatal Care Details:", antenatalCareDetails);
     setMcpRecord((prevState) => ({
-      ...prevState,  
-     antenatalCare: {...antenatalCareDetails}
+      ...prevState,
+      antenatalCare: { ...antenatalCareDetails },
     }));
 
     setActiveHealthTab("post_natal_care");
@@ -311,7 +311,7 @@ const AddAntenatalCare = ({
           <h1 className="text-[#2D2E33] text-base text-center font-lg">
             Antenatal Care (Periodic Care)
           </h1>
-          
+
           {/* Obstetric Complications */}
           <div className="flex flex-col gap-y-2">
             <div className="pt-2 font-semibold text-medium">
@@ -320,17 +320,21 @@ const AddAntenatalCare = ({
             <div className="flex flex-col">
               <div>(Please tick (✔) the relevant history)</div>
               <div className="flex w-[60%] gap-x-3 pt-1">
-                {Object.keys(antenatalCareDetails.obstetricComplications).map((comp) => (
-                  <div key={comp} className="flex gap-x-1">
-                    <input
-                      type="checkbox"
-                      checked={antenatalCareDetails.obstetricComplications[comp]}
-                      onChange={() => handleObstetricComplicationChange(comp)}
-                      disabled={isReadOnly('obstetricComplications')}
-                    />
-                    <label>{comp}</label>
-                  </div>
-                ))}
+                {Object.keys(antenatalCareDetails.obstetricComplications).map(
+                  (comp) => (
+                    <div key={comp} className="flex gap-x-1">
+                      <input
+                        type="checkbox"
+                        checked={
+                          antenatalCareDetails.obstetricComplications[comp]
+                        }
+                        onChange={() => handleObstetricComplicationChange(comp)}
+                        disabled={isReadOnly("obstetricComplications")}
+                      />
+                      <label>{comp}</label>
+                    </div>
+                  )
+                )}
               </div>
             </div>
 
@@ -339,48 +343,61 @@ const AddAntenatalCare = ({
             <div className="flex flex-col">
               <div>(Please tick (✔) the relevant history)</div>
               <div className="flex w-[60%] gap-x-3 pt-1">
-                {Object.keys(antenatalCareDetails.pastMedicalHistory).map((condition) => (
-                  <div key={condition} className="flex gap-x-1">
-                    <input
-                      type="checkbox"
-                      checked={antenatalCareDetails.pastMedicalHistory[condition]}
-                      onChange={() => handlePastMedicalHistoryChange(condition)}
-                      disabled={isReadOnly('pastMedicalHistory')}
-                    />
-                    <label>{condition}</label>
-                  </div>
-                ))}
+                {Object.keys(antenatalCareDetails.pastMedicalHistory).map(
+                  (condition) => (
+                    <div key={condition} className="flex gap-x-1">
+                      <input
+                        type="checkbox"
+                        checked={
+                          antenatalCareDetails.pastMedicalHistory[condition]
+                        }
+                        onChange={() =>
+                          handlePastMedicalHistoryChange(condition)
+                        }
+                        disabled={isReadOnly("pastMedicalHistory")}
+                      />
+                      <label>{condition}</label>
+                    </div>
+                  )
+                )}
               </div>
             </div>
 
             {/* Examination Table */}
-            <ExaminationTable 
-  examination={antenatalCareDetails.examination}
-  handleExaminationChange={handleExaminationChange}
-  isReadOnly={!!selectedRecord?.antenatalCare}
-/>
-
-            {/* Antenatal Visits Table */}
-            <AntenatalVisitsTable 
-              visits={antenatalCareDetails.antenatalVisits}
-              handleVisitChange={handleAntenatalVisitChange}
-              existingExamsCount={selectedRecord?.antenatalCare?.antenatalVisits?.length || 0}
+            <ExaminationTable
+              examination={antenatalCareDetails.examination}
+              handleExaminationChange={handleExaminationChange}
+              isReadOnly={!!selectedRecord?.antenatalCare}
             />
 
+            {/* Antenatal Visits Table */}
+            <AntenatalVisitsTable
+              visits={antenatalCareDetails.antenatalVisits}
+              handleVisitChange={handleAntenatalVisitChange}
+              existingExamsCount={
+                selectedRecord?.antenatalCare?.antenatalVisits?.length || 0
+              }
+            />
 
             {/* Abdominal Examination Table */}
             <AbdominalExaminationTable
               examinations={antenatalCareDetails.abdominalExaminations}
               handleExamChange={handleAbdominalExamChange}
-              existingExamsCount={selectedRecord?.antenatalCare?.abdominalExaminations?.length || 0}
+              existingExamsCount={
+                selectedRecord?.antenatalCare?.abdominalExaminations?.length ||
+                0
+              }
             />
 
             {/* Essential Investigations Table */}
             <EssentialInvestigationsTable
-  investigations={antenatalCareDetails.essentialInvestigations}
-  handleInvestigationChange={handleEssentialInvestigationChange}
-  existingInvestigationsCount={selectedRecord?.antenatalCare?.essentialInvestigations?.length || 0}
-/>
+              investigations={antenatalCareDetails.essentialInvestigations}
+              handleInvestigationChange={handleEssentialInvestigationChange}
+              existingInvestigationsCount={
+                selectedRecord?.antenatalCare?.essentialInvestigations
+                  ?.length || 0
+              }
+            />
 
             {/* Optional Investigations */}
             <div className="flex">
@@ -388,9 +405,16 @@ const AddAntenatalCare = ({
                 <div>Date</div>
                 <input
                   type="date"
-                  value={antenatalCareDetails.bloodGroupRhTypingDate.split('T')[0]}
-                  disabled={isReadOnly('bloodGroupRhTypingDate')}
-                  onChange={(e) => handleGeneralDetailsChange('bloodGroupRhTypingDate', e.target.value)}
+                  value={
+                    antenatalCareDetails.bloodGroupRhTypingDate.split("T")[0]
+                  }
+                  disabled={isReadOnly("bloodGroupRhTypingDate")}
+                  onChange={(e) =>
+                    handleGeneralDetailsChange(
+                      "bloodGroupRhTypingDate",
+                      e.target.value
+                    )
+                  }
                   className="border rounded w-[90%] bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
                 />
               </div>
@@ -399,8 +423,13 @@ const AddAntenatalCare = ({
                 <input
                   type="text"
                   value={antenatalCareDetails.bloodGroupRhTyping}
-                  disabled={isReadOnly('bloodGroupRhTyping')}
-                  onChange={(e) => handleGeneralDetailsChange('bloodGroupRhTyping', e.target.value)}
+                  disabled={isReadOnly("bloodGroupRhTyping")}
+                  onChange={(e) =>
+                    handleGeneralDetailsChange(
+                      "bloodGroupRhTyping",
+                      e.target.value
+                    )
+                  }
                   placeholder="Blood Group & Rh Typing"
                   className="border rounded w-[90%] bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
                 />
@@ -408,15 +437,26 @@ const AddAntenatalCare = ({
             </div>
 
             {/* Additional Investigation Fields */}
-            <div className="text-normal font-bold pt-4 pb-2">Optional Investigation</div>
+            <div className="text-normal font-bold pt-4 pb-2">
+              Optional Investigation
+            </div>
             <div className="flex w-full gap-x-1 pt-2">
               <div className="flex flex-col w-[33%] gap-y-1">
                 <div>Date</div>
                 <input
                   type="date"
-                  value={antenatalCareDetails.thyroidStimulatingHormoneDate.split('T')[0]}
-                  disabled={isReadOnly('thyroidStimulatingHormoneDate')}
-                  onChange={(e) => handleGeneralDetailsChange('thyroidStimulatingHormoneDate', e.target.value)}
+                  value={
+                    antenatalCareDetails.thyroidStimulatingHormoneDate.split(
+                      "T"
+                    )[0]
+                  }
+                  disabled={isReadOnly("thyroidStimulatingHormoneDate")}
+                  onChange={(e) =>
+                    handleGeneralDetailsChange(
+                      "thyroidStimulatingHormoneDate",
+                      e.target.value
+                    )
+                  }
                   className="border rounded w-[90%] bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
                 />
               </div>
@@ -425,8 +465,13 @@ const AddAntenatalCare = ({
                 <input
                   type="text"
                   value={antenatalCareDetails.thyroidStimulatingHormone}
-                  disabled={isReadOnly('thyroidStimulatingHormone')}
-                  onChange={(e) => handleGeneralDetailsChange('thyroidStimulatingHormone', e.target.value)}
+                  disabled={isReadOnly("thyroidStimulatingHormone")}
+                  onChange={(e) =>
+                    handleGeneralDetailsChange(
+                      "thyroidStimulatingHormone",
+                      e.target.value
+                    )
+                  }
                   placeholder="TSH Value"
                   className="border rounded w-[90%] bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
                 />
@@ -436,8 +481,10 @@ const AddAntenatalCare = ({
                 <input
                   type="text"
                   value={antenatalCareDetails.bloodSugar}
-                  disabled={isReadOnly('bloodSugar')}
-                  onChange={(e) => handleGeneralDetailsChange('bloodSugar', e.target.value)}
+                  disabled={isReadOnly("bloodSugar")}
+                  onChange={(e) =>
+                    handleGeneralDetailsChange("bloodSugar", e.target.value)
+                  }
                   placeholder="Blood Sugar"
                   className="border rounded w-[90%] bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
                 />
