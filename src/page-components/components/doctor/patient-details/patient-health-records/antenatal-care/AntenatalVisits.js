@@ -1,4 +1,6 @@
 import { useTranslation } from "react-i18next";
+import { CiCirclePlus } from "react-icons/ci";
+import { MdDelete } from "react-icons/md";
 
 const AntenatalVisitsForm = ({
   antenatalCare = {},
@@ -7,80 +9,349 @@ const AntenatalVisitsForm = ({
   deleteVisitColumn = () => {},
 }) => {
   const { t } = useTranslation();
-
-  const visitFields =
-    antenatalCare.antenatalVisits.length > 0
-      ? Object.keys(antenatalCare.antenatalVisits[0]).filter(
-          (field) => field !== "visitDay"
-        )
-      : [];
+  const { antenatalVisits = [] } = antenatalCare || {};
 
   return (
-    <div className="my-4 w-full overflow-x-scroll">
-      <h1 className="text-base uppercase mt-2 mb-1">{t("Antenatal Visits")}</h1>
+    <div className="my-4 w-full text-sm text-primary overflow-x-scroll">
+      <div className="flex justify-between items-center">
+        <h1 className="text-base uppercase mt-2 mb-1">
+          {t("Antenatal Visits")}
+        </h1>
 
-      <table className="w-full overflow-x-scroll font-normal border border-gray-300">
-        <thead>
-          <tr className="bg-gray-100  border-b">
-            <th className="px-4 font-normal py-2 text-left">Day</th>
-            {antenatalCare.antenatalVisits.map((visit, index) => (
-              <th
-                key={index}
-                className="px-4  w-full py-2 text-center relative"
-              >
-                {visit.visitDay}
-                {/* <button
-                    onClick={() => deleteVisitColumn(index)}
-                    className="text-red-500 absolute top-0 right-0 px-2"
-                  >
-                    🗑️
-                  </button> */}
-              </th>
-            ))}
-            <th className="px-4 py-2">
-              <button
-                onClick={addVisitColumn}
-                className="text-blue-500 text-xl"
-              >
-                +
-              </button>
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          {visitFields.map((field, i) => (
-            <tr key={i} className="border-b">
-              <td className="px-4 py-2 font-medium">
-                {field.replace(/([A-Z])/g, " $1").trim()}
-              </td>
-              {antenatalCare.antenatalVisits.map((visit, index) => (
-                <td key={index} className="px-4 w-full overflow-x-scroll py-2">
-                  <input
-                    type="text"
-                    value={visit[field] || ""}
-                    onChange={(e) => handleAntenatalCare(e, index, field)}
-                    className="w-full border rounded px-2 py-1"
-                  />
-                </td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-
-      <button
-        onClick={addVisitColumn}
-        className="mt-4 bg-blue-500 text-white px-4 py-2 rounded"
-      >
-        Add Visit
-      </button>
-
-      <button
-        onClick={() => console.log(antenatalCare)}
-        className="mt-4 bg-green-500 text-white px-4 py-2 rounded ml-2"
-      >
-        Submit
-      </button>
+        <button onClick={addVisitColumn}>
+          <CiCirclePlus color="#616C7C" size={24} />
+        </button>
+      </div>
+      <div className="flex w-full">
+        <div className="border w-full overflow-x-scroll flex">
+          <div className="w-1/4">
+            <div className="p-2.5 border-[#D1D5DB] border">{t("Day")}</div>
+            <div className="p-2.5 border-[#D1D5DB] border">{t("Date")}</div>
+            <div className="p-2.5 border-[#D1D5DB] border">
+              {t("Any Complaints")}
+            </div>
+            <div className="p-2.5 border-[#D1D5DB] border">
+              {t("POG (Weeks)")}
+            </div>
+            <div className="p-2.5 border-[#D1D5DB] border">
+              {t("Weights (Kg)")}
+            </div>
+            <div className="p-2.5 border-[#D1D5DB] border">
+              {t("Pulse rate (bpm)")}
+            </div>
+            <div className="p-2.5 border-[#D1D5DB] border">
+              {t("Blood Pressure ( --/-- mmHg)")}
+            </div>
+            <div className="p-2.5 border-[#D1D5DB] border">{t("Pallor)")}</div>
+            <div className="p-2.5 border-[#D1D5DB] border">{t("Oedema)")}</div>
+            <div className="p-2.5 border-[#D1D5DB] border">
+              {t("Jaundice)")}
+            </div>
+            <div className="font-medium p-2.5 border-r-0 border-[#D1D5DB] border">
+              {t("Abdominal Examination")}
+            </div>
+            <div className="p-2.5 border-[#D1D5DB] border">
+              {t("Fundal Height Weeks/cm")}
+            </div>
+            <div className="p-2.5 border-[#D1D5DB] border">
+              {t("Lie/ Presentation")}
+            </div>
+            <div className="p-8 border-[#D1D5DB] border">
+              {t("Fetal Movements")}
+            </div>
+            <div className="p-2.5 border-[#D1D5DB] border">
+              {t("Fetal heart rate/ min.")}
+            </div>
+            <div className="p-2.5 border-[#D1D5DB] border">
+              {t("P/V if done")}
+            </div>
+            <div className="font-medium p-2.5 border-r-0 border-[#D1D5DB] border">
+              {t("Essential Investigations")}
+            </div>
+            <div className="p-2.5 border-[#D1D5DB] border">
+              {t("Urine Pregnancy Test")}
+            </div>
+            <div className="p-2.5 border-[#D1D5DB] border">
+              {t("Haemoglobin")}
+            </div>
+            <div className="p-2.5 border-[#D1D5DB] border">
+              {t("Urine Albumin")}
+            </div>
+            <div className="p-2.5 border-[#D1D5DB] border">
+              {t("Urine Sugar")}
+            </div>
+            <div className="p-2.5 border-[#D1D5DB] border">
+              {t("HIV Screening")}
+            </div>
+            <div className="p-2.5 border-[#D1D5DB] border">
+              {t("VDRL (Syphilis)")}
+            </div>
+            <div className="p-2.5 border-[#D1D5DB] border">{t("Hbs Ag")}</div>
+            <div className="p-2.5 border-[#D1D5DB] border">
+              {t("Blood Sugar")}
+            </div>
+            <div className="p-2.5 border-[#D1D5DB] border">
+              {t("Ultra Sonography")}
+            </div>
+          </div>
+          <div className="flex-grow flex w-full overflow-x-scroll">
+            {antenatalVisits.map((item, index) => {
+              return (
+                <div key={index} className="w-full">
+                  <div className="border flex justify-between gap-2 pe-2 min-w-40 border-[#D1D5DB]">
+                    <input
+                      name="day"
+                      onChange={(e) => handleAntenatalCare(e, index)}
+                      value={item.day}
+                      type="text"
+                      className="w-full p-2.5 outline-none  bg-[#F9FAFB] focus:bg-[#ffff]"
+                    />
+                    <button onClick={() => deleteVisitColumn(index)}>
+                      <MdDelete color="#C81E1E" />
+                    </button>
+                  </div>
+                  <div className="border border-[#D1D5DB]">
+                    <input
+                      name="date"
+                      onChange={(e) => handleAntenatalCare(e, index)}
+                      value={item.date}
+                      type="text"
+                      className="w-full p-2.5 outline-none  bg-[#F9FAFB] focus:bg-[#ffff]"
+                    />
+                  </div>
+                  <div className="border border-[#D1D5DB]">
+                    <input
+                      name="complaints"
+                      onChange={(e) => handleAntenatalCare(e, index)}
+                      value={item.complaints}
+                      type="text"
+                      className="w-full p-2.5 outline-none  bg-[#F9FAFB] focus:bg-[#ffff]"
+                    />
+                  </div>
+                  <div className="border border-[#D1D5DB]">
+                    <input
+                      name="pogWeeks"
+                      onChange={(e) => handleAntenatalCare(e, index)}
+                      value={item.pogWeeks}
+                      type="number"
+                      className="w-full p-2.5 outline-none  bg-[#F9FAFB] focus:bg-[#ffff]"
+                    />
+                  </div>
+                  <div className="border border-[#D1D5DB]">
+                    <input
+                      name="weightInKg"
+                      onChange={(e) => handleAntenatalCare(e, index)}
+                      value={item.weightInKg}
+                      type="text"
+                      className="w-full p-2.5 outline-none  bg-[#F9FAFB] focus:bg-[#ffff]"
+                    />
+                  </div>
+                  <div className="border border-[#D1D5DB]">
+                    <input
+                      name="pulseRateInBpm"
+                      onChange={(e) => handleAntenatalCare(e, index)}
+                      value={item.pulseRateInBpm}
+                      type="text"
+                      className="w-full p-2.5 outline-none  bg-[#F9FAFB] focus:bg-[#ffff]"
+                    />
+                  </div>
+                  <div className="border border-[#D1D5DB]">
+                    <input
+                      name="bloodPressure"
+                      onChange={(e) => handleAntenatalCare(e, index)}
+                      value={item.bloodPressure}
+                      type="text"
+                      className="w-full p-2.5 outline-none  bg-[#F9FAFB] focus:bg-[#ffff]"
+                    />
+                  </div>
+                  <div className="border border-[#D1D5DB]">
+                    <input
+                      name="pallor"
+                      onChange={(e) => handleAntenatalCare(e, index)}
+                      value={item.pallor}
+                      type="text"
+                      className="w-full p-2.5 outline-none  bg-[#F9FAFB] focus:bg-[#ffff]"
+                    />
+                  </div>{" "}
+                  <div className="border border-[#D1D5DB]">
+                    <input
+                      name="oedema"
+                      onChange={(e) => handleAntenatalCare(e, index)}
+                      value={item.oedema}
+                      type="text"
+                      className="w-full p-2.5 outline-none  bg-[#F9FAFB] focus:bg-[#ffff]"
+                    />
+                  </div>{" "}
+                  <div className="border border-[#D1D5DB]">
+                    <input
+                      name="jaundice"
+                      onChange={(e) => handleAntenatalCare(e, index)}
+                      value={item.jaundice}
+                      type="text"
+                      className="w-full p-2.5 outline-none  bg-[#F9FAFB] focus:bg-[#ffff]"
+                    />
+                  </div>{" "}
+                  <div className="border-[#D1D5DB] border border-l-0 p-2.5">
+                    -
+                  </div>
+                  <div className="border border-[#D1D5DB]">
+                    <input
+                      name="fundalHeight"
+                      onChange={(e) => handleAntenatalCare(e, index)}
+                      value={item.fundalHeight}
+                      type="text"
+                      className="w-full p-2.5 outline-none  bg-[#F9FAFB] focus:bg-[#ffff]"
+                    />
+                  </div>{" "}
+                  <div className="border border-[#D1D5DB]">
+                    <input
+                      name="liePresentation"
+                      onChange={(e) => handleAntenatalCare(e, index)}
+                      value={item.liePresentation}
+                      type="text"
+                      className="w-full p-2.5 outline-none  bg-[#F9FAFB] focus:bg-[#ffff]"
+                    />
+                  </div>{" "}
+                  <div className="border p-2 border-[#D1D5DB]">
+                    <label className="flex items-center gap-2">
+                      <input
+                        name="fetalMovements"
+                        type="radio"
+                        onChange={(e) => handleAntenatalCare(e, index)}
+                        value="NORMAL"
+                        checked={item.fetalMovements === "NORMAL"}
+                      />
+                      {t("Normal ")}
+                    </label>
+                    <label className="flex items-center mt-1 gap-2">
+                      <input
+                        name="fetalMovements"
+                        type="radio"
+                        onChange={(e) => handleAntenatalCare(e, index)}
+                        value="REDUCED"
+                        checked={item.fetalMovements === "REDUCED"}
+                      />
+                      {t("Reduced")}
+                    </label>
+                    <label className="flex items-center mt-1 gap-2">
+                      <input
+                        type="radio"
+                        name="fetalMovements"
+                        onChange={(e) => handleAntenatalCare(e, index)}
+                        value="ABSENT"
+                        checked={item.fetalMovements === "ABSENT"}
+                      />
+                      {t("Absent")}
+                    </label>
+                  </div>{" "}
+                  <div className="border border-[#D1D5DB]">
+                    <input
+                      name="fetalHeartRatePerMin"
+                      onChange={(e) => handleAntenatalCare(e, index)}
+                      value={item.fetalHeartRatePerMin}
+                      type="text"
+                      className="w-full p-2.5 outline-none  bg-[#F9FAFB] focus:bg-[#ffff]"
+                    />
+                  </div>{" "}
+                  <div className="border border-[#D1D5DB]">
+                    <input
+                      name="pvIfDone"
+                      onChange={(e) => handleAntenatalCare(e, index)}
+                      value={item.pvIfDone}
+                      type="text"
+                      className="w-full p-2.5 outline-none  bg-[#F9FAFB] focus:bg-[#ffff]"
+                    />
+                  </div>{" "}
+                  <div className="font-medium p-2.5 border-l-0 border-[#D1D5DB] border">
+                    -
+                  </div>
+                  <div className="border border-[#D1D5DB]">
+                    <input
+                      name="urinePregnancyTest"
+                      onChange={(e) => handleAntenatalCare(e, index)}
+                      value={item.urinePregnancyTest}
+                      type="text"
+                      className="w-full p-2.5 outline-none  bg-[#F9FAFB] focus:bg-[#ffff]"
+                    />
+                  </div>{" "}
+                  <div className="border border-[#D1D5DB]">
+                    <input
+                      name="haemoglobin"
+                      onChange={(e) => handleAntenatalCare(e, index)}
+                      value={item.haemoglobin}
+                      type="text"
+                      className="w-full p-2.5 outline-none  bg-[#F9FAFB] focus:bg-[#ffff]"
+                    />
+                  </div>{" "}
+                  <div className="border border-[#D1D5DB]">
+                    <input
+                      name="urineAlbumin"
+                      onChange={(e) => handleAntenatalCare(e, index)}
+                      value={item.urineAlbumin}
+                      type="text"
+                      className="w-full p-2.5 outline-none  bg-[#F9FAFB] focus:bg-[#ffff]"
+                    />
+                  </div>{" "}
+                  <div className="border border-[#D1D5DB]">
+                    <input
+                      name="urineSugar"
+                      onChange={(e) => handleAntenatalCare(e, index)}
+                      value={item.urineSugar}
+                      type="text"
+                      className="w-full p-2.5 outline-none  bg-[#F9FAFB] focus:bg-[#ffff]"
+                    />
+                  </div>{" "}
+                  <div className="border border-[#D1D5DB]">
+                    <input
+                      name="hivScreening"
+                      onChange={(e) => handleAntenatalCare(e, index)}
+                      value={item.hivScreening}
+                      type="text"
+                      className="w-full p-2.5 outline-none  bg-[#F9FAFB] focus:bg-[#ffff]"
+                    />
+                  </div>{" "}
+                  <div className="border border-[#D1D5DB]">
+                    <input
+                      name="vdrl"
+                      onChange={(e) => handleAntenatalCare(e, index)}
+                      value={item.vdrl}
+                      type="text"
+                      className="w-full p-2.5 outline-none  bg-[#F9FAFB] focus:bg-[#ffff]"
+                    />
+                  </div>{" "}
+                  <div className="border border-[#D1D5DB]">
+                    <input
+                      name="hbsAg"
+                      onChange={(e) => handleAntenatalCare(e, index)}
+                      value={item.hbsAg}
+                      type="text"
+                      className="w-full p-2.5 outline-none  bg-[#F9FAFB] focus:bg-[#ffff]"
+                    />
+                  </div>
+                  <div className="border border-[#D1D5DB]">
+                    <input
+                      name="bloodSugar"
+                      onChange={(e) => handleAntenatalCare(e, index)}
+                      value={item.bloodSugar}
+                      type="text"
+                      className="w-full p-2.5 outline-none  bg-[#F9FAFB] focus:bg-[#ffff]"
+                    />
+                  </div>
+                  <div className="border border-[#D1D5DB]">
+                    <input
+                      name="ultraSonography"
+                      onChange={(e) => handleAntenatalCare(e, index)}
+                      value={item.ultraSonography}
+                      type="text"
+                      className="w-full p-2.5 outline-none  bg-[#F9FAFB] focus:bg-[#ffff]"
+                    />
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
     </div>
   );
 };

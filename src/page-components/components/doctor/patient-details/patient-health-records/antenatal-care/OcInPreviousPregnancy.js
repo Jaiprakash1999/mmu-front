@@ -37,7 +37,7 @@ const OcInPreviousPregnancy = ({
             type="checkbox"
             checked={antenatalCare.piH}
             name="piH"
-            onChange={(e) => handleAntenatalCare(e, "fourteenWeeks")}
+            onChange={handleAntenatalCare}
           />
           {t("PIH")}
         </label>
