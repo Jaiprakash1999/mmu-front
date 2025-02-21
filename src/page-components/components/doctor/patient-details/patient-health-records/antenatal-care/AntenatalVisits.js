@@ -115,7 +115,7 @@ const AntenatalVisitsForm = ({
                       name="date"
                       onChange={(e) => handleAntenatalCare(e, index)}
                       value={item.date}
-                      type="text"
+                      type="date"
                       className="w-full p-2.5 outline-none  bg-[#F9FAFB] focus:bg-[#ffff]"
                     />
                   </div>
