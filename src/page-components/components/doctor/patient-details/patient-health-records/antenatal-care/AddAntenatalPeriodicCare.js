@@ -39,55 +39,108 @@ const AddAntenatalPeriodicCare = ({
           diabetes: false,
           asthma: false,
           otherMedicalHistory: false,
-          heart: "Normal",
-          lungs: "Clear",
-          breasts: "No lumps detected",
-          bloodGroupRhTyping: "O+",
-          bloodGroupRhTypingDate: "2024-02-19",
-          thyroidStimulatingHormone: "3.5 mIU/L",
-          thyroidStimulatingHormoneDate: "2024-02-19",
+          heart: "",
+          lungs: "",
+          breasts: "",
+          bloodGroupRhTyping: "",
+          bloodGroupRhTypingDate: "",
+          thyroidStimulatingHormone: "",
+          thyroidStimulatingHormoneDate: "",
           antenatalVisits: [
             {
               day: "1st Visit",
-              date: "2025-02-19",
-              complaints: "Headache and nausea",
-              pogWeeks: 20,
-              weightInKg: 60.5,
-              pulseRateInBpm: 80,
-              bloodPressure: "120/80",
-              pallor: "Normal",
-              oedema: "Mild",
-              jaundice: "No jaundice",
-              fundalHeight: "36 cm",
-              liePresentation: "Cephalic",
-              fetalMovements: "NORMAL",
-              fetalHeartRatePerMin: 140,
-              pvIfDone: "Not done",
-              urinePregnancyTest: "Negative",
-              haemoglobin: "13.5 g/dL",
-              urineAlbumin: "Negative",
-              urineSugar: "Negative",
-              hivScreening: "Negative",
-              vdrl: "Non-reactive",
-              hbsAg: "Negative",
-              bloodSugar: "90 mg/dL",
-              ultraSonography: "Normal",
+              date: "",
+              complaints: "",
+              pogWeeks: 0,
+              weightInKg: 0,
+              pulseRateInBpm: 0,
+              bloodPressure: "",
+              pallor: "",
+              oedema: "",
+              jaundice: "",
+              fundalHeight: "",
+              liePresentation: "",
+              fetalMovements: null,
+              fetalHeartRatePerMin: 0,
+              pvIfDone: "",
+              urinePregnancyTest: "",
+              haemoglobin: "",
+              urineAlbumin: "",
+              urineSugar: "",
+              hivScreening: "",
+              vdrl: "",
+              hbsAg: "",
+              bloodSugar: "",
+              ultraSonography: "",
+            },
+            {
+              day: "3rd month Visit",
+              date: "",
+              complaints: "",
+              pogWeeks: 0,
+              weightInKg: 0,
+              pulseRateInBpm: 0,
+              bloodPressure: "",
+              pallor: "",
+              oedema: "",
+              jaundice: "",
+              fundalHeight: "",
+              liePresentation: "",
+              fetalMovements: null,
+              fetalHeartRatePerMin: 0,
+              pvIfDone: "",
+              urinePregnancyTest: "",
+              haemoglobin: "",
+              urineAlbumin: "",
+              urineSugar: "",
+              hivScreening: "",
+              vdrl: "",
+              hbsAg: "",
+              bloodSugar: "",
+              ultraSonography: "",
+            },
+            {
+              day: "6th month Visit",
+              date: "",
+              complaints: "",
+              pogWeeks: 0,
+              weightInKg: 0,
+              pulseRateInBpm: 0,
+              bloodPressure: "",
+              pallor: "",
+              oedema: "",
+              jaundice: "",
+              fundalHeight: "",
+              liePresentation: "",
+              fetalMovements: null,
+              fetalHeartRatePerMin: 0,
+              pvIfDone: "",
+              urinePregnancyTest: "",
+              haemoglobin: "",
+              urineAlbumin: "",
+              urineSugar: "",
+              hivScreening: "",
+              vdrl: "",
+              hbsAg: "",
+              bloodSugar: "",
+              ultraSonography: "",
             },
           ],
         }
       : selectedRecord
   );
 
-  const handleAntenatalCare = (e, index, field) => {
+  const handleAntenatalCare = (e, index) => {
     const { name, checked, value, type } = e.target || {};
 
     if (type === "checkbox") {
       console.log(checked, "checked");
       setAntenatalCare((prev) => ({ ...prev, [name]: checked }));
-    } else if (index !== undefined && field !== undefined) {
+    } else if (index !== undefined) {
+      console.log(name, value, type, checked, "handlechange");
       setAntenatalCare((prev) => {
         const updatedVisits = [...prev.antenatalVisits];
-        updatedVisits[index] = { ...updatedVisits[index], [field]: value };
+        updatedVisits[index] = { ...updatedVisits[index], [name]: value };
         return { ...prev, antenatalVisits: updatedVisits };
       });
     } else {
@@ -101,7 +154,7 @@ const AddAntenatalPeriodicCare = ({
       antenatalVisits: [
         ...prev.antenatalVisits,
         {
-          visitDay: `${prev.antenatalVisits.length + 1}th Visit`,
+          day: "",
           date: "",
           complaints: "",
           pogWeeks: "",
@@ -113,7 +166,7 @@ const AddAntenatalPeriodicCare = ({
           jaundice: "",
           fundalHeight: "",
           liePresentation: "",
-          fetalMovements: "",
+          fetalMovements: null,
           fetalHeartRatePerMin: "",
           pvIfDone: "",
           urinePregnancyTest: "",
@@ -155,7 +208,7 @@ const AddAntenatalPeriodicCare = ({
     setIsEditable(true);
   };
 
-  console.log(antenatalCare, "vaccine");
+  console.log(antenatalCare, "antenatalCare");
 
   return (
     <div className="text-sm text-primary">
@@ -163,7 +216,7 @@ const AddAntenatalPeriodicCare = ({
         showModal={activeHealthTab === "antenatal_periodic_care" ? true : false}
         onClose={handleClose}
         modalHeight="h-[97%]"
-        modalWidth="w-1/2"
+        modalWidth="w-[80%]"
       >
         <div className="py-4 px-6">
           <h1 className="text-primary text-base fle text-center  font-medium">
