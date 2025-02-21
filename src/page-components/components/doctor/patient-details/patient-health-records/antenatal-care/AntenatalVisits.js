@@ -106,17 +106,20 @@ const AntenatalVisitsForm = ({
                       type="text"
                       className="w-full p-2.5 outline-none  bg-[#F9FAFB] focus:bg-[#ffff]"
                     />
-                    <button onClick={() => deleteVisitColumn(index)}>
-                      <MdDelete color="#C81E1E" />
-                    </button>
+                    {antenatalVisits.length > 1 && (
+                      <button onClick={() => deleteVisitColumn(index)}>
+                        <MdDelete color="#C81E1E" />
+                      </button>
+                    )}
                   </div>
                   <div className="border border-[#D1D5DB]">
                     <input
                       name="date"
                       onChange={(e) => handleAntenatalCare(e, index)}
                       value={item.date}
-                      type="text"
-                      className="w-full p-2.5 outline-none  bg-[#F9FAFB] focus:bg-[#ffff]"
+                      type="date"
+                      style={{ padding: "9px" }}
+                      className="w-full outline-none  bg-[#F9FAFB] focus:bg-[#ffff]"
                     />
                   </div>
                   <div className="border border-[#D1D5DB]">
@@ -142,7 +145,7 @@ const AntenatalVisitsForm = ({
                       name="weightInKg"
                       onChange={(e) => handleAntenatalCare(e, index)}
                       value={item.weightInKg}
-                      type="text"
+                      type="number"
                       className="w-full p-2.5 outline-none  bg-[#F9FAFB] focus:bg-[#ffff]"
                     />
                   </div>
@@ -151,7 +154,7 @@ const AntenatalVisitsForm = ({
                       name="pulseRateInBpm"
                       onChange={(e) => handleAntenatalCare(e, index)}
                       value={item.pulseRateInBpm}
-                      type="text"
+                      type="number"
                       className="w-full p-2.5 outline-none  bg-[#F9FAFB] focus:bg-[#ffff]"
                     />
                   </div>

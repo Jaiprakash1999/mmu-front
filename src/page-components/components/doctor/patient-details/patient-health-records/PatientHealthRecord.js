@@ -12,7 +12,6 @@ import { ToastContainer } from "react-toastify";
 import AddBaselineDetail from "./mpc-card/AddBaselineDetails";
 import AddIDoKit from "./mpc-card/AddIDoKit";
 import AddAntenatalCare from "./mpc-card/AddAntenatalCare";
-import AddPostNatalCare from "./mpc-card/AddPostNatalCare";
 import AddCareOfBaby from "./mpc-card/AddCareOfBaby";
 import AddAncCard from "./anc-card/AddAncCard";
 import MpcRecord from "./mpc-card/MpcRecord";
@@ -32,6 +31,8 @@ import AddBaseLinePergnancy from "./base-line-and-pregnancy-overview/AddBaseLine
 import AddAntenatalPeriodicCare from "./antenatal-care/AddAntenatalPeriodicCare";
 import AntenatalCare from "./antenatal-care/AntenatalCare";
 import useGetSelectedAntenatalCare from "./antenatal-care/hooks/useGetSelectedAntenatalCare";
+import AddPostNatalCareRecord from "./post-natal-care/AddPostNatalCareRecord";
+import useGetSelectedPostNatalCare from "./post-natal-care/hooks/useGetSelectedPostNatalCare";
 
 const PatientHealthRecord = ({
   patientRecord = {},
@@ -58,6 +59,7 @@ const PatientHealthRecord = ({
   const { getSelectedVaccine } = useGetSelectedVaccination();
   const { getSelectedBaseLine } = useGetSelectedBaseLine();
   const { getSelectedAntenatal } = useGetSelectedAntenatalCare();
+  const { getSelectedPostNatalCare } = useGetSelectedPostNatalCare();
 
   const {
     vaccinationForms = {},
@@ -76,9 +78,10 @@ const PatientHealthRecord = ({
     pergnancy_overview: AddBaseLinePergnancy,
     baseline_details: AddBaselineDetail,
     antenatal_periodic_care: AddAntenatalPeriodicCare,
+    post_natal_care: AddPostNatalCareRecord,
     i_do_kit: AddIDoKit,
     antenatal_care: AddAntenatalCare,
-    post_natal_care: AddPostNatalCare,
+    // post_natal_care: AddPostNatalCare,
     care_of_baby: AddCareOfBaby,
     anc_card: AddAncCard,
   };
@@ -90,6 +93,7 @@ const PatientHealthRecord = ({
     prescription: getSelectedPrescription,
     pergnancy_overview: getSelectedBaseLine,
     antenatal_periodic_care: getSelectedAntenatal,
+    post_natal_care: getSelectedPostNatalCare,
   };
   const handleCloseMcpCard = () => {
     setMcpRecordCount(mcpRecordCount - 1);
@@ -102,10 +106,11 @@ const PatientHealthRecord = ({
     vaccination_form: { getAllPatientRecord },
     pergnancy_overview: { getAllPatientRecord },
     antenatal_periodic_care: { getAllPatientRecord },
+    post_natal_care: { getAllPatientRecord },
     baseline_details: { mcpCardClicked, mcpRecord, setMcpRecord },
     i_do_kit: { mcpCardClicked, mcpRecord, setMcpRecord },
     antenatal_care: { mcpCardClicked, mcpRecord, setMcpRecord },
-    post_natal_care: { mcpCardClicked, mcpRecord, setMcpRecord },
+    // post_natal_care: { mcpCardClicked, mcpRecord, setMcpRecord },
     care_of_baby: {
       setMcpCardClicked,
       handleCloseMcpCard,
