@@ -20,6 +20,9 @@ import FileUpload from "../../../images/file_upload.svg";
 import Select from "../../common-components/Select";
 import { USER_TYPE_OPTIONS } from "../../constants/Constant";
 import { USER_TYPE } from "../../utils/userType";
+import SearchSelectFromAPI from "../../common-components/SearchSelectFromAPI";
+import useGetAllMMUhead from "./hooks/useGetAllMMUhead";
+import { formatArrayForMMUhead } from "../../utils/formateArray";
 
 const CreateUserModal = ({
   isCreateUserModal = null,
@@ -57,6 +60,7 @@ const CreateUserModal = ({
     signature: "",
     stamp: "",
     photo: "",
+    headId: null,
   });
 
   const [password, setPassword] = useState({
@@ -100,7 +104,7 @@ const CreateUserModal = ({
   }, [isEditable, setCurrentItem]);
 
   const handleInputChange = (e) => {
-    const { name, value } = e.target || {};
+    const { name, value, id } = e.target || {};
     if (name === "mobileNumber") {
       const numericValue = value.replace(/\D/g, "");
       // Limit to maximum 10 characters
@@ -110,6 +114,8 @@ const CreateUserModal = ({
       }
       const maxLengthValue = numericValue.slice(0, 10);
       setUserInfo((prev) => ({ ...prev, [name]: maxLengthValue }));
+    } else if (name === "mmuHead" && id !== undefined) {
+      setUserInfo((prev) => ({ ...prev, [name]: value, headId: id }));
     } else {
       setUserInfo((prev) => ({ ...prev, [name]: value }));
     }
@@ -252,6 +258,8 @@ const CreateUserModal = ({
     setIsCreateUserModal(null);
   };
 
+  const { allMMUhead, isHeadLoading, getAllMMUhead } = useGetAllMMUhead();
+
   const { onAddUser, isUserCreating } = useCreateUser({
     userInfo,
     getAllUsers,
@@ -260,6 +268,8 @@ const CreateUserModal = ({
     onReset,
     onCloseModal,
   });
+
+  console.log(userInfo, "userInfo");
 
   return (
     <div>
@@ -405,6 +415,28 @@ const CreateUserModal = ({
                 </div>
               </div>
             )}
+            <div className="my-2">
+              <div className="text-[#5E6066] mb-2.5">
+                {t("Assign MMU Head")}*
+              </div>
+              <div className="flex">
+                <SearchSelectFromAPI
+                  getData={getAllMMUhead}
+                  options={formatArrayForMMUhead(allMMUhead)}
+                  isLoading={isHeadLoading}
+                  name="mmuHead"
+                  onChange={handleInputChange}
+                  defaultOptions={{
+                    label: userInfo.mmuHead,
+                    value: userInfo.mmuHead,
+                    id: userInfo.headId,
+                  }}
+                  allowPressEnter={false}
+                  placeholder={t("Type")}
+                  className="focus:outline-none text-[#2D2E33] font-normal bg-[#F9FAFB] placeholder:font-normal rounded-lg ps-4 pe-2 border placeholder:text-[#9CA3AF] border-[#D1D5DB] text-sm py-2 w-full focus:border-[#2D2E33]"
+                />
+              </div>
+            </div>
             <div className="my-2 relative">
               <div className="text-[#5E6066] mb-2.5">{t("Password")}*</div>
               <div className="flex">

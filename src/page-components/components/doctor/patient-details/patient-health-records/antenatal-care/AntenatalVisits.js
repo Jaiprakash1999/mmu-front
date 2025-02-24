@@ -101,13 +101,27 @@ const AntenatalVisitsForm = ({
                   <div className="border flex justify-between gap-2 pe-2 min-w-40 border-[#D1D5DB]">
                     <input
                       name="day"
+                      disabled={[
+                        "Third Month",
+                        "Eight Month",
+                        "Six Month",
+                        "Ninth Month",
+                      ].includes(item.day)}
                       onChange={(e) => handleAntenatalCare(e, index)}
                       value={item.day}
                       type="text"
-                      className="w-full p-2.5 outline-none  bg-[#F9FAFB] focus:bg-[#ffff]"
+                      className="w-full disabled:text-secondary p-2.5 outline-none  bg-[#F9FAFB] focus:bg-[#ffff]"
                     />
-                    {antenatalVisits.length > 1 && (
-                      <button onClick={() => deleteVisitColumn(index)}>
+                    {antenatalVisits.length > 5 && (
+                      <button
+                        onClick={() => deleteVisitColumn(index)}
+                        disabled={[
+                          "Third Month",
+                          "Eight Month",
+                          "Six Month",
+                          "Ninth Month",
+                        ].includes(item.day)}
+                      >
                         <MdDelete color="#C81E1E" />
                       </button>
                     )}
