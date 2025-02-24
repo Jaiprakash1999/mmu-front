@@ -31,6 +31,8 @@ const SearchSelectFromAPI = ({
     setSelectedIndex(-1);
   };
 
+  console.log(options, "options ins elew");
+
   const { query = "", debounceQuery } = useDebounceQuery();
 
   useEffect(() => {
@@ -38,6 +40,7 @@ const SearchSelectFromAPI = ({
   }, [debounceQuery, inputValue]);
 
   const handleOptionClick = (item) => {
+    console.log(item, "iyem id");
     setInputValue(item?.label);
     onChange({
       target: { name: name, value: startCase(item?.label), id: item?.id },

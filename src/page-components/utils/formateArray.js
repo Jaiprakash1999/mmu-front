@@ -22,6 +22,15 @@ export const formatArrayForHabitations = (options = []) => {
   return newOptions;
 };
 
+export const formatArrayForMMUhead = (options = []) => {
+  const newOptions = options.map((option) => ({
+    label: option.name,
+    value: option.name,
+    id: option.id,
+  }));
+  return newOptions;
+};
+
 export const formatArrayOfObjectForHandoubts = (options = []) => {
   const newOptions = options.map((option) => ({
     label: option.title,

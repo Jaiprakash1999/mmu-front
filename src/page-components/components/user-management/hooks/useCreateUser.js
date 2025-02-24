@@ -22,6 +22,7 @@ const useCreateUser = ({
     stamp,
     photo,
     id,
+    headId,
   } = userInfo || {};
 
   const onAddUser = async (method = "post") => {
@@ -37,7 +38,7 @@ const useCreateUser = ({
         {
           username,
           password,
-          // headId: id,
+          headId: userType === "MMUSTAFF" ? headId : undefined,
           userType: userType,
           name,
           mobileNumber,

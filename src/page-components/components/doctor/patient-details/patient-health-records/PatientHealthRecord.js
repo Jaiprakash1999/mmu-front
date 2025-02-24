@@ -10,13 +10,6 @@ import SelectedPrescription from "../../patient-details/patient-health-records/p
 import { useTranslation } from "react-i18next";
 import { ToastContainer } from "react-toastify";
 import AddBaselineDetail from "./mpc-card/AddBaselineDetails";
-import AddIDoKit from "./mpc-card/AddIDoKit";
-import AddAntenatalCare from "./mpc-card/AddAntenatalCare";
-import AddCareOfBaby from "./mpc-card/AddCareOfBaby";
-import AddAncCard from "./anc-card/AddAncCard";
-import MpcRecord from "./mpc-card/MpcRecord";
-import AncRecord from "./anc-card/AncRecord";
-import useGetMcpRecord from "./hooks/useGetMcpRecord";
 import ScreeningRecord from "./screening-form/ScreeningRecord";
 import VaccinationRecord from "./vaccination-form/VaccinationRecord";
 import BaseLinePergnancy from "../../patient-details/patient-health-records/base-line-and-pregnancy-overview/BaseLinePergnancy";
@@ -36,6 +29,7 @@ import useGetSelectedPostNatalCare from "./post-natal-care/hooks/useGetSelectedP
 import useGetSelectedBabyCare from "./care-of-baby/hooks/useGetSelectedBabyCare";
 import AddBabyCareInfo from "./care-of-baby/AddBabyCareInfo";
 import PostNatalCare from "./post-natal-care/PostNatalCare";
+import CareOfBaby from "./care-of-baby/CareOfBaby";
 
 const PatientHealthRecord = ({
   patientRecord = {},
@@ -48,13 +42,12 @@ const PatientHealthRecord = ({
   const [selectedRecord, setSelectedRecord] = useState({});
   const [isEditable, setIsEditable] = useState(true);
 
-  const [mcpRecordCount, setMcpRecordCount] = useState(0);
-  const [ancCardCount, setAncCardCount] = useState(0);
-  const [mcpCardClicked, setMcpCardClicked] = useState(false);
-  const [mcpRecord, setMcpRecord] = useState({
-    patientId: 1,
-  });
-  const { mcpRecordData, isMcpLoading } = useGetMcpRecord();
+  // const [mcpRecordCount, setMcpRecordCount] = useState(0);
+  // const [ancCardCount, setAncCardCount] = useState(0);
+  // const [mcpCardClicked, setMcpCardClicked] = useState(false);
+  // const [mcpRecord, setMcpRecord] = useState({
+  //   patientId: 1,
+  // });
 
   const { getSelectedVital } = useGetSelectedVital();
   const { getSelectedPrescription } = useGetSelectedPresciption();
@@ -73,6 +66,7 @@ const PatientHealthRecord = ({
     pregnancyOverviews = {},
     antenatalCares = {},
     postNatalCares = {},
+    careOfBabyForms = {},
   } = patientRecord || {};
 
   const MODAL_COMPONENT_MAPPING = {
@@ -85,11 +79,11 @@ const PatientHealthRecord = ({
     antenatal_periodic_care: AddAntenatalPeriodicCare,
     post_natal_care: AddPostNatalCareRecord,
     baby_care: AddBabyCareInfo,
-    i_do_kit: AddIDoKit,
-    antenatal_care: AddAntenatalCare,
+    // i_do_kit: AddIDoKit,
+    // antenatal_care: AddAntenatalCare,
     // post_natal_care: AddPostNatalCare,
     // care_of_baby: AddCareOfBaby,
-    anc_card: AddAncCard,
+    // anc_card: AddAncCard,
   };
 
   const GET_SELECTED_DATA_FUNCTION = {
@@ -100,13 +94,14 @@ const PatientHealthRecord = ({
     pergnancy_overview: getSelectedBaseLine,
     antenatal_periodic_care: getSelectedAntenatal,
     post_natal_care: getSelectedPostNatalCare,
+    baby_care: getSelectedBabyCare,
   };
 
-  const handleCloseMcpCard = () => {
-    setMcpRecordCount(mcpRecordCount - 1);
-    setMcpCardClicked(false);
-    setActiveHealthTab("");
-  };
+  // const handleCloseMcpCard = () => {
+  //   setMcpRecordCount(mcpRecordCount - 1);
+  //   setMcpCardClicked(false);
+  //   setActiveHealthTab("");
+  // };
 
   const MODAL_COMPONENT_PROPS_MAPPING = {
     vitals_record: { getAllPatientRecord },
@@ -116,16 +111,16 @@ const PatientHealthRecord = ({
     antenatal_periodic_care: { getAllPatientRecord },
     post_natal_care: { getAllPatientRecord },
     baby_care: { getAllPatientRecord },
-    baseline_details: { mcpCardClicked, mcpRecord, setMcpRecord },
-    i_do_kit: { mcpCardClicked, mcpRecord, setMcpRecord },
-    antenatal_care: { mcpCardClicked, mcpRecord, setMcpRecord },
+    // baseline_details: { mcpCardClicked, mcpRecord, setMcpRecord },
+    // i_do_kit: { mcpCardClicked, mcpRecord, setMcpRecord },
+    // antenatal_care: { mcpCardClicked, mcpRecord, setMcpRecord },
     // post_natal_care: { mcpCardClicked, mcpRecord, setMcpRecord },
-    care_of_baby: {
-      setMcpCardClicked,
-      handleCloseMcpCard,
-      mcpRecord,
-      setMcpRecord,
-    },
+    // care_of_baby: {
+    //   setMcpCardClicked,
+    //   handleCloseMcpCard,
+    //   mcpRecord,
+    //   setMcpRecord,
+    // },
   };
 
   const SubmitRecordComponent =
@@ -141,13 +136,13 @@ const PatientHealthRecord = ({
     setIsEditable(false);
   };
 
-  const handleMcpRecordClick = () => {
-    setMcpRecordCount(mcpRecordCount + 1);
-    console.log("clicked", mcpRecordCount);
-  };
-  const handleAncCardClick = () => {
-    setAncCardCount(ancCardCount + 1);
-  };
+  // const handleMcpRecordClick = () => {
+  //   setMcpRecordCount(mcpRecordCount + 1);
+  //   console.log("clicked", mcpRecordCount);
+  // };
+  // const handleAncCardClick = () => {
+  //   setAncCardCount(ancCardCount + 1);
+  // };
 
   return (
     <div>
@@ -172,9 +167,9 @@ const PatientHealthRecord = ({
               <div className="absolute">
                 <HealthRecordButton
                   setActiveHealthTab={setActiveHealthTab}
-                  handleMcpRecordClick={handleMcpRecordClick}
-                  handleAncCardClick={handleAncCardClick}
-                  setMcpCardClicked={setMcpCardClicked}
+                  // handleMcpRecordClick={handleMcpRecordClick}
+                  // handleAncCardClick={handleAncCardClick}
+                  // setMcpCardClicked={setMcpCardClicked}
                 />
               </div>
             )}
@@ -246,19 +241,13 @@ const PatientHealthRecord = ({
                 />
               )}
 
-              {mcpRecordData.length > 0 && (
-                <MpcRecord
-                  mcpRecordData={mcpRecordData}
-                  setActiveHealthTab={setActiveHealthTab}
-                  isRecordLoading={isMcpLoading}
+              {careOfBabyForms.forms?.length > 0 && (
+                <CareOfBaby
+                  careOfBabyForms={careOfBabyForms}
+                  isRecordLoading={isRecordLoading}
                   handleSelectedData={handleSelectedData}
                 />
               )}
-
-              <AncRecord
-                ancCardCount={ancCardCount}
-                setActiveHealthTab={setActiveHealthTab}
-              />
             </div>
           )}
         </div>

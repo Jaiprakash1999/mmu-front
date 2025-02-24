@@ -69,10 +69,28 @@ const PostPartumCare = ({
                       onChange={(e) => handlePostNatalCare(e, index)}
                       value={item.day}
                       type="text"
+                      disabled={[
+                        "3 Day",
+                        "7 Day",
+                        "14 Day",
+                        "21 Day",
+                        "28 Day",
+                        "42 Day",
+                      ].includes(item.day)}
                       className="w-full p-2.5 outline-none  bg-[#F9FAFB] focus:bg-[#ffff]"
                     />
-                    {postpartumCareRecords.length > 1 && (
-                      <button onClick={() => deleteVisitColumn(index)}>
+                    {postpartumCareRecords.length > 7 && (
+                      <button
+                        onClick={() => deleteVisitColumn(index)}
+                        disabled={[
+                          "3 Day",
+                          "7 Day",
+                          "14 Day",
+                          "21 Day",
+                          "28 Day",
+                          "42 Day",
+                        ].includes(item.day)}
+                      >
                         <MdDelete color="#C81E1E" />
                       </button>
                     )}
