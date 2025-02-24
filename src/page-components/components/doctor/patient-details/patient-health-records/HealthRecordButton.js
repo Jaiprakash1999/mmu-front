@@ -3,25 +3,12 @@ import SecondaryButton from "../../../../common-components/Buttons/SecondaryButt
 import { useTranslation } from "react-i18next";
 import { useLocation } from "react-router-dom";
 
-const HealthRecordButton = ({
-  setActiveHealthTab = () => {},
-  handleMcpRecordClick = () => {},
-  handleAncCardClick = () => {},
-  setMcpCardClicked = () => {},
-}) => {
+const HealthRecordButton = ({ setActiveHealthTab = () => {} }) => {
   const { t } = useTranslation();
   const location = useLocation();
   const { state = {} } = location || {};
   const { visit } = state || {};
-  const handleMcpButtonClick = () => {
-    setMcpCardClicked(true);
-    setActiveHealthTab("baseline_details");
-    handleMcpRecordClick();
-  };
-  const handleAncButtonClick = () => {
-    setActiveHealthTab("anc_card");
-    handleAncCardClick();
-  };
+
   return (
     <div
       className="bg-white p-4 rounded-lg text-sm overflow-x-scroll"
@@ -77,28 +64,13 @@ const HealthRecordButton = ({
           buttonName={t("Post Natal Care")}
           paddingX=""
         />
-
         <SecondaryButton
+          onClick={() => setActiveHealthTab("baby_care")}
           width="min-w-40"
-          onClick={handleMcpButtonClick}
           showIcon
-          buttonName={t("MCP Card")}
+          buttonName={t("Care of Baby")}
           paddingX=""
         />
-        <SecondaryButton
-          onClick={handleAncButtonClick}
-          showIcon
-          buttonName={t("ANC Card")}
-          width="min-w-40"
-          paddingX=""
-        />
-        {/* <SecondaryButton
-          showIcon
-          onClick={() => setActiveHealthTab("create_prescription")}
-          buttonName="Create Prescription"
-          width="min-w-40"
-          paddingX=""
-        /> */}
       </div>
     </div>
   );

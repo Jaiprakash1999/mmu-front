@@ -112,8 +112,6 @@ const AddPostNatalCareRecord = ({
     }));
   };
 
-  console.log(selectedRecord, "seel");
-
   const onReset = () => {
     setPostNatalCare(
       selectedRecord.PostPartumCare === undefined
@@ -162,8 +160,6 @@ const AddPostNatalCareRecord = ({
     setSelectedRecord({});
     setIsEditable(true);
   };
-
-  console.log(postNatalCare, "postNatalCare");
 
   return (
     <div className="text-sm text-primary">

@@ -33,6 +33,9 @@ import AntenatalCare from "./antenatal-care/AntenatalCare";
 import useGetSelectedAntenatalCare from "./antenatal-care/hooks/useGetSelectedAntenatalCare";
 import AddPostNatalCareRecord from "./post-natal-care/AddPostNatalCareRecord";
 import useGetSelectedPostNatalCare from "./post-natal-care/hooks/useGetSelectedPostNatalCare";
+import useGetSelectedBabyCare from "./care-of-baby/hooks/useGetSelectedBabyCare";
+import AddBabyCareInfo from "./care-of-baby/AddBabyCareInfo";
+import PostNatalCare from "./post-natal-care/PostNatalCare";
 
 const PatientHealthRecord = ({
   patientRecord = {},
@@ -60,6 +63,7 @@ const PatientHealthRecord = ({
   const { getSelectedBaseLine } = useGetSelectedBaseLine();
   const { getSelectedAntenatal } = useGetSelectedAntenatalCare();
   const { getSelectedPostNatalCare } = useGetSelectedPostNatalCare();
+  const { getSelectedBabyCare } = useGetSelectedBabyCare();
 
   const {
     vaccinationForms = {},
@@ -68,6 +72,7 @@ const PatientHealthRecord = ({
     vitalForms = {},
     pregnancyOverviews = {},
     antenatalCares = {},
+    postNatalCares = {},
   } = patientRecord || {};
 
   const MODAL_COMPONENT_MAPPING = {
@@ -79,10 +84,11 @@ const PatientHealthRecord = ({
     baseline_details: AddBaselineDetail,
     antenatal_periodic_care: AddAntenatalPeriodicCare,
     post_natal_care: AddPostNatalCareRecord,
+    baby_care: AddBabyCareInfo,
     i_do_kit: AddIDoKit,
     antenatal_care: AddAntenatalCare,
     // post_natal_care: AddPostNatalCare,
-    care_of_baby: AddCareOfBaby,
+    // care_of_baby: AddCareOfBaby,
     anc_card: AddAncCard,
   };
 
@@ -95,11 +101,13 @@ const PatientHealthRecord = ({
     antenatal_periodic_care: getSelectedAntenatal,
     post_natal_care: getSelectedPostNatalCare,
   };
+
   const handleCloseMcpCard = () => {
     setMcpRecordCount(mcpRecordCount - 1);
     setMcpCardClicked(false);
     setActiveHealthTab("");
   };
+
   const MODAL_COMPONENT_PROPS_MAPPING = {
     vitals_record: { getAllPatientRecord },
     screening_form: { getAllPatientRecord },
@@ -107,6 +115,7 @@ const PatientHealthRecord = ({
     pergnancy_overview: { getAllPatientRecord },
     antenatal_periodic_care: { getAllPatientRecord },
     post_natal_care: { getAllPatientRecord },
+    baby_care: { getAllPatientRecord },
     baseline_details: { mcpCardClicked, mcpRecord, setMcpRecord },
     i_do_kit: { mcpCardClicked, mcpRecord, setMcpRecord },
     antenatal_care: { mcpCardClicked, mcpRecord, setMcpRecord },
@@ -224,6 +233,14 @@ const PatientHealthRecord = ({
               {antenatalCares.forms?.length > 0 && (
                 <AntenatalCare
                   antenatalCares={antenatalCares}
+                  isRecordLoading={isRecordLoading}
+                  handleSelectedData={handleSelectedData}
+                />
+              )}
+
+              {postNatalCares.forms?.length > 0 && (
+                <PostNatalCare
+                  postNatalCares={postNatalCares}
                   isRecordLoading={isRecordLoading}
                   handleSelectedData={handleSelectedData}
                 />

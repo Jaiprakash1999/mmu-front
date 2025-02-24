@@ -3,12 +3,12 @@ import ListLoader from "../../../../../common-components/ListLoader";
 import { useTranslation } from "react-i18next";
 
 const PostNatalCare = ({
-  antenatalCares = {},
+  postNatalCares = {},
   isRecordLoading = false,
   handleSelectedData = () => {},
 }) => {
   const { t } = useTranslation();
-  const { forms = [] } = antenatalCares || {};
+  const { forms = [] } = postNatalCares || {};
   return (
     <div className="border-b border-[#4C6AF7]">
       {isRecordLoading ? (
