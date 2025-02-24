@@ -83,7 +83,7 @@ const MessageBox = () => {
           <ListLoader />
         ) : (
           messageList.map((item, index) => {
-            const { sent, messege, createdAt } = item || {};
+            const { sent, message, createdAt } = item || {};
             return (
               <div
                 key={index}
@@ -98,7 +98,7 @@ const MessageBox = () => {
                       : "bg-[#4C6AF7] text-[#ffffff]"
                   } rounded-md px-2 py-1  w-fit`}
                 >
-                  <div>{messege}</div>
+                  <div>{message}</div>
                   <div
                     className={` ${
                       sent === true ? "text-[#BCC8FF]" : "text-[#E6E6E6]"

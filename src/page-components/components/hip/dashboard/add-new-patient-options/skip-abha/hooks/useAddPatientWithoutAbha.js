@@ -59,7 +59,7 @@ const useAddPatientWithoutAbha = ({
         setExistingPatientList(res.data);
         setExistingPatientModal(true);
       } else {
-        setPatient(res.data?.savdPatient);
+        setPatient(res.data?.savedPatient);
         toast.success("Patient added successfully !", {
           position: "top-center",
         });

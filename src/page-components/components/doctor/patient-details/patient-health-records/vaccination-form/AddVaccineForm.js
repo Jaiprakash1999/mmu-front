@@ -19,6 +19,7 @@ const AddVaccineForm = ({
   const [vaccinationInfo, setVaccinationInfo] = useState(
     selectedRecord.birth === undefined
       ? {
+          dateOfBirth: null,
           birth: {
             bcg: false,
             opv0: false,
@@ -63,14 +64,22 @@ const AddVaccineForm = ({
   );
 
   const handleVaccinationChange = (e, category) => {
-    const { name, checked } = e.target || {};
-    setVaccinationInfo((prev) => ({
-      ...prev,
-      [category]: {
-        ...prev[category],
-        [name]: checked,
-      },
-    }));
+    const { name, checked, value } = e.target || {};
+
+    if (name === "dateOfBirth") {
+      setVaccinationInfo((prev) => ({
+        ...prev,
+        [name]: value,
+      }));
+    } else {
+      setVaccinationInfo((prev) => ({
+        ...prev,
+        [category]: {
+          ...prev[category],
+          [name]: checked,
+        },
+      }));
+    }
   };
 
   const onReset = () => {
@@ -106,6 +115,18 @@ const AddVaccineForm = ({
           </h1>
           <div className="flex py-4">
             <div className="w-full">
+              <div className="mb-2">
+                <div className="text-base my-1">{t("Date of birth")}</div>
+                <label className="flex items-center gap-2">
+                  <input
+                    type="date"
+                    name="dateOfBirth"
+                    className="border w-1/2 bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
+                    value={vaccinationInfo.dateOfBirth}
+                    onChange={(e) => handleVaccinationChange(e, "birth")}
+                  />
+                </label>
+              </div>
               <div>
                 <div className="text-base my-1">{t("Birth")}</div>
                 <label className="flex items-center gap-2">
