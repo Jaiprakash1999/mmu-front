@@ -5,7 +5,7 @@ const SelectedNotifications = ({
   selectedBroadCast = {},
   setSelectedNotifications = () => {},
 }) => {
-  const { messege, subject } = selectedBroadCast || {};
+  const { message, subject } = selectedBroadCast || {};
   return (
     <div
       className="p-5 text-sm h-[90vh] overflow-y-scroll"
@@ -17,7 +17,7 @@ const SelectedNotifications = ({
         </button>
         <div>{subject}</div>
       </div>
-      <div className="my-5">{messege}</div>
+      <div className="my-5">{message}</div>
     </div>
   );
 };

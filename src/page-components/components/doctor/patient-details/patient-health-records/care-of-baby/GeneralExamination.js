@@ -9,13 +9,13 @@ const GeneralExamination = ({
   deleteVisitColumn = () => {},
 }) => {
   const { t } = useTranslation();
-  const { postpartumCareRecords = [] } = careOfBabyInfo || {};
+  const { babyCares = [] } = careOfBabyInfo || {};
 
   return (
     <div className="my-4 w-full text-sm text-primary overflow-x-scroll">
       <div className="flex justify-between items-center">
         <h1 className="text-base uppercase mt-2 mb-1">
-          {t("POST PARTUM CARE")}
+          {t("General Examination")}
         </h1>
 
         <button onClick={addVisitColumn}>
@@ -28,39 +28,82 @@ const GeneralExamination = ({
             <div className="p-2.5 border-[#D1D5DB] border">{t("Day")}</div>
             <div className="p-2.5 border-[#D1D5DB] border">{t("Date")}</div>
             <div className="p-2.5 border-[#D1D5DB] border">
-              {t("Any Complaints")}
-            </div>
-            <div className="p-2.5 border-[#D1D5DB] border">{t("Pallor")}</div>
-            <div className="p-2.5 border-[#D1D5DB] border">
-              {t("Pulse rate")}
+              {t("Weight of the baby (gms)")}
             </div>
             <div className="p-2.5 border-[#D1D5DB] border">
-              {t("Blood pressure")}
-            </div>
-            <div className="p-2.5 border-[#D1D5DB] border">
-              {t("Temperature (C)")}
-            </div>
-            <div className="p-5 border-[#D1D5DB] border">{t("Breasts)")}</div>
-            <div className="p-5 border-[#D1D5DB] border">{t("Nipples)")}</div>
-            <div className="p-5 border-[#D1D5DB] border">
-              {t("Uterus tenderness)")}
+              {t("Temperature (Axialarry)")}
             </div>
             <div className="p-5 border-[#D1D5DB] border">
-              {t("Bleeding P/V")}
+              {t("Urine Output, >6 times/day?")}
             </div>
-            <div className="p-5 border-[#D1D5DB] border">{t("Lochia")}</div>
+            <div className="p-2.5 border-[#D1D5DB] border">
+              {t(
+                "Stool Pattern of the baby(Mention Colour/ how many times/day)"
+              )}
+            </div>
             <div className="p-5 border-[#D1D5DB] border">
-              {t("Episiotomy/Tear")}
+              {t("Eyes of the baby")}
             </div>
             <div className="p-2.5 border-[#D1D5DB] border">
-              {t("Family planning counselling")}
+              {t("Skin of the baby (any pustles)")}
+            </div>
+            <div className="p-8 border-[#D1D5DB] border">
+              {t("Redness or cracks on skinfolds")}
+            </div>
+            <div className="p-5 border-[#D1D5DB] border">{t("Yellow eye")}</div>
+            <div className="p-5 border-[#D1D5DB] border">
+              {t("Yellow skin")}
+            </div>
+            <div className="p-5 border-[#D1D5DB] border">
+              {t("Umbilical Cord Bleed")}
             </div>
             <div className="p-2.5 border-[#D1D5DB] border">
-              {t("Any other complications and referral")}
+              {t("If Yes, Health Worker tied the cord with a clean thread?")}
+            </div>
+
+            <div className="p-2.5 border-[#D1D5DB] font-medium border">
+              {t("Sepsis Markers")}
+            </div>
+
+            <div className="p-5 border-[#D1D5DB] border">
+              {t("How's the baby Feeding?")}
+            </div>
+            <div className="p-5 border-[#D1D5DB] border">
+              {t("How's the cry of the baby?")}
+            </div>
+            <div className="p-5 border-[#D1D5DB] border">{t("Abdomen")}</div>
+            <div className="p-5 border-[#D1D5DB] border">
+              {t("Is the baby cold to touch?")}
+            </div>
+            <div className="p-5 border-[#D1D5DB] border">
+              {t("Is there any chest indrawing?")}
+            </div>
+            <div className="p-5 border-[#D1D5DB] border">
+              {t("Any Pus on the umbilicus?")}
+            </div>
+            <div className="p-5 border-[#D1D5DB] border">
+              {t("Respiratory Rate, > 60 times/min.")}
+            </div>
+            <div className="p-5 border-[#D1D5DB] border">
+              {t("Birth Vaccine BCG (Yes / No)")}
+            </div>
+            <div className="p-5 border-[#D1D5DB] border">
+              {t("Birth Vaccine Hepatitis B (Yes / No)")}
+            </div>
+
+            <div className="p-5 border-[#D1D5DB] font-medium border">
+              {t("Birth Vaccine OPV (Yes / No)")}
+            </div>
+
+            <div className="p-5 border-[#D1D5DB] border">
+              {t("Baby referred to higher centre (Yes/No)")}
+            </div>
+            <div className="p-5 border-[#D1D5DB] border">
+              {t("If Yes, Reason:")}
             </div>
           </div>
           <div className="flex-grow flex w-full overflow-x-scroll">
-            {postpartumCareRecords.map((item, index) => {
+            {babyCares.map((item, index) => {
               return (
                 <div key={index} className="w-full">
                   <div className="border flex justify-between gap-2 pe-2 min-w-40 border-[#D1D5DB]">
@@ -71,7 +114,7 @@ const GeneralExamination = ({
                       type="text"
                       className="w-full p-2.5 outline-none  bg-[#F9FAFB] focus:bg-[#ffff]"
                     />
-                    {postpartumCareRecords.length > 1 && (
+                    {babyCares.length > 1 && (
                       <button onClick={() => deleteVisitColumn(index)}>
                         <MdDelete color="#C81E1E" />
                       </button>
@@ -89,199 +132,458 @@ const GeneralExamination = ({
                   </div>
                   <div className="border border-[#D1D5DB]">
                     <input
-                      name="anyComplaints"
+                      name="weightInKg"
                       onChange={(e) => handleBabyCare(e, index)}
-                      value={item.anyComplaints}
-                      type="text"
-                      className="w-full p-2.5 outline-none  bg-[#F9FAFB] focus:bg-[#ffff]"
-                    />
-                  </div>
-                  <div className="border border-[#D1D5DB]">
-                    <input
-                      name="pallor"
-                      onChange={(e) => handleBabyCare(e, index)}
-                      value={item.pallor}
-                      type="text"
-                      className="w-full p-2.5 outline-none  bg-[#F9FAFB] focus:bg-[#ffff]"
-                    />
-                  </div>
-                  <div className="border border-[#D1D5DB]">
-                    <input
-                      name="pulseRate"
-                      onChange={(e) => handleBabyCare(e, index)}
-                      value={item.pulseRate}
-                      type="text"
-                      className="w-full p-2.5 outline-none  bg-[#F9FAFB] focus:bg-[#ffff]"
-                    />
-                  </div>
-                  <div className="border border-[#D1D5DB]">
-                    <input
-                      name="bloodPressure"
-                      onChange={(e) => handleBabyCare(e, index)}
-                      value={item.bloodPressure}
-                      type="text"
-                      className="w-full p-2.5 outline-none  bg-[#F9FAFB] focus:bg-[#ffff]"
-                    />
-                  </div>
-                  <div className="border border-[#D1D5DB]">
-                    <input
-                      name="temperature"
-                      onChange={(e) => handleBabyCare(e, index)}
-                      value={item.temperature}
+                      value={item.weightInKg}
                       type="number"
                       className="w-full p-2.5 outline-none  bg-[#F9FAFB] focus:bg-[#ffff]"
                     />
-                  </div>{" "}
-                  <div className="border p-2 border-[#D1D5DB]">
-                    <label className="flex items-center gap-2">
-                      <input
-                        name="breasts"
-                        type="radio"
-                        onChange={(e) => handleBabyCare(e, index)}
-                        value="SOFT"
-                        checked={item.breasts === "SOFT"}
-                      />
-                      {t("Soft ")}
-                    </label>
-                    <label className="flex items-center mt-1 gap-2">
-                      <input
-                        name="breasts"
-                        type="radio"
-                        onChange={(e) => handleBabyCare(e, index)}
-                        value="ENGORGED"
-                        checked={item.breasts === "ENGORGED"}
-                      />
-                      {t("Engorged")}
-                    </label>
+                  </div>
+                  <div className="border border-[#D1D5DB]">
+                    <input
+                      name="temperatureInCelsius"
+                      onChange={(e) => handleBabyCare(e, index)}
+                      value={item.temperatureInCelsius}
+                      type="number"
+                      className="w-full p-2.5 outline-none  bg-[#F9FAFB] focus:bg-[#ffff]"
+                    />
                   </div>
                   <div className="border p-2 border-[#D1D5DB]">
                     <label className="flex items-center gap-2">
                       <input
-                        name="nipples"
+                        name="urineOutput"
                         type="radio"
                         onChange={(e) => handleBabyCare(e, index)}
-                        value="CRACKED"
-                        checked={item.nipples === "CRACKED"}
+                        value="Yes"
+                        checked={item.urineOutput === "Yes"}
                       />
-                      {t("Cracked")}
+                      {t("Yes")}
                     </label>
                     <label className="flex items-center mt-1 gap-2">
                       <input
-                        name="nipples"
+                        name="urineOutput"
                         type="radio"
                         onChange={(e) => handleBabyCare(e, index)}
-                        value="NORMAL"
-                        checked={item.nipples === "NORMAL"}
+                        value="No"
+                        checked={item.urineOutput === "No"}
                       />
-                      {t("Normal")}
-                    </label>
-                  </div>
-                  <div className="border p-2 border-[#D1D5DB]">
-                    <label className="flex items-center gap-2">
-                      <input
-                        name="uterusTenderness"
-                        type="radio"
-                        onChange={(e) => handleBabyCare(e, index)}
-                        value="PRESENT"
-                        checked={item.uterusTenderness === "PRESENT"}
-                      />
-                      {t("Present ")}
-                    </label>
-                    <label className="flex items-center mt-1 gap-2">
-                      <input
-                        name="uterusTenderness"
-                        type="radio"
-                        onChange={(e) => handleBabyCare(e, index)}
-                        value="ABSENT"
-                        checked={item.uterusTenderness === "ABSENT"}
-                      />
-                      {t("Absent")}
-                    </label>
-                  </div>
-                  <div className="border p-2 border-[#D1D5DB]">
-                    <label className="flex items-center gap-2">
-                      <input
-                        name="bleedingPV"
-                        type="radio"
-                        onChange={(e) => handleBabyCare(e, index)}
-                        value="EXCESSIVE"
-                        checked={item.bleedingPV === "EXCESSIVE"}
-                      />
-                      {t("Excessive")}
-                    </label>
-                    <label className="flex items-center mt-1 gap-2">
-                      <input
-                        name="bleedingPV"
-                        type="radio"
-                        onChange={(e) => handleBabyCare(e, index)}
-                        value="NORMAL"
-                        checked={item.bleedingPV === "NORMAL"}
-                      />
-                      {t("Normal")}
-                    </label>
-                  </div>
-                  <div className="border p-2 border-[#D1D5DB]">
-                    <label className="flex items-center gap-2">
-                      <input
-                        name="lochia"
-                        type="radio"
-                        onChange={(e) => handleBabyCare(e, index)}
-                        value="HEALTHY"
-                        checked={item.lochia === "HEALTHY"}
-                      />
-                      {t("Healthy")}
-                    </label>
-                    <label className="flex items-center mt-1 gap-2">
-                      <input
-                        name="lochia"
-                        type="radio"
-                        onChange={(e) => handleBabyCare(e, index)}
-                        value="FOULSMELLING"
-                        checked={item.lochia === "FOULSMELLING"}
-                      />
-                      {t("Foul Smelling")}
-                    </label>
-                  </div>
-                  <div className="border p-2 border-[#D1D5DB]">
-                    <label className="flex items-center gap-2">
-                      <input
-                        name="episiotomyTear"
-                        type="radio"
-                        onChange={(e) => handleBabyCare(e, index)}
-                        value="HEALTHY"
-                        checked={item.episiotomyTear === "HEALTHY"}
-                      />
-                      {t("Healthy")}
-                    </label>
-                    <label className="flex items-center mt-1 gap-2">
-                      <input
-                        name="episiotomyTear"
-                        type="radio"
-                        onChange={(e) => handleBabyCare(e, index)}
-                        value="INFECTED"
-                        checked={item.episiotomyTear === "INFECTED"}
-                      />
-                      {t("Infected")}
+                      {t("No")}
                     </label>
                   </div>
                   <div className="border border-[#D1D5DB]">
                     <input
-                      name="familyPlanningCounseling"
+                      name="stoolPattern"
                       onChange={(e) => handleBabyCare(e, index)}
-                      value={item.familyPlanningCounseling}
+                      value={item.stoolPattern}
                       type="text"
-                      className="w-full p-2.5 outline-none  bg-[#F9FAFB] focus:bg-[#ffff]"
+                      className="w-full p-5 outline-none  bg-[#F9FAFB] focus:bg-[#ffff]"
                     />
-                  </div>{" "}
+                  </div>
+                  <div className="border p-2 border-[#D1D5DB]">
+                    <label className="flex items-center gap-2">
+                      <input
+                        name="eyesCondition"
+                        type="radio"
+                        onChange={(e) => handleBabyCare(e, index)}
+                        value="Swollen"
+                        checked={item.eyesCondition === "Swollen"}
+                      />
+                      {t("Swollen")}
+                    </label>
+                    <label className="flex items-center mt-1 gap-2">
+                      <input
+                        name="eyesCondition"
+                        type="radio"
+                        onChange={(e) => handleBabyCare(e, index)}
+                        value="Pus"
+                        checked={item.eyesCondition === "Pus"}
+                      />
+                      {t("Pus")}
+                    </label>
+                  </div>
                   <div className="border border-[#D1D5DB]">
                     <input
-                      name="otherComplications"
+                      name="skinCondition"
                       onChange={(e) => handleBabyCare(e, index)}
-                      value={item.otherComplications}
+                      value={item.skinCondition}
                       type="text"
                       className="w-full p-2.5 outline-none  bg-[#F9FAFB] focus:bg-[#ffff]"
                     />
                   </div>
+                  <div className="border p-2 border-[#D1D5DB]">
+                    <label className="flex items-center gap-2">
+                      <input
+                        name="skinFoldCondition"
+                        type="radio"
+                        onChange={(e) => handleBabyCare(e, index)}
+                        value="Axila"
+                        checked={item.skinFoldCondition === "Axila"}
+                      />
+                      {t("Axila")}
+                    </label>
+                    <label className="flex items-center mt-1 gap-2">
+                      <input
+                        name="skinFoldCondition"
+                        type="radio"
+                        onChange={(e) => handleBabyCare(e, index)}
+                        value="Thigh"
+                        checked={item.skinFoldCondition === "Thigh"}
+                      />
+                      {t("Thigh")}
+                    </label>
+                    <label className="flex items-center mt-1 gap-2">
+                      <input
+                        name="skinFoldCondition"
+                        type="radio"
+                        onChange={(e) => handleBabyCare(e, index)}
+                        value="Buttock"
+                        checked={item.skinFoldCondition === "Buttock"}
+                      />
+                      {t("Buttock")}
+                    </label>
+                  </div>
+                  <div className="border p-2 border-[#D1D5DB]">
+                    <label className="flex items-center gap-2">
+                      <input
+                        name="yellowEyes"
+                        type="radio"
+                        onChange={(e) => handleBabyCare(e, index)}
+                        value="Yes"
+                        checked={item.yellowEyes === "Yes"}
+                      />
+                      {t("Yes")}
+                    </label>
+                    <label className="flex items-center mt-1 gap-2">
+                      <input
+                        name="yellowEyes"
+                        type="radio"
+                        onChange={(e) => handleBabyCare(e, index)}
+                        value="No"
+                        checked={item.yellowEyes === "No"}
+                      />
+                      {t("No")}
+                    </label>
+                  </div>
+                  <div className="border p-2 border-[#D1D5DB]">
+                    <label className="flex items-center gap-2">
+                      <input
+                        name="yellowSkin"
+                        type="radio"
+                        onChange={(e) => handleBabyCare(e, index)}
+                        value="Yes"
+                        checked={item.yellowSkin === "Yes"}
+                      />
+                      {t("Yes")}
+                    </label>
+                    <label className="flex items-center mt-1 gap-2">
+                      <input
+                        name="yellowSkin"
+                        type="radio"
+                        onChange={(e) => handleBabyCare(e, index)}
+                        value="No"
+                        checked={item.yellowSkin === "No"}
+                      />
+                      {t("No")}
+                    </label>
+                  </div>
+                  <div className="border p-2 border-[#D1D5DB]">
+                    <label className="flex items-center gap-2">
+                      <input
+                        name="umbilicalCordBleed"
+                        type="radio"
+                        onChange={(e) => handleBabyCare(e, index)}
+                        value="Yes"
+                        checked={item.umbilicalCordBleed === "Yes"}
+                      />
+                      {t("Yes")}
+                    </label>
+                    <label className="flex items-center mt-1 gap-2">
+                      <input
+                        name="umbilicalCordBleed"
+                        type="radio"
+                        onChange={(e) => handleBabyCare(e, index)}
+                        value="No"
+                        checked={item.umbilicalCordBleed === "No"}
+                      />
+                      {t("No")}
+                    </label>
+                  </div>
+                  <div className="border p-2 border-[#D1D5DB]">
+                    <label className="flex items-center gap-2">
+                      <input
+                        name="cleanThreadUsed"
+                        type="radio"
+                        onChange={(e) => handleBabyCare(e, index)}
+                        value="Yes"
+                        checked={item.cleanThreadUsed === "Yes"}
+                      />
+                      {t("Yes")}
+                    </label>
+                    <label className="flex items-center mt-1 gap-2">
+                      <input
+                        name="cleanThreadUsed"
+                        type="radio"
+                        onChange={(e) => handleBabyCare(e, index)}
+                        value="No"
+                        checked={item.cleanThreadUsed === "No"}
+                      />
+                      {t("No")}
+                    </label>
+                  </div>
+                  <div className="border p-2.5 border-l-0 border-r-0 border-[#D1D5DB]">
+                    -
+                  </div>
+                  <div className="border p-2 border-[#D1D5DB]">
+                    <label className="flex items-center gap-2">
+                      <input
+                        name="feedingCondition"
+                        type="radio"
+                        onChange={(e) => handleBabyCare(e, index)}
+                        value="Feeding Less"
+                        checked={item.feedingCondition === "Feeding Less"}
+                      />
+                      {t("Feeding Less")}
+                    </label>
+                    <label className="flex items-center mt-1 gap-2">
+                      <input
+                        name="feedingCondition"
+                        type="radio"
+                        onChange={(e) => handleBabyCare(e, index)}
+                        value="Stopped"
+                        checked={item.feedingCondition === "Stopped"}
+                      />
+                      {t("Stopped")}
+                    </label>
+                  </div>
+                  <div className="border p-2 border-[#D1D5DB]">
+                    <label className="flex items-center gap-2">
+                      <input
+                        name="cryCondition"
+                        type="radio"
+                        onChange={(e) => handleBabyCare(e, index)}
+                        value="Cry weak"
+                        checked={item.cryCondition === "Cry weak"}
+                      />
+                      {t("Cry weak")}
+                    </label>
+                    <label className="flex items-center mt-1 gap-2">
+                      <input
+                        name="cryCondition"
+                        type="radio"
+                        onChange={(e) => handleBabyCare(e, index)}
+                        value="Stopped"
+                        checked={item.cryCondition === "Stopped"}
+                      />
+                      {t("Stopped")}
+                    </label>
+                  </div>
+                  <div className="border p-2 border-[#D1D5DB]">
+                    <label className="flex items-center gap-2">
+                      <input
+                        name="abdomenCondition"
+                        type="radio"
+                        onChange={(e) => handleBabyCare(e, index)}
+                        value="DISTENDED_ABDOMEN"
+                        checked={item.abdomenCondition === "DISTENDED_ABDOMEN"}
+                      />
+                      {t("Distended abdomen")}
+                    </label>
+                    <label className="flex items-center mt-1 gap-2">
+                      <input
+                        name="abdomenCondition"
+                        type="radio"
+                        onChange={(e) => handleBabyCare(e, index)}
+                        value="BABY_VOMITS_OFTEN"
+                        checked={item.abdomenCondition === "BABY_VOMITS_OFTEN"}
+                      />
+                      {t("Baby Vomits often")}
+                    </label>
+                  </div>
+                  <div className="border p-2 border-[#D1D5DB]">
+                    <label className="flex items-center gap-2">
+                      <input
+                        name="coldToTouch"
+                        type="radio"
+                        onChange={(e) => handleBabyCare(e, index)}
+                        value="Yes"
+                        checked={item.coldToTouch === "Yes"}
+                      />
+                      {t("Yes")}
+                    </label>
+                    <label className="flex items-center mt-1 gap-2">
+                      <input
+                        name="coldToTouch"
+                        type="radio"
+                        onChange={(e) => handleBabyCare(e, index)}
+                        value="No"
+                        checked={item.coldToTouch === "No"}
+                      />
+                      {t("No")}
+                    </label>
+                  </div>
+                  <div className="border p-2 border-[#D1D5DB]">
+                    <label className="flex items-center gap-2">
+                      <input
+                        name="chestIndrawn"
+                        type="radio"
+                        onChange={(e) => handleBabyCare(e, index)}
+                        value="Yes"
+                        checked={item.chestIndrawn === "Yes"}
+                      />
+                      {t("Yes")}
+                    </label>
+                    <label className="flex items-center mt-1 gap-2">
+                      <input
+                        name="chestIndrawn"
+                        type="radio"
+                        onChange={(e) => handleBabyCare(e, index)}
+                        value="No"
+                        checked={item.chestIndrawn === "No"}
+                      />
+                      {t("No")}
+                    </label>
+                  </div>
+                  <div className="border p-2 border-[#D1D5DB]">
+                    <label className="flex items-center gap-2">
+                      <input
+                        name="pusOnUmbilicus"
+                        type="radio"
+                        onChange={(e) => handleBabyCare(e, index)}
+                        value="Yes"
+                        checked={item.pusOnUmbilicus === "Yes"}
+                      />
+                      {t("Yes")}
+                    </label>
+                    <label className="flex items-center mt-1 gap-2">
+                      <input
+                        name="pusOnUmbilicus"
+                        type="radio"
+                        onChange={(e) => handleBabyCare(e, index)}
+                        value="No"
+                        checked={item.pusOnUmbilicus === "No"}
+                      />
+                      {t("No")}
+                    </label>
+                  </div>
+                  <div className="border p-2 border-[#D1D5DB]">
+                    <label className="flex items-center gap-2">
+                      <input
+                        name="respiratoryRate"
+                        type="radio"
+                        onChange={(e) => handleBabyCare(e, index)}
+                        value="Yes"
+                        checked={item.respiratoryRate === "Yes"}
+                      />
+                      {t("Yes")}
+                    </label>
+                    <label className="flex items-center mt-1 gap-2">
+                      <input
+                        name="respiratoryRate"
+                        type="radio"
+                        onChange={(e) => handleBabyCare(e, index)}
+                        value="No"
+                        checked={item.respiratoryRate === "No"}
+                      />
+                      {t("No")}
+                    </label>
+                  </div>
+                  <div className="border p-2 border-[#D1D5DB]">
+                    <label className="flex items-center gap-2">
+                      <input
+                        name="bcgVaccination"
+                        type="radio"
+                        onChange={(e) => handleBabyCare(e, index)}
+                        value="Yes"
+                        checked={item.bcgVaccination === "Yes"}
+                      />
+                      {t("Yes")}
+                    </label>
+                    <label className="flex items-center mt-1 gap-2">
+                      <input
+                        name="bcgVaccination"
+                        type="radio"
+                        onChange={(e) => handleBabyCare(e, index)}
+                        value="No"
+                        checked={item.bcgVaccination === "No"}
+                      />
+                      {t("No")}
+                    </label>
+                  </div>
+                  <div className="border p-2 border-[#D1D5DB]">
+                    <label className="flex items-center gap-2">
+                      <input
+                        name="hepatitisBVaccination"
+                        type="radio"
+                        onChange={(e) => handleBabyCare(e, index)}
+                        value="Yes"
+                        checked={item.hepatitisBVaccination === "Yes"}
+                      />
+                      {t("Yes")}
+                    </label>
+                    <label className="flex items-center mt-1 gap-2">
+                      <input
+                        name="hepatitisBVaccination"
+                        type="radio"
+                        onChange={(e) => handleBabyCare(e, index)}
+                        value="No"
+                        checked={item.hepatitisBVaccination === "No"}
+                      />
+                      {t("No")}
+                    </label>
+                  </div>
+                  <div className="border p-2 border-[#D1D5DB]">
+                    <label className="flex items-center gap-2">
+                      <input
+                        name="opvVaccination"
+                        type="radio"
+                        onChange={(e) => handleBabyCare(e, index)}
+                        value="Yes"
+                        checked={item.opvVaccination === "Yes"}
+                      />
+                      {t("Yes")}
+                    </label>
+                    <label className="flex items-center mt-1 gap-2">
+                      <input
+                        name="opvVaccination"
+                        type="radio"
+                        onChange={(e) => handleBabyCare(e, index)}
+                        value="No"
+                        checked={item.opvVaccination === "No"}
+                      />
+                      {t("No")}
+                    </label>
+                  </div>
+                  <div className="border p-2 border-[#D1D5DB]">
+                    <label className="flex items-center gap-2">
+                      <input
+                        name="referredToHigherCentre"
+                        type="radio"
+                        onChange={(e) => handleBabyCare(e, index)}
+                        value="Yes"
+                        checked={item.referredToHigherCentre === "Yes"}
+                      />
+                      {t("Yes")}
+                    </label>
+                    <label className="flex items-center mt-1 gap-2">
+                      <input
+                        name="referredToHigherCentre"
+                        type="radio"
+                        onChange={(e) => handleBabyCare(e, index)}
+                        value="No"
+                        checked={item.referredToHigherCentre === "No"}
+                      />
+                      {t("No")}
+                    </label>
+                  </div>
+                  <div className="border border-[#D1D5DB]">
+                    <input
+                      name="referralReason"
+                      onChange={(e) => handleBabyCare(e, index)}
+                      value={item.referralReason}
+                      type="text"
+                      className="w-full p-5 outline-none  bg-[#F9FAFB] focus:bg-[#ffff]"
+                    />
+                  </div>{" "}
                 </div>
               );
             })}

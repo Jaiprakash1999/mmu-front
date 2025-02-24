@@ -70,7 +70,7 @@ const Notifications = () => {
               <div>
                 {notifications.length > 0 ? (
                   notifications.map((item, index) => {
-                    const { recivers, createdAt, subject } = item || {};
+                    const { receivers, createdAt, subject } = item || {};
                     return (
                       <div
                         key={index}
@@ -81,9 +81,9 @@ const Notifications = () => {
                       >
                         {userType === "ADMIN" ? (
                           <div className="p-2 ">
-                            {recivers === "ALL" && "MMU STAFF, MMU HEAD"}
-                            {recivers === "MMUHEAD" && "MMU HEAD"}
-                            {recivers === "MMUSTAFF" && "MMU STAFF"}
+                            {receivers === "ALL" && "MMU STAFF, MMU HEAD"}
+                            {receivers === "MMUHEAD" && "MMU HEAD"}
+                            {receivers === "MMUSTAFF" && "MMU STAFF"}
                           </div>
                         ) : null}
                         <div className="p-2">{subject}</div>

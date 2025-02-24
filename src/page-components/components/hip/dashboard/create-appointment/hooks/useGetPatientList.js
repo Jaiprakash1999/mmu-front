@@ -8,7 +8,7 @@ const useGetPatientList = () => {
   const [patientList, setPatientList] = useState([]);
   const [isPatientListLoading, setIsPatientListLoading] = useState(false);
 
-  const getPatientList = useCallback(async (inputValue) => {
+  const getPatientList = useCallback(async (inputValue = "") => {
     try {
       const token = localStorage.getItem("authToken");
       const res = await axios.get(
