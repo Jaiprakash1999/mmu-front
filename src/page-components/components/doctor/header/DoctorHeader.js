@@ -16,8 +16,8 @@ import UserProfile from "../../user-profile/UserProfile";
 const DoctorHeader = ({ setReferalModal = () => {} }) => {
   const navigate = useNavigate();
   const location = useLocation();
-  const { state } = location || {};
-  const { visit } = state;
+  const { state = {} } = location || {};
+  const { visit } = state || {};
 
   const { t } = useTranslation();
   const patientData = useSelector((state) => state.patientDetails);
