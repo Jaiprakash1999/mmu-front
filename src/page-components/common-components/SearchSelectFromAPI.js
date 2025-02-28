@@ -31,8 +31,6 @@ const SearchSelectFromAPI = ({
     setSelectedIndex(-1);
   };
 
-  console.log(options, "options ins elew");
-
   const { query = "", debounceQuery } = useDebounceQuery();
 
   useEffect(() => {

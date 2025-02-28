@@ -136,14 +136,18 @@ const PatientList = () => {
                 return (
                   <div
                     key={id}
-                    onClick={() => handRouteToPatientRecord(id)}
                     className="border-b last:border-b-0 border-[#E7F4FF]"
                   >
                     <div
                       key={index}
                       className="grid  grid-cols-7  items-center"
                     >
-                      <div className="p-3">{id}</div>
+                      <div
+                        onClick={() => handRouteToPatientRecord(id)}
+                        className="p-3"
+                      >
+                        {id}
+                      </div>
                       <div className="p-3">{name || "--"}</div>
                       <div className="p-3">{address || "--"} </div>
                       <div className="p-3">

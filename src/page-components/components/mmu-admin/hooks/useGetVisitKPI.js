@@ -1,30 +1,57 @@
 import axios from "axios";
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { toast } from "react-toastify";
 const { REACT_APP_API_KEY } = process.env || {};
 
 const useGetVisitKPI = ({ selectedFilter = {} }) => {
-  const [visitKPIdata, setVisitKPIdata] = useState([]);
+  const [visitKPIdata, setVisitKPIdata] = useState({});
   const [isVisitKPIloading, setIsVisitKPIloading] = useState(false);
 
-  const getVisitKPI = useCallback(async () => {
+  const getVisitKPI = async () => {
     const token = localStorage.getItem("authToken");
     setIsVisitKPIloading(true);
     try {
-      const res = await axios.get(`${REACT_APP_API_KEY}/api/v1/mmu/visit/kpi`, {
-        params: {
-          state: selectedFilter.state,
-          district: selectedFilter.district,
-          tehsil: selectedFilter.tehshil,
-          startDate: selectedFilter.startDate,
-          endDate: selectedFilter.endDate,
-          mondal: selectedFilter.mondal,
-        },
-        headers: {
-          Authorization: `Bearer ${token}`,
-          "ngrok-skip-browser-warning": "hgs",
-        },
-      });
+      const res = await axios.get(
+        `${REACT_APP_API_KEY}/api/v1/mmu/analytics/geo-analytics/kpis`,
+        {
+          params: {
+            state:
+              selectedFilter.state === "" ? undefined : selectedFilter.state,
+            district:
+              selectedFilter.district === ""
+                ? undefined
+                : selectedFilter.district,
+            tehsil:
+              selectedFilter.tehshil === ""
+                ? undefined
+                : selectedFilter.tehshil,
+            startDate:
+              selectedFilter.startDate === ""
+                ? undefined
+                : selectedFilter.startDate,
+            endDate:
+              selectedFilter.endDate === ""
+                ? undefined
+                : selectedFilter.endDate,
+            mandal:
+              selectedFilter.mandalName === ""
+                ? undefined
+                : selectedFilter.mandalName,
+            gramPanchyat:
+              selectedFilter.gramPanchayatName === ""
+                ? undefined
+                : selectedFilter.gramPanchayatName,
+            habitat:
+              selectedFilter.habitatName === ""
+                ? undefined
+                : selectedFilter.habitatName,
+          },
+          headers: {
+            Authorization: `Bearer ${token}`,
+            "ngrok-skip-browser-warning": "hgs",
+          },
+        }
+      );
       setVisitKPIdata(res.data);
     } catch (error) {
       console.error(error, "error");
@@ -46,30 +73,17 @@ const useGetVisitKPI = ({ selectedFilter = {} }) => {
     } finally {
       setIsVisitKPIloading(false);
     }
-  }, [
-    selectedFilter.state,
-    selectedFilter.district,
-    selectedFilter.tehshil,
-    selectedFilter.startDate,
-    selectedFilter.endDate,
-    selectedFilter.mondal,
-  ]);
+  };
 
   useEffect(() => {
     getVisitKPI();
-  }, [
-    getVisitKPI,
-    selectedFilter.state,
-    selectedFilter.district,
-    selectedFilter.tehshil,
-    selectedFilter.startDate,
-    selectedFilter.endDate,
-    selectedFilter.mondal,
-  ]);
+    // eslint-disable-next-line
+  }, []);
 
   return {
     isVisitKPIloading,
     visitKPIdata,
+    getVisitKPI,
   };
 };
 

@@ -1,6 +1,6 @@
 import React, { useState } from "react";
-import { faAngleRight } from "@fortawesome/free-solid-svg-icons";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+// import { faAngleRight } from "@fortawesome/free-solid-svg-icons";
+// import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import "leaflet/dist/leaflet.css";
 import Filter from "./Filter";
 import AddressMapView from "./AddressMapView";
@@ -9,6 +9,7 @@ import PatientUpcomingAppointment from "./PatientUpcomingAppointment";
 import useGetVisitKPI from "./hooks/useGetVisitKPI";
 import { ToastContainer } from "react-toastify";
 import { useTranslation } from "react-i18next";
+import PrimaryButton from "../../common-components/Buttons/PrimaryButton";
 
 const MmuAdmin = () => {
   const { t } = useTranslation();
@@ -18,18 +19,22 @@ const MmuAdmin = () => {
     tehshil: "",
     startDate: "",
     endDate: "",
-    mondal: "",
+    mandalName: "",
+    gramPanchyatName: "",
+    habitatName: "",
   });
 
   const handleFilterChange = (e) => {
     const { name, value } = e.target || {};
     setSelectedFilter((prev) => ({ ...prev, [name]: value }));
   };
-  const { isVisitKPIloading, visitKPIdata = [] } = useGetVisitKPI({
+  const {
+    isVisitKPIloading,
+    visitKPIdata = {},
+    getVisitKPI,
+  } = useGetVisitKPI({
     selectedFilter,
   });
-
-  console.log(selectedFilter, "selefilter");
 
   return (
     <div className="text-sm py-3 px-5 text-primary">
@@ -37,8 +42,17 @@ const MmuAdmin = () => {
       <Filter
         handleFilterChange={handleFilterChange}
         selectedFilter={selectedFilter}
+        setSelectedFilter={setSelectedFilter}
       />
-      <div className="text-primary gap-2 mt-4 flex items-center">
+      <div className="flex justify-end my-2">
+        <PrimaryButton
+          buttonName="Apply"
+          onClick={() => getVisitKPI()}
+          disabled={isVisitKPIloading}
+        />
+      </div>
+      <hr></hr>
+      {/* <div className="text-primary gap-2 mt-4 flex items-center">
         {selectedFilter.state === "" ? null : (
           <span>{selectedFilter.state}</span>
         )}
@@ -58,10 +72,10 @@ const MmuAdmin = () => {
             <FontAwesomeIcon icon={faAngleRight} /> {selectedFilter.timePeriod}
           </span>
         )}
-      </div>
+      </div> */}
       <div className="grid grid-cols-2 gap-5 my-5">
         <AddressMapView
-          visitKPIdata={visitKPIdata}
+          visitKPIdata={[]}
           isVisitKPIloading={isVisitKPIloading}
         />
         <PatientStats
@@ -73,7 +87,7 @@ const MmuAdmin = () => {
         {t("Record of upcoming Appointments")}
       </div>
       <PatientUpcomingAppointment
-        visitKPIdata={visitKPIdata}
+        visitKPIdata={[]}
         isVisitKPIloading={isVisitKPIloading}
       />
     </div>
