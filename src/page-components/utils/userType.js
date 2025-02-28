@@ -9,4 +9,5 @@ export const FORMAT_VISIT_TAGS = {
   CARE: "Care",
   EMERGENCY: "Emergency",
   TOSHOWREPORT: "To Show Report",
+  OTHERS: "Others",
 };

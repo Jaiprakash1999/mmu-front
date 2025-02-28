@@ -1,8 +1,34 @@
 import React from "react";
-import { PATIENT_DATA } from "./dummyData";
-import { startCase } from "../../utils/startCase";
+import { useTranslation } from "react-i18next";
 
-const PatientStats = () => {
+const PatientStats = ({ visitKPIdata = {}, isVisitKPIloading = false }) => {
+  const {
+    noOfPregnantWomans = 0,
+    noOfHighRiskPregnancy = 0,
+    anc = {},
+    noOfEdd = 0,
+    pnc = {},
+    highRiskInfant = 0,
+    childFlaggedForVaccination = 0,
+  } = visitKPIdata || {};
+
+  const {
+    noOfThirdMonthVisits = 0,
+    noOfSixthMonthVisits = 0,
+    noOfEightMonthVisits = 0,
+    noOfNinthMonthVisits = 0,
+  } = anc || {};
+
+  const {
+    noOfThirdVisit = 0,
+    noOfSeventhVisit = 0,
+    noOfFourteenVisit = 0,
+    noOfTwentyOneVisit = 0,
+    noOfTwentyEightVisit = 0,
+    noOfFortyTwoVisit = 0,
+  } = pnc || {};
+
+  const { t } = useTranslation();
   return (
     <div>
       <div className="grid grid-cols-3 gap-4">
@@ -10,105 +36,28 @@ const PatientStats = () => {
           className="flex p-5 flex-shrink-0 flex-col text-center justify-center items-center"
           style={{ boxShadow: "0px 0px 5px rgba(0,0,0,0.2)" }}
         >
-          <div className="text-[#6C8BFC] font-semibold text-lg mb-3">
-            {PATIENT_DATA.noOfDuePatientForFollowUp}
+          <div className="">{t("Number of Registered Pregnant Women")}</div>
+          <div className="text-[#6C8BFC] font-semibold text-lg mt-3">
+            {noOfPregnantWomans}
           </div>
-          <div className="">No. of Patients due for Follow Up</div>
         </div>
         <div
           className="flex p-5 flex-shrink-0 flex-col text-center  justify-center items-center"
           style={{ boxShadow: "0px 0px 5px rgba(0,0,0,0.2)" }}
         >
-          <div className="text-[#6C8BFC] font-semibold text-lg mb-3">
-            {PATIENT_DATA.noOfPatientsWithScheduledBabyDeliveries}
+          <div>{t("Number of High Risk Pregnancy")}</div>
+          <div className="text-[#6C8BFC] font-semibold text-lg mt-3">
+            {noOfHighRiskPregnancy}
           </div>
-          <div>Patients with scheduled baby deliveries</div>
         </div>
         <div
           className="flex p-5 flex-shrink-0 flex-col text-center justify-center items-center"
           style={{ boxShadow: "0px 0px 5px rgba(0,0,0,0.2)" }}
         >
-          <div className="text-[#6C8BFC] font-semibold text-lg mb-3">
-            {PATIENT_DATA.patientFlaggedForVaccination}
+          <div>{t("Number of Estimated Date of Deliveries")}</div>
+          <div className="text-[#6C8BFC] font-semibold text-lg mt-3">
+            {noOfEdd}
           </div>
-          <div>Patients flagged for vaccination</div>
-        </div>
-      </div>
-      <div className="flex w-full mt-5">
-        <div className="w-[68.5%]">
-          <div className="grid grid-cols-2 w-full gap-4">
-            <div
-              className="flex p-5 flex-shrink-0 flex-col text-center justify-center items-center"
-              style={{ boxShadow: "0px 0px 5px rgba(0,0,0,0.2)" }}
-            >
-              <div className="text-[#6C8BFC] font-semibold text-lg mb-3">
-                {PATIENT_DATA.patientFlaggedForTest}
-              </div>
-              <div>Patients flagged for tests</div>
-            </div>
-            <div
-              className="flex p-5 flex-shrink-0 flex-col text-center justify-center items-center"
-              style={{ boxShadow: "0px 0px 5px rgba(0,0,0,0.2)" }}
-            >
-              <div className="text-[#6C8BFC] font-semibold text-lg mb-3">
-                {PATIENT_DATA.patientsReferredToSpecialisedCare}
-              </div>
-              <div>Patients referred to specialised care</div>
-            </div>
-          </div>
-          <div
-            style={{ boxShadow: "0px 0px 5px rgba(0,0,0,0.2)" }}
-            className="mt-5 w-full text-center p-5"
-          >
-            <div className="flex justify-center items-center">
-              Gender ratio Breakdown
-            </div>
-            <div className="grid grid-cols-3 text-sm font-light">
-              <div>
-                <div className="text-[#6C8BFC] text-center font-semibold pt-4 pb-2 text-lg">
-                  {PATIENT_DATA.genderRatioBreakdown.male}
-                </div>
-                <div>Male </div>
-              </div>
-              <div>
-                <div className="text-[#6C8BFC] text-center font-semibold pt-4 pb-2 text-lg">
-                  {PATIENT_DATA.genderRatioBreakdown.female}
-                </div>
-                <div>Females</div>
-              </div>
-              <div>
-                <div className="text-[#6C8BFC] text-center font-semibold pt-4 pb-2 text-lg">
-                  {PATIENT_DATA.genderRatioBreakdown.others}
-                </div>
-                <div>Others </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div
-          className="w-[32.8%] ms-4"
-          style={{ boxShadow: "0px 0px 5px rgba(0,0,0,0.2)" }}
-        >
-          <div className="text-[#6C8BFC] text-center font-semibold pt-4 pb-2 text-lg">
-            Top Diagnosis
-          </div>
-          {PATIENT_DATA.topDiagnosis.map((diagnosis, index) => {
-            return (
-              <div key={index} className="text-primary">
-                {Object.entries(diagnosis).map(([key, value]) => {
-                  return (
-                    <div
-                      key={key}
-                      className="flex border-b last:border-b-0 p-2 justify-between"
-                    >
-                      <span className="font-light">{startCase(key)}</span>
-                      <span className="ms-2  font-medium">{value}</span>
-                    </div>
-                  );
-                })}
-              </div>
-            );
-          })}
         </div>
       </div>
 
@@ -116,36 +65,105 @@ const PatientStats = () => {
         style={{ boxShadow: "0px 0px 5px rgba(0,0,0,0.2)" }}
         className="mt-5 text-center p-5"
       >
-        <div className="flex justify-center items-center">
-          Age ratio Breakdown
+        <div className="flex justify-center border-b pb-2 items-center">
+          {t("Incoming ANC Checkups")}
         </div>
-        <div className="grid grid-cols-4 text-sm font-light">
+        <div className="grid grid-cols-4 mt-4 text-sm font-light">
           <div className="">
-            <div className="text-[#6C8BFC] text-center font-semibold pt-4 pb-2 text-lg">
-              {PATIENT_DATA.ageRatioBreakDown.children}
+            <div>{t("3rd month Visit")}</div>
+            <div className="text-[#6C8BFC] text-center font-semibold  text-lg">
+              {noOfThirdMonthVisits}
             </div>
-            <div>Male </div>
-            <div>(0 - 6 years)</div>
           </div>
           <div>
-            <div className="text-[#6C8BFC] text-center font-semibold pt-4 pb-2 text-lg">
-              {PATIENT_DATA.ageRatioBreakDown.youngAdults}
+            <div>{t("6th month Visit")}</div>
+            <div className="text-[#6C8BFC] text-center font-semibold   text-lg">
+              {noOfSixthMonthVisits}
             </div>
-            <div>Teens and Young Adults (6 - 24 years)</div>
           </div>
           <div>
-            <div className="text-[#6C8BFC] text-center font-semibold pt-4 pb-2 text-lg">
-              {PATIENT_DATA.ageRatioBreakDown.adults}
+            <div>{t("8th month Visit")}</div>
+            <div className="text-[#6C8BFC] text-center font-semibold   text-lg">
+              {noOfEightMonthVisits}
             </div>
-            <div>Adults </div>
-            <div>(24 - 44 years)</div>
           </div>
           <div>
-            <div className="text-[#6C8BFC] text-center font-semibold pt-4 pb-2 text-lg">
-              {PATIENT_DATA.ageRatioBreakDown.elders}
+            <div>{t("9th month Visit")}</div>
+            <div className="text-[#6C8BFC] text-center font-semibold  text-lg">
+              {noOfNinthMonthVisits}
             </div>
-            <div>Elders </div>
-            <div>(45 above)</div>
+          </div>
+        </div>
+      </div>
+      <div className="grid grid-cols-2 mt-5 w-full gap-4">
+        <div
+          className="flex p-5 flex-shrink-0 flex-col text-center justify-center items-center"
+          style={{ boxShadow: "0px 0px 5px rgba(0,0,0,0.2)" }}
+        >
+          <div>{t("Number of High Risk Infants")}</div>
+          <div className="text-[#6C8BFC] font-semibold text-lg mt-3">
+            {highRiskInfant}
+          </div>
+        </div>
+        <div
+          className="flex p-5 flex-shrink-0 flex-col text-center justify-center items-center"
+          style={{ boxShadow: "0px 0px 5px rgba(0,0,0,0.2)" }}
+        >
+          <div>{t("Number of children flagged for vaccination")}</div>
+          <div className="text-[#6C8BFC] font-semibold text-lg mt-3">
+            {childFlaggedForVaccination}
+          </div>
+        </div>
+      </div>
+      <div
+        style={{ boxShadow: "0px 0px 5px rgba(0,0,0,0.2)" }}
+        className="mt-5 text-center p-5"
+      >
+        <div className="flex justify-center border-b pb-2 items-center">
+          {t("PNC & HBNC Visits ")}
+        </div>
+        <div className="grid grid-cols-6 mt-4 text-sm font-light">
+          {/* <div className="">
+            <div>{t("0 Day Visit")}</div>
+            <div className="text-[#6C8BFC] text-center font-semibold  text-lg">
+              {0}
+            </div>
+          </div> */}
+          <div>
+            <div>{t("3rd Day Visit")}</div>
+            <div className="text-[#6C8BFC] text-center font-semibold   text-lg">
+              {noOfThirdVisit}
+            </div>
+          </div>
+          <div>
+            <div>{t("7th Day Visit")}</div>
+            <div className="text-[#6C8BFC] text-center font-semibold   text-lg">
+              {noOfSeventhVisit}
+            </div>
+          </div>
+          <div>
+            <div>{t("14th Day Visit")}</div>
+            <div className="text-[#6C8BFC] text-center font-semibold  text-lg">
+              {noOfFourteenVisit}
+            </div>
+          </div>
+          <div>
+            <div>{t("21st Day Visit")}</div>
+            <div className="text-[#6C8BFC] text-center font-semibold  text-lg">
+              {noOfTwentyOneVisit}
+            </div>
+          </div>
+          <div>
+            <div>{t("28th Day Visit")}</div>
+            <div className="text-[#6C8BFC] text-center font-semibold  text-lg">
+              {noOfTwentyEightVisit}
+            </div>
+          </div>
+          <div>
+            <div>{t("42nd Day Visit")}</div>
+            <div className="text-[#6C8BFC] text-center font-semibold  text-lg">
+              {noOfFortyTwoVisit}
+            </div>
           </div>
         </div>
       </div>

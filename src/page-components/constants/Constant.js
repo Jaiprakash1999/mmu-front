@@ -286,7 +286,13 @@ export const OBSTETRIC_COMPLICATION_PAST_HISTORY = [
   "Others",
 ];
 
-export const VISIT_TAGS = ["BABYDELIVERY", "CARE", "EMERGENCY", "TOSHOWREPORT"];
+export const VISIT_TAGS = [
+  "BABYDELIVERY",
+  "CARE",
+  "EMERGENCY",
+  "TOSHOWREPORT",
+  "OTHERS",
+];
 
 export const USER_TYPE_OPTIONS = [
   { label: "MMU Head", value: "MMUHEAD" },

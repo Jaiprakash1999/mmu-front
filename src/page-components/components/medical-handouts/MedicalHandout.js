@@ -24,7 +24,7 @@ const MedicalHandout = () => {
   });
 
   return (
-    <div className="p-3">
+    <div className="p-5">
       <ToastContainer />
       <div className="flex justify-end">
         <div className="w-[40%]">

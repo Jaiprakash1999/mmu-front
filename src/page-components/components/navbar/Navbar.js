@@ -10,6 +10,7 @@ import Tooltip from "../../common-components/Tooltip";
 import { useDispatch, useSelector } from "react-redux";
 import { setActiveNavbarTab } from "../../../redux-store/slice/activeNavbarSlice";
 import { BsChatDotsFill } from "react-icons/bs";
+import { RxDashboard } from "react-icons/rx";
 import { TiDocumentText } from "react-icons/ti";
 import { useTranslation } from "react-i18next";
 import { FaHospitalUser, FaUserSecret } from "react-icons/fa6";
@@ -60,6 +61,25 @@ const Navbar = () => {
               </Tooltip>
             </li>
           )}
+          <li
+            onClick={() => handleActiveNavbar("mainDashboard")}
+            className={`m-3 pe-2 ps-3 py-2 flex items-center rounded-lg ${
+              activeNavbar === "mainDashboard"
+                ? "bg-[#E1EFFE] text-[#4C6AF7]"
+                : "text-[#6B7280]"
+            }`}
+          >
+            <Tooltip
+              content={t("Main Dashboard")}
+              placement="left"
+              width="w-40"
+            >
+              <RxDashboard
+                className="w-5 h-5 me-3"
+                color={activeNavbar === "mainDashboard" ? "#1A56DB" : "#6B7280"}
+              />
+            </Tooltip>
+          </li>
           <li
             onClick={() => handleActiveNavbar("location")}
             className={`m-3 p-2 flex items-center justify-center rounded-lg ${
@@ -187,6 +207,20 @@ const Navbar = () => {
               {t("Roster")}
             </li>
           )}
+          <li
+            onClick={() => handleActiveNavbar("mainDashboard")}
+            className={`m-3 pe-2 ps-3 py-2 flex items-center rounded-lg ${
+              activeNavbar === "mainDashboard"
+                ? "bg-[#E1EFFE] text-[#4C6AF7]"
+                : "text-[#6B7280]"
+            }`}
+          >
+            <RxDashboard
+              className="w-5 h-5 me-3"
+              color={activeNavbar === "mainDashboard" ? "#1A56DB" : "#6B7280"}
+            />
+            {t("Main Dashboard")}
+          </li>
           <li
             onClick={() => handleActiveNavbar("location")}
             className={`m-3 pe-2 ps-3 py-2 items-center rounded-lg ${
