@@ -41,7 +41,7 @@ const Filter = ({
 
   return (
     <div className="text-sm text-primary">
-      <div className="flex items-center gap-5">
+      <div className="flex mb-2 items-center gap-5">
         <div className="flex items-center">
           <input
             type="radio"

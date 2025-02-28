@@ -19,21 +19,13 @@ const HIPdashboard = () => {
     tags: [],
   });
 
-  const globalSearch = useSelector((state) => state.globalSearch);
   const allPatientVisit = useSelector((state) => state.patientVisitList);
-  const [patientVisitList, setPatientVisitList] = useState(allPatientVisit);
+  const { visits = [], total = 0 } = allPatientVisit || {};
 
   const handleInputChange = (e) => {
     const { value } = e.target || {};
     setSearchInput(value);
   };
-
-  useEffect(() => {
-    const newVisitList = allPatientVisit.filter((item) =>
-      item.name.toLowerCase().includes(searchInput.toLowerCase())
-    );
-    setPatientVisitList(newVisitList);
-  }, [globalSearch, searchInput, allPatientVisit]);
 
   const handleFilterChange = (e) => {
     const { name, value } = e.target || {};
@@ -62,6 +54,7 @@ const HIPdashboard = () => {
       value={{
         handleInputChange,
         searchInput,
+        currentPage,
         setIsFilterModalOpen,
         isFilterModalOpen,
         selectedFilters,
@@ -75,11 +68,11 @@ const HIPdashboard = () => {
           <HIPdashboardHeader />
         </div>
         <div className="w-full">
-          <FilteredList patientVisitList={patientVisitList} />
+          <FilteredList patientVisitList={visits} />
         </div>
         <div className="py-3 px-3 shadow border-t absolute  w-full bg-white">
           <Pagination
-            totalRecords={patientVisitList.length}
+            totalRecords={total}
             countsPerPage={10}
             currentPage={currentPage}
             setCurrentPage={setCurrentPage}

@@ -79,8 +79,8 @@ const MainDashboard = () => {
   } = mainDashboardKPI || {};
 
   return (
-    <div className="text-sm flex  py-5 px-10 text-primary">
-      <div className="grid w-[75%] h-1/2 me-5 grid-cols-3 gap-5">
+    <div className="text-sm flex  py-5 px-5 text-primary">
+      <div className="grid w-[73%] h-1/2 me-5 grid-cols-3 gap-5">
         <div
           className="flex p-5 flex-shrink-0 flex-col text-center justify-center items-center"
           style={{
@@ -202,7 +202,7 @@ const MainDashboard = () => {
         </div>
       </div>
 
-      <div className="border w-[25%] p-5 shadow  border-[#EAF1FF]">
+      <div className="border w-[27%] p-5 shadow  border-[#EAF1FF]">
         <div className="mb-1">{t("MMU")}</div>
         <div>
           <Select

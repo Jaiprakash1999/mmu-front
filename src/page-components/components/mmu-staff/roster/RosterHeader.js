@@ -3,7 +3,7 @@ import ParchaaHip from "../../../../images/parchaaHip.svg";
 import Bell from "../../../../images/bell.svg";
 import { useDispatch } from "react-redux";
 
-import SearchInput from "../../../common-components/SearchInput";
+// import SearchInput from "../../../common-components/SearchInput";
 // import TertiaryButton from "../../../common-components/Buttons/TertiaryButton";
 import { useTranslation } from "react-i18next";
 import { useSelector } from "react-redux";
@@ -11,7 +11,7 @@ import { setActiveNavbarTab } from "../../../../redux-store/slice/activeNavbarSl
 import { clearNotifications } from "../../../../redux-store/slice/notificationSlice";
 import { useState } from "react";
 import UserProfile from "../../user-profile/UserProfile";
-import { setSearchRoster } from "../../../../redux-store/slice/searchRosterSlice";
+// import { setSearchRoster } from "../../../../redux-store/slice/searchRosterSlice";
 
 const RosterHeader = () => {
   const { t } = useTranslation();
@@ -24,11 +24,11 @@ const RosterHeader = () => {
     dispatch(clearNotifications());
   };
 
-  const searchRoster = useSelector((state) => state.searchRoster);
+  // const searchRoster = useSelector((state) => state.searchRoster);
 
-  const handleSearchChange = (event) => {
-    dispatch(setSearchRoster(event.target.value));
-  };
+  // const handleSearchChange = (event) => {
+  //   dispatch(setSearchRoster(event.target.value));
+  // };
 
   return (
     <div className="fixed border-b w-full bg-white p-1">
@@ -39,11 +39,11 @@ const RosterHeader = () => {
         </div>
 
         <div className="w-[40%]">
-          <SearchInput
+          {/* <SearchInput
             placeholder="Search users by Name and Role"
             onChange={handleSearchChange}
             inputValue={searchRoster}
-          />
+          /> */}
         </div>
         <div className="flex items-center justify-end">
           {/* <TertiaryButton buttonName="Export User Data CSV" /> */}

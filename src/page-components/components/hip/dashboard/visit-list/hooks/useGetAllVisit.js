@@ -11,16 +11,9 @@ const useGetAllVisit = () => {
   const currentDate = useSelector((state) => state.patientVisitDate);
   const [isPatientVisitLoading, setIsPatientVisitLoading] = useState(true);
   const filterState = useContext(filterListContext);
-  const { selectedFilters } = filterState || {};
+  const { selectedFilters, currentPage } = filterState || {};
 
-  const {
-    visitStatus = [],
-    visitType = [],
-    tags = [],
-    department = [],
-    serviceType = [],
-    gender = [],
-  } = selectedFilters || {};
+  const { visitStatus = [], tags = [], gender = [] } = selectedFilters || {};
 
   const params = useMemo(() => {
     const searchParams = new URLSearchParams();
@@ -31,22 +24,20 @@ const useGetAllVisit = () => {
     };
     searchParams.append("visitDate", currentDate);
     appendArrayToParams("visitStatus", visitStatus);
-    appendArrayToParams("visitType", visitType);
     appendArrayToParams("tags", tags);
     appendArrayToParams("gender", gender);
-    appendArrayToParams("department", department);
-    appendArrayToParams("serviceType", serviceType);
+
+    // Check if any filter is applied
+    const isAnyFilterApplied =
+      visitStatus.length || tags.length || gender.length;
+
+    // Append page only if no filter is applied
+    if (!isAnyFilterApplied) {
+      searchParams.append("page", currentPage - 1);
+    }
 
     return searchParams;
-  }, [
-    currentDate,
-    visitStatus,
-    visitType,
-    tags,
-    department,
-    gender,
-    serviceType,
-  ]);
+  }, [currentDate, visitStatus, tags, gender, currentPage]);
 
   const getAllPatientVisit = useCallback(async () => {
     try {
@@ -61,7 +52,7 @@ const useGetAllVisit = () => {
           },
         }
       );
-      dispatch(setPatientVisitList(res.data.visits));
+      dispatch(setPatientVisitList(res.data));
     } catch (error) {
       console.error(error, "error");
       const errorMessage = error.response?.data?.message;

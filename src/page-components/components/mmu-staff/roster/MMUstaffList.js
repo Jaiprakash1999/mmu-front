@@ -9,7 +9,7 @@ import { USER_TYPE } from "../../../utils/userType";
 
 const MMUstaffList = ({
   setActiveComponent = () => {},
-  getPatientList = () => {},
+  setSelectedHeadID = () => {},
   setSelectedItem = () => {},
 }) => {
   const { t } = useTranslation();
@@ -21,7 +21,7 @@ const MMUstaffList = ({
 
   const onPatientList = (item) => {
     const { id } = item || {};
-    getPatientList(id);
+    setSelectedHeadID(id);
     setSelectedItem(item);
     setActiveComponent("patient_list");
   };

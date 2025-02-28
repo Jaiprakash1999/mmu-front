@@ -2,7 +2,6 @@ import React, { useEffect, useState } from "react";
 import PatientDetailsHeader from "./PatientDetailsHeader";
 import PrescriptionDetails from "./PrescriptionDetails";
 import SelectPrescriptionTemplate from "../../doctor/create-prescription/SelectPrescriptionTemplate";
-import PastPrescription from "./PastPrescription";
 import Eye from "../../../../images/eye.svg";
 import ClipboardList from "../../../../images/clipboard-list.svg";
 import { useNavigate } from "react-router-dom";
@@ -25,7 +24,7 @@ const CreatePrescription = () => {
   const isSaveTemplate = useSelector((state) => state.isSaveTemplate);
   const dispatch = useDispatch();
 
-  const activeTab = useSelector((state) => state.activeDoctorTab.activeTab);
+  // const activeTab = useSelector((state) => state.activeDoctorTab.activeTab);
   const prescriptionData = useSelector((state) => state.prescriptionData);
   const { rxList = [] } = prescriptionData || {};
 
@@ -60,15 +59,16 @@ const CreatePrescription = () => {
       </div>
       <div className="flex pt-20 w-full">
         <div
-          className={`${activeTab !== null ? "w-[71%]" : "w-[96%]"} mr-auto"`}
+          // className={`${activeTab !== null ? "w-[71%]" : "w-[96%]"} mr-auto"`}
+          className={`w-[96%] mr-auto"`}
         >
           <PrescriptionDetails />
         </div>
-        {activeTab === "Rx" ? (
+        {/* {activeTab === "Rx" ? (
           <div className="w-[25%] fixed right-14">
             <PastPrescription />
           </div>
-        ) : null}
+        ) : null} */}
 
         <div className="fixed ml-auto -mt-4 z-40 h-full right-0">
           <DoctorSideBar />
@@ -84,9 +84,8 @@ const CreatePrescription = () => {
       ) : null}
       <div
         style={{ boxShadow: "0px 0px 4px rgba(0, 0, 0, 0.1)" }}
-        className={`flex bottom-0 text-sm mr-auto justify-between py-2 px-4 items-center bg-white fixed ${
-          activeTab !== null ? "w-[71%]" : "w-[96%]"
-        }`}
+        className={`flex bottom-0 text-sm mr-auto justify-between py-2 px-4 items-center bg-white fixed w-[96%]
+        `}
       >
         <button
           onClick={onClear}

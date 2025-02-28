@@ -66,6 +66,7 @@ const PatientList = () => {
   const { patientList, onShowMore, isPatientListLoading, getPatientList } =
     useGetAllPatient({
       inputValue,
+      currentPage,
     });
   const { onDelete, isPatientDeleting } = useDeletePatient({ getPatientList });
   const { onUpdate, isUpdating } = useUpdatePatientDetail({

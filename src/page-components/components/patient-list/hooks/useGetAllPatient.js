@@ -3,7 +3,7 @@ import { useCallback, useEffect, useState } from "react";
 import { toast } from "react-toastify";
 const { REACT_APP_API_KEY } = process.env;
 
-const useGetAllPatient = ({ inputValue = "" }) => {
+const useGetAllPatient = ({ inputValue = "", currentPage }) => {
   const [patientList, setPatientList] = useState([]);
   const [isPatientListLoading, setIsPatientListLoading] = useState(false);
 
@@ -15,6 +15,7 @@ const useGetAllPatient = ({ inputValue = "" }) => {
         {
           params: {
             query: inputValue,
+            page: currentPage,
           },
           headers: {
             Authorization: `Bearer ${token}`,
@@ -42,7 +43,7 @@ const useGetAllPatient = ({ inputValue = "" }) => {
       }
     }
     setIsPatientListLoading(false);
-  }, [inputValue]);
+  }, [inputValue, currentPage]);
 
   const onShowMore = async (id) => {
     try {
@@ -86,7 +87,7 @@ const useGetAllPatient = ({ inputValue = "" }) => {
 
   useEffect(() => {
     getPatientList();
-  }, [getPatientList, inputValue]);
+  }, [getPatientList, inputValue, currentPage]);
 
   return {
     patientList,

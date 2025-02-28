@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React from "react";
 import ListLoader from "../../../common-components/ListLoader";
 import backArrow from "../../../../images/back_arrow.svg";
 import Pagination from "../../../common-components/Pagination";
@@ -18,14 +18,16 @@ const STATUS_COLOR_MAPPING = {
 
 const PatientListOfMMUhead = ({
   setActiveComponent = () => {},
-  patientList = [],
+  patientList = {},
   isPatientListLoading = false,
   selectedItem = {},
   setSelectedItem = () => {},
+  currentPage,
+  setCurrentPage = () => {},
 }) => {
-  const [currentPage, setCurrentPage] = useState(1);
   const { t } = useTranslation();
   const { userType, name } = selectedItem || {};
+  const { visits = [], total } = patientList || {};
   const handleBack = () => {
     setSelectedItem({});
     setActiveComponent("staff");
@@ -74,7 +76,7 @@ const PatientListOfMMUhead = ({
             {isPatientListLoading ? (
               <ListLoader />
             ) : (
-              patientList.map((item, index) => {
+              visits.map((item, index) => {
                 const {
                   name = "",
                   address = "",
@@ -125,7 +127,7 @@ const PatientListOfMMUhead = ({
         style={{ boxShadow: "0px 0px 1px rgba(0,0,0,0.2)" }}
       >
         <Pagination
-          totalRecords={patientList.length}
+          totalRecords={total}
           currentPage={currentPage}
           setCurrentPage={setCurrentPage}
         />

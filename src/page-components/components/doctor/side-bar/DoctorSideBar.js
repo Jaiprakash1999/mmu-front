@@ -1,14 +1,15 @@
 import React from "react";
-import Rx from "../../../../images/Rx.svg";
+import Rx from "../../../../images/pdfShowIcon.svg";
 import { useDispatch, useSelector } from "react-redux";
 import { setActiveDoctorTab } from "../../../../redux-store/slice/activeDoctorTab";
-
+import samplePdf from "../../../../pdf/sample.pdf";
 const DoctorSideBar = () => {
   const dispatch = useDispatch();
 
   const activeTab = useSelector((state) => state.activeDoctorTab.activeTab);
 
   const handleActiveTab = (tab) => {
+    window.open(samplePdf, "_blank");
     dispatch(setActiveDoctorTab(tab));
   };
 
@@ -25,7 +26,7 @@ const DoctorSideBar = () => {
         <button
           onClick={() => handleActiveTab(activeTab === "Rx" ? null : "Rx")}
         >
-          <img src={Rx} alt="Rx" />
+          <img src={Rx} alt="Rx" height={24} width={24} />
         </button>
       </div>
       <hr className="px-4 mt-1"></hr>

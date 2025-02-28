@@ -1,28 +1,28 @@
 import axios from "axios";
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { toast } from "react-toastify";
 
 const { REACT_APP_API_KEY } = process.env;
 
-const useGetPatientListOfMMUhead = () => {
+const useGetPatientListOfMMUhead = ({ currentPage, selectedHeadID }) => {
   const [patientList, setPatientList] = useState([]);
   const [isPatientListLoading, setIsPatientListLoading] = useState(false);
 
-  const getPatientList = useCallback(async (headId) => {
+  const getPatientList = useCallback(async () => {
     setIsPatientListLoading(true);
     try {
       const token = localStorage.getItem("authToken");
       const res = await axios.get(
         `${REACT_APP_API_KEY}/api/v1/mmu/visit/search`,
         {
-          params: { mmuHead: headId },
+          params: { mmuHead: selectedHeadID, page: currentPage - 1 },
           headers: {
             Authorization: `Bearer ${token}`,
             "ngrok-skip-browser-warning": "hgs",
           },
         }
       );
-      setPatientList(res.data?.visits);
+      setPatientList(res.data);
     } catch (error) {
       console.error(error, "error");
       const errorMessage = error.response?.data?.message;
@@ -43,7 +43,13 @@ const useGetPatientListOfMMUhead = () => {
     } finally {
       setIsPatientListLoading(false);
     }
-  }, []);
+  }, [currentPage, selectedHeadID]);
+
+  useEffect(() => {
+    if (selectedHeadID !== null) {
+      getPatientList();
+    }
+  }, [currentPage, getPatientList, selectedHeadID]);
 
   return {
     patientList,

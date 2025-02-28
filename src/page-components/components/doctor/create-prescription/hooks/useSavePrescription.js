@@ -167,8 +167,7 @@ const useSavePrescription = ({ method = "post", contentRef }) => {
           }
         }
 
-        const newData = await res.data?.reverse();
-        setPastPrescription(newData);
+        setPastPrescription(res.data);
       } catch (error) {
         console.error(error, "error");
         const errorMessage = error.response?.data?.message;
