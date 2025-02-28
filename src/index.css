@@ -12,9 +12,7 @@ code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
     monospace;
 } */
-body {
-  background-color: "#F8FAFE";
-}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
