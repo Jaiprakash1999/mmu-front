@@ -437,7 +437,7 @@ const MainDashboard = () => {
 
         <div className="flex justify-end mt-5">
           <PrimaryButton
-            buttonName="Apply"
+            buttonName={t("Apply")}
             onClick={() => getMainDashboardKPI()}
             disabled={isMainKPIloading}
           />

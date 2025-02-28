@@ -45,7 +45,7 @@ const HealthRecordButton = ({ setActiveHealthTab = () => {} }) => {
           onClick={() => setActiveHealthTab("pergnancy_overview")}
           width="min-w-40"
           showIcon
-          buttonName={t("Base Line & Pergnancy overview")}
+          buttonName={t("Pergnancy overview")}
           paddingX=""
         />
 

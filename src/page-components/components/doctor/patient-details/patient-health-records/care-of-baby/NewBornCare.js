@@ -5,7 +5,7 @@ const NewBornCare = ({ careOfBabyInfo = {}, handleBabyCare = () => {} }) => {
   const { t } = useTranslation();
   return (
     <div className="mt-5 text-sm text-primary">
-      <h1 className="mb-2 font-medium">{t("New Born Care ")}</h1>
+      <h1 className="mb-2 font-medium">{t("New Born Care")}</h1>
       <div className="grid grid-cols-3 w-full gap-x-5 gap-y-2">
         <div className="w-full">
           <div className="mb-1">{t("Date & time of first examination")}</div>
@@ -102,7 +102,7 @@ const NewBornCare = ({ careOfBabyInfo = {}, handleBabyCare = () => {} }) => {
                 value={true}
                 checked={careOfBabyInfo.dryBaby === true}
               />
-              {t("Yes ")}
+              {t("Yes")}
             </label>
             <label className="flex items-center gap-2">
               <input
@@ -127,7 +127,7 @@ const NewBornCare = ({ careOfBabyInfo = {}, handleBabyCare = () => {} }) => {
                 value={true}
                 checked={careOfBabyInfo.keptWarm === true}
               />
-              {t("Yes ")}
+              {t("Yes")}
             </label>
             <label className="flex items-center gap-2">
               <input
@@ -152,7 +152,7 @@ const NewBornCare = ({ careOfBabyInfo = {}, handleBabyCare = () => {} }) => {
                 value={true}
                 checked={careOfBabyInfo.dontBath === true}
               />
-              {t("Yes ")}
+              {t("Yes")}
             </label>
             <label className="flex items-center gap-2">
               <input
@@ -180,7 +180,7 @@ const NewBornCare = ({ careOfBabyInfo = {}, handleBabyCare = () => {} }) => {
                 value={true}
                 checked={careOfBabyInfo.wrappedCloseToMother === true}
               />
-              {t("Yes ")}
+              {t("Yes")}
             </label>
             <label className="flex items-center gap-2">
               <input
@@ -205,7 +205,7 @@ const NewBornCare = ({ careOfBabyInfo = {}, handleBabyCare = () => {} }) => {
                 value={true}
                 checked={careOfBabyInfo.exclusivelyBreastfed === true}
               />
-              {t("Yes ")}
+              {t("Yes")}
             </label>
             <label className="flex items-center gap-2">
               <input
@@ -230,7 +230,7 @@ const NewBornCare = ({ careOfBabyInfo = {}, handleBabyCare = () => {} }) => {
                 value={true}
                 checked={careOfBabyInfo.cordCare === true}
               />
-              {t("Yes ")}
+              {t("Yes")}
             </label>
             <label className="flex items-center gap-2">
               <input

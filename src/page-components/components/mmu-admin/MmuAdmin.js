@@ -46,7 +46,7 @@ const MmuAdmin = () => {
       />
       <div className="flex justify-end my-2">
         <PrimaryButton
-          buttonName="Apply"
+          buttonName={t("Apply")}
           onClick={() => getVisitKPI()}
           disabled={isVisitKPIloading}
         />

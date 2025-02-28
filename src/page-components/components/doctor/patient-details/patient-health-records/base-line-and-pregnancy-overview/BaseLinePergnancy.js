@@ -21,7 +21,7 @@ const BaseLinePergnancy = ({
             </div>
           ) : (
             forms?.map((pregnancy, index) => {
-              const { id, createdAt, createdBy } = pregnancy || {};
+              const { id, dateCreated, createdBy } = pregnancy || {};
               return (
                 <div
                   className="grid grid-cols-5 border-b last:border-b-0 px-5 py-2"
@@ -30,11 +30,13 @@ const BaseLinePergnancy = ({
                 >
                   <div>{index === 0 ? t("Pregnancy Record") : null} </div>
                   <div>{index + 1}</div>
-                  <div>{`${t("pregnancy")}.${moment(createdAt).format(
+                  <div>{`${t("pregnancy")}.${moment(dateCreated).format(
                     "DD.MM.YYYY"
                   )}`}</div>
                   <div>{createdBy}</div>
-                  <div>{moment(createdAt).format("DD/MM/YYYY | hh:mm A")} </div>
+                  <div>
+                    {moment(dateCreated).format("DD/MM/YYYY | hh:mm A")}{" "}
+                  </div>
                 </div>
               );
             })

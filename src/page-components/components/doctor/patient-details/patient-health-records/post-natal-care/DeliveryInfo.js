@@ -47,7 +47,7 @@ const DeliveryInfo = ({
               value="Normal"
               checked={postNatalCare.deliveryType === "Normal"}
             />
-            {t("Normal ")}
+            {t("Normal")}
           </label>
           <label className="flex items-center gap-2">
             <input
@@ -72,7 +72,7 @@ const DeliveryInfo = ({
               value="Male"
               checked={postNatalCare.babySex === "Male"}
             />
-            {t("Male ")}
+            {t("Male")}
           </label>
           <label className="flex items-center gap-2">
             <input
@@ -108,7 +108,7 @@ const DeliveryInfo = ({
               value={true}
               checked={postNatalCare.criedImmediatelyAfterBirth === true}
             />
-            {t("Yes ")}
+            {t("Yes")}
           </label>
           <label className="flex items-center gap-2">
             <input
@@ -126,7 +126,7 @@ const DeliveryInfo = ({
         <div className="flex items-center">
           {t("Initiated exclusive breastfeeding within 1 hour of birth")}
           <span className="text-secondary text-xs ms-1">
-            {t("*(Three extra visits if birth weight < 2.5kg)")}
+            *({t("Three extra visits if birth weight < 2.5kg")})
           </span>
         </div>
         <div className="flex items-center gap-10 mt-1 border-[#D1D5DB]">

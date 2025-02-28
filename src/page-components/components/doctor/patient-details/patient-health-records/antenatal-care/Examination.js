@@ -37,7 +37,7 @@ const Examination = ({
         <div className="">
           <div className="border-b text-center">
             <div> {t("Breasts")}</div>
-            <div>{t("(check for inverted nipple)")}</div>
+            <div>({t("check for inverted nipple")})</div>
           </div>
           <div>
             <input

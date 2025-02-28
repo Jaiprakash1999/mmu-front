@@ -307,7 +307,7 @@ const AddAntenatalPeriodicCare = ({
               onClick={onReset}
             />
             <PrimaryButton
-              buttonName={t("Submit")}
+              buttonName={t("Save")}
               width="w-fit"
               onClick={
                 isEditable

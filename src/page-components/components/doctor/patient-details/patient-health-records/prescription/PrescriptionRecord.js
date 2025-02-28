@@ -20,7 +20,7 @@ const PrescriptionRecord = ({
             </div>
           ) : (
             forms?.map((prescription, index) => {
-              const { id, createdAt, createdBy } = prescription || {};
+              const { id, dateCreated, createdBy } = prescription || {};
               return (
                 <div
                   className="grid grid-cols-5 border-b last:border-b-0 px-5 py-2"
@@ -29,11 +29,13 @@ const PrescriptionRecord = ({
                 >
                   <div>{index === 0 ? t("Prescription Record") : null} </div>
                   <div>{index + 1}</div>
-                  <div>{`${t("prescription")}.${moment(createdAt).format(
+                  <div>{`${t("prescription")}.${moment(dateCreated).format(
                     "DD.MM.YYYY"
                   )}`}</div>
                   <div>{createdBy}</div>
-                  <div>{moment(createdAt).format("DD/MM/YYYY | hh:mm A")} </div>
+                  <div>
+                    {moment(dateCreated).format("DD/MM/YYYY | hh:mm A")}{" "}
+                  </div>
                 </div>
               );
             })

@@ -22,7 +22,7 @@ const WellnessRecords = ({
             </div>
           ) : (
             forms?.map((wellness, index) => {
-              const { id, createdAt, createdBy } = wellness || {};
+              const { id, dateCreated, createdBy } = wellness || {};
               return (
                 <div
                   className="grid grid-cols-5 border-b last:border-b-0 px-5 py-2"
@@ -31,11 +31,13 @@ const WellnessRecords = ({
                 >
                   <div>{index === 0 ? t("Vitals Record") : null} </div>
                   <div>{index + 1}</div>
-                  <div>{`${t("vitals")}.${moment(createdAt).format(
+                  <div>{`${t("vitals")}.${moment(dateCreated).format(
                     "DD.MM.YYYY"
                   )}`}</div>
                   <div>{createdBy}</div>
-                  <div>{moment(createdAt).format("DD/MM/YYYY | hh:mm A")} </div>
+                  <div>
+                    {moment(dateCreated).format("DD/MM/YYYY | hh:mm A")}{" "}
+                  </div>
                 </div>
               );
             })

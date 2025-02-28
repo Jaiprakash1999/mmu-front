@@ -24,7 +24,7 @@ const AntenatalVisitsForm = ({
       </div>
       <div className="flex w-full">
         <div className="border w-full overflow-x-scroll flex">
-          <div className="w-1/4">
+          <div className="w-1/3">
             <div className="p-2.5 border-[#D1D5DB] border">{t("Day")}</div>
             <div className="p-2.5 border-[#D1D5DB] border">{t("Date")}</div>
             <div className="p-2.5 border-[#D1D5DB] border">
@@ -42,11 +42,9 @@ const AntenatalVisitsForm = ({
             <div className="p-2.5 border-[#D1D5DB] border">
               {t("Blood Pressure ( --/-- mmHg)")}
             </div>
-            <div className="p-2.5 border-[#D1D5DB] border">{t("Pallor)")}</div>
-            <div className="p-2.5 border-[#D1D5DB] border">{t("Oedema)")}</div>
-            <div className="p-2.5 border-[#D1D5DB] border">
-              {t("Jaundice)")}
-            </div>
+            <div className="p-2.5 border-[#D1D5DB] border">{t("Pallor")}</div>
+            <div className="p-2.5 border-[#D1D5DB] border">{t("Oedema")}</div>
+            <div className="p-2.5 border-[#D1D5DB] border">{t("Jaundice")}</div>
             <div className="font-medium p-2.5 border-r-0 border-[#D1D5DB] border">
               {t("Abdominal Examination")}
             </div>
@@ -238,7 +236,7 @@ const AntenatalVisitsForm = ({
                         value="NORMAL"
                         checked={item.fetalMovements === "NORMAL"}
                       />
-                      {t("Normal ")}
+                      {t("Normal")}
                     </label>
                     <label className="flex items-center mt-1 gap-2">
                       <input

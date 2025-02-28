@@ -40,10 +40,10 @@ const PostPartumCare = ({
             <div className="p-2.5 border-[#D1D5DB] border">
               {t("Temperature (C)")}
             </div>
-            <div className="p-5 border-[#D1D5DB] border">{t("Breasts)")}</div>
-            <div className="p-5 border-[#D1D5DB] border">{t("Nipples)")}</div>
+            <div className="p-5 border-[#D1D5DB] border">{t("Breasts")}</div>
+            <div className="p-5 border-[#D1D5DB] border">{t("Nipples")}</div>
             <div className="p-5 border-[#D1D5DB] border">
-              {t("Uterus tenderness)")}
+              {t("Uterus tenderness")}
             </div>
             <div className="p-5 border-[#D1D5DB] border">
               {t("Bleeding P/V")}
@@ -159,7 +159,7 @@ const PostPartumCare = ({
                         value="SOFT"
                         checked={item.breasts === "SOFT"}
                       />
-                      {t("Soft ")}
+                      {t("Soft")}
                     </label>
                     <label className="flex items-center mt-1 gap-2">
                       <input
@@ -203,7 +203,7 @@ const PostPartumCare = ({
                         value="PRESENT"
                         checked={item.uterusTenderness === "PRESENT"}
                       />
-                      {t("Present ")}
+                      {t("Present")}
                     </label>
                     <label className="flex items-center mt-1 gap-2">
                       <input

@@ -99,8 +99,6 @@ const AddVaccineForm = ({
     setIsEditable(true);
   };
 
-  console.log(vaccinationInfo, "vaccine");
-
   return (
     <div className="text-sm text-primary">
       <Modal
@@ -421,7 +419,7 @@ const AddVaccineForm = ({
                   onClick={onReset}
                 />
                 <PrimaryButton
-                  buttonName={t("Submit")}
+                  buttonName={t("Save")}
                   width="w-fit"
                   onClick={
                     isEditable

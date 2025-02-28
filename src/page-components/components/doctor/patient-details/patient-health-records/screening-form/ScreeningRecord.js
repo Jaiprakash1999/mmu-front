@@ -21,7 +21,7 @@ const ScreeningRecord = ({
             </div>
           ) : (
             forms?.map((screening, index) => {
-              const { id, createdAt, createdBy } = screening || {};
+              const { id, dateCreated, createdBy } = screening || {};
               return (
                 <div
                   className="grid grid-cols-5 border-b last:border-b-0 px-5 py-2"
@@ -30,11 +30,13 @@ const ScreeningRecord = ({
                 >
                   <div>{index === 0 ? t("Screening Form") : null} </div>
                   <div>{index + 1}</div>
-                  <div>{`${t("screening")}.${moment(createdAt).format(
+                  <div>{`${t("screening")}.${moment(dateCreated).format(
                     "DD.MM.YYYY"
                   )}`}</div>
                   <div>{createdBy}</div>
-                  <div>{moment(createdAt).format("DD/MM/YYYY | hh:mm A")} </div>
+                  <div>
+                    {moment(dateCreated).format("DD/MM/YYYY | hh:mm A")}{" "}
+                  </div>
                 </div>
               );
             })

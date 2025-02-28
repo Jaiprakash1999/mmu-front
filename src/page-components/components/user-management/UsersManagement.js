@@ -100,7 +100,7 @@ const UsersManagement = () => {
                           buttonName={
                             isUserDeleting && selectedId === id
                               ? "Deleting"
-                              : "Delete"
+                              : t("Delete")
                           }
                           onClick={() => {
                             setSelectedId(id);

@@ -42,7 +42,7 @@ const PatientListOfMMUhead = ({
             </button>
             <h1 className="ms-5">{t("Patient List")}</h1>
           </div>
-          <TertiaryButton buttonName="Export User Data CSV" />
+          <TertiaryButton buttonName={t("Export User Data CSV")} />
         </div>
         <div className="flex text-base items-center mb-5">
           <div className="flex items-center">

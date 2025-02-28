@@ -29,18 +29,11 @@ const AddScreeningForm = ({
     labInvestigations: selectedLabInvestigation = [],
   } = selectedRecord || {};
 
-  // const [screeningFormInfo, setScreeningFormInfo] = useState({
-  //   labTest:
-  //     selectedLabInvestigation.length === 0
-  //       ? [{ labInvestigation: "", result: null, note: "" }]
-  //       : selectedLabInvestigation,
-  //   diagnosis: selectedDiagnosis,
-  // });
-
   const [screeningFormInfo, setScreeningFormInfo] = useState({
     labTest: selectedLabInvestigation,
     diagnosis: selectedDiagnosis,
   });
+
   const handleChange = (e) => {
     const { name, value } = e.target || {};
     setScreeningFormInfo((prev) => ({ ...prev, [name]: value }));
@@ -70,8 +63,6 @@ const AddScreeningForm = ({
     setSelectedRecord({});
     setIsEditable(true);
   };
-
-  console.log(selectedRecord, "labtest");
 
   return (
     <div className="text-sm text-[#2D2E33">
@@ -103,8 +94,6 @@ const AddScreeningForm = ({
                         onChange={handleChange}
                         defaultOptions={{ label: diagnosis, value: diagnosis }}
                         allowPressEnter={true}
-                        // isOnClear={isOnClear}
-                        // setIsOnClear={setIsOnClear}
                         placeholder={t("Type")}
                         className="focus:outline-none text-[#2D2E33] font-normal bg-[#F9FAFB] placeholder:font-normal rounded-lg ps-4 pe-2 border placeholder:text-[#9CA3AF] border-[#D1D5DB] text-sm py-2 w-full focus:border-[#2D2E33]"
                       />
@@ -132,7 +121,7 @@ const AddScreeningForm = ({
                   </div>
                 </div>
               </div>
-              {/* {isEditable ? ( */}
+
               <div className="flex gap-5 justify-end">
                 <TertiaryButton
                   buttonName={t("Reset")}
@@ -150,7 +139,6 @@ const AddScreeningForm = ({
                   disabled={isAddingScreeing}
                 />
               </div>
-              {/* ) : null} */}
             </div>
           </div>
         </div>

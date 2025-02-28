@@ -45,7 +45,7 @@ const GeneralExamination = ({
               {t("Eyes of the baby")}
             </div>
             <div className="p-2.5 border-[#D1D5DB] border">
-              {t("Skin of the baby (any pustles)")}
+              {t("Skin of the baby (any pustules)")}
             </div>
             <div className="p-8 border-[#D1D5DB] border">
               {t("Redness or cracks on skinfolds")}

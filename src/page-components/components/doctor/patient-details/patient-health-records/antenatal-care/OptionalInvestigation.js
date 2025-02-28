@@ -34,7 +34,7 @@ const OptionalInvestigation = ({
         </div>
       </div>
       <h1 className="text-base mt-2 mb-1 uppercase">
-        {t("Optional Investigaiton")}
+        {t("Optional Investigation")}
       </h1>
       <div className="grid grid-cols-2 w-full gap-x-5 gap-y-2">
         <div>

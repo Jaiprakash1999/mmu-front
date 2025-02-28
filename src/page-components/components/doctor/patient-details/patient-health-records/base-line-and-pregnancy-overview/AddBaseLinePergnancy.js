@@ -144,8 +144,6 @@ const AddBaseLinePergnancy = ({
     setIsEditable(true);
   };
 
-  console.log(pregnancyRecord, "vaccine");
-
   return (
     <div className="text-sm text-primary">
       <Modal
@@ -186,7 +184,7 @@ const AddBaseLinePergnancy = ({
                 </div>
               </div>
               <div>
-                <div>{t("Mark below if completed:")}</div>
+                <div>{t("Mark below if completed")}:</div>
                 <label className="flex my-2.5 items-center gap-2">
                   <input
                     type="checkbox"
@@ -227,7 +225,7 @@ const AddBaseLinePergnancy = ({
                     value="Live Birth"
                     checked={pregnancyRecord.pregnancyOutcome === "Live Birth"}
                   />
-                  {t("Live Birth ")}
+                  {t("Live Birth")}
                 </label>
                 <label className="flex items-center mt-1 gap-2">
                   <input
@@ -437,7 +435,7 @@ const AddBaseLinePergnancy = ({
 
             <div className="grid grid-cols-3 mt-2 gap-x-5 gap-y-2 items-center">
               <div>
-                <div className="mb-1">Bank & Branch Name</div>
+                <div className="mb-1">{t("Bank & Branch Name")}</div>
                 <input
                   type="text"
                   name="bankName"
@@ -595,13 +593,13 @@ const AddBaseLinePergnancy = ({
                     onChange={(e) => handlePergnancyChange(e, "birthRecord")}
                     type="number"
                     value={pregnancyRecord.birthRecord.birthWeightInKg}
-                    placeholder="Weight"
+                    placeholder={t("Weight")}
                     className="border border-r-0 rounded-r-none w-[90%] bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
                   />
                   <input
                     className="border w-10 border-l-0 rounded-l-none bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB]"
                     type="text"
-                    value="Kg"
+                    value={t("Kg")}
                     readOnly
                   />
                 </div>
@@ -614,7 +612,7 @@ const AddBaseLinePergnancy = ({
                   openTopPosition="top-2"
                   closeTopPosition="top-2"
                   onChange={(e) => handlePergnancyChange(e, "birthRecord")}
-                  placeholder="Gender "
+                  placeholder={t("Gender")}
                   upIcon={faAngleUp}
                   defaultOption={{
                     label: pregnancyRecord.birthRecord.gender,
@@ -627,7 +625,7 @@ const AddBaseLinePergnancy = ({
               </div>
 
               <div className=" gap-y-1">
-                <div className="mb-1">{t("Birth Registration No.")}</div>
+                <div className="mb-1">{t("Birth Registration No")}.</div>
                 <input
                   type="text"
                   name="birthRegistrationNumber"
@@ -663,12 +661,12 @@ const AddBaseLinePergnancy = ({
                   }
                   name="anmName"
                   value={pregnancyRecord.instituteIdentification.anmName}
-                  placeholder="ANM Name"
+                  placeholder={t("ANM Name")}
                   className="border  w-full bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
                 />
               </div>
               <div>
-                <div className="mb-1">ANM Contact</div>
+                <div className="mb-1">{t("ANM Contact")}</div>
                 <input
                   type="text"
                   name="anmContact"
@@ -760,7 +758,7 @@ const AddBaseLinePergnancy = ({
               onClick={onReset}
             />
             <PrimaryButton
-              buttonName={t("Submit")}
+              buttonName={t("Save")}
               width="w-fit"
               onClick={
                 isEditable
