@@ -55,7 +55,7 @@ const Welcome = () => {
             activeDrawer.userDrawer ||
             activeDrawer.checkInDrawer ||
             activeNavbar !== "home"
-              ? "w-[95.8%]"
+              ? "w-[94.8%]"
               : "w-[85%]"
           } ml-auto`}
         >

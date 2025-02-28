@@ -7,6 +7,7 @@ import useDebounceQuery from "./dobounce/useDebounceQuery";
 import { startCase } from "../utils/startCase";
 import { setDashboardDrawer } from "../../redux-store/slice/checkInDrawerSlice";
 import RenderTooltipComponent from "./RenderTooltipComponent";
+import { useTranslation } from "react-i18next";
 
 const SearchAndSelect = ({
   placeholder = "Select an option",
@@ -25,6 +26,7 @@ const SearchAndSelect = ({
   defaultOptions = {},
   allowPressEnter = true,
 }) => {
+  const { t } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
   const [inputValue, setInputValue] = useState("");
   const [selectedIndex, setSelectedIndex] = useState(-1);
@@ -186,7 +188,7 @@ const SearchAndSelect = ({
             })
           ) : (
             <div className="flex justify-center p-2">
-              Oops no results found !
+              {t("No matching data found !")}
             </div>
           )}
           <div className="-mx-4">

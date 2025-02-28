@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import Skeleton from "react-loading-skeleton";
 import { startCase } from "../utils/startCase";
 import useDebounceQuery from "./dobounce/useDebounceQuery";
+import { useTranslation } from "react-i18next";
 
 const SearchSelectFromAPI = ({
   width = "w-full",
@@ -18,6 +19,7 @@ const SearchSelectFromAPI = ({
   isOnClear = false,
   disabled = false,
 }) => {
+  const { t } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
   const [selectedIndex, setSelectedIndex] = useState(-1);
   const [inputValue, setInputValue] = useState(defaultOptions.label);
@@ -187,8 +189,8 @@ const SearchSelectFromAPI = ({
                   })}
                 </div>
               ) : (
-                <div className="flex justify-center p-2 text-red-600">
-                  Oops no results found !
+                <div className="flex justify-center p-2">
+                  {t("No matching data found !")}
                 </div>
               )}
             </>

@@ -7,6 +7,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import React, { useEffect, useRef, useState } from "react";
 import { useDispatch } from "react-redux";
 import { setAddNewPatientByAbha } from "../../redux-store/slice/addPatientByAbhaSlice";
+import { useTranslation } from "react-i18next";
 
 const SelectOrAddNew = ({
   placeholder = "Select an option",
@@ -24,6 +25,7 @@ const SelectOrAddNew = ({
   onChange = () => {},
   name = "",
 }) => {
+  const { t } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
   const [inputValue, setInputValue] = useState("");
   const dropDownRef = useRef(null);
@@ -125,8 +127,8 @@ const SelectOrAddNew = ({
               );
             })
           ) : (
-            <div className="flex justify-center p-2 text-red-600">
-              Oops no results found !
+            <div className="flex justify-center p-2">
+              {t("No matching data found !")}
             </div>
           )}
           <div>
@@ -141,7 +143,7 @@ const SelectOrAddNew = ({
                   <FontAwesomeIcon icon={faPlus} />
                 </span>
               )}
-              Add New Patient
+              {t("Add New Patient")}
             </button>
           </div>
         </div>

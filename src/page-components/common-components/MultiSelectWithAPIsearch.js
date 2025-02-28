@@ -210,8 +210,8 @@ const MultiSelectWithAPIsearch = ({
                   })}
                 </div>
               ) : (
-                <div className="flex justify-center p-2 text-red-600">
-                  {t("Oops no results found")} !
+                <div className="flex justify-center p-2">
+                  {t("No matching data found !")}
                 </div>
               )}
             </>

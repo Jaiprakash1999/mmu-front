@@ -10,6 +10,7 @@ import React, { memo, useEffect, useRef, useState } from "react";
 import { startCase } from "../utils/startCase";
 import tagCross from "../../images/tag_cross.svg";
 import { FORMAT_VISIT_TAGS } from "../utils/userType";
+import { useTranslation } from "react-i18next";
 
 const MultiSelectWithSearch = ({
   placeholder = "Select an option",
@@ -39,6 +40,7 @@ const MultiSelectWithSearch = ({
   closeTopPosition = "top-0.5",
   allowPressEnter = true,
 }) => {
+  const { t } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
   const [selectedOptions, setSelectedOptions] = useState(defaultOptions);
   const [inputValue, setInputValue] = useState("");
@@ -171,7 +173,7 @@ const MultiSelectWithSearch = ({
   }, [isOnClear]);
 
   return (
-    <div className="relative w-full" ref={dropDownRef}>
+    <div className="relative w-full text-primary text-sm" ref={dropDownRef}>
       <div
         onClick={() => {
           setIsOpen((prev) => !prev);
@@ -237,8 +239,8 @@ const MultiSelectWithSearch = ({
               );
             })
           ) : (
-            <div className="flex justify-center p-2 text-red-600">
-              Oops no results found !
+            <div className="flex justify-center p-2">
+              {t("No matching data found !")}
             </div>
           )}
         </div>
