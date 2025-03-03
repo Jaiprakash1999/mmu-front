@@ -19,11 +19,13 @@ const Filter = ({
 }) => {
   const [filterName, setFilterName] = useState("appointment");
   const { t } = useTranslation();
-  const { state, district, mondal } = useGetStateDistTehsil();
+  const { state, district, tehsil } = useGetStateDistTehsil();
   const { mondalList, isMondalListLoading, getMondalList } = useGetMondalList();
   const { gramPanchayatList, isGramPanchayatLoading, getGramPanchayat } =
-    useGetGramPanchayat();
-  const { habitatList, isHabitatLoading, getHabitatList } = useGetHabitat();
+    useGetGramPanchayat({ selectedFilter });
+  const { habitatList, isHabitatLoading, getHabitatList } = useGetHabitat({
+    selectedFilter,
+  });
 
   const handleFilterName = (e) => {
     setFilterName(e);
@@ -97,8 +99,6 @@ const Filter = ({
                   onChange={handleFilterChange}
                   defaultOptions={{}}
                   allowPressEnter={false}
-                  // isOnClear={isOnClear}
-                  // setIsOnClear={setIsOnClear}
                   placeholder={t("Type")}
                   className="focus:outline-none text-[#2D2E33] font-normal bg-[#F9FAFB] placeholder:font-normal rounded-lg ps-4 pe-2 border placeholder:text-[#9CA3AF] border-[#D1D5DB] text-sm py-1.5 w-full focus:border-[#2D2E33]"
                 />
@@ -113,14 +113,8 @@ const Filter = ({
                   isLoading={isHabitatLoading}
                   name="habitatName"
                   onChange={handleFilterChange}
-                  // defaultOptions={{
-                  //   label: patientInfo.habitat,
-                  //   value: patientInfo.habitat,
-                  //   id: patientInfo.habitatId,
-                  // }}
                   allowPressEnter={false}
-                  // isOnClear={isOnClear}
-                  // setIsOnClear={setIsOnClear}
+                  defaultOptions={{}}
                   placeholder={t("Type")}
                   className="focus:outline-none text-[#2D2E33] font-normal bg-[#F9FAFB] placeholder:font-normal rounded-lg ps-4 pe-2 border placeholder:text-[#9CA3AF] border-[#D1D5DB] text-sm py-1.5 w-full focus:border-[#2D2E33]"
                 />
@@ -177,7 +171,7 @@ const Filter = ({
                   downIcon={faAngleDown}
                   openTopPosition="top-1.5"
                   closeTopPosition="top-1.5"
-                  placeholder="State..."
+                  placeholder={t("State")}
                   onChange={handleFilterChange}
                 />
               </div>
@@ -192,27 +186,27 @@ const Filter = ({
                   downIcon={faAngleDown}
                   openTopPosition="top-1.5"
                   closeTopPosition="top-1.5"
-                  placeholder="State..."
+                  placeholder={t("District")}
                   onChange={handleFilterChange}
                 />
               </div>
             </div>
-            {/* <div>
-          <div className="mb-1">{t("Tehsil")}</div>
-          <div>
-            <Select
-              name="tehshil"
-              options={formatArray(tehsil)}
-              upIcon={faAngleUp}
-              downIcon={faAngleDown}
-              onChange={handleFilterChange}
-              openTopPosition="top-1.5"
-              closeTopPosition="top-1.5"
-              placeholder="Tehsil..."
-            />
-          </div>
-        </div> */}
             <div>
+              <div className="mb-1">{t("Mandal")}</div>
+              <div>
+                <Select
+                  name="tehshil"
+                  options={formatArray(tehsil)}
+                  upIcon={faAngleUp}
+                  downIcon={faAngleDown}
+                  onChange={handleFilterChange}
+                  openTopPosition="top-1.5"
+                  closeTopPosition="top-1.5"
+                  placeholder={t("Tehsil")}
+                />
+              </div>
+            </div>
+            {/* <div>
               <div className="mb-1">{t("Mandal")}</div>
               <div>
                 <Select
@@ -223,10 +217,10 @@ const Filter = ({
                   onChange={handleFilterChange}
                   openTopPosition="top-1.5"
                   closeTopPosition="top-1.5"
-                  placeholder="Mandal..."
+                  placeholder={t("Mandal")}
                 />
               </div>
-            </div>
+            </div> */}
           </div>
           <div className="grid grid-cols-2 w-[30%] gap-5">
             <div>

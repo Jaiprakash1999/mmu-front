@@ -1,5 +1,6 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
+import Skeleton from "react-loading-skeleton";
 
 const PatientStats = ({ visitKPIdata = {}, isVisitKPIloading = false }) => {
   const {
@@ -36,27 +37,31 @@ const PatientStats = ({ visitKPIdata = {}, isVisitKPIloading = false }) => {
           className="flex p-5 flex-shrink-0 flex-col text-center justify-center items-center"
           style={{ boxShadow: "0px 0px 5px rgba(0,0,0,0.2)" }}
         >
-          <div className="">{t("Number of Registered Pregnant Women")}</div>
+          <div className="">{t("Pregnant Women for Follow-Up")}</div>
           <div className="text-[#6C8BFC] font-semibold text-lg mt-3">
-            {noOfPregnantWomans}
+            {isVisitKPIloading ? <Skeleton width={100} /> : noOfPregnantWomans}
           </div>
         </div>
         <div
           className="flex p-5 flex-shrink-0 flex-col text-center  justify-center items-center"
           style={{ boxShadow: "0px 0px 5px rgba(0,0,0,0.2)" }}
         >
-          <div>{t("Number of High Risk Pregnancy")}</div>
+          <div>{t("High Risk Pregnancy cases for Follow-Up")}</div>
           <div className="text-[#6C8BFC] font-semibold text-lg mt-3">
-            {noOfHighRiskPregnancy}
+            {isVisitKPIloading ? (
+              <Skeleton width={100} />
+            ) : (
+              noOfHighRiskPregnancy
+            )}
           </div>
         </div>
         <div
           className="flex p-5 flex-shrink-0 flex-col text-center justify-center items-center"
           style={{ boxShadow: "0px 0px 5px rgba(0,0,0,0.2)" }}
         >
-          <div>{t("Number of Estimated Date of Deliveries")}</div>
+          <div>{t("Estimated Date of Deliveries")}</div>
           <div className="text-[#6C8BFC] font-semibold text-lg mt-3">
-            {noOfEdd}
+            {isVisitKPIloading ? <Skeleton width={100} /> : noOfEdd}
           </div>
         </div>
       </div>
@@ -66,31 +71,47 @@ const PatientStats = ({ visitKPIdata = {}, isVisitKPIloading = false }) => {
         className="mt-5 text-center p-5"
       >
         <div className="flex justify-center border-b pb-2 items-center">
-          {t("Incoming ANC Checkups")}
+          {t("Upcoming ANC Checkups")}
         </div>
         <div className="grid grid-cols-4 mt-4 text-sm font-light">
           <div className="">
-            <div>{t("3rd month Visit")}</div>
+            <div>{t("0-3 month Checkup")}</div>
             <div className="text-[#6C8BFC] text-center font-semibold  text-lg">
-              {noOfThirdMonthVisits}
+              {isVisitKPIloading ? (
+                <Skeleton width={100} />
+              ) : (
+                noOfThirdMonthVisits
+              )}
             </div>
           </div>
           <div>
-            <div>{t("6th month Visit")}</div>
+            <div>{t("3-6 month Checkup")}</div>
             <div className="text-[#6C8BFC] text-center font-semibold   text-lg">
-              {noOfSixthMonthVisits}
+              {isVisitKPIloading ? (
+                <Skeleton width={100} />
+              ) : (
+                noOfSixthMonthVisits
+              )}
             </div>
           </div>
           <div>
-            <div>{t("8th month Visit")}</div>
+            <div>{t("6-8 month Checkup")}</div>
             <div className="text-[#6C8BFC] text-center font-semibold   text-lg">
-              {noOfEightMonthVisits}
+              {isVisitKPIloading ? (
+                <Skeleton width={100} />
+              ) : (
+                noOfEightMonthVisits
+              )}
             </div>
           </div>
           <div>
-            <div>{t("9th month Visit")}</div>
+            <div>{t("8-9 month Checkup")}</div>
             <div className="text-[#6C8BFC] text-center font-semibold  text-lg">
-              {noOfNinthMonthVisits}
+              {isVisitKPIloading ? (
+                <Skeleton width={100} />
+              ) : (
+                noOfNinthMonthVisits
+              )}
             </div>
           </div>
         </div>
@@ -100,18 +121,22 @@ const PatientStats = ({ visitKPIdata = {}, isVisitKPIloading = false }) => {
           className="flex p-5 flex-shrink-0 flex-col text-center justify-center items-center"
           style={{ boxShadow: "0px 0px 5px rgba(0,0,0,0.2)" }}
         >
-          <div>{t("Number of High Risk Infants")}</div>
+          <div>{t("High Risk Infants for Follow-Up")}</div>
           <div className="text-[#6C8BFC] font-semibold text-lg mt-3">
-            {highRiskInfant}
+            {isVisitKPIloading ? <Skeleton width={100} /> : highRiskInfant}
           </div>
         </div>
         <div
           className="flex p-5 flex-shrink-0 flex-col text-center justify-center items-center"
           style={{ boxShadow: "0px 0px 5px rgba(0,0,0,0.2)" }}
         >
-          <div>{t("Number of children flagged for vaccination")}</div>
+          <div>{t("Children Flagged for Vaccination")}</div>
           <div className="text-[#6C8BFC] font-semibold text-lg mt-3">
-            {childFlaggedForVaccination}
+            {isVisitKPIloading ? (
+              <Skeleton width={100} />
+            ) : (
+              childFlaggedForVaccination
+            )}
           </div>
         </div>
       </div>
@@ -120,49 +145,53 @@ const PatientStats = ({ visitKPIdata = {}, isVisitKPIloading = false }) => {
         className="mt-5 text-center p-5"
       >
         <div className="flex justify-center border-b pb-2 items-center">
-          {t("PNC & HBNC Visits ")}
+          {t("PNC & HBNC Visits")}
         </div>
         <div className="grid grid-cols-6 mt-4 text-sm font-light">
           {/* <div className="">
             <div>{t("0 Day Visit")}</div>
             <div className="text-[#6C8BFC] text-center font-semibold  text-lg">
-              {0}
+              {isVisitKPIloading ? <Skeleton width={50} /> : "--"}
             </div>
           </div> */}
           <div>
             <div>{t("3rd Day Visit")}</div>
             <div className="text-[#6C8BFC] text-center font-semibold   text-lg">
-              {noOfThirdVisit}
+              {isVisitKPIloading ? <Skeleton width={50} /> : noOfThirdVisit}
             </div>
           </div>
           <div>
             <div>{t("7th Day Visit")}</div>
             <div className="text-[#6C8BFC] text-center font-semibold   text-lg">
-              {noOfSeventhVisit}
+              {isVisitKPIloading ? <Skeleton width={50} /> : noOfSeventhVisit}
             </div>
           </div>
           <div>
             <div>{t("14th Day Visit")}</div>
             <div className="text-[#6C8BFC] text-center font-semibold  text-lg">
-              {noOfFourteenVisit}
+              {isVisitKPIloading ? <Skeleton width={50} /> : noOfFourteenVisit}
             </div>
           </div>
           <div>
             <div>{t("21st Day Visit")}</div>
             <div className="text-[#6C8BFC] text-center font-semibold  text-lg">
-              {noOfTwentyOneVisit}
+              {isVisitKPIloading ? <Skeleton width={50} /> : noOfTwentyOneVisit}
             </div>
           </div>
           <div>
             <div>{t("28th Day Visit")}</div>
             <div className="text-[#6C8BFC] text-center font-semibold  text-lg">
-              {noOfTwentyEightVisit}
+              {isVisitKPIloading ? (
+                <Skeleton width={50} />
+              ) : (
+                noOfTwentyEightVisit
+              )}
             </div>
           </div>
           <div>
             <div>{t("42nd Day Visit")}</div>
             <div className="text-[#6C8BFC] text-center font-semibold  text-lg">
-              {noOfFortyTwoVisit}
+              {isVisitKPIloading ? <Skeleton width={50} /> : noOfFortyTwoVisit}
             </div>
           </div>
         </div>

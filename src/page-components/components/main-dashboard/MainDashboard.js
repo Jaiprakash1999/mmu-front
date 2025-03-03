@@ -13,7 +13,6 @@ import useGetMondalList from "../mmu-admin/hooks/useGetMondalList";
 import useGetHabitat from "../mmu-admin/hooks/useGetHabitat";
 import useGetStateDistTehsil from "../mmu-admin/hooks/useGetStateDistTehsil";
 import SearchSelectFromAPI from "../../common-components/SearchSelectFromAPI";
-import MultiSelect from "../../common-components/MultiSelect";
 import Skeleton from "react-loading-skeleton";
 import PrimaryButton from "../../common-components/Buttons/PrimaryButton";
 
@@ -28,7 +27,7 @@ const MainDashboard = () => {
     startDate: "",
     endDate: "",
     mandalName: "",
-    gramPanchyatName: "",
+    gramPanchayatName: "",
     habitatName: "",
   });
 
@@ -42,24 +41,27 @@ const MainDashboard = () => {
   const handleFilterName = (e) => {
     setFilterName(e);
     setSelectedFilter({
+      tags: "",
       state: "",
       district: "",
       tehshil: "",
       startDate: "",
       endDate: "",
       mandalName: "",
-      gramPanchyatName: "",
+      gramPanchayatName: "",
       habitatName: "",
     });
   };
 
   const { isMainKPIloading, mainDashboardKPI, getMainDashboardKPI } =
     useGetMainDashboard({ selectedFilter });
-  const { state, district, mondal } = useGetStateDistTehsil();
+  const { state, district, tehshil } = useGetStateDistTehsil();
   const { mondalList, isMondalListLoading, getMondalList } = useGetMondalList();
   const { gramPanchayatList, isGramPanchayatLoading, getGramPanchayat } =
-    useGetGramPanchayat();
-  const { habitatList, isHabitatLoading, getHabitatList } = useGetHabitat();
+    useGetGramPanchayat({ selectedFilter });
+  const { habitatList, isHabitatLoading, getHabitatList } = useGetHabitat({
+    selectedFilter,
+  });
 
   const {
     malariaCases,
@@ -191,7 +193,7 @@ const MainDashboard = () => {
             boxShadow: " 0px 0px 4px 4px rgba(72, 127, 237, 0.14)",
           }}
         >
-          <div className="">{t("Number of appoinments for tubectomy")}</div>
+          <div className="">{t("Number of appointments for tubectomy")}</div>
           <div className="text-[#6C8BFC] font-semibold text-lg mt-3">
             {isMainKPIloading ? (
               <Skeleton width={100} />
@@ -344,7 +346,7 @@ const MainDashboard = () => {
                   downIcon={faAngleDown}
                   openTopPosition="top-1.5"
                   closeTopPosition="top-1.5"
-                  placeholder="State..."
+                  placeholder={t("State")}
                   onChange={handleFilterChange}
                 />
               </div>
@@ -359,7 +361,7 @@ const MainDashboard = () => {
                   downIcon={faAngleDown}
                   openTopPosition="top-1.5"
                   closeTopPosition="top-1.5"
-                  placeholder="State..."
+                  placeholder={t("District")}
                   onChange={handleFilterChange}
                 />
               </div>
@@ -370,13 +372,13 @@ const MainDashboard = () => {
               <div>
                 <Select
                   name="mandalName"
-                  options={formatArray(mondal)}
+                  options={formatArray(tehshil)}
                   upIcon={faAngleUp}
                   downIcon={faAngleDown}
                   onChange={handleFilterChange}
                   openTopPosition="top-1.5"
                   closeTopPosition="top-1.5"
-                  placeholder="Mandal..."
+                  placeholder={t("Mandal")}
                 />
               </div>
             </div>
@@ -418,9 +420,9 @@ const MainDashboard = () => {
           </div>
         )}
         <div className=" mt-2 items-center w-full">
-          <div className=" text-[#000000] font-normal">Tags</div>
+          <div className=" text-[#000000] font-normal">{t("Tags")}</div>
           <div className="">
-            <MultiSelect
+            <Select
               upIcon={faAngleUp}
               options={formatArray(VISIT_TAGS)}
               labelKey="label"
@@ -430,7 +432,6 @@ const MainDashboard = () => {
               downIcon={faAngleDown}
               iconTopPositionClose="top-1.5"
               iconTopPositionOpen="top-1.5"
-              multiple
             />
           </div>
         </div>

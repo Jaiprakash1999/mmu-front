@@ -68,6 +68,7 @@ const PatientList = () => {
       inputValue,
       currentPage,
     });
+  const { patients = [], total } = patientList || {};
   const { onDelete, isPatientDeleting } = useDeletePatient({ getPatientList });
   const { onUpdate, isUpdating } = useUpdatePatientDetail({
     editAbleForm,
@@ -115,7 +116,7 @@ const PatientList = () => {
             {isPatientListLoading ? (
               <ListLoader />
             ) : (
-              patientList.map((item, index) => {
+              patients.map((item, index) => {
                 const {
                   id,
                   name,
@@ -214,9 +215,11 @@ const PatientList = () => {
                             {t("Registered At")}
                           </div>
                           <div className="">
-                            {moment(registeredAt).format(
-                              "DD-MM-yyyy | hh:mm A"
-                            ) || "--"}
+                            {registeredAt === undefined
+                              ? "--"
+                              : moment(registeredAt).format(
+                                  "DD-MM-yyyy | hh:mm A"
+                                )}
                           </div>
                         </div>
                         <div className="px-2 py-3">
@@ -237,7 +240,8 @@ const PatientList = () => {
                             {t("Last")} {t("Visit Date")}
                           </div>
                           <div>
-                            {lastVisitDate === null
+                            {lastVisitDate === null ||
+                            lastVisitDate === undefined
                               ? "--"
                               : moment(lastVisitDate).format("DD-MM-yyyy")}
                           </div>
@@ -247,7 +251,8 @@ const PatientList = () => {
                             {t("Upcoming")} {t("Visit Date")}
                           </div>
                           <div className="">
-                            {upcomingVisitDate === null
+                            {upcomingVisitDate === null ||
+                            upcomingVisitDate === undefined
                               ? "--"
                               : moment(upcomingVisitDate).format("DD-MM-yyyy")}
                           </div>
@@ -298,7 +303,7 @@ const PatientList = () => {
         style={{ boxShadow: "0px 0px 1px rgba(0,0,0,0.2)" }}
       >
         <Pagination
-          totalRecords={patientList.length}
+          totalRecords={total}
           currentPage={currentPage}
           setCurrentPage={setCurrentPage}
         />

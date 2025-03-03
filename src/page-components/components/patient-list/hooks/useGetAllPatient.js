@@ -3,8 +3,8 @@ import { useCallback, useEffect, useState } from "react";
 import { toast } from "react-toastify";
 const { REACT_APP_API_KEY } = process.env;
 
-const useGetAllPatient = ({ inputValue = "", currentPage }) => {
-  const [patientList, setPatientList] = useState([]);
+const useGetAllPatient = ({ inputValue = "", currentPage = 1 }) => {
+  const [patientList, setPatientList] = useState({});
   const [isPatientListLoading, setIsPatientListLoading] = useState(false);
 
   const getPatientList = useCallback(async () => {
@@ -61,9 +61,10 @@ const useGetAllPatient = ({ inputValue = "", currentPage }) => {
       const data = res.data;
 
       setPatientList((prev) => {
-        return prev.map((item) => {
+        const patients = prev.patients.map((item) => {
           return item.id === id ? { ...item, ...data } : item;
         });
+        return { total: prev.total, patients: patients };
       });
     } catch (error) {
       console.error(error, "error");

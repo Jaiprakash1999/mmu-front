@@ -11,7 +11,7 @@ const useGetAllVisit = () => {
   const currentDate = useSelector((state) => state.patientVisitDate);
   const [isPatientVisitLoading, setIsPatientVisitLoading] = useState(true);
   const filterState = useContext(filterListContext);
-  const { selectedFilters, currentPage } = filterState || {};
+  const { selectedFilters, currentPage = 1 } = filterState || {};
 
   const { visitStatus = [], tags = [], gender = [] } = selectedFilters || {};
 
