@@ -39,25 +39,27 @@ const Welcome = () => {
       </div>
       <div className="flex w-full relative pt-14">
         <div
-          className={`${
-            activeDrawer.checkInDrawer ||
-            activeDrawer.userDrawer ||
-            activeNavbar !== "home"
-              ? "w-fit"
-              : "w-[15%]"
-          } fixed z-50 h-screen shadow`}
+          // className={`${
+          //   activeDrawer.checkInDrawer ||
+          //   activeDrawer.userDrawer ||
+          //   activeNavbar !== "home"
+          //     ? "w-fit"
+          //     : "w-[15%]"
+          // } fixed z-50 h-screen shadow`}
+          className="w-fit fixed z-50 h-screen shadow"
         >
           <Navbar />
         </div>
 
         <div
-          className={`${
-            activeDrawer.userDrawer ||
-            activeDrawer.checkInDrawer ||
-            activeNavbar !== "home"
-              ? "w-[94.8%]"
-              : "w-[85%]"
-          } ml-auto`}
+          // className={`${
+          //   activeDrawer.userDrawer ||
+          //   activeDrawer.checkInDrawer ||
+          //   activeNavbar !== "home"
+          //     ? "w-[94.8%]"
+          //     : "w-[85%]"
+          // } ml-auto`}
+          className="w-[94.8%] ml-auto"
         >
           {activeNavbar === "home" && <Content />}
           {activeNavbar === "location" && <MmuAdmin />}

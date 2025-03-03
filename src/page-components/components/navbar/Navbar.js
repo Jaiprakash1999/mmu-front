@@ -29,151 +29,147 @@ const Navbar = () => {
 
   return (
     <div>
-      {activeDrawer.userDrawer ||
+      {/* {activeDrawer.userDrawer ||
       activeDrawer.checkInDrawer ||
-      activeNavbar !== "home" ? (
-        <ul>
+      activeNavbar !== "home" ? ( */}
+      <ul>
+        <li
+          onClick={() => handleActiveNavbar("home")}
+          className={`m-3 p-2 flex items-center justify-center rounded-lg ${
+            activeNavbar === "home" ? "bg-[#E1EFFE] text-[#4C6AF7]" : ""
+          }`}
+        >
+          <Tooltip content={t("Home")} placement="left">
+            <FontAwesomeIcon
+              icon={faHouse}
+              color={activeNavbar === "home" ? "#1A56DB" : "#6B7280"}
+            />
+          </Tooltip>
+        </li>
+        {userType === "ADMIN" && (
           <li
-            onClick={() => handleActiveNavbar("home")}
-            className={`m-3 p-2 flex items-center justify-center rounded-lg ${
-              activeNavbar === "home" ? "bg-[#E1EFFE] text-[#4C6AF7]" : ""
-            }`}
-          >
-            <Tooltip content={t("Home")} placement="left">
-              <FontAwesomeIcon
-                icon={faHouse}
-                color={activeNavbar === "home" ? "#1A56DB" : "#6B7280"}
-              />
-            </Tooltip>
-          </li>
-          {userType === "ADMIN" && (
-            <li
-              onClick={() => handleActiveNavbar("roster")}
-              className={`m-3 p-2 items-center flex justify-center rounded-lg ${
-                activeNavbar === "roster" ? "bg-[#E1EFFE]" : ""
-              }`}
-            >
-              <Tooltip content={t("Roster")} placement="left">
-                <FontAwesomeIcon
-                  icon={faUserGroup}
-                  color={activeNavbar === "roster" ? "#1A56DB" : "#6B7280"}
-                />
-              </Tooltip>
-            </li>
-          )}
-          <li
-            onClick={() => handleActiveNavbar("mainDashboard")}
-            className={`m-3 pe-2 ps-3 py-2 flex items-center rounded-lg ${
-              activeNavbar === "mainDashboard"
-                ? "bg-[#E1EFFE] text-[#4C6AF7]"
-                : "text-[#6B7280]"
-            }`}
-          >
-            <Tooltip
-              content={t("Main Dashboard")}
-              placement="left"
-              width="w-40"
-            >
-              <RxDashboard
-                className="w-5 h-5 me-3"
-                color={activeNavbar === "mainDashboard" ? "#1A56DB" : "#6B7280"}
-              />
-            </Tooltip>
-          </li>
-          <li
-            onClick={() => handleActiveNavbar("location")}
-            className={`m-3 p-2 flex items-center justify-center rounded-lg ${
-              activeNavbar === "location" ? "bg-[#E1EFFE]" : ""
-            }`}
-          >
-            <Tooltip
-              content={t("Geo-Visit Analytics")}
-              placement="left"
-              width="w-40"
-            >
-              <FontAwesomeIcon
-                icon={faLocationDot}
-                color={activeNavbar === "location" ? "#1A56DB" : "#6B7280"}
-              />
-            </Tooltip>
-          </li>
-          <li
-            onClick={() => handleActiveNavbar("message")}
+            onClick={() => handleActiveNavbar("roster")}
             className={`m-3 p-2 items-center flex justify-center rounded-lg ${
-              activeNavbar === "message" ? "bg-[#E1EFFE]" : ""
+              activeNavbar === "roster" ? "bg-[#E1EFFE]" : ""
             }`}
           >
-            <Tooltip content={t("Communication")} placement="left">
-              <BsChatDotsFill
-                color={activeNavbar === "message" ? "#1A56DB" : "#6B7280"}
+            <Tooltip content={t("Roster")} placement="left">
+              <FontAwesomeIcon
+                icon={faUserGroup}
+                color={activeNavbar === "roster" ? "#1A56DB" : "#6B7280"}
               />
             </Tooltip>
           </li>
+        )}
+        <li
+          onClick={() => handleActiveNavbar("mainDashboard")}
+          className={`m-3 pe-2 ps-3 py-2 flex items-center rounded-lg ${
+            activeNavbar === "mainDashboard"
+              ? "bg-[#E1EFFE] text-[#4C6AF7]"
+              : "text-[#6B7280]"
+          }`}
+        >
+          <Tooltip content={t("Main Dashboard")} placement="left" width="w-40">
+            <RxDashboard
+              className="w-5 h-5 me-3"
+              color={activeNavbar === "mainDashboard" ? "#1A56DB" : "#6B7280"}
+            />
+          </Tooltip>
+        </li>
+        <li
+          onClick={() => handleActiveNavbar("location")}
+          className={`m-3 p-2 flex items-center justify-center rounded-lg ${
+            activeNavbar === "location" ? "bg-[#E1EFFE]" : ""
+          }`}
+        >
+          <Tooltip
+            content={t("Geo-Visit Analytics")}
+            placement="left"
+            width="w-40"
+          >
+            <FontAwesomeIcon
+              icon={faLocationDot}
+              color={activeNavbar === "location" ? "#1A56DB" : "#6B7280"}
+            />
+          </Tooltip>
+        </li>
+        <li
+          onClick={() => handleActiveNavbar("message")}
+          className={`m-3 p-2 items-center flex justify-center rounded-lg ${
+            activeNavbar === "message" ? "bg-[#E1EFFE]" : ""
+          }`}
+        >
+          <Tooltip content={t("Communication")} placement="left">
+            <BsChatDotsFill
+              color={activeNavbar === "message" ? "#1A56DB" : "#6B7280"}
+            />
+          </Tooltip>
+        </li>
+        <li
+          onClick={() => handleActiveNavbar("medical_handouts")}
+          className={`m-3 p-2 items-center flex justify-center rounded-lg ${
+            activeNavbar === "medical_handouts" ? "bg-[#E1EFFE]" : ""
+          }`}
+        >
+          <Tooltip
+            content={t("Medical Handouts")}
+            placement="left"
+            width="w-28"
+          >
+            <TiDocumentText
+              color={
+                activeNavbar === "medical_handouts" ? "#1A56DB" : "#6B7280"
+              }
+            />
+          </Tooltip>
+        </li>
+        <li
+          onClick={() => handleActiveNavbar("patient_list")}
+          className={`m-3 p-2 items-center flex justify-center rounded-lg ${
+            activeNavbar === "patient_list" ? "bg-[#E1EFFE]" : ""
+          }`}
+        >
+          <Tooltip content={t("Patient List")} placement="left" width="w-20">
+            <FaHospitalUser
+              color={activeNavbar === "patient_list" ? "#1A56DB" : "#6B7280"}
+            />
+          </Tooltip>
+        </li>
+        {userType === "ADMIN" && (
           <li
-            onClick={() => handleActiveNavbar("medical_handouts")}
+            onClick={() => handleActiveNavbar("user_management")}
             className={`m-3 p-2 items-center flex justify-center rounded-lg ${
-              activeNavbar === "medical_handouts" ? "bg-[#E1EFFE]" : ""
+              activeNavbar === "user_management" ? "bg-[#E1EFFE]" : ""
             }`}
           >
             <Tooltip
-              content={t("Medical Handouts")}
+              content={t("User Management")}
               placement="left"
               width="w-28"
             >
-              <TiDocumentText
+              <FaUserSecret
                 color={
-                  activeNavbar === "medical_handouts" ? "#1A56DB" : "#6B7280"
+                  activeNavbar === "user_management" ? "#1A56DB" : "#6B7280"
                 }
               />
             </Tooltip>
           </li>
-          <li
-            onClick={() => handleActiveNavbar("patient_list")}
-            className={`m-3 p-2 items-center flex justify-center rounded-lg ${
-              activeNavbar === "patient_list" ? "bg-[#E1EFFE]" : ""
-            }`}
-          >
-            <Tooltip content={t("Patient List")} placement="left" width="w-20">
-              <FaHospitalUser
-                color={activeNavbar === "patient_list" ? "#1A56DB" : "#6B7280"}
-              />
-            </Tooltip>
-          </li>
-          {userType === "ADMIN" && (
-            <li
-              onClick={() => handleActiveNavbar("user_management")}
-              className={`m-3 p-2 items-center flex justify-center rounded-lg ${
-                activeNavbar === "user_management" ? "bg-[#E1EFFE]" : ""
-              }`}
-            >
-              <Tooltip
-                content={t("User Management")}
-                placement="left"
-                width="w-28"
-              >
-                <FaUserSecret
-                  color={
-                    activeNavbar === "user_management" ? "#1A56DB" : "#6B7280"
-                  }
-                />
-              </Tooltip>
-            </li>
-          )}
-          <li
-            onClick={() => handleActiveNavbar("setting")}
-            className={`m-3 p-2 items-center flex justify-center rounded-lg ${
-              activeNavbar === "setting" ? "bg-[#E1EFFE]" : ""
-            }`}
-          >
-            <Tooltip content={t("Settings")} placement="left">
-              <FontAwesomeIcon
-                icon={faGear}
-                color={activeNavbar === "setting" ? "#1A56DB" : "#6B7280"}
-              />
-            </Tooltip>
-          </li>
-        </ul>
-      ) : (
+        )}
+        <li
+          onClick={() => handleActiveNavbar("setting")}
+          className={`m-3 p-2 items-center flex justify-center rounded-lg ${
+            activeNavbar === "setting" ? "bg-[#E1EFFE]" : ""
+          }`}
+        >
+          <Tooltip content={t("Settings")} placement="left">
+            <FontAwesomeIcon
+              icon={faGear}
+              color={activeNavbar === "setting" ? "#1A56DB" : "#6B7280"}
+            />
+          </Tooltip>
+        </li>
+      </ul>
+      {/* ) : (
         <ul>
           <li
             onClick={() => handleActiveNavbar("home")}
@@ -316,7 +312,7 @@ const Navbar = () => {
             {t("Settings")}
           </li>
         </ul>
-      )}
+      )} */}
     </div>
   );
 };
