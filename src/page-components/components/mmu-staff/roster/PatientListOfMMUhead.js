@@ -7,6 +7,7 @@ import { firstLetterCapital } from "../../../utils/firstLetterCapital";
 import moment from "moment";
 import { USER_TYPE } from "../../../utils/userType";
 import TertiaryButton from "../../../common-components/Buttons/TertiaryButton";
+import useExportCSV from "./hooks/useExportCSV";
 
 const STATUS_COLOR_MAPPING = {
   UPCOMING: "bg-[#E1EFFE] text-[#1F5084]",
@@ -32,6 +33,7 @@ const PatientListOfMMUhead = ({
     setSelectedItem({});
     setActiveComponent("staff");
   };
+  const { isCSVloading, onDownloadCSV } = useExportCSV();
   return (
     <div>
       <div className="p-5 text-primary text-sm">
@@ -42,7 +44,11 @@ const PatientListOfMMUhead = ({
             </button>
             <h1 className="ms-5">{t("Patient List")}</h1>
           </div>
-          <TertiaryButton buttonName={t("Export User Data CSV")} />
+          <TertiaryButton
+            buttonName={t("Export User Data CSV")}
+            disabled={isCSVloading}
+            onClick={() => onDownloadCSV("patient")}
+          />
         </div>
         <div className="flex text-base items-center mb-5">
           <div className="flex items-center">

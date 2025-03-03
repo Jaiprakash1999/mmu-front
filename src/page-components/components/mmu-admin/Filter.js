@@ -2,10 +2,7 @@ import { faAngleDown, faAngleUp } from "@fortawesome/free-solid-svg-icons";
 import React, { useState } from "react";
 import Select from "../../common-components/Select";
 import useGetStateDistTehsil from "./hooks/useGetStateDistTehsil";
-import {
-  formatArray,
-  formatArrayForHabitations,
-} from "../../utils/formateArray";
+import { formatArray } from "../../utils/formateArray";
 import { useTranslation } from "react-i18next";
 import useGetMondalList from "./hooks/useGetMondalList";
 import useGetGramPanchayat from "./hooks/useGetGramPanchayat";
@@ -36,11 +33,12 @@ const Filter = ({
       startDate: "",
       endDate: "",
       mandalName: "",
-      gramPanchyatName: "",
+      gramPanchayatName: "",
       habitatName: "",
     });
   };
 
+  console.log(selectedFilter, "selctedfilter");
   return (
     <div className="text-sm text-primary">
       <div className="flex mb-2 items-center gap-5">
@@ -84,7 +82,7 @@ const Filter = ({
                   // isOnClear={isOnClear}
                   // setIsOnClear={setIsOnClear}
                   placeholder={t("Type")}
-                  className="focus:outline-none text-[#2D2E33] font-normal bg-[#F9FAFB] placeholder:font-normal rounded-lg ps-4 pe-2 border placeholder:text-[#9CA3AF] border-[#D1D5DB] text-sm py-1.5 w-full focus:border-[#2D2E33]"
+                  className="focus:outline-none text-[#2D2E33] font-normal disabled:bg-[#F9FAFB] placeholder:font-normal rounded-lg ps-4 pe-2 border placeholder:text-[#9CA3AF] border-[#D1D5DB] text-sm py-1.5 w-full focus:border-[#2D2E33]"
                 />
               </div>
             </div>
@@ -96,11 +94,12 @@ const Filter = ({
                   options={formatArray(gramPanchayatList)}
                   isLoading={isGramPanchayatLoading}
                   name="gramPanchayatName"
+                  disabled={selectedFilter.mandalName === ""}
                   onChange={handleFilterChange}
                   defaultOptions={{}}
                   allowPressEnter={false}
                   placeholder={t("Type")}
-                  className="focus:outline-none text-[#2D2E33] font-normal bg-[#F9FAFB] placeholder:font-normal rounded-lg ps-4 pe-2 border placeholder:text-[#9CA3AF] border-[#D1D5DB] text-sm py-1.5 w-full focus:border-[#2D2E33]"
+                  className="focus:outline-none text-[#2D2E33] font-normal disabled:bg-[#F9FAFB] placeholder:font-normal rounded-lg ps-4 pe-2 border placeholder:text-[#9CA3AF] border-[#D1D5DB] text-sm py-1.5 w-full focus:border-[#2D2E33]"
                 />
               </div>
             </div>
@@ -109,14 +108,18 @@ const Filter = ({
               <div>
                 <SearchSelectFromAPI
                   getData={getHabitatList}
-                  options={formatArrayForHabitations(habitatList)}
+                  options={formatArray(habitatList)}
                   isLoading={isHabitatLoading}
+                  disabled={
+                    selectedFilter.gramPanchayatName === "" ||
+                    selectedFilter.mandalName === ""
+                  }
                   name="habitatName"
                   onChange={handleFilterChange}
                   allowPressEnter={false}
                   defaultOptions={{}}
                   placeholder={t("Type")}
-                  className="focus:outline-none text-[#2D2E33] font-normal bg-[#F9FAFB] placeholder:font-normal rounded-lg ps-4 pe-2 border placeholder:text-[#9CA3AF] border-[#D1D5DB] text-sm py-1.5 w-full focus:border-[#2D2E33]"
+                  className="focus:outline-none text-[#2D2E33] font-normal disabled:bg-[#F9FAFB] placeholder:font-normal rounded-lg ps-4 pe-2 border placeholder:text-[#9CA3AF] border-[#D1D5DB] text-sm py-1.5 w-full focus:border-[#2D2E33]"
                 />
               </div>
             </div>

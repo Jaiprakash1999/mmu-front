@@ -20,7 +20,7 @@ const MmuAdmin = () => {
     startDate: "",
     endDate: "",
     mandalName: "",
-    gramPanchyatName: "",
+    gramPanchayatName: "",
     habitatName: "",
   });
 
@@ -35,7 +35,7 @@ const MmuAdmin = () => {
   } = useGetVisitKPI({
     selectedFilter,
   });
-  const { coOrdinates = [], pregnantLadies = [] } = visitKPIdata || {};
+  const { coOrdinates = [], pregnantLadies = {} } = visitKPIdata || {};
 
   // const onClearAll = () => {
   //   setSelectedFilter({

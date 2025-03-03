@@ -167,7 +167,7 @@ const FilteredList = ({ patientVisitList = [] }) => {
             })
           ) : (
             <div className="p-2 text-center  text-gray-600">
-              Patient not found !
+              {t("Patient not found !")}
             </div>
           )}
         </>

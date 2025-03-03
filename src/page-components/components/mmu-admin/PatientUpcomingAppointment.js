@@ -4,12 +4,13 @@ import ListLoader from "../../common-components/ListLoader";
 import { useTranslation } from "react-i18next";
 
 const PatientUpcomingAppointment = ({
-  pregnantLadies = [],
+  pregnantLadies = {},
   isVisitKPIloading = false,
 }) => {
   const { t } = useTranslation();
   const [currentPage, setCurrentPage] = useState(1);
 
+  const { total, data = [] } = pregnantLadies || {};
   return (
     <div>
       <div className="border">
@@ -39,7 +40,7 @@ const PatientUpcomingAppointment = ({
         {isVisitKPIloading ? (
           <ListLoader />
         ) : (
-          pregnantLadies?.map((appointments) => {
+          data?.map((appointments) => {
             const {
               edd,
               id,
@@ -88,7 +89,7 @@ const PatientUpcomingAppointment = ({
         >
           <Pagination
             countsPerPage={10}
-            totalRecords={pregnantLadies.length}
+            totalRecords={total}
             currentPage={currentPage}
             setCurrentPage={setCurrentPage}
           />

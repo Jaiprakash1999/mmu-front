@@ -6,7 +6,6 @@ const { REACT_APP_API_KEY } = process.env || {};
 const useGetMainDashboard = ({ selectedFilter = {} }) => {
   const [mainDashboardKPI, setMainDashboardKPI] = useState([]);
   const [isMainKPIloading, setIsMainKPIloading] = useState(false);
-  console.log(selectedFilter.tags, "sele");
 
   const getMainDashboardKPI = async () => {
     const token = localStorage.getItem("authToken");
@@ -47,7 +46,7 @@ const useGetMainDashboard = ({ selectedFilter = {} }) => {
                 ? undefined
                 : selectedFilter.habitatName,
             tags: selectedFilter.tags === "" ? undefined : selectedFilter.tags,
-            mmuUnitName:
+            mmuUnit:
               selectedFilter.mmuUnitName === ""
                 ? undefined
                 : selectedFilter.mmuUnitName,

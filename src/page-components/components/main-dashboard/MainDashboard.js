@@ -4,10 +4,7 @@ import { useTranslation } from "react-i18next";
 import Select from "../../common-components/Select";
 import { MMU_UNIT, VISIT_TAGS } from "../../constants/Constant";
 import { faAngleDown, faAngleUp } from "@fortawesome/free-solid-svg-icons";
-import {
-  formatArray,
-  formatArrayForHabitations,
-} from "../../utils/formateArray";
+import { formatArray } from "../../utils/formateArray";
 import useGetGramPanchayat from "../mmu-admin/hooks/useGetGramPanchayat";
 import useGetMondalList from "../mmu-admin/hooks/useGetMondalList";
 import useGetHabitat from "../mmu-admin/hooks/useGetHabitat";
@@ -221,7 +218,7 @@ const MainDashboard = () => {
             openTopPosition="top-2"
             closeTopPosition="top-2"
             downIcon={faAngleDown}
-            className="border w-full bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-1.5 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
+            className="border w-full disabled:bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-1.5 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
           />
         </div>
         <hr className="mt-3"></hr>
@@ -263,7 +260,7 @@ const MainDashboard = () => {
                   defaultOptions={{}}
                   allowPressEnter={false}
                   placeholder={t("Type")}
-                  className="focus:outline-none text-[#2D2E33] font-normal bg-[#F9FAFB] placeholder:font-normal rounded-lg ps-4 pe-2 border placeholder:text-[#9CA3AF] border-[#D1D5DB] text-sm py-1.5 w-full focus:border-[#2D2E33]"
+                  className="focus:outline-none text-[#2D2E33] font-normal disabled:bg-[#F9FAFB] placeholder:font-normal rounded-lg ps-4 pe-2 border placeholder:text-[#9CA3AF] border-[#D1D5DB] text-sm py-1.5 w-full focus:border-[#2D2E33]"
                 />
               </div>
             </div>
@@ -272,6 +269,7 @@ const MainDashboard = () => {
               <div>
                 <SearchSelectFromAPI
                   getData={getGramPanchayat}
+                  disabled={selectedFilter.mandalName === ""}
                   options={formatArray(gramPanchayatList)}
                   isLoading={isGramPanchayatLoading}
                   name="gramPanchayatName"
@@ -279,7 +277,7 @@ const MainDashboard = () => {
                   defaultOptions={{}}
                   allowPressEnter={false}
                   placeholder={t("Type")}
-                  className="focus:outline-none text-[#2D2E33] font-normal bg-[#F9FAFB] placeholder:font-normal rounded-lg ps-4 pe-2 border placeholder:text-[#9CA3AF] border-[#D1D5DB] text-sm py-1.5 w-full focus:border-[#2D2E33]"
+                  className="focus:outline-none text-[#2D2E33] font-normal disabled:bg-[#F9FAFB] placeholder:font-normal rounded-lg ps-4 pe-2 border placeholder:text-[#9CA3AF] border-[#D1D5DB] text-sm py-1.5 w-full focus:border-[#2D2E33]"
                 />
               </div>
             </div>
@@ -288,13 +286,17 @@ const MainDashboard = () => {
               <div>
                 <SearchSelectFromAPI
                   getData={getHabitatList}
-                  options={formatArrayForHabitations(habitatList)}
+                  options={formatArray(habitatList)}
                   isLoading={isHabitatLoading}
                   name="habitatName"
+                  disabled={
+                    selectedFilter.gramPanchayatName === "" ||
+                    selectedFilter.mandalName === ""
+                  }
                   onChange={handleFilterChange}
                   allowPressEnter={false}
                   placeholder={t("Type")}
-                  className="focus:outline-none text-[#2D2E33] font-normal bg-[#F9FAFB] placeholder:font-normal rounded-lg ps-4 pe-2 border placeholder:text-[#9CA3AF] border-[#D1D5DB] text-sm py-1.5 w-full focus:border-[#2D2E33]"
+                  className="focus:outline-none text-[#2D2E33] font-normal disabled:bg-[#F9FAFB] placeholder:font-normal rounded-lg ps-4 pe-2 border placeholder:text-[#9CA3AF] border-[#D1D5DB] text-sm py-1.5 w-full focus:border-[#2D2E33]"
                 />
               </div>
             </div>
