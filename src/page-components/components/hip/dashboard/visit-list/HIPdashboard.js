@@ -52,8 +52,8 @@ const HIPdashboard = () => {
   return (
     <filterListContext.Provider
       value={{
-        handleInputChange,
         searchInput,
+        handleInputChange,
         currentPage,
         setIsFilterModalOpen,
         isFilterModalOpen,

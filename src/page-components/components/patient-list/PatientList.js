@@ -25,14 +25,14 @@ const PatientList = () => {
   const [isEditable, setIsEditable] = useState(false);
   const [currentItem, setCurrentItem] = useState({});
   const [editAbleForm, setEditAbleForm] = useState({
-    id: 1,
-    name: "John Doe",
+    id: null,
+    name: "",
     address: "",
-    age: 27,
-    gender: "Male",
-    bloodGroup: "AB-",
-    habitat: "string",
-    patientTag: "string",
+    age: 0,
+    gender: "",
+    bloodGroup: "",
+    habitat: "",
+    patientTag: "",
     habitatId: 0,
   });
 

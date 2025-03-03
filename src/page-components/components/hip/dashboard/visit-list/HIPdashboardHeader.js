@@ -18,17 +18,13 @@ const HIPdashboardHeader = () => {
   const {
     selectedFilters,
     setIsFilterModalOpen,
-    handleFilterChange,
     isFilterModalOpen,
+    searchInput,
+    handleInputChange,
     modalRef,
   } = filterState || {};
 
-  const {
-    visitStatus = [],
-    tags = [],
-    searchInput,
-    gender = [],
-  } = selectedFilters || {};
+  const { visitStatus = [], tags = [], gender = [] } = selectedFilters || {};
 
   const onAddPatient = (e) => {
     e.preventDefault();
@@ -62,12 +58,7 @@ const HIPdashboardHeader = () => {
     <div className="flex w-full items-center justify-between">
       <div className="flex w-1/2 items-center">
         <div className="w-[50%] me-3">
-          <SearchInput
-            name="searchInput"
-            placeholder={`${t("Search")} ...`}
-            inputValue={searchInput}
-            onChange={handleFilterChange}
-          />
+          <SearchInput inputValue={searchInput} onChange={handleInputChange} />
         </div>
         {visitStatus.length > 0 || tags.length > 0 || gender.length > 0 ? (
           <div className="flex items-center w-[73%]">

@@ -82,7 +82,9 @@ const CancelAppointment = ({
 
         {selectedField === "modifyAppointment" ? (
           <div className="mt-2">
-            <div className="text-secondary">Please select a date to modify</div>
+            <div className="text-secondary">
+              {t("Please select a date to modify")}
+            </div>
             <div className="mt-2">
               <input
                 type="date"
@@ -114,10 +116,10 @@ const CancelAppointment = ({
               />
             </div>
             <div className="text-[#6B7280] text-center">
-              Are you sure you want
+              {t("Are you sure you want")}
             </div>
             <div className="text-[#6B7280] text-center">
-              to cancel the appointment?
+              {t("to cancel the appointment?")}
             </div>
             <div className="mt-5 gap-4 flex">
               <button
@@ -125,10 +127,10 @@ const CancelAppointment = ({
                 disabled={isEndVisitLoading}
                 className="bg-[#C81E1E] px-2 py-1 disabled:bg-[#E5E7EB] disabled:border-[#E5E7EA] disabled:text-[#1F2A37] flex justify-center border border-[#C81E1E] items-center rounded-lg text-sm text-[#FFFFFF]"
               >
-                Yes, I'm sure
+                {t("Yes, I'm sure")}
               </button>
               <button className="flex border px-2 py-1 items-center justify-center bg-white border-[#E5E7EB] rounded-lg text-sm text-[#1F2A37]">
-                No, cancel
+                {t("No, cancel")}
               </button>
             </div>
           </div>

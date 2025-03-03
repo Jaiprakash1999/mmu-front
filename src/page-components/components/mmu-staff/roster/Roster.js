@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import MMUstaffList from "./MMUstaffList";
 import PatientListOfMMUhead from "./PatientListOfMMUhead";
 import useGetPatientListOfMMUhead from "./hooks/useGetPatientListOfMMUhead";
+import useDownLoadCSVfile from "./hooks/useDownLoadCSVfile";
 
 const Roster = () => {
   const [activeComponent, setActiveComponent] = useState("staff");
@@ -11,6 +12,11 @@ const Roster = () => {
     currentPage,
     selectedHeadID,
   });
+  const { isCSVloading, onDownloadCSVfileOfPatient } = useDownLoadCSVfile({
+    selectedHeadID,
+    currentPage,
+  });
+
   const [selectedItem, setSelectedItem] = useState({});
 
   return (
@@ -31,6 +37,8 @@ const Roster = () => {
           setSelectedItem={setSelectedItem}
           currentPage={currentPage}
           setCurrentPage={setCurrentPage}
+          isCSVloading={isCSVloading}
+          onDownloadCSVfileOfPatient={onDownloadCSVfileOfPatient}
         />
       )}
     </div>

@@ -637,5 +637,11 @@
   "Visit": "సందర్శన",
   "Vital Form": "ముఖ్యమైన ఫారం",
   "Uploaded": "అప్‌లోడ్ చేయబడింది",
-  "Not Uploaded": "అప్‌లోడ్ చేయబడలేదు"
+  "Not Uploaded": "అప్‌లోడ్ చేయబడలేదు",
+  "Modify Appointment": "నియామకం సవరించండి",
+  "Cancel Appointment": "నియామకం రద్దు చేయండి",
+  "Please select a date to modify": "సవరించడానికి దయచేసి ఒక తేదీని ఎంచుకోండి",
+  "Modify": "సవరించండి",
+  "to cancel the appointment?": "నియామకాన్ని రద్దు చేయాలా?",
+  "Are you sure you want": "మీరు నిజంగా కోరుకుంటున్నారా"
 }
