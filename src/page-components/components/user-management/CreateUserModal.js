@@ -415,28 +415,30 @@ const CreateUserModal = ({
                 </div>
               </div>
             )}
-            <div className="my-2">
-              <div className="text-[#5E6066] mb-2.5">
-                {t("Assign MMU Head")}*
+            {userInfo?.userType === "MMUSTAFF" ? (
+              <div className="my-2">
+                <div className="text-[#5E6066] mb-2.5">
+                  {t("Assign MMU Head")}*
+                </div>
+                <div className="flex">
+                  <SearchSelectFromAPI
+                    getData={getAllMMUhead}
+                    options={formatArrayForMMUhead(allMMUhead)}
+                    isLoading={isHeadLoading}
+                    name="mmuHead"
+                    onChange={handleInputChange}
+                    defaultOptions={{
+                      label: userInfo.mmuHead,
+                      value: userInfo.mmuHead,
+                      id: userInfo.headId,
+                    }}
+                    allowPressEnter={false}
+                    placeholder={t("Type")}
+                    className="focus:outline-none text-[#2D2E33] font-normal bg-[#F9FAFB] placeholder:font-normal rounded-lg ps-4 pe-2 border placeholder:text-[#9CA3AF] border-[#D1D5DB] text-sm py-2 w-full focus:border-[#2D2E33]"
+                  />
+                </div>
               </div>
-              <div className="flex">
-                <SearchSelectFromAPI
-                  getData={getAllMMUhead}
-                  options={formatArrayForMMUhead(allMMUhead)}
-                  isLoading={isHeadLoading}
-                  name="mmuHead"
-                  onChange={handleInputChange}
-                  defaultOptions={{
-                    label: userInfo.mmuHead,
-                    value: userInfo.mmuHead,
-                    id: userInfo.headId,
-                  }}
-                  allowPressEnter={false}
-                  placeholder={t("Type")}
-                  className="focus:outline-none text-[#2D2E33] font-normal bg-[#F9FAFB] placeholder:font-normal rounded-lg ps-4 pe-2 border placeholder:text-[#9CA3AF] border-[#D1D5DB] text-sm py-2 w-full focus:border-[#2D2E33]"
-                />
-              </div>
-            </div>
+            ) : null}
             <div className="my-2 relative">
               <div className="text-[#5E6066] mb-2.5">{t("Password")}*</div>
               <div className="flex">

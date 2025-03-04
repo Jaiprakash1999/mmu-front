@@ -18,7 +18,8 @@ const Examination = ({
               onChange={handleAntenatalCare}
               value={antenatalCare.heart}
               type="text"
-              className="w-full p-2.5 focus:border outline-none border-[#D1D5DB] bg-[#F9FAFB] focus:bg-[#ffff]"
+              placeholder={t("Type")}
+              className="w-full p-2.5 focus:border outline-none border-[#D1D5DB] disabled:bg-[#F9FAFB] focus:bg-[#ffff]"
             />
           </div>
         </div>
@@ -30,7 +31,8 @@ const Examination = ({
               onChange={handleAntenatalCare}
               value={antenatalCare.lungs}
               type="text"
-              className="w-full p-2.5 focus:border outline-none border-[#D1D5DB] bg-[#F9FAFB] focus:bg-[#ffff]"
+              placeholder={t("Type")}
+              className="w-full p-2.5 focus:border outline-none border-[#D1D5DB] disabled:bg-[#F9FAFB] focus:bg-[#ffff]"
             />
           </div>
         </div>
@@ -45,7 +47,8 @@ const Examination = ({
               onChange={handleAntenatalCare}
               value={antenatalCare.breasts}
               type="text"
-              className="w-full p-2.5 focus:border outline-none border-[#D1D5DB] bg-[#F9FAFB] focus:bg-[#ffff]"
+              placeholder={t("Type")}
+              className="w-full p-2.5 focus:border outline-none border-[#D1D5DB] disabled:bg-[#F9FAFB] focus:bg-[#ffff]"
             />
           </div>
         </div>
