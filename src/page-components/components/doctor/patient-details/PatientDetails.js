@@ -48,7 +48,6 @@ const PatientDetails = ({
       if (vitalId !== undefined) {
         try {
           const res = await getSelectedVital(vitalId);
-          console.log(res, "response");
           setLatestVital(res);
         } catch (error) {
           console.error("Error fetching vital:", error);

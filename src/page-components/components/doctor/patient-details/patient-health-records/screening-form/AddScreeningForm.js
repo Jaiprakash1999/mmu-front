@@ -82,7 +82,7 @@ const AddScreeningForm = ({
                 <div className=" mt-2 justify-between flex-wrap">
                   <div className="my-2">
                     <div className="text-[#5E6066] mb-2.5">
-                      {t("Suspected Diagnosis")}
+                      {t("Suspected Diagnosis")}*
                     </div>
                     <div className="flex">
                       <SearchSelectFromAPI
@@ -95,7 +95,7 @@ const AddScreeningForm = ({
                         defaultOptions={{ label: diagnosis, value: diagnosis }}
                         allowPressEnter={true}
                         placeholder={t("Type")}
-                        className="focus:outline-none text-[#2D2E33] font-normal bg-[#F9FAFB] placeholder:font-normal rounded-lg ps-4 pe-2 border placeholder:text-[#9CA3AF] border-[#D1D5DB] text-sm py-2 w-full focus:border-[#2D2E33]"
+                        className="focus:outline-none disabled:text-secondary text-[#2D2E33] font-normal disabled:bg-[#F9FAFB] placeholder:font-normal rounded-lg ps-4 pe-2 border placeholder:text-[#9CA3AF] border-[#D1D5DB] text-sm py-2 w-full focus:border-[#2D2E33]"
                       />
                     </div>
                   </div>
@@ -109,6 +109,7 @@ const AddScreeningForm = ({
                         options={formatLabTest(labInvestigations)}
                         isLoading={isLabInvestigationLoading}
                         name="labTest"
+                        isEditable={isEditable}
                         onChange={handleChange}
                         textColor="primary"
                         disabled={!isEditable}

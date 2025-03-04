@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { memo, useEffect, useRef, useState } from "react";
 import Skeleton from "react-loading-skeleton";
 import { startCase } from "../utils/startCase";
 import useDebounceQuery from "./dobounce/useDebounceQuery";
@@ -13,6 +13,7 @@ const MultiSelectLabTestWithAPIsearch = ({
   placeholder = "Type to search ...",
   isLoading,
   options = [],
+  isEditable = true,
   onChange = () => {},
   name = "",
   defaultOptions = [],
@@ -51,7 +52,6 @@ const MultiSelectLabTestWithAPIsearch = ({
     }
   };
   const handleOptionClick = (option) => {
-    console.log(option, "options");
     setSelectedOptions((prev) => [
       ...prev,
       { labInvestigation: option, result: null, note: "" },
@@ -153,8 +153,6 @@ const MultiSelectLabTestWithAPIsearch = ({
     );
   };
 
-  console.log(selectedOptions, "selectedoPTIONS");
-
   return (
     <div className="relative w-full" ref={dropDownRef}>
       <div onClick={() => setIsOpen((prev) => !prev)}>
@@ -245,7 +243,6 @@ const MultiSelectLabTestWithAPIsearch = ({
       {multiple && (
         <div className="mt-3">
           {selectedOptions.map((option, index) => {
-            console.log(option, "item");
             if (option.labInvestigation === "") {
               return null;
             }
@@ -279,22 +276,24 @@ const MultiSelectLabTestWithAPIsearch = ({
 
                 <input
                   type="text"
-                  placeholder="Other..."
+                  placeholder={t("Other")}
                   value={option.note}
                   onChange={(e) => handleNoteChange(index, e.target.value)}
-                  className="border p-1 rounded w-60"
+                  className="border p-1 outline-none order-[#D1D5DB] text-sm focus:border-[#2D2E33] rounded w-60"
                 />
-                <button
-                  className="border px-1 rounded border-[#E7F4FF]"
-                  onClick={(e) =>
-                    handleRemoveOption(option?.labInvestigation, e)
-                  }
-                >
-                  <FontAwesomeIcon
-                    icon={faTrashCan}
-                    color={buttonColor === "" ? "#6B7280" : buttonColor}
-                  />
-                </button>
+                {isEditable ? (
+                  <button
+                    className="border px-1 rounded border-[#E7F4FF]"
+                    onClick={(e) =>
+                      handleRemoveOption(option?.labInvestigation, e)
+                    }
+                  >
+                    <FontAwesomeIcon
+                      icon={faTrashCan}
+                      color={buttonColor === "" ? "#6B7280" : buttonColor}
+                    />
+                  </button>
+                ) : null}
               </div>
             );
           })}
@@ -304,4 +303,4 @@ const MultiSelectLabTestWithAPIsearch = ({
   );
 };
 
-export default MultiSelectLabTestWithAPIsearch;
+export default memo(MultiSelectLabTestWithAPIsearch);

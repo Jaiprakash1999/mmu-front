@@ -83,7 +83,52 @@ const AddVaccineForm = ({
   };
 
   const onReset = () => {
-    setVaccinationInfo({});
+    setVaccinationInfo(
+      selectedRecord.birth === undefined
+        ? {
+            dateOfBirth: null,
+            birth: {
+              bcg: false,
+              opv0: false,
+              hepatitisB: false,
+            },
+            sixWeeks: {
+              opv1: false,
+              pentavalent1: false,
+              rvv1: false,
+              fipv1: false,
+              pcv1: false,
+            },
+            tenWeeks: {
+              opv2: false,
+              pentavalent2: false,
+              rvv2: false,
+            },
+            fourteenWeeks: {
+              opv3: false,
+              pentavalent3: false,
+              fipv2: false,
+              rvv3: false,
+              pcv2: false,
+            },
+            nineToTwelveMonths: {
+              mr1: false,
+              je1: false,
+              pcvBooster: false,
+            },
+            sixteenToTwentyFourMonths: {
+              mr2: false,
+              je2: false,
+              diphtheria: false,
+              dptBooster1: false,
+              opvBooster: false,
+            },
+            fiveToSixYears: {
+              dptBooster2: false,
+            },
+          }
+        : selectedRecord
+    );
   };
 
   const { isAddVaccination, onSubmitVaccineForm, onUpdateVaccineForm } =
@@ -114,13 +159,13 @@ const AddVaccineForm = ({
           <div className="flex py-4">
             <div className="w-full">
               <div className="mb-2">
-                <div className="text-base my-1">{t("Date of birth")}</div>
+                <div className="text-base my-1">{t("Date of birth")}*</div>
                 <label className="flex items-center gap-2">
                   <input
                     type="date"
                     name="dateOfBirth"
-                    className="border w-1/2 bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
-                    value={vaccinationInfo.dateOfBirth}
+                    className="border w-1/2 disabled:bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
+                    value={vaccinationInfo.dateOfBirth || ""}
                     onChange={(e) => handleVaccinationChange(e, "birth")}
                   />
                 </label>

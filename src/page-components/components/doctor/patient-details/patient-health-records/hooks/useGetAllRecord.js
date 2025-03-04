@@ -9,19 +9,14 @@ const useGetAllRecord = () => {
   const [isRecordLoading, setIsRecordLoading] = useState(false);
   const patientData = useSelector((state) => state.patientDetails);
 
-  console.log(patientData, "patientData in all record");
+  const { patientId } = patientData || {};
 
-  const { patientId, id } = patientData || {};
-  let correctID = patientId;
-  if (patientId === undefined) {
-    correctID = id;
-  }
   const getAllPatientRecord = useCallback(async () => {
     setIsRecordLoading(true);
     try {
       const token = localStorage.getItem("authToken");
       const res = await axios.get(
-        `${REACT_APP_API_KEY}/api/v1/mmu/records/${correctID}`,
+        `${REACT_APP_API_KEY}/api/v1/mmu/records/${patientId}`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -49,13 +44,13 @@ const useGetAllRecord = () => {
       }
     }
     setIsRecordLoading(false);
-  }, [correctID]);
+  }, [patientId]);
 
   useEffect(() => {
-    if (correctID !== undefined) {
+    if (patientId !== undefined) {
       getAllPatientRecord();
     }
-  }, [correctID, getAllPatientRecord]);
+  }, [patientId, getAllPatientRecord]);
 
   return {
     patientRecord,
