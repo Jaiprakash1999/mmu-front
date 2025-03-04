@@ -2,14 +2,14 @@ import React from "react";
 import Rx from "../../../../images/pdfShowIcon.svg";
 import { useDispatch, useSelector } from "react-redux";
 import { setActiveDoctorTab } from "../../../../redux-store/slice/activeDoctorTab";
-import samplePdf from "../../../../pdf/sample.pdf";
+import IDOtraining from "../../../../pdf/IDOtraining.pdf";
 const DoctorSideBar = () => {
   const dispatch = useDispatch();
 
   const activeTab = useSelector((state) => state.activeDoctorTab.activeTab);
 
   const handleActiveTab = (tab) => {
-    window.open(samplePdf, "_blank");
+    window.open(IDOtraining, "_blank");
     dispatch(setActiveDoctorTab(tab));
   };
 
