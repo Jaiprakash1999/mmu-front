@@ -44,8 +44,11 @@ const AddWellnessRecord = ({
   });
 
   const handleWellnessChange = (e) => {
-    const { name, value } = e.target || {};
-    setWellnessRecordInfo((prev) => ({ ...prev, [name]: value }));
+    const { name, value, type } = e.target || {};
+    setWellnessRecordInfo((prev) => ({
+      ...prev,
+      [name]: type === "number" ? parseFloat(value) : value,
+    }));
   };
 
   const onReset = () => {
@@ -95,7 +98,7 @@ const AddWellnessRecord = ({
                     <div className="flex">
                       <input
                         disabled={!isEditable}
-                        type="text"
+                        type="number"
                         name="height"
                         value={wellnessRecordInfo.height}
                         onChange={handleWellnessChange}
@@ -118,7 +121,7 @@ const AddWellnessRecord = ({
                         name="weight"
                         value={wellnessRecordInfo.weight}
                         onChange={handleWellnessChange}
-                        type="text"
+                        type="number"
                         placeholder={t("Weight")}
                         className="border border-r-0 rounded-r-none w-full bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
                       />
@@ -137,7 +140,7 @@ const AddWellnessRecord = ({
                     <div className="flex">
                       <input
                         disabled={!isEditable}
-                        type="text"
+                        type="number"
                         name="temperature"
                         placeholder={t("Temperature")}
                         onChange={handleWellnessChange}
@@ -179,7 +182,7 @@ const AddWellnessRecord = ({
                     <div className="flex">
                       <input
                         disabled={!isEditable}
-                        type="text"
+                        type="number"
                         name="pulseRate"
                         value={wellnessRecordInfo.pulseRate}
                         onChange={handleWellnessChange}
@@ -201,7 +204,7 @@ const AddWellnessRecord = ({
                     <div className="flex">
                       <input
                         disabled={!isEditable}
-                        type="text"
+                        type="number"
                         name="respiratoryRate"
                         value={wellnessRecordInfo.respiratoryRate}
                         onChange={handleWellnessChange}
@@ -243,7 +246,7 @@ const AddWellnessRecord = ({
                     <div className="flex">
                       <input
                         disabled={!isEditable}
-                        type="text"
+                        type="number"
                         name="spo2"
                         value={wellnessRecordInfo.spo2}
                         onChange={handleWellnessChange}

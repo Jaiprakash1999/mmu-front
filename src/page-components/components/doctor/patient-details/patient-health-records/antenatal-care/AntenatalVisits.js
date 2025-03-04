@@ -264,7 +264,7 @@ const AntenatalVisitsForm = ({
                       name="fetalHeartRatePerMin"
                       onChange={(e) => handleAntenatalCare(e, index)}
                       value={item.fetalHeartRatePerMin}
-                      type="text"
+                      type="number"
                       className="w-full p-2.5 outline-none  bg-[#F9FAFB] focus:bg-[#ffff]"
                     />
                   </div>{" "}
