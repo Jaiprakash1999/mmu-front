@@ -521,7 +521,7 @@ const CreateUserModal = ({
                 </div>
               )}
               <div className="text-[#5E6066] mb-2.5">
-                {t("Upload Signature")}*
+                {t("Upload Signature")}
               </div>
               <div className="border-dashed h-fit border gap-3 flex flex-col rounded-lg py-6 px-12 bg-[#F9FAFB] border-[#C6C7C9] justify-center items-center">
                 <div className="flex gap-2 justify-center flex-col">
@@ -557,7 +557,7 @@ const CreateUserModal = ({
                   />
                 </div>
               )}
-              <div className="text-[#5E6066] mb-2.5">{t("Upload Stamp")}*</div>
+              <div className="text-[#5E6066] mb-2.5">{t("Upload Stamp")}</div>
               <div className="border-dashed h-fit border gap-3 flex flex-col rounded-lg py-6 px-12 bg-[#F9FAFB] border-[#C6C7C9] justify-center items-center">
                 <div className="flex gap-2 justify-center flex-col">
                   <img

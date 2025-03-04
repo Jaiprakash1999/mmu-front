@@ -56,66 +56,75 @@ const AddBaseLinePergnancy = ({
           isTubectomyCompleted: false,
           isPregnancyRiskHigh: [],
           pregnancyOutcome: null,
-          pregnancyOutcomeNote: "",
+          pregnancyOutcomeNote: null,
           familyIdentification: {
-            motherName: "",
-            motherAge: 0,
-            motherMobileNumber: "",
-            fatherName: "",
-            fatherAge: 0,
-            fatherMobileNumber: "",
-            address: "",
-            motherId: "",
-            bankName: "",
-            accountNumber: "",
-            ifscCode: "",
+            motherName: null,
+            motherAge: null,
+            motherMobileNumber: null,
+            fatherName: null,
+            fatherAge: null,
+            fatherMobileNumber: null,
+            address: null,
+            motherId: null,
+            bankName: null,
+            accountNumber: null,
+            ifscCode: null,
           },
 
           pregnancyPeriod: {
             dolmp: null,
             edd: null,
-            lastDeliveryAt: "",
-            currentDeliveryAt: "",
-            gplad: "",
+            lastDeliveryAt: null,
+            currentDeliveryAt: null,
+            gplad: null,
           },
 
           birthRecord: {
-            childName: "",
+            childName: null,
             dateOfBirth: null,
-            gender: "Male",
-            birthRegistrationNumber: "",
-            childIdNumber: "",
-            birthWeightInKg: 0,
+            gender: null,
+            birthRegistrationNumber: null,
+            childIdNumber: null,
+            birthWeightInKg: null,
           },
 
           instituteIdentification: {
-            anmName: "",
-            anmContact: "",
-            chwName: "",
-            chwContact: "",
-            phcName: "",
-            phcHospitalName: "",
-            referralTo: "",
+            anmName: null,
+            anmContact: null,
+            chwName: null,
+            chwContact: null,
+            phcName: null,
+            phcHospitalName: null,
+            referralTo: null,
           },
         }
       : selectedRecord
   );
 
   const handlePergnancyChange = (e, category) => {
-    const { name, checked, value } = e.target || {};
+    const { name, type, checked, value } = e.target || {};
 
-    if (category === undefined && name !== "isTubectomyCompleted") {
-      setPergnancyRecord((prev) => ({ ...prev, [name]: value }));
-    } else if (name === "isTubectomyCompleted") {
-      console.log(checked, "checked");
-
-      setPergnancyRecord((prev) => ({ ...prev, [name]: checked }));
+    if (category === undefined && name !== "isPregnancyRiskHigh") {
+      setPergnancyRecord((prev) => ({
+        ...prev,
+        [name]:
+          type === "checkbox"
+            ? checked
+            : type === "number"
+            ? parseFloat(value)
+            : value,
+      }));
+    } else if (category === undefined && name === "isPregnancyRiskHigh") {
+      setPergnancyRecord((prev) => ({
+        ...prev,
+        [name]: value.map((item) => item.value),
+      }));
     } else {
       setPergnancyRecord((prev) => ({
         ...prev,
         [category]: {
           ...prev[category],
-          [name]: value,
+          [name]: type === "number" ? parseFloat(value) : value,
         },
       }));
     }
@@ -128,7 +137,57 @@ const AddBaseLinePergnancy = ({
   };
 
   const onReset = () => {
-    setPergnancyRecord(selectedRecord);
+    setPergnancyRecord(
+      selectedRecord.birthRecord === undefined
+        ? {
+            tubectomyDate: null,
+            isTubectomyCompleted: false,
+            isPregnancyRiskHigh: [],
+            pregnancyOutcome: null,
+            pregnancyOutcomeNote: null,
+            familyIdentification: {
+              motherName: null,
+              motherAge: null,
+              motherMobileNumber: null,
+              fatherName: null,
+              fatherAge: null,
+              fatherMobileNumber: null,
+              address: null,
+              motherId: null,
+              bankName: null,
+              accountNumber: null,
+              ifscCode: null,
+            },
+
+            pregnancyPeriod: {
+              dolmp: null,
+              edd: null,
+              lastDeliveryAt: null,
+              currentDeliveryAt: null,
+              gplad: null,
+            },
+
+            birthRecord: {
+              childName: null,
+              dateOfBirth: null,
+              gender: null,
+              birthRegistrationNumber: null,
+              childIdNumber: null,
+              birthWeightInKg: null,
+            },
+
+            instituteIdentification: {
+              anmName: null,
+              anmContact: null,
+              chwName: null,
+              chwContact: null,
+              phcName: null,
+              phcHospitalName: null,
+              referralTo: null,
+            },
+          }
+        : selectedRecord
+    );
   };
 
   const { isPergnancyLoading, onSubmitPergnancy, onUpdatePergnancy } =
@@ -206,7 +265,9 @@ const AddBaseLinePergnancy = ({
                   valueKey="value"
                   name="isPregnancyRiskHigh"
                   onChange={handlePergnancyChange}
-                  defaultOptions={pregnancyRecord.isPregnancyRiskHigh}
+                  defaultOptions={formatArray(
+                    pregnancyRecord.isPregnancyRiskHigh
+                  )}
                   downIcon={faAngleDown}
                   iconTopPositionClose="top-1.5"
                   iconTopPositionOpen="top-1.5"
@@ -232,10 +293,10 @@ const AddBaseLinePergnancy = ({
                     name="pregnancyOutcome"
                     type="radio"
                     onChange={handlePergnancyChange}
-                    value="Stillbirth"
-                    checked={pregnancyRecord.pregnancyOutcome === "Stillbirth"}
+                    value="Still Birth"
+                    checked={pregnancyRecord.pregnancyOutcome === "Still Birth"}
                   />
-                  {t("Stillbirth")}
+                  {t("Still Birth")}
                 </label>
                 <label className="flex items-center mt-1 gap-2">
                   <input
