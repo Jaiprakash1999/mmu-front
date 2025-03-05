@@ -4,7 +4,16 @@ import { useSelector } from "react-redux";
 import { toast } from "react-toastify";
 const { REACT_APP_API_KEY } = process.env;
 
-const useGetAllRecord = () => {
+const useGetAllRecord = ({
+  vaccinationPage,
+  vitalPage,
+  screeningPage,
+  pregnancyOverviewPage,
+  prescriptionPage,
+  antenatalCarePage,
+  postNatalCarePage,
+  careOfBabyPage,
+}) => {
   const [patientRecord, setPatientRecord] = useState({});
   const [isRecordLoading, setIsRecordLoading] = useState(false);
   const patientData = useSelector((state) => state.patientDetails);
@@ -18,6 +27,17 @@ const useGetAllRecord = () => {
       const res = await axios.get(
         `${REACT_APP_API_KEY}/api/v1/mmu/records/${patientId}`,
         {
+          params: {
+            vaccinationPage: vaccinationPage - 1,
+            vitalPage: vitalPage - 1,
+            screeningPage: screeningPage - 1,
+            pregnancyOverviewPage: pregnancyOverviewPage - 1,
+            prescriptionPage: prescriptionPage - 1,
+            antenatalCarePage: antenatalCarePage - 1,
+            postNatalCarePage: postNatalCarePage - 1,
+            careOfBabyPage: careOfBabyPage - 1,
+          },
+
           headers: {
             Authorization: `Bearer ${token}`,
             "ngrok-skip-browser-warning": "hgs",
@@ -44,13 +64,34 @@ const useGetAllRecord = () => {
       }
     }
     setIsRecordLoading(false);
-  }, [patientId]);
+  }, [
+    patientId,
+    vaccinationPage,
+    vitalPage,
+    screeningPage,
+    pregnancyOverviewPage,
+    prescriptionPage,
+    antenatalCarePage,
+    postNatalCarePage,
+    careOfBabyPage,
+  ]);
 
   useEffect(() => {
     if (patientId !== undefined) {
       getAllPatientRecord();
     }
-  }, [patientId, getAllPatientRecord]);
+  }, [
+    patientId,
+    getAllPatientRecord,
+    vaccinationPage,
+    vitalPage,
+    screeningPage,
+    pregnancyOverviewPage,
+    prescriptionPage,
+    antenatalCarePage,
+    postNatalCarePage,
+    careOfBabyPage,
+  ]);
 
   return {
     patientRecord,

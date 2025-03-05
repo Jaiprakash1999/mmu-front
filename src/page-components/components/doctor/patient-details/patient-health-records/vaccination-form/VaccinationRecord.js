@@ -1,6 +1,9 @@
 import moment from "moment";
 import ListLoader from "../../../../../common-components/ListLoader";
 import { useTranslation } from "react-i18next";
+import { useContext } from "react";
+import { HealthRecordPagination } from "../../../Doctor";
+import Pagination from "../../../../../common-components/Pagination";
 
 const VaccinationRecord = ({
   vaccinationForms = {},
@@ -8,7 +11,11 @@ const VaccinationRecord = ({
   handleSelectedData = () => {},
 }) => {
   const { t } = useTranslation();
-  const { forms = [] } = vaccinationForms || {};
+  const paginationRecord = useContext(HealthRecordPagination);
+  const { vaccinationPage = 1, setVaccinationPage = () => {} } =
+    paginationRecord || {};
+
+  const { forms = [], total = 0 } = vaccinationForms || {};
   return (
     <div className="border-b border-[#4C6AF7]">
       {isRecordLoading ? (
@@ -41,6 +48,13 @@ const VaccinationRecord = ({
               );
             })
           )}
+          <div className="my-2">
+            <Pagination
+              totalRecords={total}
+              currentPage={vaccinationPage}
+              setCurrentPage={setVaccinationPage}
+            />
+          </div>
         </>
       )}
     </div>

@@ -80,7 +80,7 @@ const useUploadData = () => {
     } finally {
       setIsSyncDataLoading(false);
     }
-  }, []);
+  }, [getSyncedData, mmuUnitName]);
 
   useEffect(() => {
     getSyncedData();

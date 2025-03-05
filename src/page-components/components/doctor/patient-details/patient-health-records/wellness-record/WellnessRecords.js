@@ -1,6 +1,9 @@
 import moment from "moment";
 import ListLoader from "../../../../../common-components/ListLoader";
 import { useTranslation } from "react-i18next";
+import { useContext } from "react";
+import { HealthRecordPagination } from "../../../Doctor";
+import Pagination from "../../../../../common-components/Pagination";
 
 const WellnessRecords = ({
   vitalForms = {},
@@ -8,7 +11,9 @@ const WellnessRecords = ({
   handleSelectedData = () => {},
 }) => {
   const { t } = useTranslation();
-  const { forms = [] } = vitalForms || {};
+  const paginationRecord = useContext(HealthRecordPagination);
+  const { vitalPage = 1, setVitalPage = () => {} } = paginationRecord || {};
+  const { forms = [], total } = vitalForms || {};
 
   return (
     <div className="border-b border-[#4C6AF7]">
@@ -42,6 +47,13 @@ const WellnessRecords = ({
               );
             })
           )}
+          <div className="my-2">
+            <Pagination
+              totalRecords={total}
+              currentPage={vitalPage}
+              setCurrentPage={setVitalPage}
+            />
+          </div>
         </>
       )}
     </div>

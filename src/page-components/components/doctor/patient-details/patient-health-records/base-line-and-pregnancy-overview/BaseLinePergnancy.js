@@ -1,6 +1,9 @@
 import moment from "moment";
 import ListLoader from "../../../../../common-components/ListLoader";
 import { useTranslation } from "react-i18next";
+import { useContext } from "react";
+import { HealthRecordPagination } from "../../../Doctor";
+import Pagination from "../../../../../common-components/Pagination";
 
 const BaseLinePergnancy = ({
   pregnancyOverviews = {},
@@ -8,7 +11,12 @@ const BaseLinePergnancy = ({
   handleSelectedData = () => {},
 }) => {
   const { t } = useTranslation();
-  const { forms = [] } = pregnancyOverviews || {};
+
+  const paginationRecord = useContext(HealthRecordPagination);
+  const { pregnancyOverviewPage = 1, setPregnancyOverviewPage = () => {} } =
+    paginationRecord || {};
+  const { forms = [], total = 0 } = pregnancyOverviews || {};
+
   return (
     <div className="border-b border-[#4C6AF7]">
       {isRecordLoading ? (
@@ -41,6 +49,13 @@ const BaseLinePergnancy = ({
               );
             })
           )}
+          <div className="my-2">
+            <Pagination
+              totalRecords={total}
+              currentPage={pregnancyOverviewPage}
+              setCurrentPage={setPregnancyOverviewPage}
+            />
+          </div>
         </>
       )}
     </div>

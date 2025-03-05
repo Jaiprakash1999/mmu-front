@@ -1,13 +1,22 @@
 import { useTranslation } from "react-i18next";
 import ListLoader from "../../../../../common-components/ListLoader";
 import moment from "moment";
+import { useContext } from "react";
+import { HealthRecordPagination } from "../../../Doctor";
+import Pagination from "../../../../../common-components/Pagination";
 const PrescriptionRecord = ({
   prescriptions = {},
   isRecordLoading = false,
   handleSelectedData = () => {},
 }) => {
   const { t } = useTranslation();
-  const { forms = [] } = prescriptions || {};
+
+  const paginationRecord = useContext(HealthRecordPagination);
+  const { prescriptionPage = 1, setPrescriptionPage = () => {} } =
+    paginationRecord || {};
+
+  const { forms = [], total = 0 } = prescriptions || {};
+
   return (
     <div className="border-b border-[#4C6AF7]">
       {isRecordLoading ? (
@@ -40,6 +49,13 @@ const PrescriptionRecord = ({
               );
             })
           )}
+          <div className="my-2">
+            <Pagination
+              totalRecords={total}
+              currentPage={prescriptionPage}
+              setCurrentPage={setPrescriptionPage}
+            />
+          </div>
         </>
       )}
     </div>

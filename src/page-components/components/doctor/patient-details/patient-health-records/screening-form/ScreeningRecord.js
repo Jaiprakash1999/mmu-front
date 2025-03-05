@@ -1,6 +1,9 @@
 import moment from "moment";
 import ListLoader from "../../../../../common-components/ListLoader";
 import { useTranslation } from "react-i18next";
+import { useContext } from "react";
+import { HealthRecordPagination } from "../../../Doctor";
+import Pagination from "../../../../../common-components/Pagination";
 
 const ScreeningRecord = ({
   screeningForms = {},
@@ -8,7 +11,12 @@ const ScreeningRecord = ({
   handleSelectedData = () => {},
 }) => {
   const { t } = useTranslation();
-  const { forms = [] } = screeningForms || {};
+
+  const paginationRecord = useContext(HealthRecordPagination);
+  const { screeningPage = 1, setScreeningPage = () => {} } =
+    paginationRecord || {};
+
+  const { forms = [], total = 0 } = screeningForms || {};
   return (
     <div className="border-b border-[#4C6AF7]">
       {isScreeningDataLoading ? (
@@ -41,6 +49,13 @@ const ScreeningRecord = ({
               );
             })
           )}
+          <div className="my-2">
+            <Pagination
+              totalRecords={total}
+              currentPage={screeningPage}
+              setCurrentPage={setScreeningPage}
+            />
+          </div>
         </>
       )}
     </div>
