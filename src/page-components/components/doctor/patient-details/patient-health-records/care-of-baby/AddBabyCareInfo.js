@@ -230,26 +230,45 @@ const AddBabyCareInfo = ({
 
   const handleBabyCare = (e, index) => {
     const { name, checked, value, type } = e.target || {};
+    const parsedValue =
+      value === "true"
+        ? true
+        : value === "false"
+        ? false
+        : type === "number"
+        ? parseFloat(value)
+        : value;
 
-    if (type === "checkbox") {
-      setCareOfBabyInfo((prev) => ({ ...prev, [name]: checked }));
-    } else if (type === "radio" && (value === "true" || value === "false")) {
-      setCareOfBabyInfo((prev) => ({ ...prev, [name]: value === "true" }));
-    } else if (index !== undefined) {
-      setCareOfBabyInfo((prev) => {
+    setCareOfBabyInfo((prev) => {
+      if (index !== undefined) {
         const updatedVisits = [...prev.babyCares];
-        updatedVisits[index] = {
-          ...updatedVisits[index],
-          [name]: type === "number" ? parseFloat(value) : value,
-        };
+
+        if (type === "checkbox") {
+          // Handle multi-select checkbox inside an indexed object
+          const currentValues = updatedVisits[index][name] || [];
+          updatedVisits[index] = {
+            ...updatedVisits[index],
+            [name]: checked
+              ? [...currentValues, value] // Add value if checked
+              : currentValues.filter((item) => item !== value), // Remove if unchecked
+          };
+        } else {
+          updatedVisits[index] = {
+            ...updatedVisits[index],
+            [name]: parsedValue,
+          };
+        }
+
         return { ...prev, babyCares: updatedVisits };
-      });
-    } else {
-      setCareOfBabyInfo((prev) => ({
-        ...prev,
-        [name]: type === "number" ? parseFloat(value) : value,
-      }));
-    }
+      }
+
+      // Handle normal checkbox (outside indexed list)
+      if (type === "checkbox") {
+        return { ...prev, [name]: checked };
+      }
+
+      return { ...prev, [name]: parsedValue };
+    });
   };
 
   const addVisitColumn = () => {

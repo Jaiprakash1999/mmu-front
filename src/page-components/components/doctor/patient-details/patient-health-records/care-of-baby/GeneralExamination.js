@@ -201,20 +201,20 @@ const GeneralExamination = ({
                     <label className="flex items-center gap-2">
                       <input
                         name="eyesCondition"
-                        type="radio"
+                        type="checkbox"
                         onChange={(e) => handleBabyCare(e, index)}
                         value="Swollen"
-                        checked={item.eyesCondition === "Swollen"}
+                        checked={item.eyesCondition?.includes("Swollen")}
                       />
                       {t("Swollen")}
                     </label>
                     <label className="flex items-center mt-1 gap-2">
                       <input
                         name="eyesCondition"
-                        type="radio"
+                        type="checkbox"
                         onChange={(e) => handleBabyCare(e, index)}
                         value="Pus"
-                        checked={item.eyesCondition === "Pus"}
+                        checked={item.eyesCondition?.includes("Pus")}
                       />
                       {t("Pus")}
                     </label>
@@ -232,30 +232,30 @@ const GeneralExamination = ({
                     <label className="flex items-center gap-2">
                       <input
                         name="skinFoldCondition"
-                        type="radio"
+                        type="checkbox"
                         onChange={(e) => handleBabyCare(e, index)}
                         value="Axila"
-                        checked={item.skinFoldCondition === "Axila"}
+                        checked={item.skinFoldCondition?.includes("Axila")}
                       />
                       {t("Axila")}
                     </label>
                     <label className="flex items-center mt-1 gap-2">
                       <input
                         name="skinFoldCondition"
-                        type="radio"
+                        type="checkbox"
                         onChange={(e) => handleBabyCare(e, index)}
                         value="Thigh"
-                        checked={item.skinFoldCondition === "Thigh"}
+                        checked={item.skinFoldCondition?.includes("Thigh")}
                       />
                       {t("Thigh")}
                     </label>
                     <label className="flex items-center mt-1 gap-2">
                       <input
                         name="skinFoldCondition"
-                        type="radio"
+                        type="checkbox"
                         onChange={(e) => handleBabyCare(e, index)}
                         value="Buttock"
-                        checked={item.skinFoldCondition === "Buttock"}
+                        checked={item.skinFoldCondition?.includes("Buttock")}
                       />
                       {t("Buttock")}
                     </label>
@@ -266,8 +266,8 @@ const GeneralExamination = ({
                         name="yellowEyes"
                         type="radio"
                         onChange={(e) => handleBabyCare(e, index)}
-                        value="Yes"
-                        checked={item.yellowEyes === "Yes"}
+                        value={true}
+                        checked={item.yellowEyes === true}
                       />
                       {t("Yes")}
                     </label>
@@ -276,8 +276,8 @@ const GeneralExamination = ({
                         name="yellowEyes"
                         type="radio"
                         onChange={(e) => handleBabyCare(e, index)}
-                        value="No"
-                        checked={item.yellowEyes === "No"}
+                        value={false}
+                        checked={item.yellowEyes === false}
                       />
                       {t("No")}
                     </label>
@@ -288,8 +288,8 @@ const GeneralExamination = ({
                         name="yellowSkin"
                         type="radio"
                         onChange={(e) => handleBabyCare(e, index)}
-                        value="Yes"
-                        checked={item.yellowSkin === "Yes"}
+                        value={true}
+                        checked={item.yellowSkin === true}
                       />
                       {t("Yes")}
                     </label>
@@ -298,8 +298,8 @@ const GeneralExamination = ({
                         name="yellowSkin"
                         type="radio"
                         onChange={(e) => handleBabyCare(e, index)}
-                        value="No"
-                        checked={item.yellowSkin === "No"}
+                        value={false}
+                        checked={item.yellowSkin === false}
                       />
                       {t("No")}
                     </label>
@@ -310,8 +310,8 @@ const GeneralExamination = ({
                         name="umbilicalCordBleed"
                         type="radio"
                         onChange={(e) => handleBabyCare(e, index)}
-                        value="Yes"
-                        checked={item.umbilicalCordBleed === "Yes"}
+                        value={true}
+                        checked={item.umbilicalCordBleed === true}
                       />
                       {t("Yes")}
                     </label>
@@ -320,8 +320,8 @@ const GeneralExamination = ({
                         name="umbilicalCordBleed"
                         type="radio"
                         onChange={(e) => handleBabyCare(e, index)}
-                        value="No"
-                        checked={item.umbilicalCordBleed === "No"}
+                        value={false}
+                        checked={item.umbilicalCordBleed === false}
                       />
                       {t("No")}
                     </label>
@@ -332,8 +332,8 @@ const GeneralExamination = ({
                         name="cleanThreadUsed"
                         type="radio"
                         onChange={(e) => handleBabyCare(e, index)}
-                        value="Yes"
-                        checked={item.cleanThreadUsed === "Yes"}
+                        value={true}
+                        checked={item.cleanThreadUsed === true}
                       />
                       {t("Yes")}
                     </label>
@@ -342,8 +342,8 @@ const GeneralExamination = ({
                         name="cleanThreadUsed"
                         type="radio"
                         onChange={(e) => handleBabyCare(e, index)}
-                        value="No"
-                        checked={item.cleanThreadUsed === "No"}
+                        value={false}
+                        checked={item.cleanThreadUsed === false}
                       />
                       {t("No")}
                     </label>
@@ -379,10 +379,10 @@ const GeneralExamination = ({
                         name="cryCondition"
                         type="radio"
                         onChange={(e) => handleBabyCare(e, index)}
-                        value="Cry weak"
-                        checked={item.cryCondition === "Cry weak"}
+                        value="Cry Weak"
+                        checked={item.cryCondition === "Cry Weak"}
                       />
-                      {t("Cry weak")}
+                      {t("Cry Weak")}
                     </label>
                     <label className="flex items-center mt-1 gap-2">
                       <input
@@ -423,8 +423,8 @@ const GeneralExamination = ({
                         name="coldToTouch"
                         type="radio"
                         onChange={(e) => handleBabyCare(e, index)}
-                        value="Yes"
-                        checked={item.coldToTouch === "Yes"}
+                        value={true}
+                        checked={item.coldToTouch === true}
                       />
                       {t("Yes")}
                     </label>
@@ -433,8 +433,8 @@ const GeneralExamination = ({
                         name="coldToTouch"
                         type="radio"
                         onChange={(e) => handleBabyCare(e, index)}
-                        value="No"
-                        checked={item.coldToTouch === "No"}
+                        value={false}
+                        checked={item.coldToTouch === false}
                       />
                       {t("No")}
                     </label>
@@ -445,8 +445,8 @@ const GeneralExamination = ({
                         name="chestIndrawn"
                         type="radio"
                         onChange={(e) => handleBabyCare(e, index)}
-                        value="Yes"
-                        checked={item.chestIndrawn === "Yes"}
+                        value={true}
+                        checked={item.chestIndrawn === true}
                       />
                       {t("Yes")}
                     </label>
@@ -455,8 +455,8 @@ const GeneralExamination = ({
                         name="chestIndrawn"
                         type="radio"
                         onChange={(e) => handleBabyCare(e, index)}
-                        value="No"
-                        checked={item.chestIndrawn === "No"}
+                        value={false}
+                        checked={item.chestIndrawn === false}
                       />
                       {t("No")}
                     </label>
@@ -467,8 +467,8 @@ const GeneralExamination = ({
                         name="pusOnUmbilicus"
                         type="radio"
                         onChange={(e) => handleBabyCare(e, index)}
-                        value="Yes"
-                        checked={item.pusOnUmbilicus === "Yes"}
+                        value={true}
+                        checked={item.pusOnUmbilicus === true}
                       />
                       {t("Yes")}
                     </label>
@@ -477,8 +477,8 @@ const GeneralExamination = ({
                         name="pusOnUmbilicus"
                         type="radio"
                         onChange={(e) => handleBabyCare(e, index)}
-                        value="No"
-                        checked={item.pusOnUmbilicus === "No"}
+                        value={false}
+                        checked={item.pusOnUmbilicus === false}
                       />
                       {t("No")}
                     </label>
@@ -489,8 +489,8 @@ const GeneralExamination = ({
                         name="respiratoryRate"
                         type="radio"
                         onChange={(e) => handleBabyCare(e, index)}
-                        value="Yes"
-                        checked={item.respiratoryRate === "Yes"}
+                        value={true}
+                        checked={item.respiratoryRate === true}
                       />
                       {t("Yes")}
                     </label>
@@ -499,8 +499,8 @@ const GeneralExamination = ({
                         name="respiratoryRate"
                         type="radio"
                         onChange={(e) => handleBabyCare(e, index)}
-                        value="No"
-                        checked={item.respiratoryRate === "No"}
+                        value={false}
+                        checked={item.respiratoryRate === false}
                       />
                       {t("No")}
                     </label>
@@ -511,8 +511,8 @@ const GeneralExamination = ({
                         name="bcgVaccination"
                         type="radio"
                         onChange={(e) => handleBabyCare(e, index)}
-                        value="Yes"
-                        checked={item.bcgVaccination === "Yes"}
+                        value={true}
+                        checked={item.bcgVaccination === true}
                       />
                       {t("Yes")}
                     </label>
@@ -521,8 +521,8 @@ const GeneralExamination = ({
                         name="bcgVaccination"
                         type="radio"
                         onChange={(e) => handleBabyCare(e, index)}
-                        value="No"
-                        checked={item.bcgVaccination === "No"}
+                        value={false}
+                        checked={item.bcgVaccination === false}
                       />
                       {t("No")}
                     </label>
@@ -533,8 +533,8 @@ const GeneralExamination = ({
                         name="hepatitisBVaccination"
                         type="radio"
                         onChange={(e) => handleBabyCare(e, index)}
-                        value="Yes"
-                        checked={item.hepatitisBVaccination === "Yes"}
+                        value={true}
+                        checked={item.hepatitisBVaccination === true}
                       />
                       {t("Yes")}
                     </label>
@@ -543,8 +543,8 @@ const GeneralExamination = ({
                         name="hepatitisBVaccination"
                         type="radio"
                         onChange={(e) => handleBabyCare(e, index)}
-                        value="No"
-                        checked={item.hepatitisBVaccination === "No"}
+                        value={false}
+                        checked={item.hepatitisBVaccination === false}
                       />
                       {t("No")}
                     </label>
@@ -555,8 +555,8 @@ const GeneralExamination = ({
                         name="opvVaccination"
                         type="radio"
                         onChange={(e) => handleBabyCare(e, index)}
-                        value="Yes"
-                        checked={item.opvVaccination === "Yes"}
+                        value={true}
+                        checked={item.opvVaccination === true}
                       />
                       {t("Yes")}
                     </label>
@@ -565,8 +565,8 @@ const GeneralExamination = ({
                         name="opvVaccination"
                         type="radio"
                         onChange={(e) => handleBabyCare(e, index)}
-                        value="No"
-                        checked={item.opvVaccination === "No"}
+                        value={false}
+                        checked={item.opvVaccination === false}
                       />
                       {t("No")}
                     </label>
@@ -577,8 +577,8 @@ const GeneralExamination = ({
                         name="referredToHigherCentre"
                         type="radio"
                         onChange={(e) => handleBabyCare(e, index)}
-                        value="Yes"
-                        checked={item.referredToHigherCentre === "Yes"}
+                        value={true}
+                        checked={item.referredToHigherCentre === true}
                       />
                       {t("Yes")}
                     </label>
@@ -587,8 +587,8 @@ const GeneralExamination = ({
                         name="referredToHigherCentre"
                         type="radio"
                         onChange={(e) => handleBabyCare(e, index)}
-                        value="No"
-                        checked={item.referredToHigherCentre === "No"}
+                        value={false}
+                        checked={item.referredToHigherCentre === false}
                       />
                       {t("No")}
                     </label>

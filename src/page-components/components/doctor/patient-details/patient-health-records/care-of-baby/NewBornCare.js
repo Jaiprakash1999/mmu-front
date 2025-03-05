@@ -1,8 +1,10 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
+import { formatDateAndTime } from "../../../../../utils/formatDateTime";
 
 const NewBornCare = ({ careOfBabyInfo = {}, handleBabyCare = () => {} }) => {
   const { t } = useTranslation();
+
   return (
     <div className="mt-5 text-sm text-primary">
       <h1 className="mb-2 font-medium">{t("New Born Care")}</h1>
@@ -12,7 +14,7 @@ const NewBornCare = ({ careOfBabyInfo = {}, handleBabyCare = () => {} }) => {
           <input
             type="datetime-local"
             name="firstExaminationDateTime"
-            value={careOfBabyInfo.firstExaminationDateTime}
+            value={formatDateAndTime(careOfBabyInfo.firstExaminationDateTime)}
             onChange={handleBabyCare}
             placeholder={t("Date & time of first examination")}
             className="border w-full bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
@@ -34,7 +36,7 @@ const NewBornCare = ({ careOfBabyInfo = {}, handleBabyCare = () => {} }) => {
           <input
             type="datetime-local"
             name="firstBreastfeedTime"
-            value={careOfBabyInfo.firstBreastfeedTime}
+            value={formatDateAndTime(careOfBabyInfo.firstBreastfeedTime)}
             onChange={handleBabyCare}
             placeholder={t("First breastfeed date & time")}
             className="border w-full bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"

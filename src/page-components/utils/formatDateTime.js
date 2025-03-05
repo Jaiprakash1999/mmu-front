@@ -15,3 +15,7 @@ export const formatTimeWithDay = (timestamp) => {
 export const formatTimeDateWithIST = (timestamp) => {
   return moment(timestamp).utcOffset(330).format("YYYY-MM-DDTHH:mm:ss.SSSX");
 };
+
+export const formatDateAndTime = (timestamp) => {
+  return moment(timestamp).format("YYYY-MM-DDTHH:mm");
+};

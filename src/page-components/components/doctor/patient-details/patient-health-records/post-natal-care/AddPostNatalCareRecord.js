@@ -273,7 +273,7 @@ const AddPostNatalCareRecord = ({
       >
         <div className="py-4 px-6">
           <h1 className="text-primary text-base fle text-center  font-medium">
-            {t("Antenatal Care (Periodic Care)")}
+            {t("Post Natal Care")}
           </h1>
 
           <div className="w-full">
