@@ -51,6 +51,8 @@ const TemplatePreview = () => {
     contentRef,
   });
 
+  const userDetails = JSON.parse(sessionStorage.getItem("userDetails"));
+
   return (
     <div className="bg-[#111928] w-full overflow-y-scroll flex flex-col items-center justify-center">
       <ToastContainer />
@@ -67,18 +69,20 @@ const TemplatePreview = () => {
               <div className="grid items-center grid-cols-2 gap-x-5">
                 <img src={telananaLogo} alt="telananaLogo" />
                 <div className="">
-                  <div className="font-semibold">Dr. Saumya Rawat</div>
+                  <div className="font-semibold">{userDetails?.name}</div>
                   <div className="font-light">
                     <div>General Physician</div>
-                    <div>Reg.No: PSI2001144</div>
+                    {/* <div>Reg.No: PSI2001144</div> */}
                   </div>
                 </div>
               </div>
               <div className="">
-                <div className="font-semibold">Parchaa Healthcare AI</div>
+                <div className="font-semibold">IDO Health Centre</div>
                 <div className="font-light flex text-sm">
-                  C 9, SDA Market Opposite IIT Gate, Block C 5 Safdarjung
-                  Development Area, Hauz Khas, New Delhi, Delhi 110016, India.
+                  6-194, Gattumalla village, Laxmidevipally Mandal,
+                </div>
+                <div className="font-light flex text-sm">
+                  Bhadradri Kothagudem district, Telangana
                 </div>
               </div>
             </div>
