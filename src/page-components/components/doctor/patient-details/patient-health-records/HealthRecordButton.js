@@ -14,63 +14,56 @@ const HealthRecordButton = ({ setActiveHealthTab = () => {} }) => {
       className="bg-white p-4 rounded-lg text-sm overflow-x-scroll"
       style={{ boxShadow: "0px 0px 4px rgba(0, 0, 0, 0.1)" }}
     >
-      <div className="text-[#2D2E33] font-medium mb-2">
+      <div className="text-[#2D2E33] font-medium mb-5">
         {t("Add New Record")}:
       </div>
-      <div className="flex flex-col gap-2">
-        <SecondaryButton
+      <div className="grid text-[#4C6AF7] grid-cols-1 space-y-5">
+        <button
+          className="text-left"
           onClick={() => setActiveHealthTab("screening_form")}
-          width="min-w-40"
-          showIcon
-          buttonName={t("Screening Form")}
-          paddingX=""
-        />
+        >
+          {t("Screening Form")}
+        </button>
         {visit ? (
-          <SecondaryButton
+          <button
+            className="text-left"
             onClick={() => setActiveHealthTab("vitals_record")}
-            width="min-w-40"
-            showIcon
-            buttonName={t("Vitals Form")}
-            paddingX=""
-          />
+          >
+            {t("Vitals Form")}
+          </button>
         ) : null}
-        <SecondaryButton
+        <button
+          className="text-left"
           onClick={() => setActiveHealthTab("vaccination_form")}
-          width="min-w-40"
-          showIcon
-          buttonName={t("Vaccination Form")}
-          paddingX=""
-        />
-        <SecondaryButton
+        >
+          {t("Vaccination Form")}
+        </button>
+        <button
+          className="text-left"
           onClick={() => setActiveHealthTab("pergnancy_overview")}
-          width="min-w-40"
-          showIcon
-          buttonName={t("Pergnancy overview")}
-          paddingX=""
-        />
+        >
+          {t("Pergnancy overview")}
+        </button>
 
-        <SecondaryButton
+        <button
+          className="text-left"
           onClick={() => setActiveHealthTab("antenatal_periodic_care")}
-          width="min-w-40"
-          showIcon
-          buttonName={t("Antenatal Care")}
-          paddingX=""
-        />
+        >
+          {t("Antenatal Care")}
+        </button>
 
-        <SecondaryButton
+        <button
+          className="text-left"
           onClick={() => setActiveHealthTab("post_natal_care")}
-          width="min-w-40"
-          showIcon
-          buttonName={t("Post Natal Care")}
-          paddingX=""
-        />
-        <SecondaryButton
+        >
+          {t("Post Natal Care")}
+        </button>
+        <button
+          className="text-left"
           onClick={() => setActiveHealthTab("baby_care")}
-          width="min-w-40"
-          showIcon
-          buttonName={t("Care of Baby")}
-          paddingX=""
-        />
+        >
+          {t("Care of Baby")}
+        </button>
       </div>
     </div>
   );
