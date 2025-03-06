@@ -6,7 +6,7 @@ import { addNotification } from "../../../../redux-store/slice/notificationSlice
 import { toast } from "react-toastify";
 import { useNavigate } from "react-router-dom";
 
-const { REACT_APP_API_KEY } = process.env;
+const { REACT_APP_API_KEY, REACT_APP_API_HOSPITAL_KEY } = process.env;
 
 const useSendMessage = ({ setInputMessage = () => {} }) => {
   const dispatch = useDispatch();
@@ -61,6 +61,52 @@ const useSendMessage = ({ setInputMessage = () => {} }) => {
     }
   }, [id, navigate]);
 
+  const getMessageListOnline = useCallback(async () => {
+    if (!id) return;
+    setIsMessageLoading(true);
+    try {
+      const token = localStorage.getItem("authToken");
+      const res = await axios.get(
+        `${REACT_APP_API_HOSPITAL_KEY}/api/v1/mmu/chat`,
+        {
+          params: { userId: id },
+          headers: {
+            Authorization: `Bearer ${token}`,
+            "ngrok-skip-browser-warning": "hgs",
+          },
+        }
+      );
+      setMessageList(res.data);
+    } catch (error) {
+      console.error("Error fetching messages:", error);
+
+      const errorMessage = error.response?.data?.message;
+      if (!error.response) {
+        getMessageList();
+        // toast.error("Oops, something went wrong");
+      } else {
+        const messageContent = Array.isArray(errorMessage) ? (
+          <ul className="ms-2 list-disc">
+            {errorMessage.map((msg, index) => (
+              <li key={index}>{msg}</li>
+            ))}
+          </ul>
+        ) : (
+          errorMessage || "An unknown error occurred"
+        );
+        toast.error(messageContent);
+        if (error.response?.data?.statusCode === 401) {
+          localStorage.removeItem("authToken");
+          setTimeout(() => {
+            navigate("/");
+          }, 1000);
+        }
+      }
+    } finally {
+      setIsMessageLoading(false);
+    }
+  }, [id, navigate, getMessageList]);
+
   // Function to send a message
   const onAddMessage = async (inputMessage) => {
     if (!id || !inputMessage?.message) return;
@@ -78,7 +124,7 @@ const useSendMessage = ({ setInputMessage = () => {} }) => {
       }
 
       await axios.post(
-        `${REACT_APP_API_KEY}/api/v1/mmu/chat`,
+        `${REACT_APP_API_HOSPITAL_KEY}/api/v1/mmu/chat`,
         { message: inputMessage?.message, userId: id },
         {
           headers: {
@@ -88,12 +134,12 @@ const useSendMessage = ({ setInputMessage = () => {} }) => {
         }
       );
 
-      getMessageList();
+      getMessageListOnline();
       setInputMessage({ message: "", document: [] });
     } catch (error) {
       const errorMessage = error.response?.data?.message;
       if (!error.response) {
-        toast.error("Oops, something went wrong");
+        toast.error("It seems that you are not connected to the internet!");
       } else {
         const messageContent = Array.isArray(errorMessage) ? (
           <ul className="ms-2 list-disc">
@@ -120,9 +166,9 @@ const useSendMessage = ({ setInputMessage = () => {} }) => {
   // Fetch messages when selected user changes
   useEffect(() => {
     if (id !== undefined) {
-      getMessageList();
+      getMessageListOnline();
     }
-  }, [getMessageList, id]);
+  }, [getMessageListOnline, id]);
 
   // Handle incoming notifications
   useEffect(() => {
@@ -143,7 +189,7 @@ const useSendMessage = ({ setInputMessage = () => {} }) => {
         dispatch(addNotification(notification)); // Increase count
       } else {
         console.log("User IS in chat, fetching new messages");
-        getMessageList(); // Refresh messages
+        getMessageListOnline(); // Refresh messages
       }
     };
 
@@ -152,7 +198,7 @@ const useSendMessage = ({ setInputMessage = () => {} }) => {
     return () => {
       socket.off("notification", handleNotification);
     };
-  }, [activeNavbar, getMessageList, dispatch]);
+  }, [activeNavbar, getMessageListOnline, dispatch]);
 
   return { onAddMessage, isMessageLoading, isMessageSending, messageList };
 };

@@ -23,7 +23,7 @@ import MainDashboardHeader from "../main-dashboard/MainDashboardHeader";
 
 const Welcome = () => {
   const activeNavbar = useSelector((state) => state.activeNavbar);
-  const activeDrawer = useSelector((state) => state.dashboardDrawer);
+  // const activeDrawer = useSelector((state) => state.dashboardDrawer);
   return (
     <div className="w-full h-screen relative">
       <div className=" z-40 relative">

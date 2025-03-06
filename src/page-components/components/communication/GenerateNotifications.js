@@ -1,14 +1,14 @@
-import React, { useRef, useState } from "react";
+import React, { useState } from "react";
 import backArrow from "../../../images/back_arrow.svg";
 import PrimaryButton from "../../common-components/Buttons/PrimaryButton";
 import TertiaryButton from "../../common-components/Buttons/TertiaryButton";
-import SecondaryButton from "../../common-components/Buttons/SecondaryButton";
-import FileUpload from "../../../images/file_upload.svg";
-import { BsFiletypeXls } from "react-icons/bs";
+// import SecondaryButton from "../../common-components/Buttons/SecondaryButton";
+// import FileUpload from "../../../images/file_upload.svg";
+// import { BsFiletypeXls } from "react-icons/bs";
 import useSendBroadCast from "./hooks/useSendBroadCast";
 import { useTranslation } from "react-i18next";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faXmark } from "@fortawesome/free-solid-svg-icons";
+// import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+// import { faXmark } from "@fortawesome/free-solid-svg-icons";
 
 const GenerateNotifications = ({
   setSelectedNotifications = () => {},
@@ -21,11 +21,11 @@ const GenerateNotifications = ({
     document: [],
   });
 
-  const inputFileRef = useRef(null);
+  // const inputFileRef = useRef(null);
 
-  const handleClick = () => {
-    inputFileRef.current.click();
-  };
+  // const handleClick = () => {
+  //   inputFileRef.current.click();
+  // };
 
   const [selectUser, setSelectUser] = useState({
     mmuHead: true,
@@ -54,13 +54,13 @@ const GenerateNotifications = ({
     }
   };
 
-  const handleRemoveFile = (selectedIndex) => {
-    const newDocument = [...notificationInfo.document];
-    const updatedList = newDocument.filter(
-      (_, index) => index !== selectedIndex
-    );
-    setNotificationInfo((prev) => ({ ...prev, document: updatedList }));
-  };
+  // const handleRemoveFile = (selectedIndex) => {
+  //   const newDocument = [...notificationInfo.document];
+  //   const updatedList = newDocument.filter(
+  //     (_, index) => index !== selectedIndex
+  //   );
+  //   setNotificationInfo((prev) => ({ ...prev, document: updatedList }));
+  // };
 
   const { onSendBroadCast, isBroadCastLoading } = useSendBroadCast({
     selectUser,
@@ -146,7 +146,7 @@ const GenerateNotifications = ({
               <div>{t("MMU Staff")}</div>
             </div>
           </div>
-          <div className="flex justify-center">
+          {/* <div className="flex justify-center">
             <input
               type="file"
               name="document"
@@ -184,7 +184,7 @@ const GenerateNotifications = ({
                 buttonName={t("Browse Files")}
               />
             </div>
-          </div>
+          </div> */}
         </div>
       </div>
     </div>

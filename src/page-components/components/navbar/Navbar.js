@@ -21,6 +21,7 @@ import patientListGray from "../../../images/patientlistGrey.svg";
 import patientListBlue from "../../../images/patientListBlue.svg";
 import graySetting from "../../../images/setGrey.svg";
 import blueSetting from "../../../images/setBlue.svg";
+const { REACT_APP_IS_ONLINE } = process.env || {};
 
 const Navbar = () => {
   const activeNavbar = useSelector((state) => state.activeNavbar);
@@ -165,7 +166,7 @@ const Navbar = () => {
           </li>
         )}
 
-        {userType === "ADMIN" && (
+        {userType === "ADMIN" && REACT_APP_IS_ONLINE === "true" && (
           <li
             onClick={() => handleActiveNavbar("user_management")}
             className={`m-3 p-2 items-center flex justify-center rounded-lg ${

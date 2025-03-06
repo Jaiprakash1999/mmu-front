@@ -4,18 +4,21 @@ import { toast } from "react-toastify";
 import { getSocket } from "../../../utils/socket";
 import { useNavigate } from "react-router-dom";
 // import { addNotification } from "../../../../redux-store/slice/notificationSlice";
-const { REACT_APP_API_KEY } = process.env || {};
+const {
+  //  REACT_APP_API_KEY,
+  REACT_APP_API_HOSPITAL_KEY,
+} = process.env || {};
 
-const convertFileToBase64 = (file) => {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onloadend = () => {
-      resolve(reader.result); // This will be the base64 string
-    };
-    reader.onerror = reject;
-    reader.readAsDataURL(file); // Read the file as a data URL (base64)
-  });
-};
+// const convertFileToBase64 = (file) => {
+//   return new Promise((resolve, reject) => {
+//     const reader = new FileReader();
+//     reader.onloadend = () => {
+//       resolve(reader.result); // This will be the base64 string
+//     };
+//     reader.onerror = reject;
+//     reader.readAsDataURL(file); // Read the file as a data URL (base64)
+//   });
+// };
 
 const useSendBroadCast = ({
   selectUser = {},
@@ -29,9 +32,9 @@ const useSendBroadCast = ({
   const onSendBroadCast = async () => {
     setIsBroadCastLoading(true);
     try {
-      const base64Files = await Promise.all(
-        notificationInfo.document.map((file) => convertFileToBase64(file))
-      );
+      // const base64Files = await Promise.all(
+      //   notificationInfo.document.map((file) => convertFileToBase64(file))
+      // );
       const token = localStorage.getItem("authToken");
       const socket = getSocket();
 
@@ -44,12 +47,12 @@ const useSendBroadCast = ({
       }
 
       await axios.post(
-        `${REACT_APP_API_KEY}/api/v1/mmu/chat/broadcast`,
+        `${REACT_APP_API_HOSPITAL_KEY}/api/v1/mmu/chat/broadcast`,
         {
           subject: notificationInfo.subject,
           message: notificationInfo.message,
-          file:
-            notificationInfo.document.length === 0 ? undefined : base64Files,
+          // file:
+          //   notificationInfo.document.length === 0 ? undefined : base64Files,
           userType:
             selectUser.mmuHead && selectUser.mmuStaff
               ? null
@@ -66,7 +69,7 @@ const useSendBroadCast = ({
           },
         }
       );
-      toast.success("Message sent successfully !");
+      toast.success("Message hshs sent successfully !");
       getNotifications();
       setTimeout(() => {
         setSelectedNotifications(null);
@@ -75,7 +78,7 @@ const useSendBroadCast = ({
       console.error(error, "error");
       const errorMessage = error.response?.data?.message;
       if (!error.response) {
-        toast.error("Oops, something went wrong");
+        toast.error("It seems that you are not connected to the internet!");
       } else {
         const messageContent = Array.isArray(errorMessage) ? (
           <ul className="ms-2 list-disc">
