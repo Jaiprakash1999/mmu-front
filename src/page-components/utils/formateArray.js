@@ -23,7 +23,8 @@ export const formatArrayForHabitations = (options = []) => {
 };
 
 export const formatArrayForMMUhead = (options = []) => {
-  const newOptions = options.map((option) => ({
+  const filteredOptions = options.filter((option) => !option.isDelete);
+  const newOptions = filteredOptions.map((option) => ({
     label: option.name,
     value: option.name,
     id: option.id,
