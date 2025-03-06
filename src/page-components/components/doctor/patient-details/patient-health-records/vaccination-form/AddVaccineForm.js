@@ -471,7 +471,9 @@ const AddVaccineForm = ({
                       ? () => onSubmitVaccineForm()
                       : () => onUpdateVaccineForm(selectedRecord?.id)
                   }
-                  disabled={isAddVaccination}
+                  disabled={
+                    isAddVaccination || vaccinationInfo.dateOfBirth === null
+                  }
                 />
               </div>
             </div>

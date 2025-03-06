@@ -43,6 +43,10 @@ const AddWellnessRecord = ({
     heart: heart,
   });
 
+  const isValidForm = () => {
+    return Object.values(wellnessRecordInfo).some((item) => item);
+  };
+
   const handleWellnessChange = (e) => {
     const { name, value, type } = e.target || {};
     setWellnessRecordInfo((prev) => ({
@@ -296,7 +300,7 @@ const AddWellnessRecord = ({
                     buttonName={t("Submit")}
                     width="w-fit"
                     onClick={onSubmittingWellness}
-                    disabled={isAddingWellness}
+                    disabled={isAddingWellness || !isValidForm()}
                   />
                 </div>
               ) : null}

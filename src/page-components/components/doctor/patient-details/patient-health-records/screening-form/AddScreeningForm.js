@@ -137,7 +137,9 @@ const AddScreeningForm = ({
                       ? () => onUpdateScreeningForm(selectedRecord?.id)
                       : () => onSubmitScreeningForm()
                   }
-                  disabled={isAddingScreeing}
+                  disabled={
+                    isAddingScreeing || screeningFormInfo.diagnosis === ""
+                  }
                 />
               </div>
             </div>

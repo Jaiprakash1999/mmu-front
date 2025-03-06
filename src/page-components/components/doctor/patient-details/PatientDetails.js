@@ -73,7 +73,7 @@ const PatientDetails = ({
 
   return (
     <div className="px-6 border-t border-[#D8E3FF] pt-4 w-full bg-white">
-      <div className="flex items-center">
+      <div className="grid grid-cols-2">
         <div className="flex">
           <div className="mx-4">
             {thumbnail === undefined || thumbnail === null ? (
@@ -82,7 +82,7 @@ const PatientDetails = ({
               <img
                 src={`data:image/jpeg;base64,${thumbnail}`}
                 alt="thumbnail"
-                className=" rounded-full w-28 h-28 object-cover"
+                className=" rounded-full w-32 h-28 object-cover"
               />
             )}
           </div>
@@ -110,12 +110,12 @@ const PatientDetails = ({
                 {isPatientDetailsLoading ? (
                   <Skeleton width={30} />
                 ) : (
-                  <div className="items-center flex  border-[#B6B6B6] ">
+                  <div className="items-center flex  flex-wrap  border-[#B6B6B6] ">
                     {chiefComplaint.length === 0
                       ? "--"
                       : chiefComplaint.map((item, index) => {
                           return (
-                            <div key={index} className="me-1">
+                            <div key={index} className="me-1 flex-shrink-0">
                               {firstLetterCapital(item)}
                               {index === chiefComplaint.length - 1 ? null : ","}
                             </div>
@@ -138,105 +138,49 @@ const PatientDetails = ({
               </span>
             </div>
           </div>
+          <div className="mx-5 mt-9">
+            <div className="flex mb-1 gap-2">
+              <span className="text-sm   text-[#5E6066]">{t("Age")}:</span>
+              <span className="text-sm flex gap-1 text-[#2D2E33]">
+                {isPatientDetailsLoading ? <Skeleton width={20} /> : age}
+              </span>
+            </div>
+            <div className="flex mb-1 gap-2">
+              <span className="text-sm   text-[#5E6066]">{t("Sex")}:</span>
+              <span className="text-sm text-[#2D2E33]">
+                {isPatientDetailsLoading ? (
+                  <Skeleton width={50} />
+                ) : (
+                  startCase(gender)
+                )}
+              </span>
+            </div>
+            <div className="flex mb-1 gap-2">
+              <span className="text-sm flex flex-shrink-0  text-[#5E6066]">
+                {t("Blood Group")}:
+              </span>
+              <span className="text-sm text-[#2D2E33]">
+                {isPatientDetailsLoading ? (
+                  <Skeleton width={40} />
+                ) : (
+                  bloodGroup || "-"
+                )}
+              </span>
+            </div>
+          </div>
         </div>
 
-        <div className="mx-5 mt-7">
-          <div className="flex mb-1 gap-2">
-            <span className="text-sm   text-[#5E6066]">{t("Age")}:</span>
-            <span className="text-sm flex gap-1 text-[#2D2E33]">
-              {isPatientDetailsLoading ? <Skeleton width={20} /> : age}
-            </span>
-          </div>
-          <div className="flex mb-1 gap-2">
-            <span className="text-sm   text-[#5E6066]">{t("Sex")}:</span>
-            <span className="text-sm text-[#2D2E33]">
-              {isPatientDetailsLoading ? (
-                <Skeleton width={50} />
-              ) : (
-                startCase(gender)
-              )}
-            </span>
-          </div>
-          <div className="flex mb-1 gap-2">
-            <span className="text-sm flex flex-shrink-0  text-[#5E6066]">
-              {t("Blood Group")}:
-            </span>
-            <span className="text-sm text-[#2D2E33]">
-              {isPatientDetailsLoading ? (
-                <Skeleton width={40} />
-              ) : (
-                bloodGroup || "-"
-              )}
-            </span>
-          </div>
-        </div>
-        <div className="w-1/2 ms-4">
+        <div className=" ms-4">
           <div className="flex gap-1 pb-2 items-center">
             <h1 className="text-[#2D2E33] text-sm font-medium">
               {t("Current Vital")}
             </h1>
             <img src={VitalIcon} alt="vital" />
           </div>
-          <div className="grid gap-x-3 grid-cols-3">
-            <div className="grid grid-cols-2 mb-1 items-center gap-2">
-              <span className="text-sm   text-[#5E6066]">
-                {t("Temperature")}:
-              </span>
-              <span className="text-sm bg-[#EBFAFF] py-0.5 rounded-sm text-primary  text-center">
-                {isWellDataLoading ? (
-                  <Skeleton width={50} />
-                ) : (
-                  tempInCelsius || "--"
-                )}
-                <span> {t("C")}</span>
-              </span>
-            </div>
-
-            <div className="grid grid-cols-2 mb-1 gap-2">
-              <span className="text-sm   text-[#5E6066]">
-                {t("Blood Pressure")}:
-              </span>
-              <span className="text-sm bg-[#EBFAFF] py-0.5 rounded-sm text-primary  text-center">
-                {isWellDataLoading ? (
-                  <Skeleton width={50} />
-                ) : (
-                  bloodPressure || "--"
-                )}
-                <span>{t("mmHg")}</span>
-              </span>
-            </div>
-            <div className="grid grid-cols-2 mb-1 gap-2">
-              <span className="text-sm   text-[#5E6066]">{t("Lungs")}:</span>
-              <div className="text-sm bg-[#EBFAFF] py-0.5 rounded-sm text-primary  text-center">
-                {isWellDataLoading ? <Skeleton width={50} /> : lungs || "--"}
-              </div>
-            </div>
-
-            <div className="grid grid-cols-2 mb-1 gap-2">
-              <span className="text-sm   text-[#5E6066]">{t("Weight")}:</span>
-              <span className="text-sm bg-[#EBFAFF] py-0.5 rounded-sm text-primary  text-center">
-                {isWellDataLoading ? (
-                  <Skeleton width={50} />
-                ) : (
-                  weightInKg || "--"
-                )}
-                <span> {t("Kg")}</span>
-              </span>
-            </div>
-            <div className="grid grid-cols-2 mb-1 gap-2">
-              <span className="text-sm   text-[#5E6066]">{t("SPO2")}:</span>
-              <span className="text-sm bg-[#EBFAFF] py-0.5 rounded-sm text-primary  text-center">
-                {isWellDataLoading ? (
-                  <Skeleton width={50} />
-                ) : (
-                  spo2InPercent || "--"
-                )}
-                <span> {t("%")}</span>
-              </span>
-            </div>
-            <div className="grid grid-cols-2 mb-1 gap-2">
+          <div className="grid gap-x-3  grid-cols-3">
+            <div className="flex items-center mb-1 gap-2">
               <span className="text-sm   text-[#5E6066]">{t("Height")}:</span>
-              <span className="text-sm bg-[#EBFAFF] py-0.5 rounded-sm text-primary  text-center">
+              <span className="text-sm bg-[#EBFAFF] py-0.5 px-2 rounded-sm text-primary  text-center">
                 {isWellDataLoading ? (
                   <Skeleton width={50} />
                 ) : (
@@ -246,11 +190,58 @@ const PatientDetails = ({
               </span>
             </div>
 
-            <div className="grid grid-cols-2 mb-1">
+            <div className="flex item-center mb-1 gap-2">
+              <span className="text-sm   text-[#5E6066]">{t("Weight")}:</span>
+              <span className="text-sm bg-[#EBFAFF] py-0.5 px-2 rounded-sm text-primary  text-center">
+                {isWellDataLoading ? (
+                  <Skeleton width={50} />
+                ) : (
+                  weightInKg || "--"
+                )}
+                <span> {t("Kg")}</span>
+              </span>
+            </div>
+
+            <div className="flex item-center mb-1 items-center gap-2">
+              <span className="text-sm   text-[#5E6066]">
+                {t("Temperature")}:
+              </span>
+              <span className="text-sm bg-[#EBFAFF] py-0.5 px-2 rounded-sm text-primary  text-center">
+                {isWellDataLoading ? (
+                  <Skeleton width={50} />
+                ) : (
+                  tempInCelsius || "--"
+                )}
+                <span> {t("C")}</span>
+              </span>
+            </div>
+
+            <div className="flex item-center mb-1 gap-2">
+              <span className="text-sm   text-[#5E6066]">{t("Heart")}:</span>
+              <span className="text-sm bg-[#EBFAFF] py-0.5 px-2 text-center rounded-sm text-primary">
+                {isWellDataLoading ? <Skeleton width={50} /> : heart || "--"}
+                {/* <span> {t("bpm")}</span> */}
+              </span>
+            </div>
+            <div className="flex item-center mb-1 gap-2">
+              <span className="text-sm   text-[#5E6066]">
+                {t("Pulse Rate")}:
+              </span>
+              <span className="text-sm bg-[#EBFAFF] py-0.5 px-2 rounded-sm text-primary  text-center">
+                {isWellDataLoading ? (
+                  <Skeleton width={50} />
+                ) : (
+                  pulseRateInBpm || "--"
+                )}
+                <span> {t("bpm")}</span>
+              </span>
+            </div>
+
+            <div className="flex item-center mb-1 gap-2">
               <span className="text-sm   text-[#5E6066]">
                 {t("Respiratory Rate")}:
               </span>
-              <span className="text-sm bg-[#EBFAFF] py-0.5 rounded-sm text-center text-primary">
+              <span className="text-sm bg-[#EBFAFF] py-0.5 px-2 rounded-sm text-center text-primary">
                 {isWellDataLoading ? (
                   <Skeleton width={50} />
                 ) : (
@@ -259,27 +250,38 @@ const PatientDetails = ({
                 <span> {t("bpm")}</span>
               </span>
             </div>
-            <div className="grid grid-cols-2 mb-1 gap-2">
+
+            <div className="flex item-center mb-1 gap-2">
               <span className="text-sm   text-[#5E6066]">
-                {t("Heart Rate")}:
+                {t("Blood Pressure")}:
               </span>
-              <span className="text-sm bg-[#EBFAFF] py-0.5 rounded-sm text-primary  text-center">
-                {isWellDataLoading ? <Skeleton width={50} /> : heart || "--"}
-                {/* <span> {t("bpm")}</span> */}
-              </span>
-            </div>
-            <div className="grid grid-cols-2 mb-1 gap-2">
-              <span className="text-sm   text-[#5E6066]">
-                {t("Pulse Rate")}:
-              </span>
-              <span className="text-sm bg-[#EBFAFF] py-0.5 rounded-sm text-primary  text-center">
+              <span className="text-sm bg-[#EBFAFF] py-0.5 px-2 rounded-sm text-primary  text-center">
                 {isWellDataLoading ? (
                   <Skeleton width={50} />
                 ) : (
-                  pulseRateInBpm || "--"
+                  bloodPressure || "--"
                 )}
-                <span> {t("bpm")}</span>
+                <span>{t("mmHg")}</span>
               </span>
+            </div>
+
+            <div className="flex item-center mb-1 gap-2">
+              <span className="text-sm   text-[#5E6066]">{t("SPO2")}:</span>
+              <span className="text-sm bg-[#EBFAFF] py-0.5 px-2 rounded-sm text-primary  text-center">
+                {isWellDataLoading ? (
+                  <Skeleton width={50} />
+                ) : (
+                  spo2InPercent || "--"
+                )}
+                <span> {t("%")}</span>
+              </span>
+            </div>
+
+            <div className="flex item-center mb-1 gap-2">
+              <span className="text-sm   text-[#5E6066]">{t("Lungs")}:</span>
+              <div className="text-sm bg-[#EBFAFF] py-0.5 px-2 rounded-sm text-primary  text-center">
+                {isWellDataLoading ? <Skeleton width={50} /> : lungs || "--"}
+              </div>
             </div>
           </div>
         </div>
