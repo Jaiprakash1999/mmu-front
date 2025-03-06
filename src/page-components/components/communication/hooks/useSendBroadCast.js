@@ -2,6 +2,7 @@ import axios from "axios";
 import { useEffect, useState } from "react";
 import { toast } from "react-toastify";
 import { getSocket } from "../../../utils/socket";
+import { useNavigate } from "react-router-dom";
 // import { addNotification } from "../../../../redux-store/slice/notificationSlice";
 const { REACT_APP_API_KEY } = process.env || {};
 
@@ -22,6 +23,7 @@ const useSendBroadCast = ({
   getNotifications = () => {},
   setSelectedNotifications = () => {},
 }) => {
+  const navigate = useNavigate();
   const [isBroadCastLoading, setIsBroadCastLoading] = useState(false);
 
   const onSendBroadCast = async () => {
@@ -85,6 +87,12 @@ const useSendBroadCast = ({
           errorMessage || "An unknown error occurred"
         );
         toast.error(messageContent);
+        if (error.response?.data?.statusCode === 401) {
+          localStorage.removeItem("authToken");
+          setTimeout(() => {
+            navigate("/");
+          }, 1000);
+        }
       }
     } finally {
       setIsBroadCastLoading(false);
@@ -100,7 +108,7 @@ const useSendBroadCast = ({
     }
 
     const handleNotification = (notification) => {
-      console.log("Notification received:", notification);
+      // console.log("Notification received:", notification);
       getNotifications(); // Refresh messages
       // if (activeNavbar !== "message") {
       //   console.log("User is NOT in chat, increasing notification count");

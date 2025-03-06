@@ -1,10 +1,12 @@
 import axios from "axios";
 import { useCallback, useState } from "react";
 import { useSelector } from "react-redux";
+import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 const { REACT_APP_API_KEY } = process.env;
 
 const useGetAllDiagnosis = () => {
+  const navigate = useNavigate();
   const [differentialDiagnosis, setDifferentialDiagnosis] = useState([]);
   const [isdiagnosisLoading, setIsDiagnoisLoading] = useState(true);
   const prescriptionData = useSelector((state) => state.prescriptionData);
@@ -42,11 +44,17 @@ const useGetAllDiagnosis = () => {
             errorMessage || "An unknown error occurred"
           );
           toast.error(messageContent);
+          if (error.response?.data?.statusCode === 401) {
+            localStorage.removeItem("authToken");
+            setTimeout(() => {
+              navigate("/");
+            }, 1000);
+          }
         }
       }
       setIsDiagnoisLoading(false);
     },
-    [chiefComplaint]
+    [chiefComplaint, navigate]
   );
 
   return {

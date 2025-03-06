@@ -1,10 +1,12 @@
 import axios from "axios";
 import { useCallback, useEffect, useState } from "react";
 import { useSelector } from "react-redux";
+import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 const { REACT_APP_API_KEY } = process.env;
 
 const useGetAllHandoubt = () => {
+  const navigate = useNavigate();
   const [allHandoubts, setAllHandubts] = useState([]);
   const [isAllHandoubtsLoading, setIsAllHandoubtsLoading] = useState(false);
 
@@ -45,11 +47,17 @@ const useGetAllHandoubt = () => {
           errorMessage || "An unknown error occurred"
         );
         toast.error(messageContent);
+        if (error.response?.data?.statusCode === 401) {
+          localStorage.removeItem("authToken");
+          setTimeout(() => {
+            navigate("/");
+          }, 1000);
+        }
       }
     } finally {
       setIsAllHandoubtsLoading(false); // Set loading to false after the API call
     }
-  }, [medicalHandoubts]);
+  }, [medicalHandoubts, navigate]);
 
   useEffect(() => {
     if (medicalHandoubts[0] !== undefined) {

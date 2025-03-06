@@ -64,6 +64,7 @@ const Routing = () => {
         socket.off("location");
       };
     }
+    // eslint-disable-next-line
   }, [token, dispatch]);
 
   return (

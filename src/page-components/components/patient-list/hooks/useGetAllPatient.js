@@ -1,9 +1,11 @@
 import axios from "axios";
 import { useCallback, useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 const { REACT_APP_API_KEY } = process.env;
 
 const useGetAllPatient = ({ inputValue = "", currentPage = 1 }) => {
+  const navigate = useNavigate();
   const [patientList, setPatientList] = useState({});
   const [isPatientListLoading, setIsPatientListLoading] = useState(false);
 
@@ -40,10 +42,16 @@ const useGetAllPatient = ({ inputValue = "", currentPage = 1 }) => {
           errorMessage || "An unknown error occurred"
         );
         toast.error(messageContent);
+        if (error.response?.data?.statusCode === 401) {
+          localStorage.removeItem("authToken");
+          setTimeout(() => {
+            navigate("/");
+          }, 1000);
+        }
       }
     }
     setIsPatientListLoading(false);
-  }, [inputValue, currentPage]);
+  }, [inputValue, currentPage, navigate]);
 
   const onShowMore = async (id) => {
     try {
@@ -82,6 +90,12 @@ const useGetAllPatient = ({ inputValue = "", currentPage = 1 }) => {
           errorMessage || "An unknown error occurred"
         );
         toast.error(messageContent);
+        if (error.response?.data?.statusCode === 401) {
+          localStorage.removeItem("authToken");
+          setTimeout(() => {
+            navigate("/");
+          }, 1000);
+        }
       }
     }
   };

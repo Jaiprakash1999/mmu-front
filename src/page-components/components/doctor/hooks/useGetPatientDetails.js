@@ -1,13 +1,14 @@
 import axios from "axios";
 import { useCallback, useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { setPatientDetails } from "../../../../redux-store/slice/patientDetails";
 import { setPrescriptionData } from "../../../../redux-store/slice/prescriptionDataSlice";
 import { toast } from "react-toastify";
 const { REACT_APP_API_KEY } = process.env;
 
 const useGetPatientDetails = () => {
+  const navigate = useNavigate();
   const dispatch = useDispatch();
   const stateData = useLocation();
   const prescriptionData = useSelector((state) => state.prescriptionData);
@@ -61,12 +62,18 @@ const useGetPatientDetails = () => {
           errorMessage || "An unknown error occurred"
         );
         toast.error(messageContent);
+        if (error.response?.data?.statusCode === 401) {
+          localStorage.removeItem("authToken");
+          setTimeout(() => {
+            navigate("/");
+          }, 1000);
+        }
       }
     } finally {
       setIsPatientDetailsLoading(false);
     }
     // eslint-disable-next-line
-  }, [id, dispatch]);
+  }, [id, dispatch, navigate]);
 
   useEffect(() => {
     getPatientDetails();

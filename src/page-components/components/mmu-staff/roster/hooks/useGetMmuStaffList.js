@@ -1,9 +1,11 @@
 import axios from "axios";
 import { useCallback, useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 const { REACT_APP_API_KEY } = process.env;
 
 const useGetMmuStaffList = ({ userType }) => {
+  const navigate = useNavigate();
   const [mmuStaff, setMmuStaff] = useState([]);
   const [isMmuStaffLoading, setIsMmuStaffLoading] = useState(false);
 
@@ -41,11 +43,17 @@ const useGetMmuStaffList = ({ userType }) => {
           errorMessage || "An unknown error occurred"
         );
         toast.error(messageContent);
+        if (error.response?.data?.statusCode === 401) {
+          localStorage.removeItem("authToken");
+          setTimeout(() => {
+            navigate("/");
+          }, 1000);
+        }
       }
     } finally {
       setIsMmuStaffLoading(false);
     }
-  }, [userType]);
+  }, [userType, navigate]);
 
   useEffect(() => {
     getMMUstaffList();

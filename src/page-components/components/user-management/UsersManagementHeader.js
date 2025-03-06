@@ -3,21 +3,12 @@ import ParchaaLogo from "../../../images/parchaa.svg";
 import ParchaaHip from "../../../images/parchaaHip.svg";
 import Bell from "../../../images/bell.svg";
 
-// import Profile from "./Profile";
 import { useDispatch } from "react-redux";
 import { setActiveNavbarTab } from "../../../redux-store/slice/activeNavbarSlice";
 import { clearNotifications } from "../../../redux-store/slice/notificationSlice";
 import { useTranslation } from "react-i18next";
-import SearchInput from "../../common-components/SearchInput";
 import { useState } from "react";
 import UserProfile from "../user-profile/UserProfile";
-import { setSearchRoster } from "../../../redux-store/slice/searchRosterSlice";
-
-// import { FaLocationDot } from "react-icons/fa6";
-
-// import { useTranslation } from "react-i18next";
-// import { setGlobalSearch } from "../../../redux-store/slice/globalSearchSlice";
-// import { fetchLocation } from "../hip/header/fetchLocation";
 
 const UsersManagementHeader = () => {
   const { t } = useTranslation();
@@ -30,11 +21,6 @@ const UsersManagementHeader = () => {
     dispatch(clearNotifications());
   };
 
-  const searchRoster = useSelector((state) => state.searchRoster);
-  const handleSearchChange = (event) => {
-    dispatch(setSearchRoster(event.target.value));
-  };
-
   return (
     <div className="fixed border-b w-full bg-white p-1">
       <div className="flex relative justify-between  mx-4 items-center">
@@ -45,10 +31,10 @@ const UsersManagementHeader = () => {
 
         <div className="flex items-center gap-5 w-[60%]">
           <div className="w-1/2">
-            <SearchInput
+            {/* <SearchInput
               onChange={handleSearchChange}
               inputValue={searchRoster}
-            />
+            /> */}
           </div>
         </div>
         <div className="flex items-center justify-end">

@@ -1,9 +1,11 @@
 import axios from "axios";
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 const { REACT_APP_API_KEY } = process.env;
 
 const useGetSelectedVital = () => {
+  const navigate = useNavigate();
   const [isSelectedVitalLoading, setIsWellnessDataLoading] = useState(false);
 
   const getSelectedVital = async (vitalFormId) => {
@@ -37,6 +39,12 @@ const useGetSelectedVital = () => {
           errorMessage || "An unknown error occurred"
         );
         toast.error(messageContent);
+        if (error.response?.data?.statusCode === 401) {
+          localStorage.removeItem("authToken");
+          setTimeout(() => {
+            navigate("/");
+          }, 1000);
+        }
       }
     }
     setIsWellnessDataLoading(false);

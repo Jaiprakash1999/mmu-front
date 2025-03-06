@@ -3,9 +3,11 @@ import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { toast } from "react-toastify";
 import { setIsSaveTemplate } from "../../../../../redux-store/slice/saveTemplateModal";
+import { useNavigate } from "react-router-dom";
 const { REACT_APP_API_KEY } = process.env || {};
 
 const useSaveTemplate = () => {
+  const navigate = useNavigate();
   const dispatch = useDispatch();
   const prescriptionData = useSelector((state) => state.prescriptionData);
   const [templateData, setTemplateData] = useState({});
@@ -71,6 +73,12 @@ const useSaveTemplate = () => {
           errorMessage || "An unknown error occurred"
         );
         toast.error(messageContent);
+        if (error.response?.data?.statusCode === 401) {
+          localStorage.removeItem("authToken");
+          setTimeout(() => {
+            navigate("/");
+          }, 1000);
+        }
       }
     } finally {
       setIsSaveTemplateLoading(false);

@@ -6,7 +6,7 @@ import { setPrescriptionData } from "../../../../redux-store/slice/prescriptionD
 import PrimaryButton from "../../../common-components/Buttons/PrimaryButton";
 import Bell from "../../../../images/bell.svg";
 import ParchaaHip from "../../../../images/parchaaHip.svg";
-import ReferUser from "../../../../images/refer-arrow1.svg";
+// import ReferUser from "../../../../images/refer-arrow1.svg";
 import { faVideo } from "@fortawesome/free-solid-svg-icons";
 import { useTranslation } from "react-i18next";
 import { setActiveNavbarTab } from "../../../../redux-store/slice/activeNavbarSlice";

@@ -56,8 +56,14 @@ const Doctor = () => {
       }}
     >
       <div className="w-full relative">
-        <div className="w-full border-b border-[#D8E3FF] bg-white fixed">
+        <div className="w-full shadow border-b border-[#D8E3FF] bg-white fixed">
           <DoctorHeader setReferalModal={setReferalModal} />
+          <PatientDetails
+            activePatientDetailsTab={activePatientDetailsTab}
+            setActivePatientDetailsTab={setActivePatientDetailsTab}
+            vitalForms={vitalForms}
+            isWellDataLoading={isRecordLoading}
+          />
         </div>
         <div className="w-full">
           <div style={{ paddingTop: "47px" }} className="flex w-full">
@@ -65,14 +71,6 @@ const Doctor = () => {
               className="w-full"
               // className={`${activeTab === null ? "w-[96%]" : "w-[71%]"} mr-auto`}
             >
-              <div className="w-full fixed">
-                <PatientDetails
-                  activePatientDetailsTab={activePatientDetailsTab}
-                  setActivePatientDetailsTab={setActivePatientDetailsTab}
-                  vitalForms={vitalForms}
-                  isWellDataLoading={isRecordLoading}
-                />
-              </div>
               <div className="w-full mt-56 p-8">
                 {activePatientDetailsTab === "health_records" && (
                   <PatientHealthRecord

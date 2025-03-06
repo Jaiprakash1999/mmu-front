@@ -1,9 +1,12 @@
 import axios from "axios";
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 const { REACT_APP_API_KEY } = process.env;
 
 const useGetSelectedScreening = () => {
+  const navigate = useNavigate();
+
   const [isSelectedScreening, setIsWellnessDataLoading] = useState(false);
 
   const getSelectedScreening = async (screeningFormId) => {
@@ -37,6 +40,12 @@ const useGetSelectedScreening = () => {
           errorMessage || "An unknown error occurred"
         );
         toast.error(messageContent);
+        if (error.response?.data?.statusCode === 401) {
+          localStorage.removeItem("authToken");
+          setTimeout(() => {
+            navigate("/");
+          }, 1000);
+        }
       }
     }
     setIsWellnessDataLoading(false);

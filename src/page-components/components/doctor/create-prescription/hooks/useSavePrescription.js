@@ -4,10 +4,13 @@ import { useSelector } from "react-redux";
 import { toast } from "react-toastify";
 import html2pdf from "html2pdf.js";
 import { PDFDocument } from "pdf-lib";
+import { useNavigate } from "react-router-dom";
 
 const { REACT_APP_API_KEY } = process.env || {};
 
 const useSavePrescription = ({ method = "post", contentRef }) => {
+  const navigate = useNavigate();
+
   const [isPrescriptionSaving, setIsPrescriptionSaving] = useState(false);
   const prescriptionData = useSelector((state) => state.prescriptionData);
   const [pastPrescription, setPastPrescription] = useState([]);
@@ -63,9 +66,15 @@ const useSavePrescription = ({ method = "post", contentRef }) => {
           errorMessage || "An unknown error occurred"
         );
         toast.error(messageContent);
+        if (error.response?.data?.statusCode === 401) {
+          localStorage.removeItem("authToken");
+          setTimeout(() => {
+            navigate("/");
+          }, 1000);
+        }
       }
     }
-  }, [medicalHandoubts]);
+  }, [medicalHandoubts, navigate]);
 
   const onSavePrescription = useCallback(
     async (id) => {
@@ -184,13 +193,19 @@ const useSavePrescription = ({ method = "post", contentRef }) => {
             errorMessage || "An unknown error occurred"
           );
           toast.error(messageContent);
+          if (error.response?.data?.statusCode === 401) {
+            localStorage.removeItem("authToken");
+            setTimeout(() => {
+              navigate("/");
+            }, 1000);
+          }
         }
       } finally {
         setIsPrescriptionSaving(false);
       }
     },
     // eslint-disable-next-line
-    [method] // Add allHandoubts to dependencies
+    [method, navigate] // Add allHandoubts to dependencies
   );
 
   return { onSavePrescription, isPrescriptionSaving, pastPrescription };

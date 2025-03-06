@@ -1,9 +1,11 @@
 import axios from "axios";
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 const { REACT_APP_API_KEY } = process.env;
 
 const useGetSelectedPostNatalCare = () => {
+  const navigate = useNavigate();
   const [isSelectedPostNatal, setIsSelectedAntenatal] = useState(false);
 
   const getSelectedPostNatalCare = async (postNatalCareId) => {
@@ -37,6 +39,12 @@ const useGetSelectedPostNatalCare = () => {
           errorMessage || "An unknown error occurred"
         );
         toast.error(messageContent);
+        if (error.response?.data?.statusCode === 401) {
+          localStorage.removeItem("authToken");
+          setTimeout(() => {
+            navigate("/");
+          }, 1000);
+        }
       }
     }
     setIsSelectedAntenatal(false);

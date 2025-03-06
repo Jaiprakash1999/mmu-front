@@ -1,10 +1,12 @@
 import axios from "axios";
 import { useCallback, useEffect, useState } from "react";
 import { useSelector } from "react-redux";
+import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 const { REACT_APP_API_KEY } = process.env;
 
 const useGetWellnessRecord = () => {
+  const navigate = useNavigate();
   const [wellnessData, setWellnessData] = useState([]);
   const [isWellDataLoading, setIsWellnessDataLoading] = useState(false);
   const patientData = useSelector((state) => state.patientDetails);
@@ -44,10 +46,16 @@ const useGetWellnessRecord = () => {
           errorMessage || "An unknown error occurred"
         );
         toast.error(messageContent);
+        if (error.response?.data?.statusCode === 401) {
+          localStorage.removeItem("authToken");
+          setTimeout(() => {
+            navigate("/");
+          }, 1000);
+        }
       }
     }
     setIsWellnessDataLoading(false);
-  }, [id]);
+  }, [id, navigate]);
 
   useEffect(() => {
     if (id !== undefined) {

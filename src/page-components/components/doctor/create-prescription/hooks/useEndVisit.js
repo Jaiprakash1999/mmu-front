@@ -54,10 +54,17 @@ const useEndVisit = ({ onClose = () => {} }) => {
           errorMessage || "An unknown error occurred"
         );
         toast.error(messageContent);
+        if (error.response?.data?.statusCode === 401) {
+          localStorage.removeItem("authToken");
+          setTimeout(() => {
+            navigate("/");
+          }, 1000);
+        }
       }
     }
     setIsEndVisitLoading(false);
   };
+
   return {
     onEndVisit,
     isEndVisitLoading,

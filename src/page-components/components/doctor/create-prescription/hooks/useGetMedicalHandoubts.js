@@ -3,9 +3,11 @@ import { useCallback, useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { setPrescriptionData } from "../../../../../redux-store/slice/prescriptionDataSlice";
 import { toast } from "react-toastify";
+import { useNavigate } from "react-router-dom";
 const { REACT_APP_API_KEY } = process.env;
 
 const useGetMedicalHandoubts = () => {
+  const navigate = useNavigate();
   const [medicalHandoubts, setMedicalHandoubts] = useState([]);
   const [isMedicalHandobts, setIsMedicalHandoubts] = useState(false);
   const [diagnosisTag, setDiagnosisTag] = useState([]);
@@ -54,10 +56,16 @@ const useGetMedicalHandoubts = () => {
           errorMessage || "An unknown error occurred"
         );
         toast.error(messageContent);
+        if (error.response?.data?.statusCode === 401) {
+          localStorage.removeItem("authToken");
+          setTimeout(() => {
+            navigate("/");
+          }, 1000);
+        }
       }
     }
     setIsMedicalHandoubts(false);
-  }, [diagnosisTag, medicalTags]);
+  }, [diagnosisTag, medicalTags, navigate]);
 
   const handleRemoveOption = (optionToRemove) => {
     const updatedHandouts = medicalHandoubts.filter(
@@ -104,49 +112,64 @@ const useGetMedicalHandoubts = () => {
             errorMessage || "An unknown error occurred"
           );
           toast.error(messageContent);
+          if (error.response?.data?.statusCode === 401) {
+            localStorage.removeItem("authToken");
+            setTimeout(() => {
+              navigate("/");
+            }, 1000);
+          }
         }
       }
       setIsDiagnosisLoading(false);
     },
-    [diagnosis]
+    [diagnosis, navigate]
   );
 
-  const getHandoutsById = useCallback(async (id) => {
-    try {
-      const token = localStorage.getItem("authToken");
-      const res = await axios.get(
-        `${REACT_APP_API_KEY}/api/v1/mmu/cortex/handout`,
-        {
-          params: { id: id },
-          headers: {
-            Authorization: `Bearer ${token}`,
-            "ngrok-skip-browser-warning": "hgs",
-          },
-          responseType: "blob",
-        }
-      );
-
-      const pdfUrl = URL.createObjectURL(res.data);
-      window.open(pdfUrl, "_blank");
-    } catch (error) {
-      console.error(error, "error");
-      const errorMessage = error.response?.data?.message;
-      if (!error.response) {
-        toast.error("Oops, something went wrong");
-      } else {
-        const messageContent = Array.isArray(errorMessage) ? (
-          <ul className="ms-2 list-disc">
-            {errorMessage.map((msg, index) => (
-              <li key={index}>{msg}</li>
-            ))}
-          </ul>
-        ) : (
-          errorMessage || "An unknown error occurred"
+  const getHandoutsById = useCallback(
+    async (id) => {
+      try {
+        const token = localStorage.getItem("authToken");
+        const res = await axios.get(
+          `${REACT_APP_API_KEY}/api/v1/mmu/cortex/handout`,
+          {
+            params: { id: id },
+            headers: {
+              Authorization: `Bearer ${token}`,
+              "ngrok-skip-browser-warning": "hgs",
+            },
+            responseType: "blob",
+          }
         );
-        toast.error(messageContent);
+
+        const pdfUrl = URL.createObjectURL(res.data);
+        window.open(pdfUrl, "_blank");
+      } catch (error) {
+        console.error(error, "error");
+        const errorMessage = error.response?.data?.message;
+        if (!error.response) {
+          toast.error("Oops, something went wrong");
+        } else {
+          const messageContent = Array.isArray(errorMessage) ? (
+            <ul className="ms-2 list-disc">
+              {errorMessage.map((msg, index) => (
+                <li key={index}>{msg}</li>
+              ))}
+            </ul>
+          ) : (
+            errorMessage || "An unknown error occurred"
+          );
+          toast.error(messageContent);
+          if (error.response?.data?.statusCode === 401) {
+            localStorage.removeItem("authToken");
+            setTimeout(() => {
+              navigate("/");
+            }, 1000);
+          }
+        }
       }
-    }
-  }, []);
+    },
+    [navigate]
+  );
 
   useEffect(() => {
     getMedicalHandoubts();

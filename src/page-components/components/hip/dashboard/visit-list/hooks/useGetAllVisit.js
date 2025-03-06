@@ -4,10 +4,12 @@ import { useDispatch, useSelector } from "react-redux";
 import { setPatientVisitList } from "../../../../../../redux-store/slice/patientVisitList";
 import { filterListContext } from "../HIPdashboard";
 import { toast } from "react-toastify";
+import { useNavigate } from "react-router-dom";
 const { REACT_APP_API_KEY } = process.env || {};
 
 const useGetAllVisit = () => {
   const dispatch = useDispatch();
+  const navigate = useNavigate();
   const currentDate = useSelector((state) => state.patientVisitDate);
   const [isPatientVisitLoading, setIsPatientVisitLoading] = useState(true);
   const filterState = useContext(filterListContext);
@@ -18,8 +20,6 @@ const useGetAllVisit = () => {
   } = filterState || {};
 
   const { visitStatus = [], tags = [], gender = [] } = selectedFilters || {};
-
-  
 
   const params = useMemo(() => {
     const searchParams = new URLSearchParams();
@@ -76,11 +76,17 @@ const useGetAllVisit = () => {
           errorMessage || "An unknown error occurred"
         );
         toast.error(messageContent);
+        if (error.response?.data?.statusCode === 401) {
+          localStorage.removeItem("authToken");
+          setTimeout(() => {
+            navigate("/");
+          }, 1000);
+        }
       }
       dispatch(setPatientVisitList([]));
     }
     setIsPatientVisitLoading(false);
-  }, [dispatch, params]);
+  }, [dispatch, params, navigate]);
 
   return {
     isPatientVisitLoading,

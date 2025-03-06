@@ -3,6 +3,7 @@ import { useState } from "react";
 import { useDispatch } from "react-redux";
 import { toast } from "react-toastify";
 import { setDashboardDrawer } from "../../../../../../../redux-store/slice/checkInDrawerSlice";
+import { useNavigate } from "react-router-dom";
 const { REACT_APP_API_KEY } = process.env;
 
 const useAddPatientWithoutAbha = ({
@@ -11,6 +12,7 @@ const useAddPatientWithoutAbha = ({
   setPatient = () => {},
   setExistingPatientModal = () => {},
 }) => {
+  const navigate = useNavigate();
   const dispatch = useDispatch();
   const [isAddPatientLoading, setIsAddPatientLoading] = useState(false);
   const [existingPatientList, setExistingPatientList] = useState({});
@@ -99,10 +101,17 @@ const useAddPatientWithoutAbha = ({
           errorMessage || "An unknown error occurred"
         );
         toast.error(messageContent);
+        if (error.response?.data?.statusCode === 401) {
+          localStorage.removeItem("authToken");
+          setTimeout(() => {
+            navigate("/");
+          }, 1000);
+        }
       }
     }
     setIsAddPatientLoading(false);
   };
+
   return {
     onAddNew,
     isAddPatientLoading,

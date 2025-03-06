@@ -52,7 +52,7 @@ const UserProfile = ({ setOpenProfile = () => {}, openProfile = false }) => {
       <div
         ref={dropDownRef}
         style={{ boxShadow: "0 0 8px rgb(44 62 80 / 20%)" }}
-        className="text-[#374151] bg-white text-sm right-0 top-10 rounded-md absolute"
+        className="text-[#374151] bg-white text-sm right-5 top-10 rounded-md absolute"
       >
         <div className="py-2 px-3 flex flex-col">
           <span className="text-[#1F2A37] font-semibold">{name}</span>
@@ -76,21 +76,29 @@ const UserProfile = ({ setOpenProfile = () => {}, openProfile = false }) => {
         <div className="grid px-3 mb-2 grid-cols-2">
           <div>
             <div className="text-secondary">{t("Signature")}</div>
-            <img
-              src={`data:image/jpeg;base64,${signature}`}
-              alt="signature"
-              height={80}
-              width={80}
-            />
+            {signature === null || signature === undefined ? (
+              "--"
+            ) : (
+              <img
+                src={`data:image/jpeg;base64,${signature}`}
+                alt="signature"
+                height={80}
+                width={80}
+              />
+            )}
           </div>
           <div>
             <div className="text-secondary">{t("Stamp")}</div>
-            <img
-              src={`data:image/jpeg;base64,${stamp}`}
-              alt="signature"
-              height={80}
-              width={80}
-            />
+            {stamp === null || stamp === undefined ? (
+              "--"
+            ) : (
+              <img
+                src={`data:image/jpeg;base64,${stamp}`}
+                alt="signature"
+                height={80}
+                width={80}
+              />
+            )}
           </div>
         </div>
         <div className="border-t py-2 hover:underline text-center text-[#F05252] cursor-pointer px-3">

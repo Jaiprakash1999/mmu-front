@@ -4,11 +4,13 @@ import { useDispatch, useSelector } from "react-redux";
 import { getSocket } from "../../../utils/socket";
 import { addNotification } from "../../../../redux-store/slice/notificationSlice";
 import { toast } from "react-toastify";
+import { useNavigate } from "react-router-dom";
 
 const { REACT_APP_API_KEY } = process.env;
 
 const useSendMessage = ({ setInputMessage = () => {} }) => {
   const dispatch = useDispatch();
+  const navigate = useNavigate();
   const [isMessageLoading, setIsMessageLoading] = useState(false);
   const [messageList, setMessageList] = useState([]);
   const [isMessageSending, setIsMessageSending] = useState(false);
@@ -47,11 +49,17 @@ const useSendMessage = ({ setInputMessage = () => {} }) => {
           errorMessage || "An unknown error occurred"
         );
         toast.error(messageContent);
+        if (error.response?.data?.statusCode === 401) {
+          localStorage.removeItem("authToken");
+          setTimeout(() => {
+            navigate("/");
+          }, 1000);
+        }
       }
     } finally {
       setIsMessageLoading(false);
     }
-  }, [id]);
+  }, [id, navigate]);
 
   // Function to send a message
   const onAddMessage = async (inputMessage) => {
@@ -83,7 +91,27 @@ const useSendMessage = ({ setInputMessage = () => {} }) => {
       getMessageList();
       setInputMessage({ message: "", document: [] });
     } catch (error) {
-      console.error("Error sending message:", error);
+      const errorMessage = error.response?.data?.message;
+      if (!error.response) {
+        toast.error("Oops, something went wrong");
+      } else {
+        const messageContent = Array.isArray(errorMessage) ? (
+          <ul className="ms-2 list-disc">
+            {errorMessage.map((msg, index) => (
+              <li key={index}>{msg}</li>
+            ))}
+          </ul>
+        ) : (
+          errorMessage || "An unknown error occurred"
+        );
+        toast.error(messageContent);
+        if (error.response?.data?.statusCode === 401) {
+          localStorage.removeItem("authToken");
+          setTimeout(() => {
+            navigate("/");
+          }, 1000);
+        }
+      }
     } finally {
       setIsMessageSending(false);
     }

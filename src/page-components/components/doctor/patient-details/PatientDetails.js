@@ -72,10 +72,7 @@ const PatientDetails = ({
   } = latestVital;
 
   return (
-    <div
-      className="mt-4 px-6 pt-4 w-full bg-white"
-      style={{ boxShadow: "0px 0px 4px rgba(0, 0, 0, 0.1)" }}
-    >
+    <div className="px-6 border-t border-[#D8E3FF] pt-4 w-full bg-white">
       <div className="flex items-center">
         <div className="flex">
           <div className="mx-4">

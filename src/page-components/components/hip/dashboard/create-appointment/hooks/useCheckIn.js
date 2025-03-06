@@ -4,6 +4,7 @@ import { toast } from "react-toastify";
 import useGetAllVisit from "../../visit-list/hooks/useGetAllVisit";
 import "react-toastify/dist/ReactToastify.css";
 import { useSelector } from "react-redux";
+import { useNavigate } from "react-router-dom";
 const { REACT_APP_API_KEY, REACT_APP_MMU_UNIT } = process.env;
 
 const useCheckIn = ({
@@ -11,6 +12,7 @@ const useCheckIn = ({
   setAppointmentData = () => {},
   setIsOnClear = () => {},
 }) => {
+  const navigate = useNavigate();
   const [isCheckInLoading, setIsCheckInLoading] = useState(false);
   const globalSearch = useSelector((state) => state.globalSearch);
   const currentCoordinate = useSelector((state) => state.currentCoordinate);
@@ -23,6 +25,7 @@ const useCheckIn = ({
     address || {};
 
   const { getAllPatientVisit } = useGetAllVisit();
+
   const onCheckIn = async (e, selectedDate = new Date()) => {
     e.preventDefault();
     e.stopPropagation();
@@ -91,6 +94,12 @@ const useCheckIn = ({
             errorMessage || "An unknown error occurred"
           );
           toast.error(messageContent);
+          if (error.response?.data?.statusCode === 401) {
+            localStorage.removeItem("authToken");
+            setTimeout(() => {
+              navigate("/");
+            }, 1000);
+          }
         }
       }
     }
