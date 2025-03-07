@@ -45,6 +45,8 @@ const CreateUserModal = ({
     stamp,
     photo,
     id,
+    headId,
+    headName,
   } = currentItem || {};
 
   const [userInfo, setUserInfo] = useState({
@@ -60,7 +62,8 @@ const CreateUserModal = ({
     signature: "",
     stamp: "",
     photo: "",
-    headId: null,
+    mmuHead: headName,
+    headId: headId,
   });
 
   const [password, setPassword] = useState({
@@ -81,6 +84,8 @@ const CreateUserModal = ({
       photo: photo,
       stamp: stamp,
       mobileNumber: mobileNumber,
+      headId: headId,
+      mmuHead: headName,
     }));
   }, [
     isCreateUserModal,
@@ -94,6 +99,8 @@ const CreateUserModal = ({
     userType,
     username,
     id,
+    headName,
+    headId,
     isEditable,
   ]);
 
@@ -104,7 +111,7 @@ const CreateUserModal = ({
   }, [isEditable, setCurrentItem]);
 
   const handleInputChange = (e) => {
-    const { name, value, id } = e.target || {};
+    const { name, value, type, id } = e.target || {};
     if (name === "mobileNumber") {
       const numericValue = value.replace(/\D/g, "");
       // Limit to maximum 10 characters
@@ -117,7 +124,10 @@ const CreateUserModal = ({
     } else if (name === "mmuHead" && id !== undefined) {
       setUserInfo((prev) => ({ ...prev, [name]: value, headId: id }));
     } else {
-      setUserInfo((prev) => ({ ...prev, [name]: value }));
+      setUserInfo((prev) => ({
+        ...prev,
+        [name]: type === "number" ? parseFloat(value) : value,
+      }));
     }
   };
 
@@ -129,7 +139,7 @@ const CreateUserModal = ({
         username: "",
         password: "",
         userType: "",
-        headId: 0,
+        headId: null,
         name: "",
         mobileNumber: "",
         email: "",
@@ -269,8 +279,6 @@ const CreateUserModal = ({
     onCloseModal,
   });
 
-  console.log(userInfo, "userInfo");
-
   return (
     <div>
       <Modal
@@ -344,7 +352,7 @@ const CreateUserModal = ({
               <div className="text-[#5E6066] mb-2.5">{t("Age")}*</div>
               <div className="flex">
                 <input
-                  type="text"
+                  type="number"
                   name="age"
                   value={userInfo.age}
                   onChange={handleInputChange}

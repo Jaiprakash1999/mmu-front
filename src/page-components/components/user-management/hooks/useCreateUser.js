@@ -39,7 +39,7 @@ const useCreateUser = ({
         `${REACT_APP_API_KEY}/${api}`,
         {
           username,
-          password,
+          password: password,
           headId: userType === "MMUSTAFF" ? headId : undefined,
           userType: userType,
           name,
