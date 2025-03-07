@@ -110,7 +110,7 @@ const AntenatalVisitsForm = ({
                       type="text"
                       className="w-full disabled:text-secondary p-2.5 outline-none  bg-[#F9FAFB] focus:bg-[#ffff]"
                     />
-                    {antenatalVisits.length > 5 && (
+                    {antenatalVisits.length > 4 && (
                       <button
                         onClick={() => deleteVisitColumn(index)}
                         disabled={[
