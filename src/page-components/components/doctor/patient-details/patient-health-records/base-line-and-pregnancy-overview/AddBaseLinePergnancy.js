@@ -9,6 +9,8 @@ import { GENDER, PERGNANCY_HIGH_RISK } from "../../../../../constants/Constant";
 import useAddBaseLine from "./hooks/useAddBaseLine";
 import { formatArray } from "../../../../../utils/formateArray";
 import Select from "../../../../../common-components/Select";
+import Tooltip from "../../../../../common-components/Tooltip";
+import info from "../../../../../../images/info.svg";
 
 const validateField = (name, value) => {
   switch (name) {
@@ -286,7 +288,14 @@ const AddBaseLinePergnancy = ({
                     value="Live Birth"
                     checked={pregnancyRecord.pregnancyOutcome === "Live Birth"}
                   />
-                  {t("Live Birth")}
+                  {t("Live Birth")}{" "}
+                  <Tooltip
+                    maxWidth={500}
+                    placement="right"
+                    content={t("A baby born alive, showing signs of life")}
+                  >
+                    <img src={info} alt="info" />
+                  </Tooltip>
                 </label>
                 <label className="flex items-center mt-1 gap-2">
                   <input
@@ -297,6 +306,15 @@ const AddBaseLinePergnancy = ({
                     checked={pregnancyRecord.pregnancyOutcome === "Still Birth"}
                   />
                   {t("Still Birth")}
+                  <Tooltip
+                    maxWidth={500}
+                    placement="right"
+                    content={t(
+                      "A baby born with no signs of life after 28 weeks of pregnancy"
+                    )}
+                  >
+                    <img src={info} alt="info" />
+                  </Tooltip>
                 </label>
                 <label className="flex items-center mt-1 gap-2">
                   <input
@@ -308,7 +326,16 @@ const AddBaseLinePergnancy = ({
                       pregnancyRecord.pregnancyOutcome === "Infant Death"
                     }
                   />
-                  {t("Infant Death")}
+                  {t("Infant Death")}{" "}
+                  <Tooltip
+                    placement="right"
+                    maxWidth={500}
+                    content={t(
+                      "A baby born alive but dies within the first year"
+                    )}
+                  >
+                    <img src={info} alt="info" />
+                  </Tooltip>
                 </label>
                 <label className="flex items-center mt-1 gap-2">
                   <input
@@ -320,7 +347,16 @@ const AddBaseLinePergnancy = ({
                       pregnancyRecord.pregnancyOutcome === "Maternal Death"
                     }
                   />
-                  {t("Maternal Death")}
+                  {t("Maternal Death")}{" "}
+                  <Tooltip
+                    placement="right"
+                    maxWidth={500}
+                    content={t(
+                      "The mother dies during pregnancy, childbirth, or postpartum. ( <42 days )"
+                    )}
+                  >
+                    <img src={info} alt="info" />
+                  </Tooltip>
                 </label>
                 <label className="flex items-center mt-1 gap-2">
                   <input
@@ -330,7 +366,16 @@ const AddBaseLinePergnancy = ({
                     value="Abortion"
                     checked={pregnancyRecord.pregnancyOutcome === "Abortion"}
                   />
-                  {t("Abortion")}
+                  {t("Abortion")}{" "}
+                  <Tooltip
+                    placement="right"
+                    maxWidth={500}
+                    content={t(
+                      "Pregnancy ends before 20 weeks (spontaneous or induced)"
+                    )}
+                  >
+                    <img src={info} alt="info" />
+                  </Tooltip>
                 </label>
                 <label className="flex items-center mt-1 gap-2">
                   <input
@@ -340,7 +385,16 @@ const AddBaseLinePergnancy = ({
                     value="IUD"
                     checked={pregnancyRecord.pregnancyOutcome === "IUD"}
                   />
-                  {t("IUD")}
+                  {t("IUD")}{" "}
+                  <Tooltip
+                    placement="right"
+                    maxWidth={400}
+                    content={t(
+                      "Fetal death inside the uterus after 20 weeks but before birth"
+                    )}
+                  >
+                    <img src={info} alt="info" />
+                  </Tooltip>
                 </label>
               </div>
             </div>
@@ -605,7 +659,44 @@ const AddBaseLinePergnancy = ({
                 />
               </div>
               <div className="">
-                <div className="mb-1 ">{t("GPLAD")}</div>
+                <div className="mb-1 flex items-center gap-2 ">
+                  {t("GPLAD")}
+                  <Tooltip
+                    placement="right"
+                    maxWidth={500}
+                    content={
+                      <ul className="ps-2 list-disc">
+                        <li>
+                          {t(
+                            "G (Gravida) - Total number of pregnancies, including current."
+                          )}
+                        </li>
+                        <li>
+                          {t(
+                            "P (Para) - Number of past deliveries after 20 weeks (live or stillborn)."
+                          )}
+                        </li>
+                        <li>
+                          {t(
+                            "L (Live Births) - Number of children born alive and survived."
+                          )}
+                        </li>
+                        <li>
+                          {t(
+                            "A (Abortions) - Number of pregnancies lost before 20 weeks (spontaneous or induced)."
+                          )}
+                        </li>
+                        <li>
+                          {t(
+                            "D (Deaths) - Number of children who died after birth"
+                          )}
+                        </li>
+                      </ul>
+                    }
+                  >
+                    <img src={info} alt="info" />
+                  </Tooltip>
+                </div>
                 <input
                   type="number"
                   name="gplad"

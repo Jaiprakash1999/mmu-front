@@ -333,7 +333,7 @@
   "Is Pregnancy Risk High": "గర్భధారణ ప్రమాదం ఎక్కువగా ఉందా",
   "Pregnancy Outcome": "గర్భధారణ ఫలితం",
   "Live Birth": "జీవించి పుట్టిన శిశువు",
-  "Stillbirth": "మృతజననం",
+  "Still Birth": "మృతజననం",
   "Infant Death": "శిశువు మృతి",
   "Maternal Death": "తల్లిపెట్టు",
   "Abortion": "గర్భస్రావం",
@@ -643,5 +643,16 @@
   "Please select a date to modify": "సవరించడానికి దయచేసి ఒక తేదీని ఎంచుకోండి",
   "Modify": "సవరించండి",
   "to cancel the appointment?": "నియామకాన్ని రద్దు చేయాలా?",
-  "Are you sure you want": "మీరు నిజంగా కోరుకుంటున్నారా"
+  "Are you sure you want": "మీరు నిజంగా కోరుకుంటున్నారా",
+  "D (Deaths) - Number of children who died after birth": "D (మరణాలు) - జన్మ తర్వాత మరణించిన పిల్లల సంఖ్య",
+  "A (Abortions) - Number of pregnancies lost before 20 weeks (spontaneous or induced).": "A (గర్భస్రావాలు) - 20 వారాల ముందు కోల్పోయిన గర్భధారణల సంఖ్య (స్వయంచాలకంగా లేదా ప్రేరేపితంగా).",
+  "L (Live Births) - Number of children born alive and survived.": "L (జీవించి పుట్టిన పిల్లలు) - జన్మించిన మరియు బతికిన పిల్లల సంఖ్య.",
+  "P (Para) - Number of past deliveries after 20 weeks (live or stillborn).": "P (పారా) - 20 వారాల తర్వాత జరిగిన గత ప్రసవాల సంఖ్య (జీవించి లేదా మృతిచెందిన).",
+  "G (Gravida) - Total number of pregnancies, including current.": "G (గర్భిణి) - ప్రస్తుత గర్భధారణను కలుపుకొని మొత్తం గర్భధారణల సంఖ్య.",
+  "A baby born alive, showing signs of life": "జీవంత సంకేతాలను చూపుతూ పుట్టిన శిశువు",
+  "A baby born with no signs of life after 28 weeks of pregnancy": "28 వారాల గర్భధారణ అనంతరం జీవన లక్షణాలు లేని శిశువు జననం",
+  "A baby born alive but dies within the first year": "జీవించి పుట్టిన కానీ మొదటి ఏడాదిలో మరణించిన శిశువు",
+  "The mother dies during pregnancy, childbirth, or postpartum. ( <42 days )": "తల్లి గర్భధారణ, ప్రసవం లేదా ప్రసవానంతర కాలంలో (<42 రోజులు) మరణించడం",
+  "Pregnancy ends before 20 weeks (spontaneous or induced)": "గర్భధారణ 20 వారాల ముందే ముగిసింది (స్వయంచాలకంగా లేదా ప్రేరేపితంగా)",
+  "Fetal death inside the uterus after 20 weeks but before birth": "20 వారాల తర్వాత కానీ జననం కంటే ముందే గర్భంలో శిశువు మరణించడం"
 }
