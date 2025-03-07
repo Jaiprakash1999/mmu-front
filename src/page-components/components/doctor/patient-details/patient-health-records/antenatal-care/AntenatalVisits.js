@@ -100,10 +100,10 @@ const AntenatalVisitsForm = ({
                     <input
                       name="day"
                       disabled={[
-                        "Third Month",
-                        "Eight Month",
-                        "Six Month",
-                        "Ninth Month",
+                        "0 - 3 Months",
+                        "3 - 6 Months",
+                        "6 - 8 Months",
+                        "8 - 9 Months",
                       ].includes(item.day)}
                       onChange={(e) => handleAntenatalCare(e, index)}
                       value={item.day}
