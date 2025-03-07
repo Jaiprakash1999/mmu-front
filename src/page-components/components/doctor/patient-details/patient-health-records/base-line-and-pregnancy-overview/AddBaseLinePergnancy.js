@@ -702,7 +702,7 @@ const AddBaseLinePergnancy = ({
                   name="gplad"
                   value={pregnancyRecord.pregnancyPeriod.gplad}
                   onChange={(e) => handlePergnancyChange(e, "pregnancyPeriod")}
-                  placeholder="No. of Pregnancies/ Previous Live Births"
+                  placeholder={t("GPLAD")}
                   className="border w-full bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
                 />
               </div>
