@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import "react-loading-skeleton/dist/skeleton.css";
 
@@ -8,7 +8,7 @@ import {
   faArrowRightFromBracket,
   faCircleUser,
   faCopy,
-  faKeyboard,
+  // faKeyboard,
 } from "@fortawesome/free-solid-svg-icons";
 import { useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
@@ -19,7 +19,7 @@ import {
   setPrescriptionData,
 } from "../../../../redux-store/slice/prescriptionDataSlice";
 import { firstLetterCapital } from "../../../utils/firstLetterCapital";
-import ShortCutInfo from "./ShortCutInfo";
+// import ShortCutInfo from "./ShortCutInfo";
 import backArrow from "../../../../images/back_arrow.svg";
 import { useTranslation } from "react-i18next";
 
@@ -32,7 +32,7 @@ const PatientDetailsHeader = ({
   const navigate = useNavigate();
   const { isPatientDetailsLoading } = useGetPatientDetails();
   const patientData = useSelector((state) => state.patientDetails);
-  const [isInfo, setIsInfo] = useState(false);
+  // const [isInfo, setIsInfo] = useState(false);
   const dispatch = useDispatch();
 
   const {
@@ -138,14 +138,14 @@ const PatientDetailsHeader = ({
         </div>
       </div>
       <div className="flex justify-end gap-6 me-10">
-        <button onClick={() => setIsInfo((prev) => !prev)}>
+        {/* <button onClick={() => setIsInfo((prev) => !prev)}>
           <FontAwesomeIcon
             icon={faKeyboard}
             color="#4C6AF7"
             size="2x"
             fade={false}
           />
-        </button>
+        </button> */}
         <button
           onClick={() => setPrescriptionTemplate((prev) => !prev)}
           className="bg-[#4C6AF7] hover:border-2 min-w-48 hover:border-[#D8E3FF] h-10 gap-2 disabled:bg-[#E5E7EB] disabled:border-[#E5E7EB] disabled:text-[#1F2A37] flex justify-center items-center border border-[#1A56DB] px-4 py-2 rounded-lg text-sm text-[#FFFFFF]"
@@ -164,11 +164,11 @@ const PatientDetailsHeader = ({
           <FontAwesomeIcon icon={faArrowRightFromBracket} />
         </button>
       </div>
-      {isInfo && (
+      {/* {isInfo && (
         <div className=" absolute top-16 right-96">
           <ShortCutInfo />
         </div>
-      )}
+      )} */}
     </div>
   );
 };

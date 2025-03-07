@@ -72,6 +72,7 @@ const MainDashboard = () => {
     // mmuUnitMonthAverage = {
     //   // Pinapaka,
     // },
+    infantVisits,
     allUnitDayAverage,
     allUnitMonthAverage,
     appointmentForTubectomy = 0,
@@ -116,13 +117,13 @@ const MainDashboard = () => {
           <div className="grid w-full grid-cols-2">
             <div>
               <div className="text-[#6C8BFC] font-semibold text-lg mt-3">
-                33
+                {infantVisits?.unique}
               </div>
               <div>{t("Unique")}</div>
             </div>
             <div>
               <div className="text-[#6C8BFC] font-semibold text-lg mt-3">
-                33
+                {infantVisits?.repeated}
               </div>
               <div>{t("Repeated")}</div>
             </div>

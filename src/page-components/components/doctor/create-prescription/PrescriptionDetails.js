@@ -113,6 +113,7 @@ const PrescriptionDetails = () => {
           })
         );
       } else {
+        console.log(value, name, "js");
         dispatch(
           setPrescriptionData({
             ...prescriptionData,

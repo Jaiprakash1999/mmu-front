@@ -18,6 +18,7 @@ export const initialState = {
   ],
   labInvestigations: [],
   medicalHandoubts: [],
+  medicalTags: [],
   signature: false,
   stamp: false,
   instructions: [],

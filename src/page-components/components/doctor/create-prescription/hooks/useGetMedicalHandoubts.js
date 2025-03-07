@@ -20,10 +20,9 @@ const useGetMedicalHandoubts = () => {
 
   const getMedicalHandoubts = useCallback(async () => {
     const value =
-      medicalTags[0] === undefined ? diagnosisTag[0] : medicalTags[0];
-    if (value === undefined) {
-      return;
-    }
+      medicalTags[0] === undefined
+        ? diagnosis[0]?.toUpperCase()
+        : medicalTags[0];
 
     setIsMedicalHandoubts(true);
     try {
@@ -32,7 +31,7 @@ const useGetMedicalHandoubts = () => {
         // `https://v2.dev-api.parchaa.com/api/user/handouts/getHandouts/${value}`,
         `${REACT_APP_API_KEY}/api/v1/mmu/cortex/getHandoutsByTag`,
         {
-          params: { tag: value },
+          params: { tag: value === undefined ? "" : value },
           headers: {
             Authorization: `Bearer ${token}`,
             "ngrok-skip-browser-warning": "hgs",
@@ -65,7 +64,7 @@ const useGetMedicalHandoubts = () => {
       }
     }
     setIsMedicalHandoubts(false);
-  }, [diagnosisTag, medicalTags, navigate]);
+  }, [diagnosis, medicalTags, navigate]);
 
   const handleRemoveOption = (optionToRemove) => {
     const updatedHandouts = medicalHandoubts.filter(
@@ -76,10 +75,6 @@ const useGetMedicalHandoubts = () => {
 
   const getMedicalTags = useCallback(
     async (inputValue) => {
-      const value = inputValue !== undefined ? inputValue : diagnosis[0];
-      if (value === undefined || value === null || value === "") {
-        return;
-      }
       setIsDiagnosisLoading(true);
 
       try {
@@ -88,7 +83,7 @@ const useGetMedicalHandoubts = () => {
           // `https://v2.dev-api.parchaa.com/api/user/handouts/searchTags/${value}`,
           `${REACT_APP_API_KEY}/api/v1/mmu/cortex/searchTags`,
           {
-            params: { query: value },
+            params: { query: inputValue },
             headers: {
               Authorization: `Bearer ${token}`,
               "ngrok-skip-browser-warning": "hgs",
@@ -122,7 +117,7 @@ const useGetMedicalHandoubts = () => {
       }
       setIsDiagnosisLoading(false);
     },
-    [diagnosis, navigate]
+    [navigate]
   );
 
   const getHandoutsById = useCallback(
@@ -174,10 +169,6 @@ const useGetMedicalHandoubts = () => {
   useEffect(() => {
     getMedicalHandoubts();
   }, [getMedicalHandoubts, medicalTags, diagnosis]);
-
-  useEffect(() => {
-    getMedicalTags();
-  }, [getMedicalTags, diagnosis]);
 
   useEffect(() => {
     dispatch(
@@ -241,6 +232,7 @@ const useGetMedicalHandoubts = () => {
     removeHandobutsToPrint,
     onAddSignatureToPrint,
     onAddStampToPrint,
+    setMedicalHandoubts,
   };
 };
 
