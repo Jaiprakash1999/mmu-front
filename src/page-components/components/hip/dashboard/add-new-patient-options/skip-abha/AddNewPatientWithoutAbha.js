@@ -50,6 +50,7 @@ const AddNewPatientWithoutAbha = ({ setPatient = () => {} }) => {
   const { habitation, isHbaitaionLoading, getHabiations } = useGetHabitations();
   const [patientInfo, setPatientInfo] = useState({
     name: "",
+    fatherName: null,
     photo: null,
     phoneNumber: "",
     age: "",
@@ -61,7 +62,7 @@ const AddNewPatientWithoutAbha = ({ setPatient = () => {} }) => {
     gender: "",
     habitat: "",
     habitatId: "",
-    address: globalSearch?.display_name,
+    address: "",
     district: globalSearch?.address?.state_district,
     state: globalSearch?.address?.state,
     pincode: globalSearch?.address?.postcode,
@@ -265,6 +266,18 @@ const AddNewPatientWithoutAbha = ({ setPatient = () => {} }) => {
           pattern="[A-Za-z]+"
           placeholder={t("name")}
           value={patientInfo.name}
+          onChange={handleChange}
+          className="border  bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
+        />
+      </div>
+      <div className="flex mt-2 text-sm text-[#2D2E33] flex-col">
+        <label className="mb-1">{t("Patient's Father Name")}</label>
+        <input
+          type="text"
+          name="fatherName"
+          pattern="[A-Za-z]+"
+          placeholder={t("Patient's Father Name")}
+          value={patientInfo.fatherName}
           onChange={handleChange}
           className="border  bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
         />

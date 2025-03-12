@@ -654,5 +654,6 @@
   "A baby born alive but dies within the first year": "జీవించి పుట్టిన కానీ మొదటి ఏడాదిలో మరణించిన శిశువు",
   "The mother dies during pregnancy, childbirth, or postpartum. ( <42 days )": "తల్లి గర్భధారణ, ప్రసవం లేదా ప్రసవానంతర కాలంలో (<42 రోజులు) మరణించడం",
   "Pregnancy ends before 20 weeks (spontaneous or induced)": "గర్భధారణ 20 వారాల ముందే ముగిసింది (స్వయంచాలకంగా లేదా ప్రేరేపితంగా)",
-  "Fetal death inside the uterus after 20 weeks but before birth": "20 వారాల తర్వాత కానీ జననం కంటే ముందే గర్భంలో శిశువు మరణించడం"
+  "Fetal death inside the uterus after 20 weeks but before birth": "20 వారాల తర్వాత కానీ జననం కంటే ముందే గర్భంలో శిశువు మరణించడం",
+  "Patient's Father Name": "రోగ자의 తండ్రి పేరు"
 }

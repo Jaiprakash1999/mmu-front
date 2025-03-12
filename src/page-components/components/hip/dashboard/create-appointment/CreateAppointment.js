@@ -66,6 +66,8 @@ const CreateAppointment = ({ patient = {} }) => {
   const { patientList, getPatientList, isPatientListLoading } =
     useGetPatientList();
 
+  const { patients } = patientList || {};
+
   const onCloseDrawer = () => {
     dispatch(
       setDashboardDrawer({
@@ -117,7 +119,7 @@ const CreateAppointment = ({ patient = {} }) => {
               prefixIcon={faUser}
               name="patientId"
               onChange={handleChange}
-              patientList={patientList}
+              patientList={patients}
               getPatientList={getPatientList}
               isOnClear={isOnClear}
               setIsOnClear={setIsOnClear}

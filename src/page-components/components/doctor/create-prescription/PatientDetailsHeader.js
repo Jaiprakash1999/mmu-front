@@ -71,7 +71,9 @@ const PatientDetailsHeader = ({
         <div className="flex justify-center items-center me-10">
           <button
             onClick={() => {
-              navigate("/doctor", { state: { id: id } });
+              navigate("/doctor", {
+                state: { id: id, visit: id?.length > 10 ? true : false },
+              });
               dispatch(setPrescriptionData(initialState));
             }}
           >
