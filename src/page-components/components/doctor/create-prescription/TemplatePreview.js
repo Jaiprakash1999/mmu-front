@@ -1,7 +1,7 @@
 import React, { memo, useRef } from "react";
 // import html2pdf from "html2pdf.js";
 import { useSelector } from "react-redux";
-import telananaLogo from "../../../../images/idologo.svg";
+import telananaLogo from "../../../../images/telanagana.svg";
 import { useNavigate } from "react-router-dom";
 import { startCase } from "../../../utils/startCase";
 
@@ -19,7 +19,6 @@ import stampIcon from "../../../../images/stamp.svg";
 import signatureIcon from "../../../../images/doctor_signature.svg";
 import Skeleton from "react-loading-skeleton";
 import { useTranslation } from "react-i18next";
-import { USER_TYPE } from "../../../utils/userType";
 
 const TemplatePreview = () => {
   const { t } = useTranslation();
@@ -71,10 +70,12 @@ const TemplatePreview = () => {
                 <img src={telananaLogo} alt="telananaLogo" />
                 <div className="">
                   <div className="font-semibold">{userDetails?.name}</div>
-                  <div className="font-light">
-                    <div>{USER_TYPE[userDetails?.userType]}</div>
-                    {/* <div>Reg.No: PSI2001144</div> */}
-                  </div>
+                  {userDetails?.registrationNo ? (
+                    <div className="font-light">
+                      {t("Reg.No")}: {userDetails?.registrationNo}
+                      {/* <div>Reg.No: PSI2001144</div> */}
+                    </div>
+                  ) : null}
                 </div>
               </div>
               <div className="">

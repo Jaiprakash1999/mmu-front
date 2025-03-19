@@ -144,7 +144,7 @@ const NewBornCare = ({ careOfBabyInfo = {}, handleBabyCare = () => {} }) => {
           </div>
         </div>
         <div>
-          <div>{t("Don't Bath?")}</div>
+          <div>{t("Bath after Delivery?")}</div>
           <div className="flex items-center gap-10 mt-1 border-[#D1D5DB]">
             <label className="flex items-center gap-2">
               <input

@@ -18,7 +18,7 @@ const useGetHabitations = () => {
           `${REACT_APP_API_KEY}/api/v1/mmu/mandal/habitations`,
           {
             params: {
-              query: inputValue,
+              search: inputValue,
             },
             headers: {
               Authorization: `Bearer ${token}`,

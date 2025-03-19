@@ -28,10 +28,10 @@ const GeneralExamination = ({
             <div className="p-2.5 border-[#D1D5DB] border">{t("Day")}</div>
             <div className="p-2.5 border-[#D1D5DB] border">{t("Date")}</div>
             <div className="p-2.5 border-[#D1D5DB] border">
-              {t("Weight of the baby (gms)")}
+              {t("Weight of the baby (kg)")}
             </div>
             <div className="p-2.5 border-[#D1D5DB] border">
-              {t("Temperature (Axialarry)")}
+              {t("Temperature (Axillary)")}
             </div>
             <div className="p-5 border-[#D1D5DB] border">
               {t("Urine Output, >6 times/day?")}
@@ -84,7 +84,7 @@ const GeneralExamination = ({
             <div className="p-5 border-[#D1D5DB] border">
               {t("Respiratory Rate, > 60 times/min.")}
             </div>
-            <div className="p-5 border-[#D1D5DB] border">
+            {/* <div className="p-5 border-[#D1D5DB] border">
               {t("Birth Vaccine BCG (Yes / No)")}
             </div>
             <div className="p-5 border-[#D1D5DB] border">
@@ -100,7 +100,7 @@ const GeneralExamination = ({
             </div>
             <div className="p-5 border-[#D1D5DB] border">
               {t("If Yes, Reason:")}
-            </div>
+            </div> */}
           </div>
           <div className="flex-grow flex w-full overflow-x-scroll">
             {babyCares.map((item, index) => {
@@ -505,7 +505,7 @@ const GeneralExamination = ({
                       {t("No")}
                     </label>
                   </div>
-                  <div className="border p-2 border-[#D1D5DB]">
+                  {/* <div className="border p-2 border-[#D1D5DB]">
                     <label className="flex items-center gap-2">
                       <input
                         name="bcgVaccination"
@@ -570,42 +570,46 @@ const GeneralExamination = ({
                       />
                       {t("No")}
                     </label>
-                  </div>
-                  <div className="border p-2 border-[#D1D5DB]">
-                    <label className="flex items-center gap-2">
-                      <input
-                        name="referredToHigherCentre"
-                        type="radio"
-                        onChange={(e) => handleBabyCare(e, index)}
-                        value={true}
-                        checked={item.referredToHigherCentre === true}
-                      />
-                      {t("Yes")}
-                    </label>
-                    <label className="flex items-center mt-1 gap-2">
-                      <input
-                        name="referredToHigherCentre"
-                        type="radio"
-                        onChange={(e) => handleBabyCare(e, index)}
-                        value={false}
-                        checked={item.referredToHigherCentre === false}
-                      />
-                      {t("No")}
-                    </label>
-                  </div>
-                  <div className="border border-[#D1D5DB]">
-                    <input
-                      name="referralReason"
-                      onChange={(e) => handleBabyCare(e, index)}
-                      value={item.referralReason}
-                      type="text"
-                      className="w-full p-5 outline-none  bg-[#F9FAFB] focus:bg-[#ffff]"
-                    />
-                  </div>{" "}
+                  </div> */}
                 </div>
               );
             })}
           </div>
+        </div>
+      </div>
+      <div className="my-5">
+        <div className="">{t("Baby referred to higher centre (Yes/No)")}</div>
+        <div className="p-2 flex items-center gap-8">
+          <label className="flex items-center gap-2">
+            <input
+              name="referredToHigherCentre"
+              type="radio"
+              onChange={handleBabyCare}
+              value={true}
+              checked={careOfBabyInfo?.referredToHigherCentre === true}
+            />
+            {t("Yes")}
+          </label>
+          <label className="flex items-center gap-2">
+            <input
+              name="referredToHigherCentre"
+              type="radio"
+              onChange={handleBabyCare}
+              value={false}
+              checked={careOfBabyInfo?.referredToHigherCentre === false}
+            />
+            {t("No")}
+          </label>
+          <label className="flex w-full items-center gap-2">
+            <span className=""> {t("If Yes, Reason:")}</span>
+            <textarea
+              name="referralReason"
+              onChange={handleBabyCare}
+              value={careOfBabyInfo?.referralReason}
+              type="text"
+              className="border w-1/3 bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
+            />
+          </label>
         </div>
       </div>
     </div>

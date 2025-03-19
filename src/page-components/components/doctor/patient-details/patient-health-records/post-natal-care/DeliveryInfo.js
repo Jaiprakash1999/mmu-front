@@ -86,16 +86,37 @@ const DeliveryInfo = ({
           </label>
         </div>
       </div>
-      <div className="mt-3">
-        <div className="mb-1">{t("Weight of baby (in Kg)")}</div>
-        <input
-          type="number"
-          name="babyWeightInKg"
-          value={postNatalCare.babyWeightInKg}
-          onChange={handlePostNatalCare}
-          placeholder={t("Weight of baby (in Kg)")}
-          className="border w-1/4 bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
-        />
+      <div className="grid grid-cols-2 w-1/2 gap-5 my-3 items-center">
+        <div>
+          <div className="mb-1">{t("Weight of baby (in Kg)")}</div>
+          <input
+            type="number"
+            name="babyWeightInKg"
+            value={postNatalCare.babyWeightInKg}
+            onChange={handlePostNatalCare}
+            placeholder={t("Weight of baby (in Kg)")}
+            className="border w-full bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
+          />
+        </div>
+        <div className="">
+          <div className="mb-1">{t("Hemoglobin Percentage (Hb %)")}</div>
+          <div className="flex">
+            <input
+              type="number"
+              name="hemoglobinInPercent"
+              value={postNatalCare.hemoglobinInPercent}
+              onChange={handlePostNatalCare}
+              placeholder={t("Hemoglobin Percentage (Hb %)")}
+              className="border border-r-0 rounded-r-none w-full bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
+            />
+            <input
+              className="border w-10 border-l-0 rounded-l-none bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
+              type="text"
+              disabled
+              value={t("%")}
+            />
+          </div>
+        </div>
       </div>
       <div className="mt-3">
         <div>{t("Cried immediately after birth")}</div>

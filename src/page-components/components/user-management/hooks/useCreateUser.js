@@ -25,6 +25,7 @@ const useCreateUser = ({
     photo,
     id,
     headId,
+    registrationNumber,
   } = userInfo || {};
 
   const onAddUser = async (method = "post") => {
@@ -49,6 +50,7 @@ const useCreateUser = ({
           signature,
           stamp,
           photo,
+          registrationNo: registrationNumber,
         },
         {
           headers: {

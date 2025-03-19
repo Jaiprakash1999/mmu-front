@@ -300,12 +300,15 @@ const PrescriptionDetails = () => {
       >
         <div className="bg-[#DEF7EC] gap-2 w-fit rounded-lg px-2 py-1 text-[#03543F] flex items-center text-sm">
           <img src={FileCheck} alt="FileCheck" />
-          {t("Admission Advice")}
+          {/* {t("Admission Advice")} */}
+          {t("Notes")}
         </div>
         <div className="mt-5">
           <textarea
             rows={5}
-            placeholder="Add any additional instructions or special notes here (e.g., take with food, avoid alcohol, etc.) ..."
+            placeholder={t(
+              "Add any additional instructions or special notes here (e.g., take with food, avoid alcohol, etc.) ..."
+            )}
             name="instructions"
             value={prescriptionData.instructions.join("\n")}
             onChange={handleInputChange}

@@ -17,7 +17,7 @@ const useGetAllPatient = ({ inputValue = "", currentPage = 1 }) => {
         {
           params: {
             query: inputValue,
-            pageNumber: currentPage - 1,
+            page: currentPage - 1,
           },
           headers: {
             Authorization: `Bearer ${token}`,

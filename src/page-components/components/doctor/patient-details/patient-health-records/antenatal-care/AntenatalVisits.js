@@ -70,7 +70,7 @@ const AntenatalVisitsForm = ({
               {t("Urine Pregnancy Test")}
             </div>
             <div className="p-2.5 border-[#D1D5DB] border">
-              {t("Haemoglobin")}
+              {t("Hemoglobin Percentage (Hb %)")}
             </div>
             <div className="p-2.5 border-[#D1D5DB] border">
               {t("Urine Albumin")}

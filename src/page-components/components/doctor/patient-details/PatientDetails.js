@@ -82,7 +82,7 @@ const PatientDetails = ({
               <img
                 src={`data:image/jpeg;base64,${thumbnail}`}
                 alt="thumbnail"
-                className=" rounded-full w-32 h-28 object-cover"
+                className=" rounded-full w-28 h-28 object-cover"
               />
             )}
           </div>

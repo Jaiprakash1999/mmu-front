@@ -3,10 +3,6 @@ import TertiaryButton from "../../../../../common-components/Buttons/TertiaryBut
 import PrimaryButton from "../../../../../common-components/Buttons/PrimaryButton";
 import Modal from "../../../../../common-components/Modal";
 import useAddWellnessRecord from "../hooks/useAddWellnessRecord";
-import Select from "../../../../../common-components/Select";
-import { LUNGS_OPTION } from "../../../../../constants/Constant";
-import { formatArray } from "../../../../../utils/formateArray";
-import { faAngleDown, faAngleUp } from "@fortawesome/free-solid-svg-icons";
 import { useTranslation } from "react-i18next";
 
 const AddWellnessRecord = ({
@@ -29,6 +25,8 @@ const AddWellnessRecord = ({
     spo2InPercent,
     tempInCelsius,
     weightInKg,
+    hemoglobinInPercent,
+    notes,
   } = selectedRecord || {};
 
   const [wellnessRecordInfo, setWellnessRecordInfo] = useState({
@@ -41,6 +39,8 @@ const AddWellnessRecord = ({
     respiratoryRate: respiratoryRateInBpm,
     spo2: spo2InPercent,
     heart: heart,
+    hemoglobinInPercent: hemoglobinInPercent,
+    notes: notes,
   });
 
   const isValidForm = () => {
@@ -267,8 +267,18 @@ const AddWellnessRecord = ({
                   </div>
                   <div className="my-2">
                     <div className="text-[#5E6066] mb-2.5">{t("Lungs")}</div>
+
                     <div className="flex">
-                      <Select
+                      <input
+                        disabled={!isEditable}
+                        type="text"
+                        name="lungs"
+                        value={wellnessRecordInfo?.lungs}
+                        onChange={handleWellnessChange}
+                        placeholder={t("Lungs")}
+                        className="border w-full bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
+                      />
+                      {/* <Select
                         options={formatArray(LUNGS_OPTION)}
                         name="lungs"
                         disabled={!isEditable}
@@ -284,6 +294,41 @@ const AddWellnessRecord = ({
                         }}
                         downIcon={faAngleDown}
                         className="border  w-full bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
+                      /> */}
+                    </div>
+                  </div>
+                  <div className="my-2">
+                    <div className="text-[#5E6066] mb-2.5">
+                      {t("Hemoglobin Percentage (Hb %)")}
+                    </div>
+                    <div className="flex">
+                      <input
+                        disabled={!isEditable}
+                        type="number"
+                        name="hemoglobinInPercent"
+                        value={wellnessRecordInfo.hemoglobinInPercent}
+                        onChange={handleWellnessChange}
+                        placeholder={t("Hemoglobin Percentage (Hb %)")}
+                        className="border border-r-0 rounded-r-none w-full bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
+                      />
+                      <input
+                        className="border w-10 border-l-0 rounded-l-none bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
+                        type="text"
+                        disabled
+                        value={t("%")}
+                      />
+                    </div>
+                  </div>
+                  <div className="my-2">
+                    <div className="text-[#5E6066] mb-2.5">{t("Notes")}</div>
+                    <div className="flex">
+                      <textarea
+                        disabled={!isEditable}
+                        name="notes"
+                        value={wellnessRecordInfo.notes}
+                        onChange={handleWellnessChange}
+                        placeholder={t("Notes")}
+                        className="border w-full bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
                       />
                     </div>
                   </div>

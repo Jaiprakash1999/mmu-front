@@ -418,7 +418,7 @@
   "P/V if done": "పి/వి (చేయబడితే)",
   "Essential Investigations": "అత్యవసర పరిశోధనలు",
   "Urine Pregnancy Test": "మూత్ర గర్భధారణ పరీక్ష",
-  "Haemoglobin": "హెమోగ్లోబిన్",
+  "Hemoglobin": "హెమోగ్లోబిన్",
   "Urine Albumin": "మూత్ర అల్బ్యూమిన్",
   "Urine Sugar": "మూత్రంలో చక్కెర",
   "HIV Screening": "HIV స్క్రీనింగ్",
@@ -426,7 +426,7 @@
   "Hbs Ag": "Hbs Ag",
   "Blood Sugar": "రక్త చక్కెర",
   "Ultra Sonography": "అల్ట్రాసోనోగ్రఫీ",
-
+  "Bath after Delivery": "డెలివరీ తర్వాత స్నానం",
   "Reduced": "తగ్గిన",
   "Absent": "లేకపోవడం",
   "Blood Group & Rh Typing": "రక్త సమూహం & Rh టైపింగ్",
@@ -491,8 +491,8 @@
   "Curved limbs": "వంకరైన చేతులు/కాళ్లు",
   "Cleft lip": "పీల్చు పెదవి",
   "General Examination": "సామాన్య పరీక్ష",
-  "Weight of the baby (gms)": "శిశువు బరువు (గ్రాములు)",
-  "Temperature (Axialarry)": "ఉష్ణోగ్రత (కాస్టల్)",
+  "Weight of the baby (kg)": "శిశువు బరువు (గ్రాములు)",
+  "Temperature (Axillary)": "ఉష్ణోగ్రత (కాస్టల్)",
   "Urine Output, >6 times/day?": "మూత్ర విసర్జన >6 సార్లు/రోజుకా?",
   "Stool Pattern of the baby(Mention Colour/ how many times/day)": "శిశువు మలం నమూనా (రంగు/రోజుకి ఎంతసార్లు?)",
   "Eyes of the baby": "శిశువు కళ్ళు",
@@ -526,7 +526,7 @@
   "Distended abdomen": "కడుపు వాపు",
   "Baby Vomits often": "శిశువు తరచుగా వాంతులు చేస్తోంది",
   "baby_care": "శిశువు సంరక్షణ",
-
+  "Registration Number": "నమోదు సంఖ్య",
   "No records found!": "ఏ రికార్డులు కనుగొనబడలేదు!",
   "Sort by place of appointment": "నియామకం స్థానాన్ని బట్టి క్రమబద్ధీకరించండి",
 
@@ -655,5 +655,7 @@
   "The mother dies during pregnancy, childbirth, or postpartum. ( <42 days )": "తల్లి గర్భధారణ, ప్రసవం లేదా ప్రసవానంతర కాలంలో (<42 రోజులు) మరణించడం",
   "Pregnancy ends before 20 weeks (spontaneous or induced)": "గర్భధారణ 20 వారాల ముందే ముగిసింది (స్వయంచాలకంగా లేదా ప్రేరేపితంగా)",
   "Fetal death inside the uterus after 20 weeks but before birth": "20 వారాల తర్వాత కానీ జననం కంటే ముందే గర్భంలో శిశువు మరణించడం",
-  "Patient's Father Name": "రోగ자의 తండ్రి పేరు"
+  "Patient's Father Name": "రోగ자의 తండ్రి పేరు",
+  "Add any additional instructions or special notes here (e.g., take with food, avoid alcohol, etc.) ...": "ఏమైనా అదనపు సూచనలు లేదా ప్రత్యేక గమనికలు ఇక్కడ చేర్చండి (ఉదా: ఆహారంతో తీసుకోండి, మద్యం నివారించండి, మొదలైనవి).",
+  "Hemoglobin Percentage (Hb %)": "హీమోగ్లోబిన్ శాతం (Hb %)"
 }

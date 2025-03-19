@@ -6,7 +6,6 @@ import Welcome from "./page-components/components/welcome/Welcome";
 import Doctor from "./page-components/components/doctor/Doctor";
 import CreatePrescription from "./page-components/components/doctor/create-prescription/CreatePrescription";
 import TemplatePreview from "./page-components/components/doctor/create-prescription/TemplatePreview";
-import MyAccount from "./page-components/components/hip/my-account/MyAccount";
 import Settings from "./page-components/components/hip/settings/Settings";
 import notificationSound from "./sounds/notificationSound.mpeg";
 import { getSocket, initializeSocket } from "./page-components/utils/socket";
@@ -80,7 +79,6 @@ const Routing = () => {
             element={<CreatePrescription />}
           />
           <Route path="/templatePreview" element={<TemplatePreview />} />
-          <Route path="/myAccount" element={<MyAccount />} />
           <Route path="/settings" element={<Settings />} />
         </Routes>
       </BrowserRouter>

@@ -25,6 +25,8 @@ const useAddWellnessRecord = ({
     respiratoryRate,
     spo2,
     heart,
+    hemoglobinInPercent,
+    notes,
   } = wellnessRecordInfo || {};
 
   const onSubmittingWellness = async () => {
@@ -44,6 +46,8 @@ const useAddWellnessRecord = ({
           spo2InPercent: +spo2,
           respiratoryRateInBpm: +respiratoryRate,
           pulseRateInBpm: +pulseRate,
+          hemoglobinInPercent: +hemoglobinInPercent,
+          notes: notes,
         },
         {
           headers: {

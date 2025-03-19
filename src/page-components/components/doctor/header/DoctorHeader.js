@@ -6,12 +6,17 @@ import { setPrescriptionData } from "../../../../redux-store/slice/prescriptionD
 import PrimaryButton from "../../../common-components/Buttons/PrimaryButton";
 import Bell from "../../../../images/bell.svg";
 import ParchaaHip from "../../../../images/parchaaHip.svg";
+import EndVisit from "../create-prescription/EndVisit";
 // import ReferUser from "../../../../images/refer-arrow1.svg";
-import { faVideo } from "@fortawesome/free-solid-svg-icons";
+import {
+  faArrowRightFromBracket,
+  faVideo,
+} from "@fortawesome/free-solid-svg-icons";
 import { useTranslation } from "react-i18next";
 import { setActiveNavbarTab } from "../../../../redux-store/slice/activeNavbarSlice";
 import { clearNotifications } from "../../../../redux-store/slice/notificationSlice";
 import UserProfile from "../../user-profile/UserProfile";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 const DoctorHeader = ({ setReferalModal = () => {} }) => {
   const navigate = useNavigate();
@@ -23,6 +28,7 @@ const DoctorHeader = ({ setReferalModal = () => {} }) => {
   const patientData = useSelector((state) => state.patientDetails);
   const unreadCount = useSelector((state) => state.allNotification.unreadCount);
   const [openProfile, setOpenProfile] = useState(false);
+  const [isEndVisit, setIsEndVisit] = useState(false);
 
   const dispatch = useDispatch();
 
@@ -74,6 +80,13 @@ const DoctorHeader = ({ setReferalModal = () => {} }) => {
             showIcon
             buttonName={t("Create Prescription")}
           />
+          <button
+            onClick={() => setIsEndVisit(true)}
+            className="bg-[#C81E1E] px-4 py-2 disabled:bg-[#E5E7EB] disabled:border-[#E5E7EA] disabled:text-[#1F2A37]  justify-center border border-[#C81E1E] item-center rounded-lg text-sm text-[#FFFFFF]"
+          >
+            <span className="me-2">{t("End Visit")}</span>
+            <FontAwesomeIcon icon={faArrowRightFromBracket} />
+          </button>
         </div>
       ) : null}
       <div className="items-center w-[8%] flex  gap-5">
@@ -102,6 +115,9 @@ const DoctorHeader = ({ setReferalModal = () => {} }) => {
         </button>
       </div>
       <UserProfile openProfile={openProfile} setOpenProfile={setOpenProfile} />
+      {isEndVisit ? (
+        <EndVisit showModal={isEndVisit} onClose={() => setIsEndVisit(false)} />
+      ) : null}
     </div>
   );
 };

@@ -48,7 +48,9 @@ const useAddPatientWithoutAbha = ({
           tehsil: patientInfo?.tehsil,
           city: patientInfo?.city,
           patientTag:
-            patientInfo?.patientTag === "" ? null : patientInfo?.patientTag,
+            patientInfo?.patientTag === "ANC/PNC"
+              ? "Pregnancy"
+              : patientInfo?.patientTag,
           warning: value,
         },
         {

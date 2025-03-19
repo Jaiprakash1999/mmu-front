@@ -223,6 +223,7 @@ const AddPostNatalCareRecord = ({
             deliveryType: null,
             babySex: null,
             babyWeightInKg: null,
+            hemoglobinInPercent: null,
             criedImmediatelyAfterBirth: null,
             initiatedBreastfeeding: null,
             vitaminKInjection: null,

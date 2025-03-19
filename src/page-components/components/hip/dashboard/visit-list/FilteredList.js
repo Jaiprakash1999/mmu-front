@@ -49,10 +49,13 @@ const FilteredList = ({ patientVisitList = [] }) => {
       <div className="border border-t-0 border-r-0 border-l-0">
         <div className="flex w-full items-center uppercase bg-[#F9FAFB] text-sm font-medium text-gray-800">
           <div className="w-[10%] ps-2 flex items-center py-3  border-[#B6B6B6] ">
+            {t("Patient ID.")}
+          </div>
+          <div className="w-[10%] py-3  border-[#B6B6B6] ">
             {t("Token NO.")}
           </div>
 
-          <div className="w-[20%] py-3  items-center border-[#B6B6B6] ">
+          <div className="w-[16%] py-3  items-center border-[#B6B6B6] ">
             {t("NAME")}
           </div>
           <div className="w-[8%] py-3  items-center border-[#B6B6B6] ">
@@ -61,10 +64,10 @@ const FilteredList = ({ patientVisitList = [] }) => {
           <div className="w-[7%] py-3  flex items-center border-[#B6B6B6] ">
             {t("AGE")}
           </div>
-          <div className="w-[20%] py-3  flex items-center border-[#B6B6B6] ">
+          <div className="w-[18%] py-3  flex items-center border-[#B6B6B6] ">
             {t("Chief COMPLAINT")}
           </div>
-          <div className="w-[20%] py-3  flex items-center border-[#B6B6B6] ">
+          <div className="w-[16%] py-3  flex items-center border-[#B6B6B6] ">
             {t("TAGS")}
           </div>
           <div className="w-[10%] flex items-center border-[#B6B6B6]  py-3 ">
@@ -88,6 +91,7 @@ const FilteredList = ({ patientVisitList = [] }) => {
                 tokenNumber,
                 tags,
                 id,
+                patientId,
               } = item || {};
 
               return (
@@ -99,12 +103,18 @@ const FilteredList = ({ patientVisitList = [] }) => {
                     onClick={() => handleRoute(id)}
                     className="w-[10%] ps-2 items-center flex flex-shrink-0 flex-wrap py-3  border-[#B6B6B6] "
                   >
+                    {patientId}
+                  </div>
+                  <div
+                    onClick={() => handleRoute(id)}
+                    className="w-[10%] items-center flex flex-shrink-0 flex-wrap py-3  border-[#B6B6B6] "
+                  >
                     {tokenNumber}
                   </div>
 
                   <div
                     onClick={() => handleRoute(id)}
-                    className="w-[20%] items-center flex  flex-shrink-0 flex-wrap gap-1  py-3  border-[#B6B6B6] "
+                    className="w-[16%] items-center flex  flex-shrink-0 flex-wrap gap-1  py-3  border-[#B6B6B6] "
                   >
                     {name}
                   </div>
@@ -123,7 +133,7 @@ const FilteredList = ({ patientVisitList = [] }) => {
                   </div>
                   <div
                     onClick={() => handleRoute(id)}
-                    className="w-[20%] items-center flex-wrap flex-shrink-0 flex py-3  border-[#B6B6B6] "
+                    className="w-[18%] items-center flex-wrap flex-shrink-0 flex py-3  border-[#B6B6B6] "
                   >
                     {chiefComplaint.map((item, index) => {
                       return (
@@ -136,7 +146,7 @@ const FilteredList = ({ patientVisitList = [] }) => {
                   </div>
                   <div
                     onClick={() => handleRoute(id)}
-                    className="w-[20%] items-center flex flex-wrap gap-1 py-3  border-[#B6B6B6] "
+                    className="w-[16%] items-center flex flex-wrap gap-1 py-3  border-[#B6B6B6] "
                   >
                     {tags.map((tagName, index) => {
                       return (

@@ -47,6 +47,7 @@ const CreateUserModal = ({
     id,
     headId,
     headName,
+    registrationNumber,
   } = currentItem || {};
 
   const [userInfo, setUserInfo] = useState({
@@ -64,6 +65,7 @@ const CreateUserModal = ({
     photo: "",
     mmuHead: headName,
     headId: headId,
+    registrationNumber: registrationNumber,
   });
 
   const [password, setPassword] = useState({
@@ -86,6 +88,7 @@ const CreateUserModal = ({
       mobileNumber: mobileNumber,
       headId: headId,
       mmuHead: headName,
+      registrationNumber: registrationNumber,
     }));
   }, [
     isCreateUserModal,
@@ -102,6 +105,7 @@ const CreateUserModal = ({
     headName,
     headId,
     isEditable,
+    registrationNumber,
   ]);
 
   useEffect(() => {
@@ -396,6 +400,21 @@ const CreateUserModal = ({
                   value={userInfo.email}
                   onChange={handleInputChange}
                   placeholder={t("Email")}
+                  className="border w-full bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
+                />
+              </div>
+            </div>
+            <div className="my-2">
+              <div className="text-[#5E6066] mb-2.5">
+                {t("Registration Number")}
+              </div>
+              <div className="flex">
+                <input
+                  type="text"
+                  name="registrationNumber"
+                  value={userInfo.registrationNumber}
+                  onChange={handleInputChange}
+                  placeholder={t("Registration Number")}
                   className="border w-full bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
                 />
               </div>
