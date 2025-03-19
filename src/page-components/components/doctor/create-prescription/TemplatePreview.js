@@ -19,6 +19,7 @@ import stampIcon from "../../../../images/stamp.svg";
 import signatureIcon from "../../../../images/doctor_signature.svg";
 import Skeleton from "react-loading-skeleton";
 import { useTranslation } from "react-i18next";
+import { USER_TYPE } from "../../../utils/userType";
 
 const TemplatePreview = () => {
   const { t } = useTranslation();
@@ -70,12 +71,11 @@ const TemplatePreview = () => {
                 <img src={telananaLogo} alt="telananaLogo" />
                 <div className="">
                   <div className="font-semibold">{userDetails?.name}</div>
-                  {userDetails?.registrationNo ? (
-                    <div className="font-light">
-                      {t("Reg.No")}: {userDetails?.registrationNo}
-                      {/* <div>Reg.No: PSI2001144</div> */}
-                    </div>
-                  ) : null}
+                  <div className="font-light">
+                    <div>{USER_TYPE[userDetails?.userType]}</div>
+                    {/* <div>Reg.No: PSI2001144</div> */}
+                    {t("Reg.No")}: {userDetails?.registrationNo || "-"}
+                  </div>
                 </div>
               </div>
               <div className="">
