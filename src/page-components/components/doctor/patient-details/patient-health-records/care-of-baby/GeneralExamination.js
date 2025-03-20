@@ -84,23 +84,6 @@ const GeneralExamination = ({
             <div className="p-5 border-[#D1D5DB] border">
               {t("Respiratory Rate, > 60 times/min.")}
             </div>
-            {/* <div className="p-5 border-[#D1D5DB] border">
-              {t("Birth Vaccine BCG (Yes / No)")}
-            </div>
-            <div className="p-5 border-[#D1D5DB] border">
-              {t("Birth Vaccine Hepatitis B (Yes / No)")}
-            </div>
-
-            <div className="p-5 border-[#D1D5DB] font-medium border">
-              {t("Birth Vaccine OPV (Yes / No)")}
-            </div>
-
-            <div className="p-5 border-[#D1D5DB] border">
-              {t("Baby referred to higher centre (Yes/No)")}
-            </div>
-            <div className="p-5 border-[#D1D5DB] border">
-              {t("If Yes, Reason:")}
-            </div> */}
           </div>
           <div className="flex-grow flex w-full overflow-x-scroll">
             {babyCares.map((item, index) => {
@@ -505,72 +488,6 @@ const GeneralExamination = ({
                       {t("No")}
                     </label>
                   </div>
-                  {/* <div className="border p-2 border-[#D1D5DB]">
-                    <label className="flex items-center gap-2">
-                      <input
-                        name="bcgVaccination"
-                        type="radio"
-                        onChange={(e) => handleBabyCare(e, index)}
-                        value={true}
-                        checked={item.bcgVaccination === true}
-                      />
-                      {t("Yes")}
-                    </label>
-                    <label className="flex items-center mt-1 gap-2">
-                      <input
-                        name="bcgVaccination"
-                        type="radio"
-                        onChange={(e) => handleBabyCare(e, index)}
-                        value={false}
-                        checked={item.bcgVaccination === false}
-                      />
-                      {t("No")}
-                    </label>
-                  </div>
-                  <div className="border p-2 border-[#D1D5DB]">
-                    <label className="flex items-center gap-2">
-                      <input
-                        name="hepatitisBVaccination"
-                        type="radio"
-                        onChange={(e) => handleBabyCare(e, index)}
-                        value={true}
-                        checked={item.hepatitisBVaccination === true}
-                      />
-                      {t("Yes")}
-                    </label>
-                    <label className="flex items-center mt-1 gap-2">
-                      <input
-                        name="hepatitisBVaccination"
-                        type="radio"
-                        onChange={(e) => handleBabyCare(e, index)}
-                        value={false}
-                        checked={item.hepatitisBVaccination === false}
-                      />
-                      {t("No")}
-                    </label>
-                  </div>
-                  <div className="border p-2 border-[#D1D5DB]">
-                    <label className="flex items-center gap-2">
-                      <input
-                        name="opvVaccination"
-                        type="radio"
-                        onChange={(e) => handleBabyCare(e, index)}
-                        value={true}
-                        checked={item.opvVaccination === true}
-                      />
-                      {t("Yes")}
-                    </label>
-                    <label className="flex items-center mt-1 gap-2">
-                      <input
-                        name="opvVaccination"
-                        type="radio"
-                        onChange={(e) => handleBabyCare(e, index)}
-                        value={false}
-                        checked={item.opvVaccination === false}
-                      />
-                      {t("No")}
-                    </label>
-                  </div> */}
                 </div>
               );
             })}
