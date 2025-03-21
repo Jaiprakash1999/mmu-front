@@ -42,7 +42,7 @@ const DeliveryInfo = ({
           <label className="flex items-center gap-2">
             <input
               name="deliveryType"
-              type="radio"
+              type="checkbox"
               onChange={handlePostNatalCare}
               value="Normal"
               checked={postNatalCare.deliveryType === "Normal"}
@@ -52,7 +52,7 @@ const DeliveryInfo = ({
           <label className="flex items-center gap-2">
             <input
               name="deliveryType"
-              type="radio"
+              type="checkbox"
               onChange={handlePostNatalCare}
               value="CS"
               checked={postNatalCare.deliveryType === "CS"}
@@ -67,7 +67,7 @@ const DeliveryInfo = ({
           <label className="flex items-center gap-2">
             <input
               name="babySex"
-              type="radio"
+              type="checkbox"
               onChange={handlePostNatalCare}
               value="Male"
               checked={postNatalCare.babySex === "Male"}
@@ -77,7 +77,7 @@ const DeliveryInfo = ({
           <label className="flex items-center gap-2">
             <input
               name="babySex"
-              type="radio"
+              type="checkbox"
               onChange={handlePostNatalCare}
               value="Female"
               checked={postNatalCare.babySex === "Female"}
@@ -124,7 +124,7 @@ const DeliveryInfo = ({
           <label className="flex items-center gap-2">
             <input
               name="criedImmediatelyAfterBirth"
-              type="radio"
+              type="checkbox"
               onChange={handlePostNatalCare}
               value={true}
               checked={postNatalCare.criedImmediatelyAfterBirth === true}
@@ -134,7 +134,7 @@ const DeliveryInfo = ({
           <label className="flex items-center gap-2">
             <input
               name="criedImmediatelyAfterBirth"
-              type="radio"
+              type="checkbox"
               onChange={handlePostNatalCare}
               value={false}
               checked={postNatalCare.criedImmediatelyAfterBirth === false}
@@ -154,7 +154,7 @@ const DeliveryInfo = ({
           <label className="flex items-center gap-2">
             <input
               name="initiatedBreastfeeding"
-              type="radio"
+              type="checkbox"
               onChange={handlePostNatalCare}
               value={true}
               checked={postNatalCare.initiatedBreastfeeding === true}
@@ -164,7 +164,7 @@ const DeliveryInfo = ({
           <label className="flex items-center gap-2">
             <input
               name="initiatedBreastfeeding"
-              type="radio"
+              type="checkbox"
               onChange={handlePostNatalCare}
               value={false}
               checked={postNatalCare.initiatedBreastfeeding === false}
@@ -179,7 +179,7 @@ const DeliveryInfo = ({
           <label className="flex items-center gap-2">
             <input
               name="vitaminKInjection"
-              type="radio"
+              type="checkbox"
               onChange={handlePostNatalCare}
               value={true}
               checked={postNatalCare.vitaminKInjection === true}
@@ -189,7 +189,7 @@ const DeliveryInfo = ({
           <label className="flex items-center gap-2">
             <input
               name="vitaminKInjection"
-              type="radio"
+              type="checkbox"
               onChange={handlePostNatalCare}
               value={false}
               checked={postNatalCare.vitaminKInjection === false}

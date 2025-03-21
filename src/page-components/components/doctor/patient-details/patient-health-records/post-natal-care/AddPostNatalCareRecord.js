@@ -162,6 +162,42 @@ const AddPostNatalCareRecord = ({
       : selectedRecord
   );
 
+  // const handlePostNatalCare1 = (e, index) => {
+  //   const { name, checked, value, type } = e.target || {};
+  //   const parsedValue =
+  //     value === "true"
+  //       ? true
+  //       : value === "false"
+  //       ? false
+  //       : type === "number"
+  //       ? parseFloat(value)
+  //       : value;
+
+  //   if (type === "checkbox") {
+  //     setPostNatalCare((prev) => ({ ...prev, [name]: checked }));
+  //   } else if (
+  //     type === "radio" &&
+  //     (value === "true" || value === "false") &&
+  //     index === undefined
+  //   ) {
+  //     setPostNatalCare((prev) => ({ ...prev, [name]: value === "true" }));
+  //   } else if (index !== undefined) {
+  //     setPostNatalCare((prev) => {
+  //       const updatedVisits = [...prev.postpartumCareRecords];
+  //       updatedVisits[index] = {
+  //         ...updatedVisits[index],
+  //         [name]: parsedValue,
+  //       };
+  //       return { ...prev, postpartumCareRecords: updatedVisits };
+  //     });
+  //   } else {
+  //     setPostNatalCare((prev) => ({
+  //       ...prev,
+  //       [name]: parsedValue,
+  //     }));
+  //   }
+  // };
+
   const handlePostNatalCare = (e, index) => {
     const { name, checked, value, type } = e.target || {};
     const parsedValue =
@@ -173,29 +209,56 @@ const AddPostNatalCareRecord = ({
         ? parseFloat(value)
         : value;
 
-    if (type === "checkbox") {
-      setPostNatalCare((prev) => ({ ...prev, [name]: checked }));
-    } else if (
-      type === "radio" &&
-      (value === "true" || value === "false") &&
-      index === undefined
-    ) {
-      setPostNatalCare((prev) => ({ ...prev, [name]: value === "true" }));
-    } else if (index !== undefined) {
-      setPostNatalCare((prev) => {
-        const updatedVisits = [...prev.postpartumCareRecords];
-        updatedVisits[index] = {
-          ...updatedVisits[index],
-          [name]: parsedValue,
+    setPostNatalCare((prev) => {
+      if (index !== undefined) {
+        return {
+          ...prev,
+          postpartumCareRecords: prev.postpartumCareRecords.map((item, i) => {
+            if (i !== index) {
+              return item;
+            }
+            if (type === "checkbox") {
+              if (Array.isArray(item[name])) {
+                return {
+                  ...item,
+                  [name]: checked
+                    ? [...item[name], parsedValue]
+                    : item[name].filter((v) => v !== parsedValue),
+                };
+              } else {
+                return {
+                  ...item,
+                  [name]: item[name] === parsedValue ? null : parsedValue,
+                };
+              }
+            }
+            return {
+              ...item,
+              [name]: parsedValue,
+            };
+          }),
         };
-        return { ...prev, postpartumCareRecords: updatedVisits };
-      });
-    } else {
-      setPostNatalCare((prev) => ({
+      }
+      if (type === "checkbox") {
+        if (Array.isArray(prev[name])) {
+          return {
+            ...prev,
+            [name]: checked
+              ? [...prev[name], parsedValue]
+              : prev[name].filter((v) => v !== parsedValue),
+          };
+        } else {
+          return {
+            ...prev,
+            [name]: prev[name] === parsedValue ? null : parsedValue,
+          };
+        }
+      }
+      return {
         ...prev,
         [name]: parsedValue,
-      }));
-    }
+      };
+    });
   };
 
   const addVisitColumn = () => {

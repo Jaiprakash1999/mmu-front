@@ -155,7 +155,7 @@ const PostPartumCare = ({
                     <label className="flex items-center gap-2">
                       <input
                         name="breasts"
-                        type="radio"
+                        type="checkbox"
                         onChange={(e) => handlePostNatalCare(e, index)}
                         value="SOFT"
                         checked={item.breasts === "SOFT"}
@@ -165,7 +165,7 @@ const PostPartumCare = ({
                     <label className="flex items-center mt-1 gap-2">
                       <input
                         name="breasts"
-                        type="radio"
+                        type="checkbox"
                         onChange={(e) => handlePostNatalCare(e, index)}
                         value="ENGORGED"
                         checked={item.breasts === "ENGORGED"}
@@ -177,7 +177,7 @@ const PostPartumCare = ({
                     <label className="flex items-center gap-2">
                       <input
                         name="nipples"
-                        type="radio"
+                        type="checkbox"
                         onChange={(e) => handlePostNatalCare(e, index)}
                         value="CRACKED"
                         checked={item.nipples === "CRACKED"}
@@ -187,7 +187,7 @@ const PostPartumCare = ({
                     <label className="flex items-center mt-1 gap-2">
                       <input
                         name="nipples"
-                        type="radio"
+                        type="checkbox"
                         onChange={(e) => handlePostNatalCare(e, index)}
                         value="NORMAL"
                         checked={item.nipples === "NORMAL"}
@@ -199,7 +199,7 @@ const PostPartumCare = ({
                     <label className="flex items-center gap-2">
                       <input
                         name="uterusTenderness"
-                        type="radio"
+                        type="checkbox"
                         onChange={(e) => handlePostNatalCare(e, index)}
                         value="PRESENT"
                         checked={item.uterusTenderness === "PRESENT"}
@@ -209,7 +209,7 @@ const PostPartumCare = ({
                     <label className="flex items-center mt-1 gap-2">
                       <input
                         name="uterusTenderness"
-                        type="radio"
+                        type="checkbox"
                         onChange={(e) => handlePostNatalCare(e, index)}
                         value="ABSENT"
                         checked={item.uterusTenderness === "ABSENT"}
@@ -221,7 +221,7 @@ const PostPartumCare = ({
                     <label className="flex items-center gap-2">
                       <input
                         name="bleedingPV"
-                        type="radio"
+                        type="checkbox"
                         onChange={(e) => handlePostNatalCare(e, index)}
                         value="EXCESSIVE"
                         checked={item.bleedingPV === "EXCESSIVE"}
@@ -231,7 +231,7 @@ const PostPartumCare = ({
                     <label className="flex items-center mt-1 gap-2">
                       <input
                         name="bleedingPV"
-                        type="radio"
+                        type="checkbox"
                         onChange={(e) => handlePostNatalCare(e, index)}
                         value="NORMAL"
                         checked={item.bleedingPV === "NORMAL"}
@@ -243,7 +243,7 @@ const PostPartumCare = ({
                     <label className="flex items-center gap-2">
                       <input
                         name="lochia"
-                        type="radio"
+                        type="checkbox"
                         onChange={(e) => handlePostNatalCare(e, index)}
                         value="HEALTHY"
                         checked={item.lochia === "HEALTHY"}
@@ -253,7 +253,7 @@ const PostPartumCare = ({
                     <label className="flex items-center mt-1 gap-2">
                       <input
                         name="lochia"
-                        type="radio"
+                        type="checkbox"
                         onChange={(e) => handlePostNatalCare(e, index)}
                         value="FOULSMELLING"
                         checked={item.lochia === "FOULSMELLING"}
@@ -265,7 +265,7 @@ const PostPartumCare = ({
                     <label className="flex items-center gap-2">
                       <input
                         name="episiotomyTear"
-                        type="radio"
+                        type="checkbox"
                         onChange={(e) => handlePostNatalCare(e, index)}
                         value="HEALTHY"
                         checked={item.episiotomyTear === "HEALTHY"}
@@ -275,7 +275,7 @@ const PostPartumCare = ({
                     <label className="flex items-center mt-1 gap-2">
                       <input
                         name="episiotomyTear"
-                        type="radio"
+                        type="checkbox"
                         onChange={(e) => handlePostNatalCare(e, index)}
                         value="INFECTED"
                         checked={item.episiotomyTear === "INFECTED"}
@@ -287,7 +287,7 @@ const PostPartumCare = ({
                     <label className="flex items-center gap-2">
                       <input
                         name="pedalEdema"
-                        type="radio"
+                        type="checkbox"
                         onChange={(e) => handlePostNatalCare(e, index)}
                         value={true}
                         checked={item.pedalEdema === true}
@@ -297,7 +297,7 @@ const PostPartumCare = ({
                     <label className="flex items-center mt-1 gap-2">
                       <input
                         name="pedalEdema"
-                        type="radio"
+                        type="checkbox"
                         onChange={(e) => handlePostNatalCare(e, index)}
                         value={false}
                         checked={item.pedalEdema === false}

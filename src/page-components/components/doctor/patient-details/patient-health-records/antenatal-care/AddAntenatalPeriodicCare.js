@@ -191,7 +191,6 @@ const AddAntenatalPeriodicCare = ({
                     : item[name].filter((v) => v !== parsedValue),
                 };
               } else {
-                console.log(field, item[name], "field");
                 return {
                   ...item,
                   [name]: item[name] === parsedValue ? null : parsedValue,
