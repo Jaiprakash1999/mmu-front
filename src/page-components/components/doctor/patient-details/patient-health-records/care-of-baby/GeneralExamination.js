@@ -153,7 +153,7 @@ const GeneralExamination = ({
                     <label className="flex items-center gap-2">
                       <input
                         name="urineOutput"
-                        type="radio"
+                        type="checkbox"
                         onChange={(e) => handleBabyCare(e, index)}
                         value="Yes"
                         checked={item.urineOutput === "Yes"}
@@ -163,7 +163,7 @@ const GeneralExamination = ({
                     <label className="flex items-center mt-1 gap-2">
                       <input
                         name="urineOutput"
-                        type="radio"
+                        type="checkbox"
                         onChange={(e) => handleBabyCare(e, index)}
                         value="No"
                         checked={item.urineOutput === "No"}
@@ -247,7 +247,7 @@ const GeneralExamination = ({
                     <label className="flex items-center gap-2">
                       <input
                         name="yellowEyes"
-                        type="radio"
+                        type="checkbox"
                         onChange={(e) => handleBabyCare(e, index)}
                         value={true}
                         checked={item.yellowEyes === true}
@@ -257,9 +257,9 @@ const GeneralExamination = ({
                     <label className="flex items-center mt-1 gap-2">
                       <input
                         name="yellowEyes"
-                        type="radio"
-                        onChange={(e) => handleBabyCare(e, index)}
+                        type="checkbox"
                         value={false}
+                        onChange={(e) => handleBabyCare(e, index)}
                         checked={item.yellowEyes === false}
                       />
                       {t("No")}
@@ -269,7 +269,7 @@ const GeneralExamination = ({
                     <label className="flex items-center gap-2">
                       <input
                         name="yellowSkin"
-                        type="radio"
+                        type="checkbox"
                         onChange={(e) => handleBabyCare(e, index)}
                         value={true}
                         checked={item.yellowSkin === true}
@@ -279,7 +279,7 @@ const GeneralExamination = ({
                     <label className="flex items-center mt-1 gap-2">
                       <input
                         name="yellowSkin"
-                        type="radio"
+                        type="checkbox"
                         onChange={(e) => handleBabyCare(e, index)}
                         value={false}
                         checked={item.yellowSkin === false}
@@ -291,7 +291,7 @@ const GeneralExamination = ({
                     <label className="flex items-center gap-2">
                       <input
                         name="umbilicalCordBleed"
-                        type="radio"
+                        type="checkbox"
                         onChange={(e) => handleBabyCare(e, index)}
                         value={true}
                         checked={item.umbilicalCordBleed === true}
@@ -301,7 +301,7 @@ const GeneralExamination = ({
                     <label className="flex items-center mt-1 gap-2">
                       <input
                         name="umbilicalCordBleed"
-                        type="radio"
+                        type="checkbox"
                         onChange={(e) => handleBabyCare(e, index)}
                         value={false}
                         checked={item.umbilicalCordBleed === false}
@@ -313,7 +313,7 @@ const GeneralExamination = ({
                     <label className="flex items-center gap-2">
                       <input
                         name="cleanThreadUsed"
-                        type="radio"
+                        type="checkbox"
                         onChange={(e) => handleBabyCare(e, index)}
                         value={true}
                         checked={item.cleanThreadUsed === true}
@@ -323,7 +323,7 @@ const GeneralExamination = ({
                     <label className="flex items-center mt-1 gap-2">
                       <input
                         name="cleanThreadUsed"
-                        type="radio"
+                        type="checkbox"
                         onChange={(e) => handleBabyCare(e, index)}
                         value={false}
                         checked={item.cleanThreadUsed === false}
@@ -338,7 +338,7 @@ const GeneralExamination = ({
                     <label className="flex items-center gap-2">
                       <input
                         name="feedingCondition"
-                        type="radio"
+                        type="checkbox"
                         onChange={(e) => handleBabyCare(e, index)}
                         value="Feeding Less"
                         checked={item.feedingCondition === "Feeding Less"}
@@ -348,7 +348,7 @@ const GeneralExamination = ({
                     <label className="flex items-center mt-1 gap-2">
                       <input
                         name="feedingCondition"
-                        type="radio"
+                        type="checkbox"
                         onChange={(e) => handleBabyCare(e, index)}
                         value="Stopped"
                         checked={item.feedingCondition === "Stopped"}
@@ -360,7 +360,7 @@ const GeneralExamination = ({
                     <label className="flex items-center gap-2">
                       <input
                         name="cryCondition"
-                        type="radio"
+                        type="checkbox"
                         onChange={(e) => handleBabyCare(e, index)}
                         value="Cry Weak"
                         checked={item.cryCondition === "Cry Weak"}
@@ -370,7 +370,7 @@ const GeneralExamination = ({
                     <label className="flex items-center mt-1 gap-2">
                       <input
                         name="cryCondition"
-                        type="radio"
+                        type="checkbox"
                         onChange={(e) => handleBabyCare(e, index)}
                         value="Stopped"
                         checked={item.cryCondition === "Stopped"}
@@ -382,7 +382,7 @@ const GeneralExamination = ({
                     <label className="flex items-center gap-2">
                       <input
                         name="abdomenCondition"
-                        type="radio"
+                        type="checkbox"
                         onChange={(e) => handleBabyCare(e, index)}
                         value="DISTENDED_ABDOMEN"
                         checked={item.abdomenCondition === "DISTENDED_ABDOMEN"}
@@ -392,7 +392,7 @@ const GeneralExamination = ({
                     <label className="flex items-center mt-1 gap-2">
                       <input
                         name="abdomenCondition"
-                        type="radio"
+                        type="checkbox"
                         onChange={(e) => handleBabyCare(e, index)}
                         value="BABY_VOMITS_OFTEN"
                         checked={item.abdomenCondition === "BABY_VOMITS_OFTEN"}
@@ -404,7 +404,7 @@ const GeneralExamination = ({
                     <label className="flex items-center gap-2">
                       <input
                         name="coldToTouch"
-                        type="radio"
+                        type="checkbox"
                         onChange={(e) => handleBabyCare(e, index)}
                         value={true}
                         checked={item.coldToTouch === true}
@@ -414,7 +414,7 @@ const GeneralExamination = ({
                     <label className="flex items-center mt-1 gap-2">
                       <input
                         name="coldToTouch"
-                        type="radio"
+                        type="checkbox"
                         onChange={(e) => handleBabyCare(e, index)}
                         value={false}
                         checked={item.coldToTouch === false}
@@ -426,7 +426,7 @@ const GeneralExamination = ({
                     <label className="flex items-center gap-2">
                       <input
                         name="chestIndrawn"
-                        type="radio"
+                        type="checkbox"
                         onChange={(e) => handleBabyCare(e, index)}
                         value={true}
                         checked={item.chestIndrawn === true}
@@ -436,7 +436,7 @@ const GeneralExamination = ({
                     <label className="flex items-center mt-1 gap-2">
                       <input
                         name="chestIndrawn"
-                        type="radio"
+                        type="checkbox"
                         onChange={(e) => handleBabyCare(e, index)}
                         value={false}
                         checked={item.chestIndrawn === false}
@@ -448,7 +448,7 @@ const GeneralExamination = ({
                     <label className="flex items-center gap-2">
                       <input
                         name="pusOnUmbilicus"
-                        type="radio"
+                        type="checkbox"
                         onChange={(e) => handleBabyCare(e, index)}
                         value={true}
                         checked={item.pusOnUmbilicus === true}
@@ -458,7 +458,7 @@ const GeneralExamination = ({
                     <label className="flex items-center mt-1 gap-2">
                       <input
                         name="pusOnUmbilicus"
-                        type="radio"
+                        type="checkbox"
                         onChange={(e) => handleBabyCare(e, index)}
                         value={false}
                         checked={item.pusOnUmbilicus === false}
@@ -470,7 +470,7 @@ const GeneralExamination = ({
                     <label className="flex items-center gap-2">
                       <input
                         name="respiratoryRate"
-                        type="radio"
+                        type="checkbox"
                         onChange={(e) => handleBabyCare(e, index)}
                         value={true}
                         checked={item.respiratoryRate === true}
@@ -480,7 +480,7 @@ const GeneralExamination = ({
                     <label className="flex items-center mt-1 gap-2">
                       <input
                         name="respiratoryRate"
-                        type="radio"
+                        type="checkbox"
                         onChange={(e) => handleBabyCare(e, index)}
                         value={false}
                         checked={item.respiratoryRate === false}
@@ -500,7 +500,7 @@ const GeneralExamination = ({
           <label className="flex items-center gap-2">
             <input
               name="referredToHigherCentre"
-              type="radio"
+              type="checkbox"
               onChange={handleBabyCare}
               value={true}
               checked={careOfBabyInfo?.referredToHigherCentre === true}
@@ -510,7 +510,7 @@ const GeneralExamination = ({
           <label className="flex items-center gap-2">
             <input
               name="referredToHigherCentre"
-              type="radio"
+              type="checkbox"
               onChange={handleBabyCare}
               value={false}
               checked={careOfBabyInfo?.referredToHigherCentre === false}

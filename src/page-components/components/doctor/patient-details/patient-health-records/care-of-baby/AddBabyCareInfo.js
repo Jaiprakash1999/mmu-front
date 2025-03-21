@@ -44,7 +44,7 @@ const AddBabyCareInfo = ({
               temperatureInCelsius: null,
               urineOutput: null,
               stoolPattern: null,
-              eyesCondition: null,
+              eyesCondition: [],
               skinCondition: null,
               skinFoldCondition: [],
               yellowEyes: null,
@@ -66,7 +66,7 @@ const AddBabyCareInfo = ({
               temperatureInCelsius: null,
               urineOutput: null,
               stoolPattern: null,
-              eyesCondition: null,
+              eyesCondition: [],
               skinCondition: null,
               skinFoldCondition: [],
               yellowEyes: null,
@@ -88,7 +88,7 @@ const AddBabyCareInfo = ({
               temperatureInCelsius: null,
               urineOutput: null,
               stoolPattern: null,
-              eyesCondition: null,
+              eyesCondition: [],
               skinCondition: null,
               skinFoldCondition: [],
               yellowEyes: null,
@@ -110,7 +110,7 @@ const AddBabyCareInfo = ({
               temperatureInCelsius: null,
               urineOutput: null,
               stoolPattern: null,
-              eyesCondition: null,
+              eyesCondition: [],
               skinCondition: null,
               skinFoldCondition: [],
               yellowEyes: null,
@@ -132,7 +132,7 @@ const AddBabyCareInfo = ({
               temperatureInCelsius: null,
               urineOutput: null,
               stoolPattern: null,
-              eyesCondition: null,
+              eyesCondition: [],
               skinCondition: null,
               skinFoldCondition: [],
               yellowEyes: null,
@@ -154,7 +154,7 @@ const AddBabyCareInfo = ({
               temperatureInCelsius: null,
               urineOutput: null,
               stoolPattern: null,
-              eyesCondition: null,
+              eyesCondition: [],
               skinCondition: null,
               skinFoldCondition: [],
               yellowEyes: null,
@@ -176,7 +176,7 @@ const AddBabyCareInfo = ({
               temperatureInCelsius: null,
               urineOutput: null,
               stoolPattern: null,
-              eyesCondition: null,
+              eyesCondition: [],
               skinCondition: null,
               skinFoldCondition: [],
               yellowEyes: null,
@@ -209,33 +209,53 @@ const AddBabyCareInfo = ({
 
     setCareOfBabyInfo((prev) => {
       if (index !== undefined) {
-        const updatedVisits = [...prev.babyCares];
-
-        if (type === "checkbox") {
-          // Handle multi-select checkbox inside an indexed object
-          const currentValues = updatedVisits[index][name] || [];
-          updatedVisits[index] = {
-            ...updatedVisits[index],
+        return {
+          ...prev,
+          babyCares: prev.babyCares.map((item, i) => {
+            if (i !== index) {
+              return item;
+            }
+            if (type === "checkbox") {
+              if (Array.isArray(item[name])) {
+                return {
+                  ...item,
+                  [name]: checked
+                    ? [...item[name], parsedValue]
+                    : item[name].filter((v) => v !== parsedValue),
+                };
+              } else {
+                return {
+                  ...item,
+                  [name]: item[name] === parsedValue ? null : parsedValue,
+                };
+              }
+            }
+            return {
+              ...item,
+              [name]: parsedValue,
+            };
+          }),
+        };
+      }
+      if (type === "checkbox") {
+        if (Array.isArray(prev[name])) {
+          return {
+            ...prev,
             [name]: checked
-              ? [...currentValues, value] // Add value if checked
-              : currentValues.filter((item) => item !== value), // Remove if unchecked
+              ? [...prev[name], parsedValue]
+              : prev[name].filter((v) => v !== parsedValue),
           };
         } else {
-          updatedVisits[index] = {
-            ...updatedVisits[index],
-            [name]: parsedValue,
+          return {
+            ...prev,
+            [name]: prev[name] === parsedValue ? null : parsedValue,
           };
         }
-
-        return { ...prev, babyCares: updatedVisits };
       }
-
-      // Handle normal checkbox (outside indexed list)
-      if (type === "checkbox") {
-        return { ...prev, [name]: checked };
-      }
-
-      return { ...prev, [name]: parsedValue };
+      return {
+        ...prev,
+        [name]: parsedValue,
+      };
     });
   };
 
@@ -251,7 +271,7 @@ const AddBabyCareInfo = ({
           temperatureInCelsius: null,
           urineOutput: null,
           stoolPattern: null,
-          eyesCondition: null,
+          eyesCondition: [],
           skinCondition: null,
           skinFoldCondition: [null],
           yellowEyes: null,
@@ -307,7 +327,7 @@ const AddBabyCareInfo = ({
                 temperatureInCelsius: null,
                 urineOutput: null,
                 stoolPattern: null,
-                eyesCondition: null,
+                eyesCondition: [],
                 skinCondition: null,
                 skinFoldCondition: [],
                 yellowEyes: null,
@@ -334,7 +354,7 @@ const AddBabyCareInfo = ({
                 temperatureInCelsius: null,
                 urineOutput: null,
                 stoolPattern: null,
-                eyesCondition: null,
+                eyesCondition: [],
                 skinCondition: null,
                 skinFoldCondition: [],
                 yellowEyes: null,
@@ -361,7 +381,7 @@ const AddBabyCareInfo = ({
                 temperatureInCelsius: null,
                 urineOutput: null,
                 stoolPattern: null,
-                eyesCondition: null,
+                eyesCondition: [],
                 skinCondition: null,
                 skinFoldCondition: [],
                 yellowEyes: null,
@@ -388,7 +408,7 @@ const AddBabyCareInfo = ({
                 temperatureInCelsius: null,
                 urineOutput: null,
                 stoolPattern: null,
-                eyesCondition: null,
+                eyesCondition: [],
                 skinCondition: null,
                 skinFoldCondition: [],
                 yellowEyes: null,
@@ -415,7 +435,7 @@ const AddBabyCareInfo = ({
                 temperatureInCelsius: null,
                 urineOutput: null,
                 stoolPattern: null,
-                eyesCondition: null,
+                eyesCondition: [],
                 skinCondition: null,
                 skinFoldCondition: [],
                 yellowEyes: null,
@@ -442,7 +462,7 @@ const AddBabyCareInfo = ({
                 temperatureInCelsius: null,
                 urineOutput: null,
                 stoolPattern: null,
-                eyesCondition: null,
+                eyesCondition: [],
                 skinCondition: null,
                 skinFoldCondition: [],
                 yellowEyes: null,
@@ -469,7 +489,7 @@ const AddBabyCareInfo = ({
                 temperatureInCelsius: null,
                 urineOutput: null,
                 stoolPattern: null,
-                eyesCondition: null,
+                eyesCondition: [],
                 skinCondition: null,
                 skinFoldCondition: [],
                 yellowEyes: null,

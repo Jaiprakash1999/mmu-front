@@ -49,7 +49,7 @@ const NewBornCare = ({ careOfBabyInfo = {}, handleBabyCare = () => {} }) => {
           <label className="flex items-center gap-2">
             <input
               name="howFeed"
-              type="radio"
+              type="checkbox"
               onChange={handleBabyCare}
               value="Good Suck"
               checked={careOfBabyInfo.howFeed === "Good Suck"}
@@ -59,7 +59,7 @@ const NewBornCare = ({ careOfBabyInfo = {}, handleBabyCare = () => {} }) => {
           <label className="flex items-center gap-2">
             <input
               name="howFeed"
-              type="radio"
+              type="checkbox"
               onChange={handleBabyCare}
               value="Weak Suck"
               checked={careOfBabyInfo.howFeed === "Weak Suck"}
@@ -69,7 +69,7 @@ const NewBornCare = ({ careOfBabyInfo = {}, handleBabyCare = () => {} }) => {
           <label className="flex items-center gap-2">
             <input
               name="howFeed"
-              type="radio"
+              type="checkbox"
               onChange={handleBabyCare}
               value="Spoon Feed"
               checked={careOfBabyInfo.howFeed === "Spoon Feed"}
@@ -99,7 +99,7 @@ const NewBornCare = ({ careOfBabyInfo = {}, handleBabyCare = () => {} }) => {
             <label className="flex items-center gap-2">
               <input
                 name="dryBaby"
-                type="radio"
+                type="checkbox"
                 onChange={handleBabyCare}
                 value={true}
                 checked={careOfBabyInfo.dryBaby === true}
@@ -109,7 +109,7 @@ const NewBornCare = ({ careOfBabyInfo = {}, handleBabyCare = () => {} }) => {
             <label className="flex items-center gap-2">
               <input
                 name="dryBaby"
-                type="radio"
+                type="checkbox"
                 onChange={handleBabyCare}
                 value={false}
                 checked={careOfBabyInfo.dryBaby === false}
@@ -124,7 +124,7 @@ const NewBornCare = ({ careOfBabyInfo = {}, handleBabyCare = () => {} }) => {
             <label className="flex items-center gap-2">
               <input
                 name="keptWarm"
-                type="radio"
+                type="checkbox"
                 onChange={handleBabyCare}
                 value={true}
                 checked={careOfBabyInfo.keptWarm === true}
@@ -134,7 +134,7 @@ const NewBornCare = ({ careOfBabyInfo = {}, handleBabyCare = () => {} }) => {
             <label className="flex items-center gap-2">
               <input
                 name="keptWarm"
-                type="radio"
+                type="checkbox"
                 onChange={handleBabyCare}
                 value={false}
                 checked={careOfBabyInfo.keptWarm === false}
@@ -149,7 +149,7 @@ const NewBornCare = ({ careOfBabyInfo = {}, handleBabyCare = () => {} }) => {
             <label className="flex items-center gap-2">
               <input
                 name="dontBath"
-                type="radio"
+                type="checkbox"
                 onChange={handleBabyCare}
                 value={true}
                 checked={careOfBabyInfo.dontBath === true}
@@ -159,7 +159,7 @@ const NewBornCare = ({ careOfBabyInfo = {}, handleBabyCare = () => {} }) => {
             <label className="flex items-center gap-2">
               <input
                 name="dontBath"
-                type="radio"
+                type="checkbox"
                 onChange={handleBabyCare}
                 value={false}
                 checked={careOfBabyInfo.dontBath === false}
@@ -177,7 +177,7 @@ const NewBornCare = ({ careOfBabyInfo = {}, handleBabyCare = () => {} }) => {
             <label className="flex items-center gap-2">
               <input
                 name="wrappedCloseToMother"
-                type="radio"
+                type="checkbox"
                 onChange={handleBabyCare}
                 value={true}
                 checked={careOfBabyInfo.wrappedCloseToMother === true}
@@ -187,7 +187,7 @@ const NewBornCare = ({ careOfBabyInfo = {}, handleBabyCare = () => {} }) => {
             <label className="flex items-center gap-2">
               <input
                 name="wrappedCloseToMother"
-                type="radio"
+                type="checkbox"
                 onChange={handleBabyCare}
                 value={false}
                 checked={careOfBabyInfo.wrappedCloseToMother === false}
@@ -202,7 +202,7 @@ const NewBornCare = ({ careOfBabyInfo = {}, handleBabyCare = () => {} }) => {
             <label className="flex items-center gap-2">
               <input
                 name="exclusivelyBreastfed"
-                type="radio"
+                type="checkbox"
                 onChange={handleBabyCare}
                 value={true}
                 checked={careOfBabyInfo.exclusivelyBreastfed === true}
@@ -212,7 +212,7 @@ const NewBornCare = ({ careOfBabyInfo = {}, handleBabyCare = () => {} }) => {
             <label className="flex items-center gap-2">
               <input
                 name="exclusivelyBreastfed"
-                type="radio"
+                type="checkbox"
                 onChange={handleBabyCare}
                 value={false}
                 checked={careOfBabyInfo.exclusivelyBreastfed === false}
@@ -227,7 +227,7 @@ const NewBornCare = ({ careOfBabyInfo = {}, handleBabyCare = () => {} }) => {
             <label className="flex items-center gap-2">
               <input
                 name="cordCare"
-                type="radio"
+                type="checkbox"
                 onChange={handleBabyCare}
                 value={true}
                 checked={careOfBabyInfo.cordCare === true}
@@ -237,7 +237,7 @@ const NewBornCare = ({ careOfBabyInfo = {}, handleBabyCare = () => {} }) => {
             <label className="flex items-center gap-2">
               <input
                 name="cordCare"
-                type="radio"
+                type="checkbox"
                 onChange={handleBabyCare}
                 value={false}
                 checked={careOfBabyInfo.cordCare === false}
@@ -254,7 +254,7 @@ const NewBornCare = ({ careOfBabyInfo = {}, handleBabyCare = () => {} }) => {
           <label className="flex items-center gap-2">
             <input
               name="unusualFindings"
-              type="radio"
+              type="checkbox"
               onChange={handleBabyCare}
               value="Curved limbs"
               checked={careOfBabyInfo.unusualFindings === "Curved limbs"}
@@ -264,7 +264,7 @@ const NewBornCare = ({ careOfBabyInfo = {}, handleBabyCare = () => {} }) => {
           <label className="flex items-center gap-2">
             <input
               name="unusualFindings"
-              type="radio"
+              type="checkbox"
               onChange={handleBabyCare}
               value="Cleft lip"
               checked={careOfBabyInfo.unusualFindings === "Cleft lip"}
