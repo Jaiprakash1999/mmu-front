@@ -26,10 +26,12 @@ const AddScreeningForm = ({
 
   const {
     diagnosis: selectedDiagnosis = "",
+    notes = "",
     labInvestigations: selectedLabInvestigation = [],
   } = selectedRecord || {};
 
   const [screeningFormInfo, setScreeningFormInfo] = useState({
+    notes: notes,
     labTest: selectedLabInvestigation,
     diagnosis: selectedDiagnosis,
   });
@@ -119,6 +121,16 @@ const AddScreeningForm = ({
                         className="focus:outline-none rounded-lg ps-2 pe-2 border placeholder:text-[#9CA3AF] border-[#D1D5DB] text-sm py-2 w-full focus:border-[#2D2E33]"
                       />
                     </div>
+                  </div>
+                  <div className="my-2">
+                    <div className="mb-2">{t("Notes")}</div>
+                    <textarea
+                      name="notes"
+                      value={screeningFormInfo.notes}
+                      onChange={handleChange}
+                      placeholder={t("Notes")}
+                      className="border w-full bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
+                    />
                   </div>
                 </div>
               </div>

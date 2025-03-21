@@ -34,7 +34,7 @@ const AntenatalVisitsForm = ({
               {t("POG (Weeks)")}
             </div>
             <div className="p-2.5 border-[#D1D5DB] border">
-              {t("Weights (Kg)")}
+              {t("Weight (Kg)")}
             </div>
             <div className="p-2.5 border-[#D1D5DB] border">
               {t("Pulse rate (bpm)")}
@@ -43,7 +43,9 @@ const AntenatalVisitsForm = ({
               {t("Blood Pressure ( --/-- mmHg)")}
             </div>
             <div className="p-2.5 border-[#D1D5DB] border">{t("Pallor")}</div>
-            <div className="p-2.5 border-[#D1D5DB] border">{t("Oedema")}</div>
+            <div className="p-2.5 border-[#D1D5DB] border">
+              {t("Pedal Edema")}
+            </div>
             <div className="p-2.5 border-[#D1D5DB] border">{t("Jaundice")}</div>
             <div className="font-medium p-2.5 border-r-0 border-[#D1D5DB] border">
               {t("Abdominal Examination")}
@@ -58,7 +60,7 @@ const AntenatalVisitsForm = ({
               {t("Fetal Movements")}
             </div>
             <div className="p-2.5 border-[#D1D5DB] border">
-              {t("Fetal heart rate/ min.")}
+              {t("Fetal heart rate/ min.")} (110-150)
             </div>
             <div className="p-2.5 border-[#D1D5DB] border">
               {t("P/V if done")}
@@ -66,18 +68,18 @@ const AntenatalVisitsForm = ({
             <div className="font-medium p-2.5 border-r-0 border-[#D1D5DB] border">
               {t("Essential Investigations")}
             </div>
-            <div className="p-2.5 border-[#D1D5DB] border">
+            {/* <div className="p-2.5 border-[#D1D5DB] border">
               {t("Urine Pregnancy Test")}
-            </div>
+            </div> */}
             <div className="p-2.5 border-[#D1D5DB] border">
               {t("Hemoglobin Percentage (Hb %)")}
             </div>
-            <div className="p-2.5 border-[#D1D5DB] border">
+            {/* <div className="p-2.5 border-[#D1D5DB] border">
               {t("Urine Albumin")}
             </div>
             <div className="p-2.5 border-[#D1D5DB] border">
               {t("Urine Sugar")}
-            </div>
+            </div> */}
             <div className="p-2.5 border-[#D1D5DB] border">
               {t("HIV Screening")}
             </div>
@@ -87,6 +89,12 @@ const AntenatalVisitsForm = ({
             <div className="p-2.5 border-[#D1D5DB] border">{t("Hbs Ag")}</div>
             <div className="p-2.5 border-[#D1D5DB] border">
               {t("Blood Sugar")}
+            </div>
+            <div className="p-2.5 border-[#D1D5DB] border">
+              {t("Urine Albumin")}
+            </div>
+            <div className="p-2.5 border-[#D1D5DB] border">
+              {t("Urine Sugar")}
             </div>
             <div className="p-2.5 border-[#D1D5DB] border">
               {t("Ultra Sonography")}
@@ -280,7 +288,7 @@ const AntenatalVisitsForm = ({
                   <div className="font-medium p-2.5 border-l-0 border-[#D1D5DB] border">
                     -
                   </div>
-                  <div className="border border-[#D1D5DB]">
+                  {/* <div className="border border-[#D1D5DB]">
                     <input
                       name="urinePregnancyTest"
                       onChange={(e) => handleAntenatalCare(e, index)}
@@ -288,7 +296,7 @@ const AntenatalVisitsForm = ({
                       type="text"
                       className="w-full p-2.5 outline-none  bg-[#F9FAFB] focus:bg-[#ffff]"
                     />
-                  </div>{" "}
+                  </div>{" "} */}
                   <div className="border border-[#D1D5DB]">
                     <input
                       name="haemoglobin"
@@ -298,7 +306,7 @@ const AntenatalVisitsForm = ({
                       className="w-full p-2.5 outline-none  bg-[#F9FAFB] focus:bg-[#ffff]"
                     />
                   </div>{" "}
-                  <div className="border border-[#D1D5DB]">
+                  {/* <div className="border border-[#D1D5DB]">
                     <input
                       name="urineAlbumin"
                       onChange={(e) => handleAntenatalCare(e, index)}
@@ -315,7 +323,7 @@ const AntenatalVisitsForm = ({
                       type="text"
                       className="w-full p-2.5 outline-none  bg-[#F9FAFB] focus:bg-[#ffff]"
                     />
-                  </div>{" "}
+                  </div>{" "} */}
                   <div className="border border-[#D1D5DB]">
                     <input
                       name="hivScreening"
@@ -352,6 +360,24 @@ const AntenatalVisitsForm = ({
                       className="w-full p-2.5 outline-none  bg-[#F9FAFB] focus:bg-[#ffff]"
                     />
                   </div>
+                  <div className="border border-[#D1D5DB]">
+                    <input
+                      name="urineAlbumin"
+                      onChange={(e) => handleAntenatalCare(e, index)}
+                      value={item.urineAlbumin}
+                      type="text"
+                      className="w-full p-2.5 outline-none  bg-[#F9FAFB] focus:bg-[#ffff]"
+                    />
+                  </div>{" "}
+                  <div className="border border-[#D1D5DB]">
+                    <input
+                      name="urineSugar"
+                      onChange={(e) => handleAntenatalCare(e, index)}
+                      value={item.urineSugar}
+                      type="text"
+                      className="w-full p-2.5 outline-none  bg-[#F9FAFB] focus:bg-[#ffff]"
+                    />
+                  </div>{" "}
                   <div className="border border-[#D1D5DB]">
                     <input
                       name="ultraSonography"

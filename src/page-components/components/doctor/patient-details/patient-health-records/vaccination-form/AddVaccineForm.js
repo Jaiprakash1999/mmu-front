@@ -19,6 +19,7 @@ const AddVaccineForm = ({
   const [vaccinationInfo, setVaccinationInfo] = useState(
     selectedRecord.birth === undefined
       ? {
+          notes: null,
           dateOfBirth: null,
           birth: {
             bcg: false,
@@ -455,6 +456,16 @@ const AddVaccineForm = ({
                   />
                   {t("DPT - Booster - 2")}
                 </label>
+              </div>
+              <div className="my-2">
+                <div className="mb-2">{t("Notes")}</div>
+                <textarea
+                  name="notes"
+                  value={vaccinationInfo.notes}
+                  onChange={handleVaccinationChange}
+                  placeholder={t("Notes")}
+                  className="border w-full bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
+                />
               </div>
 
               <div className="flex gap-5 justify-end">

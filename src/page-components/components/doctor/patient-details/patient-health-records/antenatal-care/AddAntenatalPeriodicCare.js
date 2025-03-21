@@ -42,10 +42,18 @@ const AddAntenatalPeriodicCare = ({
           heart: null,
           lungs: null,
           breasts: null,
+          urinePregnancyTest: null,
+          urinePregnancyTestDate: null,
           bloodGroupRhTyping: null,
           bloodGroupRhTypingDate: null,
-          thyroidStimulatingHormone: null,
-          thyroidStimulatingHormoneDate: null,
+          optionalInvestigations: [
+            {
+              date: null,
+              title: null,
+              value: null,
+            },
+          ],
+          notes: null,
           antenatalVisits: [
             {
               day: "0 - 3 Months",
@@ -63,7 +71,6 @@ const AddAntenatalPeriodicCare = ({
               fetalMovements: null,
               fetalHeartRatePerMin: null,
               pvIfDone: null,
-              urinePregnancyTest: null,
               haemoglobin: null,
               urineAlbumin: null,
               urineSugar: null,
@@ -89,7 +96,6 @@ const AddAntenatalPeriodicCare = ({
               fetalMovements: null,
               fetalHeartRatePerMin: null,
               pvIfDone: null,
-              urinePregnancyTest: null,
               haemoglobin: null,
               urineAlbumin: null,
               urineSugar: null,
@@ -115,7 +121,7 @@ const AddAntenatalPeriodicCare = ({
               fetalMovements: null,
               fetalHeartRatePerMin: null,
               pvIfDone: null,
-              urinePregnancyTest: null,
+              // urinePregnancyTest: null,
               haemoglobin: null,
               urineAlbumin: null,
               urineSugar: null,
@@ -141,7 +147,7 @@ const AddAntenatalPeriodicCare = ({
               fetalMovements: null,
               fetalHeartRatePerMin: null,
               pvIfDone: null,
-              urinePregnancyTest: null,
+              // urinePregnancyTest: null,
               haemoglobin: null,
               urineAlbumin: null,
               urineSugar: null,
@@ -156,16 +162,31 @@ const AddAntenatalPeriodicCare = ({
       : selectedRecord
   );
 
-  const handleAntenatalCare = (e, index) => {
+  const handleAntenatalCare = (e, index, field) => {
     const { name, checked, value, type } = e.target || {};
     if (type === "checkbox") {
       setAntenatalCare((prev) => ({ ...prev, [name]: checked }));
-    } else if (index !== undefined) {
+    } else if ((index !== undefined, field === "optionalInvestigations")) {
+      setAntenatalCare((prev) => {
+        const updateOptionalInvestigations = [...prev.optionalInvestigations];
+        updateOptionalInvestigations[index] = {
+          ...updateOptionalInvestigations[index],
+          [name]: type === "number" ? parseFloat(value) : value,
+        };
+        return {
+          ...prev,
+          optionalInvestigations: updateOptionalInvestigations,
+        };
+      });
+    } else if (field === undefined && index !== undefined) {
       setAntenatalCare((prev) => {
         const updatedVisits = [...prev.antenatalVisits];
         updatedVisits[index] = {
           ...updatedVisits[index],
-          [name]: type === "number" ? parseFloat(value) : value,
+          [field]: {
+            ...updatedVisits[index][field],
+            [name]: type === "number" ? parseFloat(value) : value,
+          },
         };
         return { ...prev, antenatalVisits: updatedVisits };
       });
@@ -198,7 +219,7 @@ const AddAntenatalPeriodicCare = ({
           fetalMovements: null,
           fetalHeartRatePerMin: null,
           pvIfDone: null,
-          urinePregnancyTest: null,
+          // urinePregnancyTest: null,
           haemoglobin: null,
           urineAlbumin: null,
           urineSugar: null,
@@ -209,6 +230,29 @@ const AddAntenatalPeriodicCare = ({
           ultraSonography: null,
         },
       ],
+    }));
+  };
+
+  const addOptionalInvestColumn = () => {
+    setAntenatalCare((prev) => ({
+      ...prev,
+      optionalInvestigations: [
+        ...prev.optionalInvestigations,
+        {
+          title: null,
+          value: null,
+          date: null,
+        },
+      ],
+    }));
+  };
+
+  const deleteOptionalInvestColumn = (index) => {
+    setAntenatalCare((prev) => ({
+      ...prev,
+      optionalInvestigations: prev.optionalInvestigations.filter(
+        (_, i) => i !== index
+      ),
     }));
   };
 
@@ -242,9 +286,11 @@ const AddAntenatalPeriodicCare = ({
             heart: null,
             lungs: null,
             breasts: null,
+            urinePregnancyTest: null,
+            urinePregnancyTestDate: null,
             bloodGroupRhTyping: null,
             bloodGroupRhTypingDate: null,
-            thyroidStimulatingHormone: null,
+            investigationName: null,
             thyroidStimulatingHormoneDate: null,
             antenatalVisits: [
               {
@@ -263,7 +309,7 @@ const AddAntenatalPeriodicCare = ({
                 fetalMovements: null,
                 fetalHeartRatePerMin: null,
                 pvIfDone: null,
-                urinePregnancyTest: null,
+                // urinePregnancyTest: null,
                 haemoglobin: null,
                 urineAlbumin: null,
                 urineSugar: null,
@@ -289,7 +335,7 @@ const AddAntenatalPeriodicCare = ({
                 fetalMovements: null,
                 fetalHeartRatePerMin: null,
                 pvIfDone: null,
-                urinePregnancyTest: null,
+                // urinePregnancyTest: null,
                 haemoglobin: null,
                 urineAlbumin: null,
                 urineSugar: null,
@@ -315,7 +361,7 @@ const AddAntenatalPeriodicCare = ({
                 fetalMovements: null,
                 fetalHeartRatePerMin: null,
                 pvIfDone: null,
-                urinePregnancyTest: null,
+                // urinePregnancyTest: null,
                 haemoglobin: null,
                 urineAlbumin: null,
                 urineSugar: null,
@@ -341,7 +387,7 @@ const AddAntenatalPeriodicCare = ({
                 fetalMovements: null,
                 fetalHeartRatePerMin: null,
                 pvIfDone: null,
-                urinePregnancyTest: null,
+                // urinePregnancyTest: null,
                 haemoglobin: null,
                 urineAlbumin: null,
                 urineSugar: null,
@@ -405,6 +451,8 @@ const AddAntenatalPeriodicCare = ({
             <OptionalInvestigation
               antenatalCare={antenatalCare}
               handleAntenatalCare={handleAntenatalCare}
+              addOptionalInvestColumn={addOptionalInvestColumn}
+              deleteOptionalInvestColumn={deleteOptionalInvestColumn}
             />
           </div>
           <div className="flex gap-5 mt-5 justify-end">

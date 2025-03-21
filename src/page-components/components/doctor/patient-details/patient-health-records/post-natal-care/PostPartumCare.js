@@ -52,6 +52,7 @@ const PostPartumCare = ({
             <div className="p-5 border-[#D1D5DB] border">
               {t("Episiotomy/Tear")}
             </div>
+            <div className="p-5 border-[#D1D5DB] border"> {"Pedal Edema"}</div>
             <div className="p-2.5 border-[#D1D5DB] border">
               {t("Family planning counselling")}
             </div>
@@ -280,6 +281,28 @@ const PostPartumCare = ({
                         checked={item.episiotomyTear === "INFECTED"}
                       />
                       {t("Infected")}
+                    </label>
+                  </div>
+                  <div className="border p-2 border-[#D1D5DB]">
+                    <label className="flex items-center gap-2">
+                      <input
+                        name="pedalEdema"
+                        type="radio"
+                        onChange={(e) => handlePostNatalCare(e, index)}
+                        value={true}
+                        checked={item.pedalEdema === true}
+                      />
+                      {t("Yes")}
+                    </label>
+                    <label className="flex items-center mt-1 gap-2">
+                      <input
+                        name="pedalEdema"
+                        type="radio"
+                        onChange={(e) => handlePostNatalCare(e, index)}
+                        value={false}
+                        checked={item.pedalEdema === false}
+                      />
+                      {t("No")}
                     </label>
                   </div>
                   <div className="border border-[#D1D5DB]">

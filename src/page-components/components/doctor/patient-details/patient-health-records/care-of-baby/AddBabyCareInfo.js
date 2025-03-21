@@ -35,6 +35,7 @@ const AddBabyCareInfo = ({
           unusualFindings: null,
           referredToHigherCentre: null,
           referralReason: null,
+          notes: null,
           babyCares: [
             {
               day: "0 day",
@@ -531,7 +532,18 @@ const AddBabyCareInfo = ({
               addVisitColumn={addVisitColumn}
               deleteVisitColumn={deleteVisitColumn}
             />
+            <div className="">
+              <div className="mb-2">{t("Notes")}</div>
+              <textarea
+                name="notes"
+                value={careOfBabyInfo.notes}
+                onChange={handleBabyCare}
+                placeholder={t("Notes")}
+                className="border w-full bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
+              />
+            </div>
           </div>
+
           <div className="flex gap-5 mt-5 justify-end">
             <TertiaryButton
               buttonName={t("Reset")}

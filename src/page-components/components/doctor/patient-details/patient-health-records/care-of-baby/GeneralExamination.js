@@ -494,7 +494,7 @@ const GeneralExamination = ({
           </div>
         </div>
       </div>
-      <div className="my-5">
+      <div className="mt-5">
         <div className="">{t("Baby referred to higher centre (Yes/No)")}</div>
         <div className="p-2 flex items-center gap-8">
           <label className="flex items-center gap-2">

@@ -57,7 +57,7 @@ const DeliveryInfo = ({
               value="CS"
               checked={postNatalCare.deliveryType === "CS"}
             />
-            {t("CS")}
+            {t("LCSC")}
           </label>
         </div>
       </div>

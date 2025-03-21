@@ -29,6 +29,7 @@ const AddPostNatalCareRecord = ({
           criedImmediatelyAfterBirth: null,
           initiatedBreastfeeding: null,
           vitaminKInjection: null,
+          notes: null,
           postpartumCareRecords: [
             {
               day: "0 Day",
@@ -44,6 +45,7 @@ const AddPostNatalCareRecord = ({
               bleedingPV: null,
               lochia: null,
               episiotomyTear: null,
+              pedalEdema: null,
               familyPlanningCounseling: null,
               otherComplications: null,
             },
@@ -61,6 +63,7 @@ const AddPostNatalCareRecord = ({
               bleedingPV: null,
               lochia: null,
               episiotomyTear: null,
+              pedalEdema: null,
               familyPlanningCounseling: null,
               otherComplications: null,
             },
@@ -78,6 +81,7 @@ const AddPostNatalCareRecord = ({
               bleedingPV: null,
               lochia: null,
               episiotomyTear: null,
+              pedalEdema: null,
               familyPlanningCounseling: null,
               otherComplications: null,
             },
@@ -95,6 +99,7 @@ const AddPostNatalCareRecord = ({
               bleedingPV: null,
               lochia: null,
               episiotomyTear: null,
+              pedalEdema: null,
               familyPlanningCounseling: null,
               otherComplications: null,
             },
@@ -112,6 +117,7 @@ const AddPostNatalCareRecord = ({
               bleedingPV: null,
               lochia: null,
               episiotomyTear: null,
+              pedalEdema: null,
               familyPlanningCounseling: null,
               otherComplications: null,
             },
@@ -129,6 +135,7 @@ const AddPostNatalCareRecord = ({
               bleedingPV: null,
               lochia: null,
               episiotomyTear: null,
+              pedalEdema: null,
               familyPlanningCounseling: null,
               otherComplications: null,
             },
@@ -146,6 +153,7 @@ const AddPostNatalCareRecord = ({
               bleedingPV: null,
               lochia: null,
               episiotomyTear: null,
+              pedalEdema: null,
               familyPlanningCounseling: null,
               otherComplications: null,
             },
@@ -156,24 +164,36 @@ const AddPostNatalCareRecord = ({
 
   const handlePostNatalCare = (e, index) => {
     const { name, checked, value, type } = e.target || {};
+    const parsedValue =
+      value === "true"
+        ? true
+        : value === "false"
+        ? false
+        : type === "number"
+        ? parseFloat(value)
+        : value;
 
     if (type === "checkbox") {
       setPostNatalCare((prev) => ({ ...prev, [name]: checked }));
-    } else if (type === "radio" && (value === "true" || value === "false")) {
+    } else if (
+      type === "radio" &&
+      (value === "true" || value === "false") &&
+      index === undefined
+    ) {
       setPostNatalCare((prev) => ({ ...prev, [name]: value === "true" }));
     } else if (index !== undefined) {
       setPostNatalCare((prev) => {
         const updatedVisits = [...prev.postpartumCareRecords];
         updatedVisits[index] = {
           ...updatedVisits[index],
-          [name]: type === "number" ? parseFloat(value) : value,
+          [name]: parsedValue,
         };
         return { ...prev, postpartumCareRecords: updatedVisits };
       });
     } else {
       setPostNatalCare((prev) => ({
         ...prev,
-        [name]: type === "number" ? parseFloat(value) : value,
+        [name]: parsedValue,
       }));
     }
   };
@@ -197,6 +217,7 @@ const AddPostNatalCareRecord = ({
           bleedingPV: null,
           lochia: null,
           episiotomyTear: null,
+          pedalEdema: null,
           familyPlanningCounseling: null,
           otherComplications: null,
         },
@@ -242,6 +263,7 @@ const AddPostNatalCareRecord = ({
                 bleedingPV: null,
                 lochia: null,
                 episiotomyTear: null,
+                pedalEdema: null,
                 familyPlanningCounseling: null,
                 otherComplications: null,
               },
@@ -259,6 +281,7 @@ const AddPostNatalCareRecord = ({
                 bleedingPV: null,
                 lochia: null,
                 episiotomyTear: null,
+                pedalEdema: null,
                 familyPlanningCounseling: null,
                 otherComplications: null,
               },
@@ -276,6 +299,7 @@ const AddPostNatalCareRecord = ({
                 bleedingPV: null,
                 lochia: null,
                 episiotomyTear: null,
+                pedalEdema: null,
                 familyPlanningCounseling: null,
                 otherComplications: null,
               },
@@ -293,6 +317,7 @@ const AddPostNatalCareRecord = ({
                 bleedingPV: null,
                 lochia: null,
                 episiotomyTear: null,
+                pedalEdema: null,
                 familyPlanningCounseling: null,
                 otherComplications: null,
               },
@@ -310,6 +335,7 @@ const AddPostNatalCareRecord = ({
                 bleedingPV: null,
                 lochia: null,
                 episiotomyTear: null,
+                pedalEdema: null,
                 familyPlanningCounseling: null,
                 otherComplications: null,
               },
@@ -327,6 +353,7 @@ const AddPostNatalCareRecord = ({
                 bleedingPV: null,
                 lochia: null,
                 episiotomyTear: null,
+                pedalEdema: null,
                 familyPlanningCounseling: null,
                 otherComplications: null,
               },
@@ -344,6 +371,7 @@ const AddPostNatalCareRecord = ({
                 bleedingPV: null,
                 lochia: null,
                 episiotomyTear: null,
+                pedalEdema: null,
                 familyPlanningCounseling: null,
                 otherComplications: null,
               },
@@ -390,6 +418,16 @@ const AddPostNatalCareRecord = ({
               addVisitColumn={addVisitColumn}
               deleteVisitColumn={deleteVisitColumn}
             />
+            <div className="my-2">
+              <div className="mb-2">{t("Notes")}</div>
+              <textarea
+                name="notes"
+                value={postNatalCare.notes}
+                onChange={handlePostNatalCare}
+                placeholder={t("Notes")}
+                className="border w-full bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
+              />
+            </div>
           </div>
           <div className="flex gap-5 mt-5 justify-end">
             <TertiaryButton

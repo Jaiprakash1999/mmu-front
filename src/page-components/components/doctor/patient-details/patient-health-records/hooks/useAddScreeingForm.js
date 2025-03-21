@@ -16,7 +16,7 @@ const useAddScreeingForm = ({
   const patientData = useSelector((state) => state.patientDetails);
   const { patientId } = patientData || {};
 
-  const { labTest, diagnosis } = screeningFormInfo || {};
+  const { labTest, diagnosis, notes } = screeningFormInfo || {};
 
   const onSubmitScreeningForm = async () => {
     setIsAddingScreening(true);
@@ -28,6 +28,7 @@ const useAddScreeingForm = ({
           patientId: patientId,
           diagnosis: diagnosis,
           labInvestigations: labTest,
+          notes: notes,
         },
         {
           headers: {
