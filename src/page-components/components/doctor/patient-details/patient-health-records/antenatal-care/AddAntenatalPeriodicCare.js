@@ -165,38 +165,66 @@ const AddAntenatalPeriodicCare = ({
 
   const handleAntenatalCare = (e, index, field) => {
     const { name, checked, value, type } = e.target || {};
-    if (type === "checkbox") {
-      setAntenatalCare((prev) => ({ ...prev, [name]: checked }));
-    } else if ((index !== undefined, field === "optionalInvestigations")) {
-      setAntenatalCare((prev) => {
-        const updateOptionalInvestigations = [...prev.optionalInvestigations];
-        updateOptionalInvestigations[index] = {
-          ...updateOptionalInvestigations[index],
-          [name]: type === "number" ? parseFloat(value) : value,
-        };
+    const parsedValue =
+      value === "true"
+        ? true
+        : value === "false"
+        ? false
+        : type === "number"
+        ? parseFloat(value)
+        : value;
+
+    setAntenatalCare((prev) => {
+      if (index !== undefined) {
         return {
           ...prev,
-          optionalInvestigations: updateOptionalInvestigations,
+          [field]: prev[field].map((item, i) => {
+            if (i !== index) {
+              return item;
+            }
+            if (type === "checkbox") {
+              if (Array.isArray(item[name])) {
+                return {
+                  ...item,
+                  [name]: checked
+                    ? [...item[name], parsedValue]
+                    : item[name].filter((v) => v !== parsedValue),
+                };
+              } else {
+                console.log(field, item[name], "field");
+                return {
+                  ...item,
+                  [name]: item[name] === parsedValue ? null : parsedValue,
+                };
+              }
+            }
+            return {
+              ...item,
+              [name]: parsedValue,
+            };
+          }),
         };
-      });
-    } else if (field === undefined && index !== undefined) {
-      setAntenatalCare((prev) => {
-        const updatedVisits = [...prev.antenatalVisits];
-        updatedVisits[index] = {
-          ...updatedVisits[index],
-          [field]: {
-            ...updatedVisits[index][field],
-            [name]: type === "number" ? parseFloat(value) : value,
-          },
-        };
-        return { ...prev, antenatalVisits: updatedVisits };
-      });
-    } else {
-      setAntenatalCare((prev) => ({
+      }
+      if (type === "checkbox") {
+        if (Array.isArray(prev[name])) {
+          return {
+            ...prev,
+            [name]: checked
+              ? [...prev[name], parsedValue]
+              : prev[name].filter((v) => v !== parsedValue),
+          };
+        } else {
+          return {
+            ...prev,
+            [name]: prev[name] === parsedValue ? null : parsedValue,
+          };
+        }
+      }
+      return {
         ...prev,
-        [name]: type === "number" ? parseFloat(value) : value,
-      }));
-    }
+        [name]: parsedValue,
+      };
+    });
   };
 
   const addVisitColumn = () => {

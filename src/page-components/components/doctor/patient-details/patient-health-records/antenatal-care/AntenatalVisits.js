@@ -113,7 +113,9 @@ const AntenatalVisitsForm = ({
                         "6 - 8 Months",
                         "8 - 9 Months",
                       ].includes(item.day)}
-                      onChange={(e) => handleAntenatalCare(e, index)}
+                      onChange={(e) =>
+                        handleAntenatalCare(e, index, "antenatalVisits")
+                      }
                       value={item.day}
                       type="text"
                       className="w-full disabled:text-secondary p-2.5 outline-none  bg-[#F9FAFB] focus:bg-[#ffff]"
@@ -135,7 +137,9 @@ const AntenatalVisitsForm = ({
                   <div className="border border-[#D1D5DB]">
                     <input
                       name="date"
-                      onChange={(e) => handleAntenatalCare(e, index)}
+                      onChange={(e) =>
+                        handleAntenatalCare(e, index, "antenatalVisits")
+                      }
                       value={item.date}
                       type="date"
                       style={{ padding: "9px" }}
@@ -145,7 +149,9 @@ const AntenatalVisitsForm = ({
                   <div className="border border-[#D1D5DB]">
                     <input
                       name="complaints"
-                      onChange={(e) => handleAntenatalCare(e, index)}
+                      onChange={(e) =>
+                        handleAntenatalCare(e, index, "antenatalVisits")
+                      }
                       value={item.complaints}
                       type="text"
                       className="w-full p-2.5 outline-none  bg-[#F9FAFB] focus:bg-[#ffff]"
@@ -154,7 +160,9 @@ const AntenatalVisitsForm = ({
                   <div className="border border-[#D1D5DB]">
                     <input
                       name="pogWeeks"
-                      onChange={(e) => handleAntenatalCare(e, index)}
+                      onChange={(e) =>
+                        handleAntenatalCare(e, index, "antenatalVisits")
+                      }
                       value={item.pogWeeks}
                       type="number"
                       className="w-full p-2.5 outline-none  bg-[#F9FAFB] focus:bg-[#ffff]"
@@ -163,7 +171,9 @@ const AntenatalVisitsForm = ({
                   <div className="border border-[#D1D5DB]">
                     <input
                       name="weightInKg"
-                      onChange={(e) => handleAntenatalCare(e, index)}
+                      onChange={(e) =>
+                        handleAntenatalCare(e, index, "antenatalVisits")
+                      }
                       value={item.weightInKg}
                       type="number"
                       className="w-full p-2.5 outline-none  bg-[#F9FAFB] focus:bg-[#ffff]"
@@ -172,7 +182,9 @@ const AntenatalVisitsForm = ({
                   <div className="border border-[#D1D5DB]">
                     <input
                       name="pulseRateInBpm"
-                      onChange={(e) => handleAntenatalCare(e, index)}
+                      onChange={(e) =>
+                        handleAntenatalCare(e, index, "antenatalVisits")
+                      }
                       value={item.pulseRateInBpm}
                       type="number"
                       className="w-full p-2.5 outline-none  bg-[#F9FAFB] focus:bg-[#ffff]"
@@ -181,7 +193,9 @@ const AntenatalVisitsForm = ({
                   <div className="border border-[#D1D5DB]">
                     <input
                       name="bloodPressure"
-                      onChange={(e) => handleAntenatalCare(e, index)}
+                      onChange={(e) =>
+                        handleAntenatalCare(e, index, "antenatalVisits")
+                      }
                       value={item.bloodPressure}
                       type="text"
                       className="w-full p-2.5 outline-none  bg-[#F9FAFB] focus:bg-[#ffff]"
@@ -190,7 +204,9 @@ const AntenatalVisitsForm = ({
                   <div className="border border-[#D1D5DB]">
                     <input
                       name="pallor"
-                      onChange={(e) => handleAntenatalCare(e, index)}
+                      onChange={(e) =>
+                        handleAntenatalCare(e, index, "antenatalVisits")
+                      }
                       value={item.pallor}
                       type="text"
                       className="w-full p-2.5 outline-none  bg-[#F9FAFB] focus:bg-[#ffff]"
@@ -199,7 +215,9 @@ const AntenatalVisitsForm = ({
                   <div className="border border-[#D1D5DB]">
                     <input
                       name="oedema"
-                      onChange={(e) => handleAntenatalCare(e, index)}
+                      onChange={(e) =>
+                        handleAntenatalCare(e, index, "antenatalVisits")
+                      }
                       value={item.oedema}
                       type="text"
                       className="w-full p-2.5 outline-none  bg-[#F9FAFB] focus:bg-[#ffff]"
@@ -208,7 +226,9 @@ const AntenatalVisitsForm = ({
                   <div className="border border-[#D1D5DB]">
                     <input
                       name="jaundice"
-                      onChange={(e) => handleAntenatalCare(e, index)}
+                      onChange={(e) =>
+                        handleAntenatalCare(e, index, "antenatalVisits")
+                      }
                       value={item.jaundice}
                       type="text"
                       className="w-full p-2.5 outline-none  bg-[#F9FAFB] focus:bg-[#ffff]"
@@ -220,7 +240,9 @@ const AntenatalVisitsForm = ({
                   <div className="border border-[#D1D5DB]">
                     <input
                       name="fundalHeight"
-                      onChange={(e) => handleAntenatalCare(e, index)}
+                      onChange={(e) =>
+                        handleAntenatalCare(e, index, "antenatalVisits")
+                      }
                       value={item.fundalHeight}
                       type="text"
                       className="w-full p-2.5 outline-none  bg-[#F9FAFB] focus:bg-[#ffff]"
@@ -229,7 +251,9 @@ const AntenatalVisitsForm = ({
                   <div className="border border-[#D1D5DB]">
                     <input
                       name="liePresentation"
-                      onChange={(e) => handleAntenatalCare(e, index)}
+                      onChange={(e) =>
+                        handleAntenatalCare(e, index, "antenatalVisits")
+                      }
                       value={item.liePresentation}
                       type="text"
                       className="w-full p-2.5 outline-none  bg-[#F9FAFB] focus:bg-[#ffff]"
@@ -239,8 +263,10 @@ const AntenatalVisitsForm = ({
                     <label className="flex items-center gap-2">
                       <input
                         name="fetalMovements"
-                        type="radio"
-                        onChange={(e) => handleAntenatalCare(e, index)}
+                        type="checkbox"
+                        onChange={(e) =>
+                          handleAntenatalCare(e, index, "antenatalVisits")
+                        }
                         value="NORMAL"
                         checked={item.fetalMovements === "NORMAL"}
                       />
@@ -249,8 +275,10 @@ const AntenatalVisitsForm = ({
                     <label className="flex items-center mt-1 gap-2">
                       <input
                         name="fetalMovements"
-                        type="radio"
-                        onChange={(e) => handleAntenatalCare(e, index)}
+                        type="checkbox"
+                        onChange={(e) =>
+                          handleAntenatalCare(e, index, "antenatalVisits")
+                        }
                         value="REDUCED"
                         checked={item.fetalMovements === "REDUCED"}
                       />
@@ -258,9 +286,11 @@ const AntenatalVisitsForm = ({
                     </label>
                     <label className="flex items-center mt-1 gap-2">
                       <input
-                        type="radio"
+                        type="checkbox"
                         name="fetalMovements"
-                        onChange={(e) => handleAntenatalCare(e, index)}
+                        onChange={(e) =>
+                          handleAntenatalCare(e, index, "antenatalVisits")
+                        }
                         value="ABSENT"
                         checked={item.fetalMovements === "ABSENT"}
                       />
@@ -270,7 +300,9 @@ const AntenatalVisitsForm = ({
                   <div className="border border-[#D1D5DB]">
                     <input
                       name="fetalHeartRatePerMin"
-                      onChange={(e) => handleAntenatalCare(e, index)}
+                      onChange={(e) =>
+                        handleAntenatalCare(e, index, "antenatalVisits")
+                      }
                       value={item.fetalHeartRatePerMin}
                       type="number"
                       className="w-full p-2.5 outline-none  bg-[#F9FAFB] focus:bg-[#ffff]"
@@ -279,7 +311,9 @@ const AntenatalVisitsForm = ({
                   <div className="border border-[#D1D5DB]">
                     <input
                       name="pvIfDone"
-                      onChange={(e) => handleAntenatalCare(e, index)}
+                      onChange={(e) =>
+                        handleAntenatalCare(e, index, "antenatalVisits")
+                      }
                       value={item.pvIfDone}
                       type="text"
                       className="w-full p-2.5 outline-none  bg-[#F9FAFB] focus:bg-[#ffff]"
@@ -291,7 +325,7 @@ const AntenatalVisitsForm = ({
                   {/* <div className="border border-[#D1D5DB]">
                     <input
                       name="urinePregnancyTest"
-                      onChange={(e) => handleAntenatalCare(e, index)}
+                      onChange={(e) => handleAntenatalCare(e, index,"antenatalVisits")}
                       value={item.urinePregnancyTest}
                       type="text"
                       className="w-full p-2.5 outline-none  bg-[#F9FAFB] focus:bg-[#ffff]"
@@ -300,7 +334,9 @@ const AntenatalVisitsForm = ({
                   <div className="border border-[#D1D5DB]">
                     <input
                       name="haemoglobin"
-                      onChange={(e) => handleAntenatalCare(e, index)}
+                      onChange={(e) =>
+                        handleAntenatalCare(e, index, "antenatalVisits")
+                      }
                       value={item.haemoglobin}
                       type="text"
                       className="w-full p-2.5 outline-none  bg-[#F9FAFB] focus:bg-[#ffff]"
@@ -309,7 +345,7 @@ const AntenatalVisitsForm = ({
                   {/* <div className="border border-[#D1D5DB]">
                     <input
                       name="urineAlbumin"
-                      onChange={(e) => handleAntenatalCare(e, index)}
+                      onChange={(e) => handleAntenatalCare(e, index,"antenatalVisits")}
                       value={item.urineAlbumin}
                       type="text"
                       className="w-full p-2.5 outline-none  bg-[#F9FAFB] focus:bg-[#ffff]"
@@ -318,7 +354,7 @@ const AntenatalVisitsForm = ({
                   <div className="border border-[#D1D5DB]">
                     <input
                       name="urineSugar"
-                      onChange={(e) => handleAntenatalCare(e, index)}
+                      onChange={(e) => handleAntenatalCare(e, index,"antenatalVisits")}
                       value={item.urineSugar}
                       type="text"
                       className="w-full p-2.5 outline-none  bg-[#F9FAFB] focus:bg-[#ffff]"
@@ -327,7 +363,9 @@ const AntenatalVisitsForm = ({
                   <div className="border border-[#D1D5DB]">
                     <input
                       name="hivScreening"
-                      onChange={(e) => handleAntenatalCare(e, index)}
+                      onChange={(e) =>
+                        handleAntenatalCare(e, index, "antenatalVisits")
+                      }
                       value={item.hivScreening}
                       type="text"
                       className="w-full p-2.5 outline-none  bg-[#F9FAFB] focus:bg-[#ffff]"
@@ -336,7 +374,9 @@ const AntenatalVisitsForm = ({
                   <div className="border border-[#D1D5DB]">
                     <input
                       name="vdrl"
-                      onChange={(e) => handleAntenatalCare(e, index)}
+                      onChange={(e) =>
+                        handleAntenatalCare(e, index, "antenatalVisits")
+                      }
                       value={item.vdrl}
                       type="text"
                       className="w-full p-2.5 outline-none  bg-[#F9FAFB] focus:bg-[#ffff]"
@@ -345,7 +385,9 @@ const AntenatalVisitsForm = ({
                   <div className="border border-[#D1D5DB]">
                     <input
                       name="hbsAg"
-                      onChange={(e) => handleAntenatalCare(e, index)}
+                      onChange={(e) =>
+                        handleAntenatalCare(e, index, "antenatalVisits")
+                      }
                       value={item.hbsAg}
                       type="text"
                       className="w-full p-2.5 outline-none  bg-[#F9FAFB] focus:bg-[#ffff]"
@@ -354,7 +396,9 @@ const AntenatalVisitsForm = ({
                   <div className="border border-[#D1D5DB]">
                     <input
                       name="bloodSugar"
-                      onChange={(e) => handleAntenatalCare(e, index)}
+                      onChange={(e) =>
+                        handleAntenatalCare(e, index, "antenatalVisits")
+                      }
                       value={item.bloodSugar}
                       type="text"
                       className="w-full p-2.5 outline-none  bg-[#F9FAFB] focus:bg-[#ffff]"
@@ -363,7 +407,9 @@ const AntenatalVisitsForm = ({
                   <div className="border border-[#D1D5DB]">
                     <input
                       name="urineAlbumin"
-                      onChange={(e) => handleAntenatalCare(e, index)}
+                      onChange={(e) =>
+                        handleAntenatalCare(e, index, "antenatalVisits")
+                      }
                       value={item.urineAlbumin}
                       type="text"
                       className="w-full p-2.5 outline-none  bg-[#F9FAFB] focus:bg-[#ffff]"
@@ -372,7 +418,9 @@ const AntenatalVisitsForm = ({
                   <div className="border border-[#D1D5DB]">
                     <input
                       name="urineSugar"
-                      onChange={(e) => handleAntenatalCare(e, index)}
+                      onChange={(e) =>
+                        handleAntenatalCare(e, index, "antenatalVisits")
+                      }
                       value={item.urineSugar}
                       type="text"
                       className="w-full p-2.5 outline-none  bg-[#F9FAFB] focus:bg-[#ffff]"
@@ -381,7 +429,9 @@ const AntenatalVisitsForm = ({
                   <div className="border border-[#D1D5DB]">
                     <input
                       name="ultraSonography"
-                      onChange={(e) => handleAntenatalCare(e, index)}
+                      onChange={(e) =>
+                        handleAntenatalCare(e, index, "antenatalVisits")
+                      }
                       value={item.ultraSonography}
                       type="text"
                       className="w-full p-2.5 outline-none  bg-[#F9FAFB] focus:bg-[#ffff]"
