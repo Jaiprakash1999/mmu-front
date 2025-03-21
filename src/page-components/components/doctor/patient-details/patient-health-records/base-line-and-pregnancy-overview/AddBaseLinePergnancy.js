@@ -104,7 +104,7 @@ const AddBaseLinePergnancy = ({
       : selectedRecord
   );
 
-  const handlePergnancyChange = (e, category) => {
+  const handlePergnancyChange1 = (e, category) => {
     const { name, type, checked, value } = e.target || {};
 
     if (category === undefined && name !== "isPregnancyRiskHigh") {
@@ -121,6 +121,57 @@ const AddBaseLinePergnancy = ({
       setPergnancyRecord((prev) => ({
         ...prev,
         [name]: value.map((item) => item.value),
+      }));
+    } else {
+      setPergnancyRecord((prev) => ({
+        ...prev,
+        [category]: {
+          ...prev[category],
+          [name]: type === "number" ? parseFloat(value) : value,
+        },
+      }));
+    }
+    const error = validateField(name, value);
+    setValidationErrors((prev) => ({
+      ...prev,
+      [name]: error,
+    }));
+  };
+
+  const handlePergnancyChange = (e, category) => {
+    const { name, type, checked, value } = e.target || {};
+    const parsedValue =
+      value === "true"
+        ? true
+        : value === "false"
+        ? false
+        : type === "number"
+        ? parseFloat(value)
+        : value;
+
+    if (
+      category === undefined &&
+      name !== "isPregnancyRiskHigh" &&
+      name !== "pregnancyOutcome"
+    ) {
+      setPergnancyRecord((prev) => ({
+        ...prev,
+        [name]:
+          type === "checkbox"
+            ? checked
+            : type === "number"
+            ? parseFloat(value)
+            : value,
+      }));
+    } else if (category === undefined && name === "isPregnancyRiskHigh") {
+      setPergnancyRecord((prev) => ({
+        ...prev,
+        [name]: value.map((item) => item.value),
+      }));
+    } else if (category === undefined && name === "pregnancyOutcome") {
+      setPergnancyRecord((prev) => ({
+        ...prev,
+        [name]: prev[name] === parsedValue ? null : parsedValue,
       }));
     } else {
       setPergnancyRecord((prev) => ({
@@ -284,7 +335,7 @@ const AddBaseLinePergnancy = ({
                 <label className="flex items-center gap-2">
                   <input
                     name="pregnancyOutcome"
-                    type="radio"
+                    type="checkbox"
                     onChange={handlePergnancyChange}
                     value="Live Birth"
                     checked={pregnancyRecord.pregnancyOutcome === "Live Birth"}
@@ -301,7 +352,7 @@ const AddBaseLinePergnancy = ({
                 <label className="flex items-center mt-1 gap-2">
                   <input
                     name="pregnancyOutcome"
-                    type="radio"
+                    type="checkbox"
                     onChange={handlePergnancyChange}
                     value="Still Birth"
                     checked={pregnancyRecord.pregnancyOutcome === "Still Birth"}
@@ -319,7 +370,7 @@ const AddBaseLinePergnancy = ({
                 </label>
                 <label className="flex items-center mt-1 gap-2">
                   <input
-                    type="radio"
+                    type="checkbox"
                     name="pregnancyOutcome"
                     onChange={handlePergnancyChange}
                     value="Infant Death"
@@ -340,7 +391,7 @@ const AddBaseLinePergnancy = ({
                 </label>
                 <label className="flex items-center mt-1 gap-2">
                   <input
-                    type="radio"
+                    type="checkbox"
                     name="pregnancyOutcome"
                     onChange={handlePergnancyChange}
                     value="Maternal Death"
@@ -361,7 +412,7 @@ const AddBaseLinePergnancy = ({
                 </label>
                 <label className="flex items-center mt-1 gap-2">
                   <input
-                    type="radio"
+                    type="checkbox"
                     name="pregnancyOutcome"
                     onChange={handlePergnancyChange}
                     value="Abortion"
@@ -380,7 +431,7 @@ const AddBaseLinePergnancy = ({
                 </label>
                 <label className="flex items-center mt-1 gap-2">
                   <input
-                    type="radio"
+                    type="checkbox"
                     name="pregnancyOutcome"
                     onChange={handlePergnancyChange}
                     value="IUD"
