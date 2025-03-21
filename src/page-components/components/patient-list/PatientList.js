@@ -94,7 +94,7 @@ const PatientList = () => {
         </div>
 
         <div className="border mb-16 mt-5">
-          <div className="grid text-base border-b uppercase items-center grid-cols-7 bg-[#F9FAFB] text-[#6B7280]">
+          <div className="grid text-base border-b uppercase items-center grid-cols-8 bg-[#F9FAFB] text-[#6B7280]">
             <div className="border-r p-2 border-[#D7D7D7]">
               {t("Patient ID")}
             </div>
@@ -104,6 +104,9 @@ const PatientList = () => {
             <div className="border-r p-2 border-[#D7D7D7]">{t("Address")}</div>
             <div className="border-r p-2 border-[#D7D7D7]">
               {t("Gender")} ({t("Age")})
+            </div>
+            <div className="border-r p-2 border-[#D7D7D7]">
+              {t("Date Of Birth")}
             </div>
             <div className="border-r p-2 border-[#D7D7D7]">
               {t("Blood Group")}
@@ -133,6 +136,7 @@ const PatientList = () => {
                   lastVisitDate,
                   upcomingVisitDate,
                   thumbnail,
+                  dob,
                 } = item || {};
 
                 return (
@@ -142,7 +146,7 @@ const PatientList = () => {
                   >
                     <div
                       key={index}
-                      className="grid  grid-cols-7  items-center"
+                      className="grid  grid-cols-8  items-center"
                     >
                       <div
                         onClick={() => handRouteToPatientRecord(id)}
@@ -155,6 +159,7 @@ const PatientList = () => {
                       <div className="p-3">
                         {gender} ({age || "--"})
                       </div>
+                      <div className="p-3">{dob}</div>
                       <div className="p-3  ">{bloodGroup || "--"}</div>
                       <div className="p-3  ">
                         {patientTag || registrationTag || "--"}
