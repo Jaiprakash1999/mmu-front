@@ -79,7 +79,7 @@ const AddBaseLinePergnancy = ({
             edd: null,
             lastDeliveryAt: null,
             currentDeliveryAt: null,
-            gplad: null,
+            // gplad: null,
           },
 
           birthRecord: {
@@ -167,7 +167,7 @@ const AddBaseLinePergnancy = ({
               edd: null,
               lastDeliveryAt: null,
               currentDeliveryAt: null,
-              gplad: null,
+              // gplad: null,
             },
 
             birthRecord: {
@@ -621,7 +621,6 @@ const AddBaseLinePergnancy = ({
                   className="border w-full bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
                 />
               </div>
-
               <div className="w-full">
                 <div className="mb-1 ">{t("Expected Date of Delivery")}</div>
                 <input
@@ -659,7 +658,7 @@ const AddBaseLinePergnancy = ({
                   className="border w-full bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
                 />
               </div>
-              <div className="">
+              {/* <div className="">
                 <div className="mb-1 flex items-center gap-2 ">
                   {t("GPLAD")}
                   <Tooltip
@@ -706,7 +705,7 @@ const AddBaseLinePergnancy = ({
                   placeholder={t("GPLAD")}
                   className="border w-full bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
                 />
-              </div>
+              </div> */}
             </div>
 
             <div className="text-base uppercase font-medium mt-3 mb-1">

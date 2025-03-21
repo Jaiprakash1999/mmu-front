@@ -25,6 +25,7 @@ const AddAntenatalPeriodicCare = ({
     selectedRecord.antenatalVisits === undefined
       ? {
           apH: null,
+          gplad: null,
           eclampsia: null,
           piH: null,
           anaemia: null,
@@ -269,6 +270,7 @@ const AddAntenatalPeriodicCare = ({
       selectedRecord.antenatalVisits === undefined
         ? {
             apH: null,
+            gplad: null,
             eclampsia: null,
             piH: null,
             anaemia: null,

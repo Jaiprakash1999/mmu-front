@@ -1,5 +1,7 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
+import Tooltip from "../../../../../common-components/Tooltip";
+import info from "../../../../../../images/info.svg";
 
 const Examination = ({
   antenatalCare = {},
@@ -52,6 +54,53 @@ const Examination = ({
             />
           </div>
         </div>
+      </div>
+
+      <div className="mt-3">
+        <div className="mb-1 flex items-center gap-2 ">
+          {t("GPLAD")}
+          <Tooltip
+            placement="right"
+            maxWidth={500}
+            content={
+              <ul className="ps-2 list-disc">
+                <li>
+                  {t(
+                    "G (Gravida) - Total number of pregnancies, including current."
+                  )}
+                </li>
+                <li>
+                  {t(
+                    "P (Para) - Number of past deliveries after 20 weeks (live or stillborn)."
+                  )}
+                </li>
+                <li>
+                  {t(
+                    "L (Live Births) - Number of children born alive and survived."
+                  )}
+                </li>
+                <li>
+                  {t(
+                    "A (Abortions) - Number of pregnancies lost before 20 weeks (spontaneous or induced)."
+                  )}
+                </li>
+                <li>
+                  {t("D (Deaths) - Number of children who died after birth")}
+                </li>
+              </ul>
+            }
+          >
+            <img src={info} alt="info" />
+          </Tooltip>
+        </div>
+        <input
+          type="text"
+          name="gplad"
+          value={antenatalCare.gplad}
+          onChange={handleAntenatalCare}
+          placeholder={t("GPLAD")}
+          className="border w-1/3 bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
+        />
       </div>
     </div>
   );
