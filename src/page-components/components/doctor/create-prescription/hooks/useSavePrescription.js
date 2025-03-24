@@ -143,24 +143,36 @@ const useSavePrescription = ({ method = "post", contentRef }) => {
               .from(element)
               .outputPdf("blob");
 
+            // Load the new PDF first
+            const newPdfDoc = await PDFDocument.load(
+              await pdfBlob.arrayBuffer()
+            );
+
             // Load the existing PDF
             const existingPdfBytes = await fetch(pdfUrl).then((res) =>
               res.arrayBuffer()
             );
             const existingPdfDoc = await PDFDocument.load(existingPdfBytes);
-            const newPdfDoc = await PDFDocument.load(
-              await pdfBlob.arrayBuffer()
-            );
 
-            // Copy pages from the new PDF to the existing PDF
-            const copiedPages = await existingPdfDoc.copyPages(
+            // Create a new PDFDocument to merge both PDFs
+            const mergedPdfDoc = await PDFDocument.create();
+
+            // Copy pages from the new PDF first
+            const copiedNewPages = await mergedPdfDoc.copyPages(
               newPdfDoc,
               newPdfDoc.getPageIndices()
             );
-            copiedPages.forEach((page) => existingPdfDoc.addPage(page));
+            copiedNewPages.forEach((page) => mergedPdfDoc.addPage(page));
+
+            // Copy pages from the existing PDF last
+            const copiedExistingPages = await mergedPdfDoc.copyPages(
+              existingPdfDoc,
+              existingPdfDoc.getPageIndices()
+            );
+            copiedExistingPages.forEach((page) => mergedPdfDoc.addPage(page));
 
             // Save the merged PDF
-            const mergedPdfBytes = await existingPdfDoc.save();
+            const mergedPdfBytes = await mergedPdfDoc.save();
             const mergedPdfBlob = new Blob([mergedPdfBytes], {
               type: "application/pdf",
             });
@@ -173,10 +185,10 @@ const useSavePrescription = ({ method = "post", contentRef }) => {
             document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);
+
+            setPastPrescription(res.data);
           }
         }
-
-        setPastPrescription(res.data);
       } catch (error) {
         console.error(error, "error");
         const errorMessage = error.response?.data?.message;
