@@ -6,6 +6,7 @@ import TertiaryButton from "../../../../../common-components/Buttons/TertiaryBut
 import useAddPostNatalCare from "./hooks/useAddPostNatalCare";
 import DeliveryInfo from "./DeliveryInfo";
 import PostPartumCare from "./PostPartumCare";
+import FamilyPlaning from "./FamilyPlaning";
 
 const AddPostNatalCareRecord = ({
   activeHealthTab = "",
@@ -32,6 +33,7 @@ const AddPostNatalCareRecord = ({
           initiatedBreastfeeding: null,
           vitaminKInjection: null,
           notes: null,
+          familyPlanningCounselling: [],
           postpartumCareRecords: [
             {
               day: "0 Day",
@@ -255,6 +257,11 @@ const AddPostNatalCareRecord = ({
             [name]: prev[name] === parsedValue ? null : parsedValue,
           };
         }
+      } else if (name === "familyPlanningCounselling") {
+        return {
+          ...prev,
+          [name]: value.map((item) => item.value),
+        };
       }
       return {
         ...prev,
@@ -306,13 +313,16 @@ const AddPostNatalCareRecord = ({
         ? {
             deliveryDate: null,
             deliveryPlace: null,
+            pregnancyOutcome: null,
+            deliveryDetails: null,
             deliveryType: null,
             babySex: null,
             babyWeightInKg: null,
-            hemoglobinInPercent: null,
             criedImmediatelyAfterBirth: null,
             initiatedBreastfeeding: null,
             vitaminKInjection: null,
+            notes: null,
+            familyPlanningCounselling: [],
             postpartumCareRecords: [
               {
                 day: "0 Day",
@@ -483,16 +493,10 @@ const AddPostNatalCareRecord = ({
               addVisitColumn={addVisitColumn}
               deleteVisitColumn={deleteVisitColumn}
             />
-            <div className="my-2">
-              <div className="mb-2">{t("Notes")}</div>
-              <textarea
-                name="notes"
-                value={postNatalCare.notes}
-                onChange={handlePostNatalCare}
-                placeholder={t("Notes")}
-                className="border w-full bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
-              />
-            </div>
+            <FamilyPlaning
+              postNatalCare={postNatalCare}
+              handlePostNatalCare={handlePostNatalCare}
+            />
           </div>
           <div className="flex gap-5 mt-5 justify-end">
             <TertiaryButton

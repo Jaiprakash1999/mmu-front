@@ -33,6 +33,14 @@ export const MONDAL_NAME = [
 
 export const DELIVERY_DETAILS = ["Normal", "Home", "Institutional", "LSCS"];
 
+export const FAMILY_PLANNING_COUNSLING = [
+  "Oc pills",
+  "Antara injection",
+  "Cu T insertion",
+  "Vasectomy",
+  "Tubectomy",
+];
+
 export const TAGS = [
   { label: "ANC/PNC", value: "ANC/PNC" },
   {
