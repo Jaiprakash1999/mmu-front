@@ -31,9 +31,9 @@ const AddAntenatalPeriodicCare = ({
           pastSurgicalHistory: null,
           pastMedicalHistory: null,
           apH: null,
-          // thyroid: null,
-          // spine: null,
-          // gait: null,
+          thyroid: null,
+          spine: null,
+          gait: null,
           gplad: null,
           eclampsia: null,
           piH: null,
@@ -286,6 +286,20 @@ const AddAntenatalPeriodicCare = ({
     }));
   };
 
+  const addPreviousChildColumn = () => {
+    setAntenatalCare((prev) => ({
+      ...prev,
+      previousChildren: [...prev.previousChildren, ""],
+    }));
+  };
+
+  const deletePreviousChildColumn = (index) => {
+    setAntenatalCare((prev) => ({
+      ...prev,
+      previousChildren: prev.previousChildren.filter((_, i) => i !== index),
+    }));
+  };
+
   const deleteOptionalInvestColumn = (index) => {
     setAntenatalCare((prev) => ({
       ...prev,
@@ -493,6 +507,8 @@ const AddAntenatalPeriodicCare = ({
             <Examination
               antenatalCare={antenatalCare}
               handleAntenatalCare={handleAntenatalCare}
+              addPreviousChildColumn={addPreviousChildColumn}
+              deletePreviousChildColumn={deletePreviousChildColumn}
             />
             <AntenatalVisits
               antenatalCare={antenatalCare}
