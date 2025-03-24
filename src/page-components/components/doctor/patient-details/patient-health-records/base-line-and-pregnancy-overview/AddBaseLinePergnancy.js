@@ -9,8 +9,6 @@ import { GENDER, PERGNANCY_HIGH_RISK } from "../../../../../constants/Constant";
 import useAddBaseLine from "./hooks/useAddBaseLine";
 import { formatArray } from "../../../../../utils/formateArray";
 import Select from "../../../../../common-components/Select";
-import Tooltip from "../../../../../common-components/Tooltip";
-import info from "../../../../../../images/info.svg";
 
 const validateField = (name, value) => {
   switch (name) {
@@ -104,7 +102,7 @@ const AddBaseLinePergnancy = ({
       : selectedRecord
   );
 
-  const handlePergnancyChange1 = (e, category) => {
+  const handlePergnancyChange = (e, category) => {
     const { name, type, checked, value } = e.target || {};
 
     if (category === undefined && name !== "isPregnancyRiskHigh") {
@@ -138,7 +136,7 @@ const AddBaseLinePergnancy = ({
     }));
   };
 
-  const handlePergnancyChange = (e, category) => {
+  const handlePergnancyChange1 = (e, category) => {
     const { name, type, checked, value } = e.target || {};
     const parsedValue =
       value === "true"
@@ -329,127 +327,7 @@ const AddBaseLinePergnancy = ({
                 />
               </div>
             </div>
-            <div>
-              <div className="mb-1">{t("Pregnancy Outcome")}</div>
-              <div>
-                <label className="flex items-center gap-2">
-                  <input
-                    name="pregnancyOutcome"
-                    type="checkbox"
-                    onChange={handlePergnancyChange}
-                    value="Live Birth"
-                    checked={pregnancyRecord.pregnancyOutcome === "Live Birth"}
-                  />
-                  {t("Live Birth")}{" "}
-                  <Tooltip
-                    maxWidth={500}
-                    placement="right"
-                    content={t("A baby born alive, showing signs of life")}
-                  >
-                    <img src={info} alt="info" />
-                  </Tooltip>
-                </label>
-                <label className="flex items-center mt-1 gap-2">
-                  <input
-                    name="pregnancyOutcome"
-                    type="checkbox"
-                    onChange={handlePergnancyChange}
-                    value="Still Birth"
-                    checked={pregnancyRecord.pregnancyOutcome === "Still Birth"}
-                  />
-                  {t("Still Birth")}
-                  <Tooltip
-                    maxWidth={500}
-                    placement="right"
-                    content={t(
-                      "A baby born with no signs of life after 28 weeks of pregnancy"
-                    )}
-                  >
-                    <img src={info} alt="info" />
-                  </Tooltip>
-                </label>
-                <label className="flex items-center mt-1 gap-2">
-                  <input
-                    type="checkbox"
-                    name="pregnancyOutcome"
-                    onChange={handlePergnancyChange}
-                    value="Infant Death"
-                    checked={
-                      pregnancyRecord.pregnancyOutcome === "Infant Death"
-                    }
-                  />
-                  {t("Infant Death")}{" "}
-                  <Tooltip
-                    placement="right"
-                    maxWidth={500}
-                    content={t(
-                      "A baby born alive but dies within the first year"
-                    )}
-                  >
-                    <img src={info} alt="info" />
-                  </Tooltip>
-                </label>
-                <label className="flex items-center mt-1 gap-2">
-                  <input
-                    type="checkbox"
-                    name="pregnancyOutcome"
-                    onChange={handlePergnancyChange}
-                    value="Maternal Death"
-                    checked={
-                      pregnancyRecord.pregnancyOutcome === "Maternal Death"
-                    }
-                  />
-                  {t("Maternal Death")}{" "}
-                  <Tooltip
-                    placement="right"
-                    maxWidth={500}
-                    content={t(
-                      "The mother dies during pregnancy, childbirth, or postpartum. ( <42 days )"
-                    )}
-                  >
-                    <img src={info} alt="info" />
-                  </Tooltip>
-                </label>
-                <label className="flex items-center mt-1 gap-2">
-                  <input
-                    type="checkbox"
-                    name="pregnancyOutcome"
-                    onChange={handlePergnancyChange}
-                    value="Abortion"
-                    checked={pregnancyRecord.pregnancyOutcome === "Abortion"}
-                  />
-                  {t("Abortion")}{" "}
-                  <Tooltip
-                    placement="right"
-                    maxWidth={500}
-                    content={t(
-                      "Pregnancy ends before 20 weeks (spontaneous or induced)"
-                    )}
-                  >
-                    <img src={info} alt="info" />
-                  </Tooltip>
-                </label>
-                <label className="flex items-center mt-1 gap-2">
-                  <input
-                    type="checkbox"
-                    name="pregnancyOutcome"
-                    onChange={handlePergnancyChange}
-                    value="IUD"
-                    checked={pregnancyRecord.pregnancyOutcome === "IUD"}
-                  />
-                  {t("IUD")}{" "}
-                  <Tooltip
-                    placement="right"
-                    maxWidth={400}
-                    content={t(
-                      "Fetal death inside the uterus after 20 weeks but before birth"
-                    )}
-                  >
-                    <img src={info} alt="info" />
-                  </Tooltip>
-                </label>
-              </div>
-            </div>
+
             <div className="mt-2">
               <div className="mb-1">{t("Pregnancy Outcome Note")}</div>
               <div>

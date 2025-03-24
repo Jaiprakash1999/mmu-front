@@ -9,6 +9,7 @@ import PastMedicalHistory from "./PastMedicalHistory";
 import OptionalInvestigation from "./OptionalInvestigation";
 import Examination from "./Examination";
 import AntenatalVisits from "./AntenatalVisits";
+import PastSurgicalHistory from "./PastSurgicalHistory";
 
 const AddAntenatalPeriodicCare = ({
   activeHealthTab = "",
@@ -24,7 +25,15 @@ const AddAntenatalPeriodicCare = ({
   const [antenatalCare, setAntenatalCare] = useState(
     selectedRecord.antenatalVisits === undefined
       ? {
+          previousChildren: [""],
+          previousDelivery: null,
+          treatmentHistory: null,
+          pastSurgicalHistory: null,
+          pastMedicalHistory: null,
           apH: null,
+          // thyroid: null,
+          // spine: null,
+          // gait: null,
           gplad: null,
           eclampsia: null,
           piH: null,
@@ -196,6 +205,8 @@ const AddAntenatalPeriodicCare = ({
                   [name]: item[name] === parsedValue ? null : parsedValue,
                 };
               }
+            } else if (field === "previousChildren") {
+              return i === index ? parsedValue : item;
             }
             return {
               ...item,
@@ -296,7 +307,15 @@ const AddAntenatalPeriodicCare = ({
     setAntenatalCare(
       selectedRecord.antenatalVisits === undefined
         ? {
+            previousChildren: [""],
+            previousDelivery: null,
+            treatmentHistory: null,
+            pastSurgicalHistory: null,
+            pastMedicalHistory: null,
             apH: null,
+            thyroid: null,
+            spine: null,
+            gait: null,
             gplad: null,
             eclampsia: null,
             piH: null,
@@ -459,6 +478,10 @@ const AddAntenatalPeriodicCare = ({
           </h1>
 
           <div className="w-full">
+            <PastSurgicalHistory
+              antenatalCare={antenatalCare}
+              handleAntenatalCare={handleAntenatalCare}
+            />
             <OcInPreviousPregnancy
               antenatalCare={antenatalCare}
               handleAntenatalCare={handleAntenatalCare}

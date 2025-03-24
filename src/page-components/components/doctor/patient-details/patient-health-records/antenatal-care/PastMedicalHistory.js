@@ -18,7 +18,8 @@ const PastMedicalHistory = ({
           <input
             name="tuberculosis"
             type="checkbox"
-            checked={antenatalCare.tuberculosis}
+            value={true}
+            checked={antenatalCare.tuberculosis === true}
             onChange={handleAntenatalCare}
           />
           {t("Tuberculosis")}
@@ -27,7 +28,8 @@ const PastMedicalHistory = ({
           <input
             name="hypertension"
             type="checkbox"
-            checked={antenatalCare.hypertension}
+            value={true}
+            checked={antenatalCare.hypertension === true}
             onChange={handleAntenatalCare}
           />
           {t("Hypertension")}
@@ -35,7 +37,8 @@ const PastMedicalHistory = ({
         <label className="flex items-center mt-1 gap-2">
           <input
             type="checkbox"
-            checked={antenatalCare.heartDisease}
+            checked={antenatalCare.heartDisease === true}
+            value={true}
             name="heartDisease"
             onChange={handleAntenatalCare}
           />
@@ -45,7 +48,8 @@ const PastMedicalHistory = ({
           <input
             type="checkbox"
             name="diabetes"
-            checked={antenatalCare.diabetes}
+            checked={antenatalCare.diabetes === true}
+            value={true}
             onChange={handleAntenatalCare}
           />
           {t("Diabetes")}
@@ -54,7 +58,8 @@ const PastMedicalHistory = ({
           <input
             type="checkbox"
             name="asthma"
-            checked={antenatalCare.asthma}
+            checked={antenatalCare.asthma === true}
+            value={true}
             onChange={handleAntenatalCare}
           />
           {t("Asthma")}
@@ -63,7 +68,8 @@ const PastMedicalHistory = ({
           <input
             type="checkbox"
             name="otherMedicalHistory"
-            checked={antenatalCare.otherMedicalHistory}
+            checked={antenatalCare.otherMedicalHistory === true}
+            value={true}
             onChange={handleAntenatalCare}
           />
           {t("Others")}

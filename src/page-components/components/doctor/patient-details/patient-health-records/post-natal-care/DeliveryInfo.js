@@ -1,5 +1,7 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
+import Tooltip from "../../../../../common-components/Tooltip";
+import info from "../../../../../../images/info.svg";
 
 const DeliveryInfo = ({
   postNatalCare = {},
@@ -8,6 +10,20 @@ const DeliveryInfo = ({
   const { t } = useTranslation();
   return (
     <div className="mt-5 text-sm text-primary">
+      <div className="mb-4">
+        <div className="mb-1">{t("Delivery Details (Single, Twin etc.)")}</div>
+        <div className="grid-cols-2 gap-x-5 grid">
+          <input
+            type="text"
+            name="deliveryDetails"
+            value={postNatalCare.deliveryDetails}
+            onChange={handlePostNatalCare}
+            placeholder={t("Delivery Details (Single, Twin etc.)")}
+            className="border bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
+          />
+          <div></div>
+        </div>
+      </div>
       <div className="grid grid-cols-2 w-full gap-x-5 gap-y-2">
         <div className="w-full">
           <div className="mb-1">{t("Date of Delivery")}</div>
@@ -34,6 +50,121 @@ const DeliveryInfo = ({
             )}
             className="border w-full bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
           />
+        </div>
+      </div>
+      <div className="mt-5">
+        <div className="mb-1">{t("Pregnancy Outcome")}</div>
+        <div>
+          <label className="flex items-center gap-2">
+            <input
+              name="pregnancyOutcome"
+              type="checkbox"
+              onChange={handlePostNatalCare}
+              value="Live Birth"
+              checked={postNatalCare.pregnancyOutcome === "Live Birth"}
+            />
+            {t("Live Birth")}{" "}
+            <Tooltip
+              maxWidth={500}
+              placement="right"
+              content={t("A baby born alive, showing signs of life")}
+            >
+              <img src={info} alt="info" />
+            </Tooltip>
+          </label>
+          <label className="flex items-center mt-1 gap-2">
+            <input
+              name="pregnancyOutcome"
+              type="checkbox"
+              onChange={handlePostNatalCare}
+              value="Still Birth"
+              checked={postNatalCare.pregnancyOutcome === "Still Birth"}
+            />
+            {t("Still Birth")}
+            <Tooltip
+              maxWidth={500}
+              placement="right"
+              content={t(
+                "A baby born with no signs of life after 28 weeks of pregnancy"
+              )}
+            >
+              <img src={info} alt="info" />
+            </Tooltip>
+          </label>
+          <label className="flex items-center mt-1 gap-2">
+            <input
+              type="checkbox"
+              name="pregnancyOutcome"
+              onChange={handlePostNatalCare}
+              value="Infant Death"
+              checked={postNatalCare.pregnancyOutcome === "Infant Death"}
+            />
+            {t("Infant Death")}{" "}
+            <Tooltip
+              placement="right"
+              maxWidth={500}
+              content={t("A baby born alive but dies within the first year")}
+            >
+              <img src={info} alt="info" />
+            </Tooltip>
+          </label>
+          <label className="flex items-center mt-1 gap-2">
+            <input
+              type="checkbox"
+              name="pregnancyOutcome"
+              onChange={handlePostNatalCare}
+              value="Maternal Death"
+              checked={postNatalCare.pregnancyOutcome === "Maternal Death"}
+            />
+            {t("Maternal Death")}{" "}
+            <Tooltip
+              placement="right"
+              maxWidth={500}
+              content={t(
+                "The mother dies during pregnancy, childbirth, or postpartum. ( <42 days )"
+              )}
+            >
+              <img src={info} alt="info" />
+            </Tooltip>
+          </label>
+          <label className="flex items-center mt-1 gap-2">
+            <input
+              type="checkbox"
+              name="pregnancyOutcome"
+              onChange={handlePostNatalCare}
+              value="Abortion"
+              checked={postNatalCare.pregnancyOutcome === "Abortion"}
+            />
+            {t("Abortion")}{" "}
+            <Tooltip
+              placement="right"
+              maxWidth={500}
+              content={t(
+                "Pregnancy ends before 20 weeks (spontaneous or induced)"
+              )}
+            >
+              <img src={info} alt="info" />
+            </Tooltip>
+          </label>
+          <label className="flex items-center mt-1 gap-2">
+            <input
+              type="checkbox"
+              name="pregnancyOutcome"
+              onChange={handlePostNatalCare}
+              value="IUD"
+              checked={postNatalCare.pregnancyOutcome === "IUD"}
+            />
+            {t("IUD")}{" "}
+            <Tooltip
+              placement="right"
+              maxWidth={400}
+              content={t(
+                "Fetal death inside the uterus after 20 weeks but before birth"
+              )}
+            >
+              <img src={info} alt="info" />
+            </Tooltip>
+          </label>
         </div>
       </div>
       <div className="mt-3">

@@ -395,14 +395,15 @@
   "Asthma": "ఆస్తమా",
   "Others": "ఇతరులు",
   "Examination": "పరీక్ష",
-
+  "Thyroid": "థైరాయిడ్",
   "Breasts": "స్తనాలు",
   "check for inverted nipple": "తిరిగిన నిప్పిల్ ఉందేమో చూడండి",
   "Antenatal Visits": "గర్భధారణ ముందు సందర్శనలు",
   "Day": "రోజు",
-
+  "Spine": "స్పైన్",
+  "Gait": "నడక శైలి",
   "Any Complaints": "ఏమైనా ఫిర్యాదులు",
-
+  "Delivery Details (Single, Twin etc.)": "డెలివరీ వివరాలు (ఒకటి, జంట మొదలుగా.)",
   "POG (Weeks)": "గర్భధారణ వయస్సు (POG) (వారం)",
   "Weight (Kg)": "బరువు (కిలోగ్రామ్)",
   "Pulse rate (bpm)": "పల్స్ రేట్ (బీపీఎం)",
@@ -446,7 +447,7 @@
   "Initiated exclusive breastfeeding within 1 hour of birth": "పుట్టిన 1 గంటలోపు తల్లి పాలిచ్చే ప్రయత్నం చేశారా?",
   "Three extra visits if birth weight < 2.5kg": "శిశువు బరువు <2.5kg అయితే అదనపు మూడు సందర్శనలు",
   "POST PARTUM CARE": "ప్రసవానంతర సంరక్షణ",
-
+  "Previous Children": "మునుపటి పిల్లలు",
   "Pulse rate": "పల్స్ రేట్",
   "Blood pressure": "రక్తపోటు",
   "Temperature (C)": "ఉష్ణోగ్రత (°C)",

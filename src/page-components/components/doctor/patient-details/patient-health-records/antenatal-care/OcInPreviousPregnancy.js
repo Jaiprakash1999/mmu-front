@@ -7,7 +7,7 @@ const OcInPreviousPregnancy = ({
 }) => {
   const { t } = useTranslation();
   return (
-    <div className="mb-2">
+    <div className="mb-2 mt-5">
       <h1 className="text-base mt-2 mb-1">
         {t("OBSTETRIC COMPLICATION IN PREVIOUS PREGNANCY")}
       </h1>
@@ -18,7 +18,8 @@ const OcInPreviousPregnancy = ({
           <input
             name="apH"
             type="checkbox"
-            checked={antenatalCare.apH}
+            value={true}
+            checked={antenatalCare.apH === true}
             onChange={handleAntenatalCare}
           />
           {t("APH")}
@@ -27,7 +28,8 @@ const OcInPreviousPregnancy = ({
           <input
             name="eclampsia"
             type="checkbox"
-            checked={antenatalCare.eclampsia}
+            value={true}
+            checked={antenatalCare.eclampsia === true}
             onChange={handleAntenatalCare}
           />
           {t("Eclampsia")}
@@ -35,7 +37,8 @@ const OcInPreviousPregnancy = ({
         <label className="flex items-center mt-1 gap-2">
           <input
             type="checkbox"
-            checked={antenatalCare.piH}
+            value={true}
+            checked={antenatalCare.piH === true}
             name="piH"
             onChange={handleAntenatalCare}
           />
@@ -45,7 +48,8 @@ const OcInPreviousPregnancy = ({
           <input
             type="checkbox"
             name="anaemia"
-            checked={antenatalCare.anaemia}
+            value={true}
+            checked={antenatalCare.anaemia === true}
             onChange={handleAntenatalCare}
           />
           {t("Anaemia")}
@@ -54,7 +58,8 @@ const OcInPreviousPregnancy = ({
           <input
             type="checkbox"
             name="obstructedLabor"
-            checked={antenatalCare.obstructedLabor}
+            value={true}
+            checked={antenatalCare.obstructedLabor === true}
             onChange={handleAntenatalCare}
           />
           {t("Obstructed Labor")}
@@ -63,7 +68,8 @@ const OcInPreviousPregnancy = ({
           <input
             type="checkbox"
             name="pPH"
-            checked={antenatalCare.pPH}
+            value={true}
+            checked={antenatalCare.pPH === true}
             onChange={handleAntenatalCare}
           />
           {t("PPH")}
@@ -72,7 +78,8 @@ const OcInPreviousPregnancy = ({
           <input
             type="checkbox"
             name="lSCS"
-            checked={antenatalCare.lSCS}
+            value={true}
+            checked={antenatalCare.lSCS === true}
             onChange={handleAntenatalCare}
           />
           {t("LSCS")}
@@ -81,7 +88,8 @@ const OcInPreviousPregnancy = ({
           <input
             type="checkbox"
             name="congenitalAnomaly"
-            checked={antenatalCare.congenitalAnomaly}
+            checked={antenatalCare.congenitalAnomaly === true}
+            value={true}
             onChange={handleAntenatalCare}
           />
           {t("Congential anomaly in baby")}
@@ -90,8 +98,9 @@ const OcInPreviousPregnancy = ({
           <input
             type="checkbox"
             name="otherComplications"
-            checked={antenatalCare.otherComplications}
+            checked={antenatalCare.otherComplications === true}
             onChange={handleAntenatalCare}
+            value={true}
           />
           {t("Others")}
         </label>

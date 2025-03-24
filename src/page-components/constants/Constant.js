@@ -31,6 +31,8 @@ export const MONDAL_NAME = [
   "Tekulapally",
 ];
 
+export const DELIVERY_DETAILS = ["Normal", "Home", "Institutional", "LSCS"];
+
 export const TAGS = [
   { label: "ANC/PNC", value: "ANC/PNC" },
   {
