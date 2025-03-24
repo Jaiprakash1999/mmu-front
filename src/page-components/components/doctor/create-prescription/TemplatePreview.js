@@ -183,7 +183,6 @@ const TemplatePreview = () => {
                   measurement,
                   timing,
                   notes,
-                  companyLingo,
                 } = item || {};
                 return (
                   <div
@@ -198,7 +197,7 @@ const TemplatePreview = () => {
                           } items-center`}
                         >
                           <span className="font-medium flex flex-wrap">
-                            {drugName}
+                            {firstLetterCapital(drugName)}
                           </span>
                           <span>{dose}</span>
                           <span>{measurement}</span>
@@ -208,12 +207,7 @@ const TemplatePreview = () => {
                       <div className="w-[20%] pe-4">{frequency}</div>
                       <div className="w-[10%]">{duration}</div>
                     </div>
-                    {companyLingo === "" || companyLingo === null ? null : (
-                      <div>
-                        <span className="w-[10%]"> {t("Composition")}</span>:{" "}
-                        {drugName} {dose} {measurement}
-                      </div>
-                    )}
+
                     {notes === "" || notes === null ? null : (
                       <div className="w-full">
                         <span>{t("Note")}</span>: {notes}
