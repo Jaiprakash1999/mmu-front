@@ -47,7 +47,7 @@ const CreateUserModal = ({
     id,
     headId,
     headName,
-    registrationNumber,
+    registrationNo,
   } = currentItem || {};
 
   const [userInfo, setUserInfo] = useState({
@@ -65,7 +65,7 @@ const CreateUserModal = ({
     photo: "",
     mmuHead: headName,
     headId: headId,
-    registrationNumber: registrationNumber,
+    registrationNumber: registrationNo,
   });
 
   const [password, setPassword] = useState({
@@ -88,7 +88,7 @@ const CreateUserModal = ({
       mobileNumber: mobileNumber,
       headId: headId,
       mmuHead: headName,
-      registrationNumber: registrationNumber,
+      registrationNumber: registrationNo,
     }));
   }, [
     isCreateUserModal,
@@ -105,7 +105,7 @@ const CreateUserModal = ({
     headName,
     headId,
     isEditable,
-    registrationNumber,
+    registrationNo,
   ]);
 
   useEffect(() => {
@@ -116,13 +116,11 @@ const CreateUserModal = ({
 
   const handleInputChange = (e) => {
     const { name, value, type, id } = e.target || {};
-    if (name === "mobileNumber") {
+    if (name === "name") {
+      const textValue = value.replace(/[^A-Za-z ]/g, "");
+      setUserInfo((prev) => ({ ...prev, [name]: textValue }));
+    } else if (name === "mobileNumber") {
       const numericValue = value.replace(/\D/g, "");
-      // Limit to maximum 10 characters
-      if (numericValue.length > 0 && "012345".includes(numericValue[0])) {
-        // If the first character is restricted, do not update the state
-        return;
-      }
       const maxLengthValue = numericValue.slice(0, 10);
       setUserInfo((prev) => ({ ...prev, [name]: maxLengthValue }));
     } else if (name === "mmuHead" && id !== undefined) {
@@ -261,7 +259,10 @@ const CreateUserModal = ({
 
   const capture = useCallback(() => {
     if (webcamRef.current) {
-      const imageSrc = webcamRef.current.getScreenshot();
+      const imageSrc = webcamRef.current.getScreenshot({
+        width: 1450,
+        height: 1080,
+      });
       setUserInfo((prev) => ({ ...prev, photo: imageSrc.split(",")[1] }));
       setWebcamOpen(false); // Close webcam after capturing the image
     }
@@ -270,6 +271,23 @@ const CreateUserModal = ({
   const onCloseModal = () => {
     setIsEditable(false);
     setIsCreateUserModal(null);
+    setUserInfo({
+      id: 0,
+      username: "",
+      password: "",
+      confirmPassword: "",
+      userType: isCreateUserModal || "",
+      name: "",
+      mobileNumber: "",
+      email: "",
+      age: 0,
+      signature: "",
+      stamp: "",
+      photo: "",
+      mmuHead: "",
+      headId: "",
+      registrationNumber: "",
+    });
   };
 
   const { allMMUhead, isHeadLoading, getAllMMUhead } = useGetAllMMUhead();

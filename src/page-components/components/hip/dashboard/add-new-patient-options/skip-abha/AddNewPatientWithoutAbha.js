@@ -191,14 +191,6 @@ const AddNewPatientWithoutAbha = ({ setPatient = () => {} }) => {
     setWebcamOpen((prevState) => !prevState);
   };
 
-  // const capture = useCallback(() => {
-  //   if (webcamRef.current) {
-  //     const imageSrc = webcamRef.current.getScreenshot();
-  //     setPatientInfo((prev) => ({ ...prev, photo: imageSrc.split(",")[1] }));
-  //     setWebcamOpen(false); // Close webcam after capturing the image
-  //   }
-  // }, [webcamRef]);
-
   const capture = useCallback(() => {
     if (webcamRef.current) {
       const imageSrc = webcamRef.current.getScreenshot({
