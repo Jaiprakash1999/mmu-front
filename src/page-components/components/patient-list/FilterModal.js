@@ -187,7 +187,7 @@ const FilterModal = ({
       <div className="mt-3">
         <div className="mb-1 font-medium">{t("Chief Complaint")}</div>
         <input
-          type="text"
+          type="search"
           name="lastChiefComplaint"
           value={filterName.lastChiefComplaint}
           onChange={handleFilterChange}
