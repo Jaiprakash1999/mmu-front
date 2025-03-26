@@ -107,7 +107,7 @@ const CreateAppointment = ({ patient = {} }) => {
             <div className="flex my-2 items-center text-red-400 font-light">
               <CiWarning className="text-red-500" />
               <div className="text-sm ms-1">
-                Either connect your device or fetch the location
+                {t("Either connect your device or fetch the location")}
               </div>
             </div>
           ) : null}

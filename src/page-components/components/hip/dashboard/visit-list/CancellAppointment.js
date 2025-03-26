@@ -8,6 +8,8 @@ import SecondaryButton from "../../../../common-components/Buttons/SecondaryButt
 import useEndVisit from "../../../doctor/create-prescription/hooks/useEndVisit";
 import useCheckIn from "../create-appointment/hooks/useCheckIn";
 import useGetAllVisit from "./hooks/useGetAllVisit";
+import { CiWarning } from "react-icons/ci";
+import { useSelector } from "react-redux";
 const CancelAppointment = ({
   showModal = false,
   onClose = () => {},
@@ -23,6 +25,7 @@ const CancelAppointment = ({
   });
 
   const { id } = currentItem || {};
+  const currentCoordinate = useSelector((state) => state.currentCoordinate);
 
   const onChangeField = (e) => {
     setSelectedField(e.target.value);
@@ -82,6 +85,14 @@ const CancelAppointment = ({
 
         {selectedField === "modifyAppointment" ? (
           <div className="mt-2">
+            {currentCoordinate.latitude === undefined ? (
+              <div className="flex my-2 items-center text-red-400 font-light">
+                <CiWarning className="text-red-500" />
+                <div className="text-sm ms-1">
+                  {t("Either connect your device or fetch the location")}
+                </div>
+              </div>
+            ) : null}
             <div className="text-secondary">
               {t("Please select a date to modify")}
             </div>
@@ -101,7 +112,10 @@ const CancelAppointment = ({
                 onClick={(e) => onModify(e)}
                 buttonName={t("Modify")}
                 disabled={
-                  isCheckInLoading || isEndVisitLoading || selectedDate === ""
+                  isCheckInLoading ||
+                  isEndVisitLoading ||
+                  selectedDate === "" ||
+                  currentCoordinate.latitude === undefined
                 }
               />
             </div>
