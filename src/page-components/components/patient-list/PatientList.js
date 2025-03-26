@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import useGetAllPatient from "./hooks/useGetAllPatient";
 import SearchInput from "../../common-components/SearchInput";
@@ -14,12 +14,16 @@ import { firstLetterCapital } from "../../utils/firstLetterCapital";
 import moment from "moment";
 import Avatar from "react-avatar";
 import { useNavigate } from "react-router-dom";
+import FilterModal from "./FilterModal";
+import PrimaryButton from "../../common-components/Buttons/PrimaryButton";
 
 const PatientList = () => {
   const [currentPage, setCurrentPage] = useState(1);
+  const [isFilterModal, setIsFilterModal] = useState(false);
   const [inputValue, setInputValue] = useState("");
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const filterRef = useRef(null);
   const [isAccordian, setIsAccordian] = useState([]);
   const [selectedId, setSelectedId] = useState(null);
   const [isEditable, setIsEditable] = useState(false);
@@ -35,6 +39,37 @@ const PatientList = () => {
     patientTag: "",
     habitatId: 0,
   });
+
+  const [filterName, setFilterName] = useState({
+    gender: [],
+    minAge: null,
+    maxAge: null,
+    lastChiefComplaint: "",
+    patientTag: [],
+    registrationStartDate: "",
+    registrationEndDate: "",
+    lastVisitStartDate: "",
+    lastVisitEndDate: "",
+  });
+
+  const handleFilterChange = (e) => {
+    const { value, name, type } = e.target || {};
+
+    const parseFloatValue = type === "number" ? parseFloat(value) : value;
+
+    if (Array.isArray(filterName[name])) {
+      if (filterName[name].includes(value)) {
+        const filterId = filterName[name].filter(
+          (filterValue) => filterValue !== value
+        );
+        setFilterName((prev) => ({ ...prev, [name]: filterId }));
+      } else {
+        setFilterName((prev) => ({ ...prev, [name]: [...prev[name], value] }));
+      }
+    } else {
+      setFilterName((prev) => ({ ...prev, [name]: parseFloatValue }));
+    }
+  };
 
   const userDetails = JSON.parse(sessionStorage.getItem("userDetails"));
   const { userType } = userDetails || {};
@@ -67,7 +102,9 @@ const PatientList = () => {
     useGetAllPatient({
       inputValue,
       currentPage,
+      filterName,
     });
+
   const { patients = [], total } = patientList || {};
   const { onDelete, isPatientDeleting } = useDeletePatient({ getPatientList });
   const { onUpdate, isUpdating } = useUpdatePatientDetail({
@@ -82,15 +119,45 @@ const PatientList = () => {
     });
   };
 
+  const handleClickOutSide = (event) => {
+    if (filterRef.current && !filterRef.current.contains(event.target)) {
+      setIsFilterModal(false);
+    }
+  };
+
+  useEffect(() => {
+    document.addEventListener("mousedown", handleClickOutSide);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutSide);
+    };
+  }, [isFilterModal]);
+
   return (
     <div>
       <ToastContainer />
       <div className="p-5 text-primary text-sm">
-        <div className="flex text-base items-center justify-between mb-2">
+        <div className="flex relative text-base items-center justify-between mb-2">
           <h1 className="ms-5">{t("Patient List")}</h1>
-          <div className="w-1/3">
-            <SearchInput inputValue={inputValue} onChange={handleChange} />
+          <div className="w-1/3 flex gap-x-5  items-center justify-between">
+            <div>
+              <PrimaryButton
+                onClick={() => setIsFilterModal((prev) => !prev)}
+                buttonName={t("Filters")}
+              />
+            </div>
+            <div className="w-full">
+              <SearchInput inputValue={inputValue} onChange={handleChange} />
+            </div>
           </div>
+          {isFilterModal ? (
+            <div ref={filterRef} className="top-10  right-0 absolute ">
+              <FilterModal
+                filterName={filterName}
+                handleFilterChange={handleFilterChange}
+                getPatientList={getPatientList}
+              />
+            </div>
+          ) : null}
         </div>
 
         <div className="border mb-16 mt-5">

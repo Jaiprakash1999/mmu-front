@@ -1,15 +1,19 @@
 import axios from "axios";
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 const { REACT_APP_API_KEY } = process.env;
 
-const useGetAllPatient = ({ inputValue = "", currentPage = 1 }) => {
+const useGetAllPatient = ({
+  inputValue = "",
+  currentPage = 1,
+  filterName = {},
+}) => {
   const navigate = useNavigate();
   const [patientList, setPatientList] = useState({});
   const [isPatientListLoading, setIsPatientListLoading] = useState(false);
 
-  const getPatientList = useCallback(async () => {
+  const getPatientList = async () => {
     try {
       const token = localStorage.getItem("authToken");
       const res = await axios.get(
@@ -18,6 +22,15 @@ const useGetAllPatient = ({ inputValue = "", currentPage = 1 }) => {
           params: {
             query: inputValue,
             page: currentPage - 1,
+            gender: filterName.gender,
+            minAge: filterName.minAge,
+            maxAge: filterName.maxAge,
+            patientTag: filterName.patientTag,
+            registrationStartDate: filterName.registrationStartDate,
+            registrationEndDate: filterName.registrationEndDate,
+            lastVisitStartDate: filterName.lastVisitStartDate,
+            lastVisitEndDate: filterName.lastVisitEndDate,
+            lastChiefComplaint: filterName.lastChiefComplaint,
           },
           headers: {
             Authorization: `Bearer ${token}`,
@@ -51,7 +64,7 @@ const useGetAllPatient = ({ inputValue = "", currentPage = 1 }) => {
       }
     }
     setIsPatientListLoading(false);
-  }, [inputValue, currentPage, navigate]);
+  };
 
   const onShowMore = async (id) => {
     try {
@@ -102,7 +115,8 @@ const useGetAllPatient = ({ inputValue = "", currentPage = 1 }) => {
 
   useEffect(() => {
     getPatientList();
-  }, [getPatientList, inputValue, currentPage]);
+    // eslint-disable-next-line
+  }, [inputValue, currentPage]);
 
   return {
     patientList,

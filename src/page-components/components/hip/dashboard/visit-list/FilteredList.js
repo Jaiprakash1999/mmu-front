@@ -49,7 +49,7 @@ const FilteredList = ({ patientVisitList = [] }) => {
       <div className="border border-t-0 border-r-0 border-l-0">
         <div className="flex w-full items-center uppercase bg-[#F9FAFB] text-sm font-medium text-gray-800">
           <div className="w-[10%] ps-2 flex items-center py-3  border-[#B6B6B6] ">
-            {t("Patient ID.")}
+            {t("Patient ID")}
           </div>
           <div className="w-[10%] py-3  border-[#B6B6B6] ">
             {t("Token NO.")}

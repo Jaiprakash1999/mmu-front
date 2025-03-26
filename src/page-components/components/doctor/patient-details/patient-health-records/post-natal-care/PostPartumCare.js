@@ -52,7 +52,10 @@ const PostPartumCare = ({
             <div className="p-5 border-[#D1D5DB] border">
               {t("Episiotomy/Tear")}
             </div>
-            <div className="p-5 border-[#D1D5DB] border"> {"Pedal Edema"}</div>
+            <div className="p-5 border-[#D1D5DB] border">
+              {" "}
+              {t("Pedal Edema")}
+            </div>
             <div className="p-2.5 border-[#D1D5DB] border">
               {t("Family planning counselling")}
             </div>

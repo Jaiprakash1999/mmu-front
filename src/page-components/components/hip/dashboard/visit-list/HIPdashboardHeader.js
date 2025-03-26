@@ -63,7 +63,7 @@ const HIPdashboardHeader = () => {
         {visitStatus.length > 0 || tags.length > 0 || gender.length > 0 ? (
           <div className="flex items-center w-[73%]">
             <div className="text-[#6B7280] flex-shrink-0 font-medium">
-              Applied Filters:
+              {t("Applied Filters")}:
             </div>
             <div className="w-[93%] overflow-x-auto">
               <AppliedFilters />
