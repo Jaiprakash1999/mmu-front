@@ -55,7 +55,6 @@ const AddBaseLinePergnancy = ({
           tubectomyDate: null,
           isTubectomyCompleted: false,
           isPregnancyRiskHigh: [],
-          pregnancyOutcome: null,
           pregnancyOutcomeNote: null,
           notes: null,
           familyIdentification: {
@@ -195,7 +194,6 @@ const AddBaseLinePergnancy = ({
             tubectomyDate: null,
             isTubectomyCompleted: false,
             isPregnancyRiskHigh: [],
-            pregnancyOutcome: null,
             pregnancyOutcomeNote: null,
             familyIdentification: {
               motherName: null,

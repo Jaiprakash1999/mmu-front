@@ -50,7 +50,7 @@ const AddPostNatalCareRecord = ({
               lochia: null,
               episiotomyTear: null,
               pedalEdema: null,
-              familyPlanningCounseling: null,
+              familyPlanningCounselling: null,
               otherComplications: null,
             },
             {
@@ -68,7 +68,7 @@ const AddPostNatalCareRecord = ({
               lochia: null,
               episiotomyTear: null,
               pedalEdema: null,
-              familyPlanningCounseling: null,
+              familyPlanningCounselling: null,
               otherComplications: null,
             },
             {
@@ -86,7 +86,7 @@ const AddPostNatalCareRecord = ({
               lochia: null,
               episiotomyTear: null,
               pedalEdema: null,
-              familyPlanningCounseling: null,
+              familyPlanningCounselling: null,
               otherComplications: null,
             },
             {
@@ -104,7 +104,7 @@ const AddPostNatalCareRecord = ({
               lochia: null,
               episiotomyTear: null,
               pedalEdema: null,
-              familyPlanningCounseling: null,
+              familyPlanningCounselling: null,
               otherComplications: null,
             },
             {
@@ -122,7 +122,7 @@ const AddPostNatalCareRecord = ({
               lochia: null,
               episiotomyTear: null,
               pedalEdema: null,
-              familyPlanningCounseling: null,
+              familyPlanningCounselling: null,
               otherComplications: null,
             },
             {
@@ -140,7 +140,7 @@ const AddPostNatalCareRecord = ({
               lochia: null,
               episiotomyTear: null,
               pedalEdema: null,
-              familyPlanningCounseling: null,
+              familyPlanningCounselling: null,
               otherComplications: null,
             },
             {
@@ -158,7 +158,7 @@ const AddPostNatalCareRecord = ({
               lochia: null,
               episiotomyTear: null,
               pedalEdema: null,
-              familyPlanningCounseling: null,
+              familyPlanningCounselling: null,
               otherComplications: null,
             },
           ],
@@ -290,7 +290,7 @@ const AddPostNatalCareRecord = ({
           lochia: null,
           episiotomyTear: null,
           pedalEdema: null,
-          familyPlanningCounseling: null,
+          familyPlanningCounselling: null,
           otherComplications: null,
         },
       ],
@@ -339,7 +339,7 @@ const AddPostNatalCareRecord = ({
                 lochia: null,
                 episiotomyTear: null,
                 pedalEdema: null,
-                familyPlanningCounseling: null,
+                familyPlanningCounselling: null,
                 otherComplications: null,
               },
               {
@@ -357,7 +357,7 @@ const AddPostNatalCareRecord = ({
                 lochia: null,
                 episiotomyTear: null,
                 pedalEdema: null,
-                familyPlanningCounseling: null,
+                familyPlanningCounselling: null,
                 otherComplications: null,
               },
               {
@@ -375,7 +375,7 @@ const AddPostNatalCareRecord = ({
                 lochia: null,
                 episiotomyTear: null,
                 pedalEdema: null,
-                familyPlanningCounseling: null,
+                familyPlanningCounselling: null,
                 otherComplications: null,
               },
               {
@@ -393,7 +393,7 @@ const AddPostNatalCareRecord = ({
                 lochia: null,
                 episiotomyTear: null,
                 pedalEdema: null,
-                familyPlanningCounseling: null,
+                familyPlanningCounselling: null,
                 otherComplications: null,
               },
               {
@@ -411,7 +411,7 @@ const AddPostNatalCareRecord = ({
                 lochia: null,
                 episiotomyTear: null,
                 pedalEdema: null,
-                familyPlanningCounseling: null,
+                familyPlanningCounselling: null,
                 otherComplications: null,
               },
               {
@@ -429,7 +429,7 @@ const AddPostNatalCareRecord = ({
                 lochia: null,
                 episiotomyTear: null,
                 pedalEdema: null,
-                familyPlanningCounseling: null,
+                familyPlanningCounselling: null,
                 otherComplications: null,
               },
               {
@@ -447,7 +447,7 @@ const AddPostNatalCareRecord = ({
                 lochia: null,
                 episiotomyTear: null,
                 pedalEdema: null,
-                familyPlanningCounseling: null,
+                familyPlanningCounselling: null,
                 otherComplications: null,
               },
             ],
