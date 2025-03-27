@@ -16,11 +16,11 @@ const FilterModal = ({
           <button
             onClick={() =>
               handleFilterChange({
-                target: { name: "gender", value: undefined },
+                target: { name: "gender", value: "" },
               })
             }
             className={`${
-              filterName.gender.includes(undefined)
+              filterName.gender.includes("")
                 ? "bg-[#4C6AF7] text-white"
                 : "border-[#DADADA] border"
             } w-16 py-2 rounded-lg`}
@@ -89,11 +89,11 @@ const FilterModal = ({
           <button
             onClick={() =>
               handleFilterChange({
-                target: { name: "patientTag", value: undefined },
+                target: { name: "patientTag", value: "" },
               })
             }
             className={`${
-              filterName.patientTag.includes(undefined)
+              filterName.patientTag.includes("")
                 ? "bg-[#4C6AF7] text-white"
                 : "border-[#DADADA] border"
             } w-16 py-2 rounded-lg`}

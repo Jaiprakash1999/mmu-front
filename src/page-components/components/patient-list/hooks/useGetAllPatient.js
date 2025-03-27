@@ -1,5 +1,5 @@
 import axios from "axios";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 const { REACT_APP_API_KEY } = process.env;
@@ -13,25 +13,67 @@ const useGetAllPatient = ({
   const [patientList, setPatientList] = useState({});
   const [isPatientListLoading, setIsPatientListLoading] = useState(false);
 
+  const {
+    patientTag,
+    gender,
+    minAge,
+    maxAge,
+    registrationStartDate,
+    registrationEndDate,
+    lastVisitStartDate,
+    lastVisitEndDate,
+    lastChiefComplaint,
+  } = filterName || {};
+
+  const params = useMemo(() => {
+    const searchParams = new URLSearchParams();
+
+    const appendArrayToParams = (key, array) => {
+      if (Array.isArray(array) && array.length) {
+        array.forEach((item) => searchParams.append(key, item));
+      }
+    };
+
+    const appendParam = (key, value) => {
+      if (value !== undefined && value !== null && value !== "") {
+        searchParams.append(key, value);
+      }
+    };
+
+    appendArrayToParams("patientTag", patientTag);
+    appendArrayToParams("gender", gender);
+    appendParam("minAge", minAge);
+    appendParam("maxAge", maxAge);
+    appendParam("registrationStartDate", registrationStartDate);
+    appendParam("registrationEndDate", registrationEndDate);
+    appendParam("lastVisitStartDate", lastVisitStartDate);
+    appendParam("lastVisitEndDate", lastVisitEndDate);
+    appendParam("lastChiefComplaint", lastChiefComplaint);
+    appendParam("query", inputValue);
+    appendParam("page", currentPage - 1);
+
+    return searchParams;
+  }, [
+    patientTag,
+    gender,
+    minAge,
+    maxAge,
+    registrationStartDate,
+    registrationEndDate,
+    lastVisitStartDate,
+    lastVisitEndDate,
+    lastChiefComplaint,
+    inputValue,
+    currentPage,
+  ]);
+
   const getPatientList = async () => {
     try {
       const token = localStorage.getItem("authToken");
       const res = await axios.get(
         `${REACT_APP_API_KEY}/api/v1/mmu/patient/search`,
         {
-          params: {
-            query: inputValue,
-            page: currentPage - 1,
-            gender: filterName.gender,
-            minAge: filterName.minAge,
-            maxAge: filterName.maxAge,
-            patientTag: filterName.patientTag,
-            registrationStartDate: filterName.registrationStartDate,
-            registrationEndDate: filterName.registrationEndDate,
-            lastVisitStartDate: filterName.lastVisitStartDate,
-            lastVisitEndDate: filterName.lastVisitEndDate,
-            lastChiefComplaint: filterName.lastChiefComplaint,
-          },
+          params: params,
           headers: {
             Authorization: `Bearer ${token}`,
             "ngrok-skip-browser-warning": "hgs",

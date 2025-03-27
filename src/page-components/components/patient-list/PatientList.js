@@ -42,8 +42,8 @@ const PatientList = () => {
 
   const [filterName, setFilterName] = useState({
     gender: [],
-    minAge: null,
-    maxAge: null,
+    minAge: "",
+    maxAge: "",
     lastChiefComplaint: "",
     patientTag: [],
     registrationStartDate: "",
