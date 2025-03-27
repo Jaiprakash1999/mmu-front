@@ -144,7 +144,7 @@ const CancelAppointment = ({
                 {t("Yes, I'm sure")}
               </button>
               <button className="flex border px-2 py-1 items-center justify-center bg-white border-[#E5E7EB] rounded-lg text-sm text-[#1F2A37]">
-                {t("No, cancel")}
+                {t("No")}
               </button>
             </div>
           </div>
