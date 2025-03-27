@@ -268,7 +268,7 @@ const AddNewPatientWithoutAbha = ({ setPatient = () => {} }) => {
           type="text"
           name="name"
           pattern="[A-Za-z]+"
-          placeholder={t("name")}
+          placeholder={t("first name, middle name, last name")}
           value={patientInfo.name}
           onChange={handleChange}
           className="border  bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"

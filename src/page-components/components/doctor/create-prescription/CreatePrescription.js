@@ -107,7 +107,6 @@ const CreatePrescription = () => {
           onClick={() => {
             navigate("/templatePreview");
           }}
-          disabled={rxList[0]?.drugName === ""}
           className="flex text-[#111928] border rounded-md px-4 py-2 items-center gap-2 disabled:bg-[#E5E7EB] disabled:border-[#E5E7EB] disabled:text-[#1F2A37] "
         >
           <img src={Eye} alt="Eye" />

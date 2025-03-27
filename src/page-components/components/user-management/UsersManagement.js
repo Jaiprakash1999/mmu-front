@@ -91,24 +91,26 @@ const UsersManagement = () => {
                       <div>
                         {moment(createdAt).format("DD-MM-yyyy | hh:mm A")}
                       </div>
-                      <div className="flex items-center justify-between">
-                        <button onClick={() => onEdit(user)}>
-                          <FaPen color="#4C6AF7" />
-                        </button>
+                      {userType === "ADMIN" ? null : (
+                        <div className="flex items-center justify-between">
+                          <button onClick={() => onEdit(user)}>
+                            <FaPen color="#4C6AF7" />
+                          </button>
 
-                        <AlertButton
-                          buttonName={
-                            isUserDeleting && selectedId === id
-                              ? "Deleting"
-                              : t("Delete")
-                          }
-                          onClick={() => {
-                            setSelectedId(id);
-                            onDelete(id);
-                          }}
-                          disabled={isUserDeleting && selectedId === id}
-                        />
-                      </div>
+                          <AlertButton
+                            buttonName={
+                              isUserDeleting && selectedId === id
+                                ? "Deleting"
+                                : t("Delete")
+                            }
+                            onClick={() => {
+                              setSelectedId(id);
+                              onDelete(id);
+                            }}
+                            disabled={isUserDeleting && selectedId === id}
+                          />
+                        </div>
+                      )}
                     </div>
                   );
                 })

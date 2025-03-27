@@ -13,55 +13,60 @@ const useGetAllHandoubt = () => {
   const prescriptionData = useSelector((state) => state.prescriptionData);
   const { medicalHandoubts = [] } = prescriptionData || {};
 
-  const getAllHandoubts = useCallback(async () => {
-    try {
-      setIsAllHandoubtsLoading(true);
-      const token = localStorage.getItem("authToken");
-      const res = await axios.get(
-        `${REACT_APP_API_KEY}/api/v1/mmu/cortex/handout`,
+  const getAllHandoubts = useCallback(
+    async (id) => {
+      try {
+        setIsAllHandoubtsLoading(true);
+        const token = localStorage.getItem("authToken");
+        const res = await axios.get(
+          `${REACT_APP_API_KEY}/api/v1/mmu/cortex/handout`,
 
-        {
-          params: { id: medicalHandoubts[0]?.id },
-          headers: {
-            Authorization: `Bearer ${token}`,
-            "ngrok-skip-browser-warning": "hgs",
-          },
-          responseType: "blob",
-        }
-      );
-      const pdfUrl = URL.createObjectURL(res.data);
-      setAllHandubts(pdfUrl);
-    } catch (error) {
-      console.error(error, "error");
-      const errorMessage = error.response?.data?.message;
-      if (!error.response) {
-        toast.error("Oops, something went wrong");
-      } else {
-        const messageContent = Array.isArray(errorMessage) ? (
-          <ul className="ms-2 list-disc">
-            {errorMessage.map((msg, index) => (
-              <li key={index}>{msg}</li>
-            ))}
-          </ul>
-        ) : (
-          errorMessage || "An unknown error occurred"
+          {
+            params: { id: id },
+            headers: {
+              Authorization: `Bearer ${token}`,
+              "ngrok-skip-browser-warning": "hgs",
+            },
+            responseType: "blob",
+          }
         );
-        toast.error(messageContent);
-        if (error.response?.data?.statusCode === 401) {
-          localStorage.removeItem("authToken");
-          setTimeout(() => {
-            navigate("/");
-          }, 1000);
+        const pdfUrl = URL.createObjectURL(res.data);
+        setAllHandubts((prev) => [...prev, pdfUrl]);
+      } catch (error) {
+        console.error(error, "error");
+        const errorMessage = error.response?.data?.message;
+        if (!error.response) {
+          toast.error("Oops, something went wrong");
+        } else {
+          const messageContent = Array.isArray(errorMessage) ? (
+            <ul className="ms-2 list-disc">
+              {errorMessage.map((msg, index) => (
+                <li key={index}>{msg}</li>
+              ))}
+            </ul>
+          ) : (
+            errorMessage || "An unknown error occurred"
+          );
+          toast.error(messageContent);
+          if (error.response?.data?.statusCode === 401) {
+            localStorage.removeItem("authToken");
+            setTimeout(() => {
+              navigate("/");
+            }, 1000);
+          }
         }
+      } finally {
+        setIsAllHandoubtsLoading(false); // Set loading to false after the API call
       }
-    } finally {
-      setIsAllHandoubtsLoading(false); // Set loading to false after the API call
-    }
-  }, [medicalHandoubts, navigate]);
+    },
+    [navigate]
+  );
 
   useEffect(() => {
     if (medicalHandoubts[0] !== undefined) {
-      getAllHandoubts();
+      medicalHandoubts.forEach(async (element) => {
+        await getAllHandoubts(element.id);
+      });
     }
   }, [medicalHandoubts, getAllHandoubts]);
 

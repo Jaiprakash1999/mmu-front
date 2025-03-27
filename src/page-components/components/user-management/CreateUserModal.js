@@ -444,6 +444,7 @@ const CreateUserModal = ({
                   <Select
                     options={USER_TYPE_OPTIONS}
                     readOnly
+                    disabled
                     name="userType"
                     upIcon={faAngleUp}
                     downIcon={faAngleDown}

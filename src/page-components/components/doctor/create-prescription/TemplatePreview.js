@@ -285,12 +285,19 @@ const TemplatePreview = () => {
           {isAllHandoubtsLoading ? (
             <Skeleton height={300} width={700} />
           ) : (
-            <iframe
-              src={allHandoubts}
-              width={800}
-              height={1000}
-              title="medical handouts"
-            />
+            <div>
+              {allHandoubts.map((item, index) => {
+                return (
+                  <iframe
+                    key={index}
+                    src={item}
+                    title="item"
+                    width={800}
+                    height={1000}
+                  />
+                );
+              })}
+            </div>
           )}
         </div>
       ) : null}

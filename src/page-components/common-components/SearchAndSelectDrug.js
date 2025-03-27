@@ -22,7 +22,6 @@ const SearchAndSelectDrug = ({
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const prescriptionData = useSelector((state) => state.prescriptionData);
-  const [selectedItem, setSelectedItem] = useState({});
   const [selectedIndex, setSelectedIndex] = useState(-1);
 
   const [isOpen, setIsOpen] = useState(false);
@@ -45,7 +44,6 @@ const SearchAndSelectDrug = ({
 
   const handleOptionClick = async (item) => {
     const { label } = item || {};
-    setSelectedItem(item);
     const newValue = startCase(label);
     // lingo === null || lingo === "" ? startCase(label) : startCase(lingo);
     setInputValue(newValue);
@@ -87,7 +85,7 @@ const SearchAndSelectDrug = ({
       } else if (e.target.value.trim() !== "") {
         const value = startCase(e.target.value);
         setInputValue(value);
-        setSelectedItem({ label: value, lingo: null });
+
         // onChange({ target: { name: name, value: startCase(label) } });
         const updatedMedication = [...prescriptionData.rxList];
 
@@ -131,7 +129,7 @@ const SearchAndSelectDrug = ({
       // onChange({
       //   target: { name: name, value: startCase(defaultOptions.label) },
       // });
-      setSelectedItem(defaultOptions);
+
       const updatedMedication = [...prescriptionData.rxList];
 
       updatedMedication[currentIndex] = {

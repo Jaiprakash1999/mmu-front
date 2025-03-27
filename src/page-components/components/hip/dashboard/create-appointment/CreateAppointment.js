@@ -31,6 +31,7 @@ const CreateAppointment = ({ patient = {} }) => {
 
   const dispatch = useDispatch();
   const [appointmentData, setAppointmentData] = useState({
+    currentDate: new Date().toISOString().split("T")[0], // Defaults to today
     photo: patient.photo,
     patientId: patient.id,
     tags: [],
@@ -39,6 +40,8 @@ const CreateAppointment = ({ patient = {} }) => {
     mmuUnit: REACT_APP_MMU_UNIT,
     visitType: "INPERSON",
   });
+
+  console.log(appointmentData, "appointmentData");
 
   const [isOnClear, setIsOnClear] = useState(false);
 
@@ -111,6 +114,21 @@ const CreateAppointment = ({ patient = {} }) => {
               </div>
             </div>
           ) : null}
+
+          <div className="flex flex-col my-2">
+            <label className="text-sm mb-1 text-[#111928]">
+              {t("Appointment Date")}*
+            </label>
+            <input
+              onChange={handleChange}
+              name="currentDate"
+              type="date"
+              min={new Date().toISOString().split("T")[0]} // Set min date to today
+              value={appointmentData.currentDate}
+              className="focus:outline-none uppercase text-[#2D2E33] font-normal bg-[#F9FAFB] placeholder:font-normal rounded-lg ps-10 pe-2 border placeholder:text-[#9CA3AF] border-[#D1D5DB] text-sm py-2.5 w-full focus:border-[#2D2E33]"
+            />
+          </div>
+
           <div className="flex flex-col my-2">
             <label className="text-sm mb-1 text-[#111928]">
               {t("Patient")}*
@@ -182,7 +200,7 @@ const CreateAppointment = ({ patient = {} }) => {
             buttonName={t("Check-In")}
             width="w-full"
             type="button"
-            onClick={(e) => onCheckIn(e)}
+            onClick={(e) => onCheckIn(e, appointmentData?.currentDate)}
           />
         </form>
       </div>

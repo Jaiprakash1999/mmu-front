@@ -16,11 +16,20 @@ const useGetAllDiagnosis = () => {
   const getAllDiagnosis = useCallback(
     async (inputValue = "") => {
       const token = localStorage.getItem("authToken");
+
+      const searchParams = new URLSearchParams();
+      if (Array.isArray(chiefComplaint) && chiefComplaint.length) {
+        chiefComplaint.forEach((tag) => searchParams.append("symptom", tag));
+      }
+      if (inputValue !== "") {
+        searchParams.append("query", inputValue);
+      }
+
       try {
         const res = await axios.get(
           `${REACT_APP_API_KEY}/api/v1/mmu/cortex/diagnosis/search`,
           {
-            params: { query: inputValue, symptom: chiefComplaint },
+            params: searchParams,
             headers: {
               Authorization: `Bearer ${token}`,
               "ngrok-skip-browser-warning": "hgs",

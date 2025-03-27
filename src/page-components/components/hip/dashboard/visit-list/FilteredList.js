@@ -99,53 +99,60 @@ const FilteredList = ({ patientVisitList = [] }) => {
                   key={index}
                   className="flex  cursor-pointer border-b border-[#E7F4FF]"
                 >
-                  <div
+                  <button
                     onClick={() => handleRoute(id)}
+                    disabled={visitStatus !== "UPCOMING"}
                     className="w-[10%] ps-2 items-center flex flex-shrink-0 flex-wrap py-3  border-[#B6B6B6] "
                   >
                     {patientId}
-                  </div>
-                  <div
+                  </button>
+                  <button
                     onClick={() => handleRoute(id)}
+                    disabled={visitStatus !== "UPCOMING"}
                     className="w-[10%] items-center flex flex-shrink-0 flex-wrap py-3  border-[#B6B6B6] "
                   >
                     {tokenNumber}
-                  </div>
+                  </button>
 
-                  <div
+                  <button
                     onClick={() => handleRoute(id)}
+                    disabled={visitStatus !== "UPCOMING"}
                     className="w-[16%] items-center flex  flex-shrink-0 flex-wrap gap-1  py-3  border-[#B6B6B6] "
                   >
                     {name}
-                  </div>
-                  <div
+                  </button>
+                  <button
                     onClick={() => handleRoute(id)}
+                    disabled={visitStatus !== "UPCOMING"}
                     className="w-[8%] items-center flex py-3  border-[#B6B6B6] "
                   >
                     {gender}
-                  </div>
+                  </button>
 
-                  <div
+                  <button
                     onClick={() => handleRoute(id)}
+                    disabled={visitStatus !== "UPCOMING"}
                     className="w-[7%] items-center py-3  flex flex-wrap flex-shrink-0 border-[#B6B6B6] "
                   >
                     {age}
-                  </div>
-                  <div
+                  </button>
+                  <button
                     onClick={() => handleRoute(id)}
+                    disabled={visitStatus !== "UPCOMING"}
                     className="w-[18%] items-center flex-wrap flex-shrink-0 flex py-3  border-[#B6B6B6] "
                   >
                     {chiefComplaint.map((item, index) => {
                       return (
-                        <div key={index} className="me-1">
+                        <button key={index} className="me-1">
                           {firstLetterCapital(item)}
                           {index === chiefComplaint.length - 1 ? null : ","}
-                        </div>
+                        </button>
                       );
                     })}
-                  </div>
-                  <div
+                  </button>
+                  <button
                     onClick={() => handleRoute(id)}
+                    disabled={visitStatus !== "UPCOMING"}
                     className="w-[16%] items-center flex flex-wrap gap-1 py-3  border-[#B6B6B6] "
                   >
                     {tags.map((tagName, index) => {
@@ -156,9 +163,10 @@ const FilteredList = ({ patientVisitList = [] }) => {
                         </div>
                       );
                     })}
-                  </div>
-                  <div
+                  </button>
+                  <button
                     onClick={() => handleRoute(id)}
+                    disabled={visitStatus !== "UPCOMING"}
                     className="w-[10%] flex flex-shrink-0 items-center py-3  border-[#B6B6B6] "
                   >
                     <span
@@ -166,7 +174,7 @@ const FilteredList = ({ patientVisitList = [] }) => {
                     >
                       {startCase(visitStatus)}
                     </span>
-                  </div>
+                  </button>
                   <div className="w-[5%] flex justify-center items-center">
                     <button onClick={() => onElipsis(item)}>
                       <FaEllipsisVertical />

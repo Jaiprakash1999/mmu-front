@@ -91,7 +91,7 @@ const useSavePrescription = ({ method = "post", contentRef }) => {
                 instructions: instructions,
                 diagnosis: diagnosis,
                 labInvestigations: labInvestigations,
-                rxList: rxList,
+                rxList: rxList[0]?.drugName === "" ? [] : rxList,
                 visitId: id,
                 signature: signature,
                 stamp: stamp,

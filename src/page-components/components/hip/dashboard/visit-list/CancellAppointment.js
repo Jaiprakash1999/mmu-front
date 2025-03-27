@@ -106,7 +106,7 @@ const CancelAppointment = ({
               />
             </div>
             <div className="mt-5 gap-4 flex justify-end">
-              <SecondaryButton buttonName={t("Cancel")} />
+              <SecondaryButton onClick={onClose} buttonName={t("Cancel")} />
 
               <PrimaryButton
                 onClick={(e) => onModify(e)}
@@ -143,7 +143,10 @@ const CancelAppointment = ({
               >
                 {t("Yes, I'm sure")}
               </button>
-              <button className="flex border px-2 py-1 items-center justify-center bg-white border-[#E5E7EB] rounded-lg text-sm text-[#1F2A37]">
+              <button
+                onClick={onClose}
+                className="flex border px-5 py-1 items-center justify-center bg-white border-[#E5E7EB] rounded-lg text-sm text-[#1F2A37]"
+              >
                 {t("No")}
               </button>
             </div>

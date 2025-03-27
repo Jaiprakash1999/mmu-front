@@ -71,8 +71,6 @@ const PatientList = () => {
     }
   };
 
-  const userDetails = JSON.parse(sessionStorage.getItem("userDetails"));
-  const { userType } = userDetails || {};
   const handleMultipleAccordian = async (id) => {
     const newIsAccordian = [...isAccordian];
     if (newIsAccordian.includes(id)) {
@@ -232,26 +230,21 @@ const PatientList = () => {
                         {patientTag || registrationTag || "--"}
                       </div>
                       <div className="p-3 flex  justify-between items-center">
-                        {userType === "ADMIN" && (
-                          <>
-                            {" "}
-                            <button onClick={() => onEdit(item)}>
-                              <FaPen color="#4C6AF7" />
-                            </button>
-                            <AlertButton
-                              disabled={isPatientDeleting && selectedId === id}
-                              onClick={() => {
-                                setSelectedId(id);
-                                onDelete(id);
-                              }}
-                              buttonName={
-                                selectedId === id && isPatientDeleting
-                                  ? "Deleting..."
-                                  : `${t("Delete")}`
-                              }
-                            />
-                          </>
-                        )}
+                        <button onClick={() => onEdit(item)}>
+                          <FaPen color="#4C6AF7" />
+                        </button>
+                        <AlertButton
+                          disabled={isPatientDeleting && selectedId === id}
+                          onClick={() => {
+                            setSelectedId(id);
+                            onDelete(id);
+                          }}
+                          buttonName={
+                            selectedId === id && isPatientDeleting
+                              ? "Deleting..."
+                              : `${t("Delete")}`
+                          }
+                        />
 
                         <button
                           onClick={async () => {

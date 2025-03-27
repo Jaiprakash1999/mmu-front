@@ -69,6 +69,7 @@ const useCheckIn = ({
         visitType: "INPERSON",
         mmuUnit: REACT_APP_MMU_UNIT,
         bloodGroup: "",
+        currentDate: new Date().toISOString().split("T")[0],
       });
       setIsOnClear(true);
       toast.success("Patient checked in successfully", {
