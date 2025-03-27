@@ -13,12 +13,17 @@ const useGetMmuStaffList = ({ userType }) => {
     setIsMmuStaffLoading(true);
     try {
       const token = localStorage.getItem("authToken");
+
+      const params = new URLSearchParams();
+      if (userType !== undefined) {
+        params.append("userType", userType); // First key-value pair
+        params.append("userType", "ADMIN"); // Second key-value pair
+      }
+
       const res = await axios.get(
         `${REACT_APP_API_KEY}/api/v1/mmu/auth/user/getAll`,
         {
-          params: {
-            userType: userType === undefined ? undefined : [userType, "ADMIN"],
-          },
+          params,
           headers: {
             Authorization: `Bearer ${token}`,
             "ngrok-skip-browser-warning": "hgs",
