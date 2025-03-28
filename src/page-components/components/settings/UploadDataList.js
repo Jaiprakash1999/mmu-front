@@ -31,6 +31,7 @@ const UploadDataList = ({ setActiveSetting = () => {} }) => {
     vitalForm,
   } = syncData || {};
 
+  console.log(syncData, "sync");
   return (
     <div>
       <div className="mt-5">
@@ -84,7 +85,13 @@ const UploadDataList = ({ setActiveSetting = () => {} }) => {
               ) : antenatalCare ? (
                 <span className="text-[#2AAF2A]">{t("Uploaded")}</span>
               ) : (
-                <span className="text-[#A6A6A6]"> {t("Not Uploaded")}</span>
+                <>
+                  {antenatalCare === false ? (
+                    <span className="text-red-500"> {t("Error")}</span>
+                  ) : (
+                    <span className="text-[#A6A6A6]"> {t("Not Uploaded")}</span>
+                  )}
+                </>
               )}
             </div>
             <div className="p-2 border-b">
@@ -93,7 +100,13 @@ const UploadDataList = ({ setActiveSetting = () => {} }) => {
               ) : antenatalVisit ? (
                 <span className="text-[#2AAF2A]">{t("Uploaded")}</span>
               ) : (
-                <span className="text-[#A6A6A6]"> {t("Not Uploaded")}</span>
+                <>
+                  {antenatalVisit === false ? (
+                    <span className="text-red-500"> {t("Error")}</span>
+                  ) : (
+                    <span className="text-[#A6A6A6]"> {t("Not Uploaded")}</span>
+                  )}
+                </>
               )}
             </div>
             <div className="p-2 border-b">
@@ -102,7 +115,13 @@ const UploadDataList = ({ setActiveSetting = () => {} }) => {
               ) : babyCare ? (
                 <span className="text-[#2AAF2A]">{t("Uploaded")}</span>
               ) : (
-                <span className="text-[#A6A6A6]"> {t("Not Uploaded")}</span>
+                <>
+                  {babyCare === false ? (
+                    <span className="text-red-500"> {t("Error")}</span>
+                  ) : (
+                    <span className="text-[#A6A6A6]"> {t("Not Uploaded")}</span>
+                  )}
+                </>
               )}
             </div>
             <div className="p-2 border-b">
@@ -111,7 +130,13 @@ const UploadDataList = ({ setActiveSetting = () => {} }) => {
               ) : broadCast ? (
                 <span className="text-[#2AAF2A]">{t("Uploaded")}</span>
               ) : (
-                <span className="text-[#A6A6A6]"> {t("Not Uploaded")}</span>
+                <>
+                  {broadCast === false ? (
+                    <span className="text-red-500"> {t("Error")}</span>
+                  ) : (
+                    <span className="text-[#A6A6A6]"> {t("Not Uploaded")}</span>
+                  )}
+                </>
               )}
             </div>
             <div className="p-2 border-b">
@@ -120,7 +145,13 @@ const UploadDataList = ({ setActiveSetting = () => {} }) => {
               ) : careOfBaby ? (
                 <span className="text-[#2AAF2A]">{t("Uploaded")}</span>
               ) : (
-                <span className="text-[#A6A6A6]"> {t("Not Uploaded")}</span>
+                <>
+                  {careOfBaby === false ? (
+                    <span className="text-red-500"> {t("Error")}</span>
+                  ) : (
+                    <span className="text-[#A6A6A6]"> {t("Not Uploaded")}</span>
+                  )}
+                </>
               )}
             </div>
             <div className="p-2 border-b">
@@ -129,7 +160,13 @@ const UploadDataList = ({ setActiveSetting = () => {} }) => {
               ) : chat ? (
                 <span className="text-[#2AAF2A]">{t("Uploaded")}</span>
               ) : (
-                <span className="text-[#A6A6A6]"> {t("Not Uploaded")}</span>
+                <>
+                  {chat === false ? (
+                    <span className="text-red-500"> {t("Error")}</span>
+                  ) : (
+                    <span className="text-[#A6A6A6]"> {t("Not Uploaded")}</span>
+                  )}
+                </>
               )}
             </div>
             <div className="p-2 border-b">
@@ -138,7 +175,13 @@ const UploadDataList = ({ setActiveSetting = () => {} }) => {
               ) : labInvestigations ? (
                 <span className="text-[#2AAF2A]">{t("Uploaded")}</span>
               ) : (
-                <span className="text-[#A6A6A6]"> {t("Not Uploaded")}</span>
+                <>
+                  {labInvestigations === false ? (
+                    <span className="text-red-500"> {t("Error")}</span>
+                  ) : (
+                    <span className="text-[#A6A6A6]"> {t("Not Uploaded")}</span>
+                  )}
+                </>
               )}
             </div>
             <div className="p-2 border-b">
@@ -147,7 +190,13 @@ const UploadDataList = ({ setActiveSetting = () => {} }) => {
               ) : patient ? (
                 <span className="text-[#2AAF2A]">{t("Uploaded")}</span>
               ) : (
-                <span className="text-[#A6A6A6]"> {t("Not Uploaded")}</span>
+                <>
+                  {patient === false ? (
+                    <span className="text-red-500"> {t("Error")}</span>
+                  ) : (
+                    <span className="text-[#A6A6A6]"> {t("Not Uploaded")}</span>
+                  )}
+                </>
               )}
             </div>
             <div className="p-2 border-b">
@@ -156,7 +205,13 @@ const UploadDataList = ({ setActiveSetting = () => {} }) => {
               ) : postnatalCare ? (
                 <span className="text-[#2AAF2A]">{t("Uploaded")}</span>
               ) : (
-                <span className="text-[#A6A6A6]"> {t("Not Uploaded")}</span>
+                <>
+                  {postnatalCare === false ? (
+                    <span className="text-red-500"> {t("Error")}</span>
+                  ) : (
+                    <span className="text-[#A6A6A6]"> {t("Not Uploaded")}</span>
+                  )}
+                </>
               )}
             </div>
             <div className="p-2 border-b">
@@ -165,7 +220,13 @@ const UploadDataList = ({ setActiveSetting = () => {} }) => {
               ) : postpartumCare ? (
                 <span className="text-[#2AAF2A]">{t("Uploaded")}</span>
               ) : (
-                <span className="text-[#A6A6A6]"> {t("Not Uploaded")}</span>
+                <>
+                  {postpartumCare === false ? (
+                    <span className="text-red-500"> {t("Error")}</span>
+                  ) : (
+                    <span className="text-[#A6A6A6]"> {t("Not Uploaded")}</span>
+                  )}
+                </>
               )}
             </div>
             <div className="p-2 border-b">
@@ -174,7 +235,13 @@ const UploadDataList = ({ setActiveSetting = () => {} }) => {
               ) : pregnancyOverview ? (
                 <span className="text-[#2AAF2A]">{t("Uploaded")}</span>
               ) : (
-                <span className="text-[#A6A6A6]"> {t("Not Uploaded")}</span>
+                <>
+                  {pregnancyOverview === false ? (
+                    <span className="text-red-500"> {t("Error")}</span>
+                  ) : (
+                    <span className="text-[#A6A6A6]"> {t("Not Uploaded")}</span>
+                  )}
+                </>
               )}
             </div>
             <div className="p-2 border-b">
@@ -183,7 +250,13 @@ const UploadDataList = ({ setActiveSetting = () => {} }) => {
               ) : prescription ? (
                 <span className="text-[#2AAF2A]">{t("Uploaded")}</span>
               ) : (
-                <span className="text-[#A6A6A6]"> {t("Not Uploaded")}</span>
+                <>
+                  {prescription === false ? (
+                    <span className="text-red-500"> {t("Error")}</span>
+                  ) : (
+                    <span className="text-[#A6A6A6]"> {t("Not Uploaded")}</span>
+                  )}
+                </>
               )}
             </div>
             <div className="p-2 border-b">
@@ -192,7 +265,13 @@ const UploadDataList = ({ setActiveSetting = () => {} }) => {
               ) : prescriptionRx ? (
                 <span className="text-[#2AAF2A]">{t("Uploaded")}</span>
               ) : (
-                <span className="text-[#A6A6A6]"> {t("Not Uploaded")}</span>
+                <>
+                  {prescriptionRx === false ? (
+                    <span className="text-red-500"> {t("Error")}</span>
+                  ) : (
+                    <span className="text-[#A6A6A6]"> {t("Not Uploaded")}</span>
+                  )}
+                </>
               )}
             </div>
             <div className="p-2 border-b">
@@ -201,7 +280,13 @@ const UploadDataList = ({ setActiveSetting = () => {} }) => {
               ) : screeningForm ? (
                 <span className="text-[#2AAF2A]">{t("Uploaded")}</span>
               ) : (
-                <span className="text-[#A6A6A6]"> {t("Not Uploaded")}</span>
+                <>
+                  {screeningForm === false ? (
+                    <span className="text-red-500"> {t("Error")}</span>
+                  ) : (
+                    <span className="text-[#A6A6A6]"> {t("Not Uploaded")}</span>
+                  )}
+                </>
               )}
             </div>
             <div className="p-2 border-b">
@@ -210,7 +295,13 @@ const UploadDataList = ({ setActiveSetting = () => {} }) => {
               ) : template ? (
                 <span className="text-[#2AAF2A]">{t("Uploaded")}</span>
               ) : (
-                <span className="text-[#A6A6A6]"> {t("Not Uploaded")}</span>
+                <>
+                  {template === false ? (
+                    <span className="text-red-500"> {t("Error")}</span>
+                  ) : (
+                    <span className="text-[#A6A6A6]"> {t("Not Uploaded")}</span>
+                  )}
+                </>
               )}
             </div>
             <div className="p-2 border-b">
@@ -219,7 +310,13 @@ const UploadDataList = ({ setActiveSetting = () => {} }) => {
               ) : templateRx ? (
                 <span className="text-[#2AAF2A]">{t("Uploaded")}</span>
               ) : (
-                <span className="text-[#A6A6A6]"> {t("Not Uploaded")}</span>
+                <>
+                  {templateRx === false ? (
+                    <span className="text-red-500"> {t("Error")}</span>
+                  ) : (
+                    <span className="text-[#A6A6A6]"> {t("Not Uploaded")}</span>
+                  )}
+                </>
               )}
             </div>
             <div className="p-2 border-b">
@@ -228,7 +325,13 @@ const UploadDataList = ({ setActiveSetting = () => {} }) => {
               ) : user ? (
                 <span className="text-[#2AAF2A]">{t("Uploaded")}</span>
               ) : (
-                <span className="text-[#A6A6A6]"> {t("Not Uploaded")}</span>
+                <>
+                  {user === false ? (
+                    <span className="text-red-500"> {t("Error")}</span>
+                  ) : (
+                    <span className="text-[#A6A6A6]"> {t("Not Uploaded")}</span>
+                  )}
+                </>
               )}
             </div>
             <div className="p-2 border-b">
@@ -237,7 +340,13 @@ const UploadDataList = ({ setActiveSetting = () => {} }) => {
               ) : vaccinationForm ? (
                 <span className="text-[#2AAF2A]">{t("Uploaded")}</span>
               ) : (
-                <span className="text-[#A6A6A6]"> {t("Not Uploaded")}</span>
+                <>
+                  {vaccinationForm === false ? (
+                    <span className="text-red-500"> {t("Error")}</span>
+                  ) : (
+                    <span className="text-[#A6A6A6]"> {t("Not Uploaded")}</span>
+                  )}
+                </>
               )}
             </div>
             <div className="p-2 border-b">
@@ -246,7 +355,13 @@ const UploadDataList = ({ setActiveSetting = () => {} }) => {
               ) : visit ? (
                 <span className="text-[#2AAF2A]">{t("Uploaded")}</span>
               ) : (
-                <span className="text-[#A6A6A6]"> {t("Not Uploaded")}</span>
+                <>
+                  {visit === false ? (
+                    <span className="text-red-500"> {t("Error")}</span>
+                  ) : (
+                    <span className="text-[#A6A6A6]"> {t("Not Uploaded")}</span>
+                  )}
+                </>
               )}
             </div>
             <div className="p-2">
@@ -255,7 +370,13 @@ const UploadDataList = ({ setActiveSetting = () => {} }) => {
               ) : vitalForm ? (
                 <span className="text-[#2AAF2A]">{t("Uploaded")}</span>
               ) : (
-                <span className="text-[#A6A6A6]"> {t("Not Uploaded")}</span>
+                <>
+                  {vitalForm === false ? (
+                    <span className="text-red-500"> {t("Error")}</span>
+                  ) : (
+                    <span className="text-[#A6A6A6]"> {t("Not Uploaded")}</span>
+                  )}
+                </>
               )}
             </div>
           </div>

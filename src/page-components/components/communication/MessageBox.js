@@ -6,7 +6,7 @@ import { FiPaperclip } from "react-icons/fi";
 import useSendMessage from "./hooks/useSendMessage";
 import { useSelector } from "react-redux";
 import ListLoader from "../../common-components/ListLoader";
-import { formatTime } from "../../utils/formatDateTime";
+import { formatDateTime, formatTime } from "../../utils/formatDateTime";
 import Document from "../../../images/pdfShowIcon.svg";
 import { useTranslation } from "react-i18next";
 
@@ -104,7 +104,7 @@ const MessageBox = () => {
                       sent === true ? "text-[#BCC8FF]" : "text-[#E6E6E6]"
                     } flex text-xs  justify-end`}
                   >
-                    {formatTime(createdAt)}
+                    {formatDateTime(createdAt)} {formatTime(createdAt)}
                   </div>
                 </div>
               </div>

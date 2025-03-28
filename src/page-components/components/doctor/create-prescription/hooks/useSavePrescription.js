@@ -36,20 +36,37 @@ const useSavePrescription = ({ method = "post", contentRef }) => {
   const getAllHandoubts = useCallback(async () => {
     try {
       const token = localStorage.getItem("authToken");
-      const res = await axios.get(
-        `${REACT_APP_API_KEY}/api/v1/mmu/cortex/handout`,
+      // const res = await axios.get(
+      //   `${REACT_APP_API_KEY}/api/v1/mmu/cortex/handout`,
 
-        {
-          params: { id: medicalHandoubts[0]?.id },
-          headers: {
-            Authorization: `Bearer ${token}`,
-            "ngrok-skip-browser-warning": "hgs",
-          },
-          responseType: "blob",
-        }
+      //   {
+      //     params: { id: medicalHandoubts[0]?.id },
+      //     headers: {
+      //       Authorization: `Bearer ${token}`,
+      //       "ngrok-skip-browser-warning": "hgs",
+      //     },
+      //     responseType: "blob",
+      //   }
+      // );
+      // const pdfUrl = URL.createObjectURL(res.data);
+      const pdfUrls = await Promise.all(
+        medicalHandoubts.map(async (handout) => {
+          const res = await axios.get(
+            `${REACT_APP_API_KEY}/api/v1/mmu/cortex/handout`,
+
+            {
+              params: { id: handout?.id },
+              headers: {
+                Authorization: `Bearer ${token}`,
+                "ngrok-skip-browser-warning": "hgs",
+              },
+              responseType: "blob",
+            }
+          );
+          return URL.createObjectURL(res.data);
+        })
       );
-      const pdfUrl = URL.createObjectURL(res.data);
-      return pdfUrl;
+      return pdfUrls;
     } catch (error) {
       console.error(error, "error");
       const errorMessage = error.response?.data?.message;
@@ -137,47 +154,52 @@ const useSavePrescription = ({ method = "post", contentRef }) => {
           if (medicalHandoubts.length === 0) {
             html2pdf().set(opt).from(element).save();
           } else {
-            const pdfUrl = await getAllHandoubts();
+            const pdfUrls = await getAllHandoubts(); // This now returns an array of URLs
+
+            // Generate the new PDF
             const pdfBlob = await html2pdf()
               .set(opt)
               .from(element)
               .outputPdf("blob");
-
-            // Load the new PDF first
             const newPdfDoc = await PDFDocument.load(
               await pdfBlob.arrayBuffer()
             );
 
-            // Load the existing PDF
-            const existingPdfBytes = await fetch(pdfUrl).then((res) =>
-              res.arrayBuffer()
-            );
-            const existingPdfDoc = await PDFDocument.load(existingPdfBytes);
-
-            // Create a new PDFDocument to merge both PDFs
+            // Create a new PDFDocument for merging
             const mergedPdfDoc = await PDFDocument.create();
 
-            // Copy pages from the new PDF first
+            // Add the generated PDF first
             const copiedNewPages = await mergedPdfDoc.copyPages(
               newPdfDoc,
               newPdfDoc.getPageIndices()
             );
             copiedNewPages.forEach((page) => mergedPdfDoc.addPage(page));
 
-            // Copy pages from the existing PDF last
-            const copiedExistingPages = await mergedPdfDoc.copyPages(
-              existingPdfDoc,
-              existingPdfDoc.getPageIndices()
+            // Load and merge all existing PDFs
+            const pdfDocs = await Promise.all(
+              pdfUrls.map(async (url) => {
+                const existingPdfBytes = await fetch(url).then((res) =>
+                  res.arrayBuffer()
+                );
+                return PDFDocument.load(existingPdfBytes);
+              })
             );
-            copiedExistingPages.forEach((page) => mergedPdfDoc.addPage(page));
 
-            // Save the merged PDF
+            // Copy and add pages from each existing PDF
+            for (const pdfDoc of pdfDocs) {
+              const copiedPages = await mergedPdfDoc.copyPages(
+                pdfDoc,
+                pdfDoc.getPageIndices()
+              );
+              copiedPages.forEach((page) => mergedPdfDoc.addPage(page));
+            }
+
+            // Save and download the merged PDF
             const mergedPdfBytes = await mergedPdfDoc.save();
             const mergedPdfBlob = new Blob([mergedPdfBytes], {
               type: "application/pdf",
             });
 
-            // Create a link to download the merged PDF
             const url = URL.createObjectURL(mergedPdfBlob);
             const a = document.createElement("a");
             a.href = url;
