@@ -9,6 +9,7 @@ import { clearNotifications } from "../../../redux-store/slice/notificationSlice
 import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import UserProfile from "../user-profile/UserProfile";
+import { setSelectedUser } from "../../../redux-store/slice/selectedUserSlice";
 
 const UsersManagementHeader = () => {
   const { t } = useTranslation();
@@ -19,6 +20,7 @@ const UsersManagementHeader = () => {
   const handleActiveNavbar = (value) => {
     dispatch(setActiveNavbarTab(value));
     dispatch(clearNotifications());
+    dispatch(setSelectedUser({}));
   };
 
   return (

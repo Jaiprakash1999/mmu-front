@@ -4,6 +4,7 @@ import useUploadData from "./hooks/useUploadData";
 import PrimaryButton from "../../common-components/Buttons/PrimaryButton";
 import backArrow from "../../../images/back_arrow.svg";
 import Skeleton from "react-loading-skeleton";
+const { REACT_APP_IS_ONLINE } = process.env || {};
 
 const UploadDataList = ({ setActiveSetting = () => {} }) => {
   const { t } = useTranslation();
@@ -41,13 +42,15 @@ const UploadDataList = ({ setActiveSetting = () => {} }) => {
       </div>
       <div className="flex mt-2 justify-between items-center">
         <div>{t("Data Sync")}</div>
-        <div>
-          <PrimaryButton
-            buttonName={t("Upload data")}
-            disabled={isSyncDataLoading}
-            onClick={onSyncData}
-          />
-        </div>
+        {REACT_APP_IS_ONLINE === "false" ? (
+          <div>
+            <PrimaryButton
+              buttonName={t("Upload data")}
+              disabled={isSyncDataLoading}
+              onClick={onSyncData}
+            />
+          </div>
+        ) : null}
       </div>
       <div className="border mt-5">
         <div className="flex border-b justify-between text-secondary   bg-[#F9FAFB] p-2">

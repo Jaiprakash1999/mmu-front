@@ -16,16 +16,19 @@ const useSendMessage = ({ setInputMessage = () => {} }) => {
   const [isMessageSending, setIsMessageSending] = useState(false);
   const activeNavbar = useSelector((state) => state.activeNavbar);
   const selectedUser = useSelector((state) => state.selectedUser);
+  const allNotification = useSelector((state) => state.allNotification);
+  const { messages = [] } = allNotification || {};
+
   const { id } = selectedUser || {};
 
   // Function to fetch messages
   const getMessageList = useCallback(async () => {
-    if (!id) return;
+    if (!id && !messages[messages?.length - 1]?.id) return;
     setIsMessageLoading(true);
     try {
       const token = localStorage.getItem("authToken");
       const res = await axios.get(`${REACT_APP_API_KEY}/api/v1/mmu/chat`, {
-        params: { userId: id },
+        params: { userId: id || messages[messages?.length - 1]?.id },
         headers: {
           Authorization: `Bearer ${token}`,
           "ngrok-skip-browser-warning": "hgs",
@@ -59,17 +62,17 @@ const useSendMessage = ({ setInputMessage = () => {} }) => {
     } finally {
       setIsMessageLoading(false);
     }
-  }, [id, navigate]);
+  }, [id, navigate, messages]);
 
   const getMessageListOnline = useCallback(async () => {
-    if (!id) return;
+    if (!id && !messages[messages?.length - 1]?.id) return;
     setIsMessageLoading(true);
     try {
       const token = localStorage.getItem("authToken");
       const res = await axios.get(
         `${REACT_APP_API_HOSPITAL_KEY}/api/v1/mmu/chat`,
         {
-          params: { userId: id },
+          params: { userId: id || messages[messages?.length - 1]?.id },
           headers: {
             Authorization: `Bearer ${token}`,
             "ngrok-skip-browser-warning": "hgs",
@@ -105,7 +108,7 @@ const useSendMessage = ({ setInputMessage = () => {} }) => {
     } finally {
       setIsMessageLoading(false);
     }
-  }, [id, navigate, getMessageList]);
+  }, [id, navigate, getMessageList, messages]);
 
   // Function to send a message
   const onAddMessage = async (inputMessage) => {
@@ -165,10 +168,10 @@ const useSendMessage = ({ setInputMessage = () => {} }) => {
 
   // Fetch messages when selected user changes
   useEffect(() => {
-    if (id !== undefined) {
+    if (id !== undefined || messages[messages?.length - 1]?.id !== undefined) {
       getMessageListOnline();
     }
-  }, [getMessageListOnline, id]);
+  }, [getMessageListOnline, id, messages]);
 
   // Handle incoming notifications
   useEffect(() => {

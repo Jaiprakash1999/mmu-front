@@ -11,6 +11,7 @@ import { useTranslation } from "react-i18next";
 // import SearchInput from "../../common-components/SearchInput";
 import { useState } from "react";
 import UserProfile from "../user-profile/UserProfile";
+import { setSelectedUser } from "../../../redux-store/slice/selectedUserSlice";
 
 // import { FaLocationDot } from "react-icons/fa6";
 
@@ -27,6 +28,7 @@ const PatientListHeader = () => {
   const handleActiveNavbar = (value) => {
     dispatch(setActiveNavbarTab(value));
     dispatch(clearNotifications());
+    dispatch(setSelectedUser({}));
   };
 
   // const globalSearch = useSelector((state) => state.globalSearch);

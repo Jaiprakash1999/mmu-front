@@ -6,6 +6,7 @@ import { setActiveNavbarTab } from "../../../../redux-store/slice/activeNavbarSl
 import { setSelectedUser } from "../../../../redux-store/slice/selectedUserSlice";
 import { useTranslation } from "react-i18next";
 import { USER_TYPE } from "../../../utils/userType";
+import { clearMessages } from "../../../../redux-store/slice/notificationSlice";
 
 const MMUstaffList = ({
   setActiveComponent = () => {},
@@ -28,6 +29,7 @@ const MMUstaffList = ({
 
   const onMessage = (user) => {
     dispatch(setSelectedUser(user));
+    dispatch(clearMessages());
     dispatch(setActiveNavbarTab("message"));
   };
 

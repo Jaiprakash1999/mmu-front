@@ -11,6 +11,7 @@ import { setActiveNavbarTab } from "../../../../redux-store/slice/activeNavbarSl
 import { clearNotifications } from "../../../../redux-store/slice/notificationSlice";
 import { useState } from "react";
 import UserProfile from "../../user-profile/UserProfile";
+import { setSelectedUser } from "../../../../redux-store/slice/selectedUserSlice";
 // import { setSearchRoster } from "../../../../redux-store/slice/searchRosterSlice";
 
 const RosterHeader = () => {
@@ -22,6 +23,7 @@ const RosterHeader = () => {
   const handleActiveNavbar = (value) => {
     dispatch(setActiveNavbarTab(value));
     dispatch(clearNotifications());
+    dispatch(setSelectedUser({}));
   };
 
   // const searchRoster = useSelector((state) => state.searchRoster);

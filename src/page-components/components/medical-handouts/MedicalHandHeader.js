@@ -9,6 +9,7 @@ import { setActiveNavbarTab } from "../../../redux-store/slice/activeNavbarSlice
 import { clearNotifications } from "../../../redux-store/slice/notificationSlice";
 import UserProfile from "../user-profile/UserProfile";
 import { useState } from "react";
+import { setSelectedUser } from "../../../redux-store/slice/selectedUserSlice";
 
 const MedicalHandHeader = () => {
   const { t } = useTranslation();
@@ -18,6 +19,7 @@ const MedicalHandHeader = () => {
   const handleActiveNavbar = (value) => {
     dispatch(setActiveNavbarTab(value));
     dispatch(clearNotifications());
+    dispatch(setSelectedUser({}));
   };
   const [openProfile, setOpenProfile] = useState(false);
 

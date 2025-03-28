@@ -11,8 +11,14 @@ const Communication = () => {
     userType: undefined,
   });
   const selectedUser = useSelector((state) => state.selectedUser);
+  const allNotification = useSelector((state) => state.allNotification);
+  const { messages = [] } = allNotification || {};
+
   const [activeSideBar, setActiveSideBar] = useState(
-    selectedUser.id === undefined ? "notifications" : "user_list"
+    selectedUser.id === undefined &&
+      messages[messages?.length - 1]?.id === undefined
+      ? "notifications"
+      : "user_list"
   );
 
   return (

@@ -9,6 +9,7 @@ import { setActiveNavbarTab } from "../../../redux-store/slice/activeNavbarSlice
 import { clearNotifications } from "../../../redux-store/slice/notificationSlice";
 import { useState } from "react";
 import UserProfile from "../user-profile/UserProfile";
+import { setSelectedUser } from "../../../redux-store/slice/selectedUserSlice";
 
 // import { FaLocationDot } from "react-icons/fa6";
 
@@ -24,6 +25,7 @@ const SettingsHeader = () => {
   const handleActiveNavbar = (value) => {
     dispatch(setActiveNavbarTab(value));
     dispatch(clearNotifications());
+    dispatch(setSelectedUser({}));
   };
 
   // const globalSearch = useSelector((state) => state.globalSearch);

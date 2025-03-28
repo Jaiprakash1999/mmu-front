@@ -11,6 +11,7 @@ import { fetchLocation } from "../hip/header/fetchLocation";
 import { FaLocationDot } from "react-icons/fa6";
 import { useState } from "react";
 import UserProfile from "../user-profile/UserProfile";
+import { setSelectedUser } from "../../../redux-store/slice/selectedUserSlice";
 
 const MMUheader = () => {
   const { t } = useTranslation();
@@ -21,6 +22,7 @@ const MMUheader = () => {
   const handleActiveNavbar = (value) => {
     dispatch(setActiveNavbarTab(value));
     dispatch(clearNotifications());
+    dispatch(setSelectedUser({}));
   };
 
   const getLocation = (value) => {

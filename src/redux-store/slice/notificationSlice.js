@@ -10,12 +10,15 @@ const notificationSlice = createSlice({
     },
     clearNotifications: (state) => {
       state.unreadCount = 0;
+      // state.messages = [];
+    },
+    clearMessages: (state) => {
       state.messages = [];
     },
   },
 });
 
-export const { addNotification, clearNotifications } =
+export const { addNotification, clearMessages, clearNotifications } =
   notificationSlice.actions;
 
 export default notificationSlice.reducer;

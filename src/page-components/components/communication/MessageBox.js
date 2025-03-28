@@ -18,6 +18,9 @@ const MessageBox = () => {
   });
 
   const selectedUser = useSelector((state) => state.selectedUser);
+  const allNotification = useSelector((state) => state.allNotification);
+  const { messages = [] } = allNotification || {};
+
   const fileInputRef = useRef(null);
   const { onAddMessage, isMessageLoading, isMessageSending, messageList } =
     useSendMessage({ setInputMessage });
@@ -72,7 +75,9 @@ const MessageBox = () => {
     >
       <div className="flex items-center bg-[#E7EBFF] p-2">
         <FontAwesomeIcon icon={faCircleUser} color="#2323" size="3x" />
-        <h4 className="ms-2 text-[#4C6AF7]">{selectedUser?.name || "--"}</h4>
+        <h4 className="ms-2 text-[#4C6AF7]">
+          {selectedUser?.name || messages[messages?.length - 1]?.name || "--"}
+        </h4>
       </div>
 
       <div

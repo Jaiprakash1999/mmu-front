@@ -20,6 +20,7 @@ import { formatArray } from "../../../utils/formateArray";
 import { MMU_UNIT } from "../../../constants/Constant";
 import { faAngleDown, faAngleUp } from "@fortawesome/free-solid-svg-icons";
 import { formatTime } from "../../../utils/formatDateTime";
+import { setSelectedUser } from "../../../../redux-store/slice/selectedUserSlice";
 const { REACT_APP_MMU_UNIT } = process.env || {};
 
 const Header = () => {
@@ -34,6 +35,7 @@ const Header = () => {
   const handleActiveNavbar = (value) => {
     dispatch(setActiveNavbarTab(value));
     dispatch(clearNotifications());
+    dispatch(setSelectedUser({}));
   };
 
   const { t } = useTranslation();
