@@ -4,6 +4,7 @@ import useUploadData from "./hooks/useUploadData";
 import PrimaryButton from "../../common-components/Buttons/PrimaryButton";
 import backArrow from "../../../images/back_arrow.svg";
 import Skeleton from "react-loading-skeleton";
+import MMUdataList from "./MMUdataList";
 const { REACT_APP_IS_ONLINE } = process.env || {};
 
 const UploadDataList = ({ setActiveSetting = () => {} }) => {
@@ -32,14 +33,16 @@ const UploadDataList = ({ setActiveSetting = () => {} }) => {
     vitalForm,
   } = syncData || {};
 
-  console.log(syncData, "sync");
   return (
-    <div>
+    <div className="text-sm">
       <div className="mt-5">
         <button onClick={() => setActiveSetting(null)}>
           <img src={backArrow} alt="backArrow" />
         </button>
       </div>
+
+      <MMUdataList />
+
       <div className="flex mt-2 justify-between items-center">
         <div>{t("Data Sync")}</div>
         {REACT_APP_IS_ONLINE === "false" ? (

@@ -162,58 +162,6 @@ const AddBaseLinePergnancy = ({
     }));
   };
 
-  const handlePergnancyChange1 = (e, category) => {
-    const { name, type, checked, value } = e.target || {};
-    const parsedValue =
-      value === "true"
-        ? true
-        : value === "false"
-        ? false
-        : type === "number"
-        ? parseFloat(value)
-        : value;
-
-    if (
-      category === undefined &&
-      name !== "isPregnancyRiskHigh" &&
-      name !== "pregnancyOutcome"
-    ) {
-      setPergnancyRecord((prev) => ({
-        ...prev,
-        [name]:
-          type === "checkbox"
-            ? checked
-            : type === "number"
-            ? parseFloat(value)
-            : value,
-      }));
-    } else if (category === undefined && name === "isPregnancyRiskHigh") {
-      setPergnancyRecord((prev) => ({
-        ...prev,
-        [name]: value.map((item) => item.value),
-      }));
-    } else if (category === undefined && name === "pregnancyOutcome") {
-      setPergnancyRecord((prev) => ({
-        ...prev,
-        [name]: prev[name] === parsedValue ? null : parsedValue,
-      }));
-    } else {
-      setPergnancyRecord((prev) => ({
-        ...prev,
-        [category]: {
-          ...prev[category],
-          [name]: type === "number" ? parseFloat(value) : value,
-        },
-      }));
-    }
-
-    const error = validateField(name, value);
-    setValidationErrors((prev) => ({
-      ...prev,
-      [name]: error,
-    }));
-  };
-
   const onReset = () => {
     setPergnancyRecord(
       selectedRecord.birthRecord === undefined
