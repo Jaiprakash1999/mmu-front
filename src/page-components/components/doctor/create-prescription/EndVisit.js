@@ -38,9 +38,9 @@ const EndVisit = ({ showModal, onClose }) => {
             </button>
             <button
               onClick={() => onClose()}
-              className="flex border px-2 py-1 items-center justify-center bg-white border-[#E5E7EB] item-center rounded-lg text-sm text-[#1F2A37]"
+              className="flex border px-5 py-1 items-center justify-center bg-white border-[#E5E7EB] item-center rounded-lg text-sm text-[#1F2A37]"
             >
-              {t("No, cancel")}
+              {t("No")}
             </button>
           </div>
         </div>

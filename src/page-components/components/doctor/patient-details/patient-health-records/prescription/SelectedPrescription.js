@@ -88,7 +88,7 @@ const SelectedPrescription = ({
               </span>
             </div>
           )}
-          {rxList[0].drugName !== "" && (
+          {rxList?.[0]?.drugName !== "" && (
             <div className="my-4">
               <div className="flex w-full bg-[#F3F4F6] py-2 px-4">
                 <div className="w-[50%]">{t("Medicine")}</div>
