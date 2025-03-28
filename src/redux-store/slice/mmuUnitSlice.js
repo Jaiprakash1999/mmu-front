@@ -3,7 +3,7 @@ const { REACT_APP_MMU_UNIT } = process.env || {};
 
 const mmuUnitSlice = createSlice({
   name: "mmu-unit",
-  initialState: REACT_APP_MMU_UNIT,
+  initialState: REACT_APP_MMU_UNIT === undefined ? null : REACT_APP_MMU_UNIT,
   reducers: {
     setMmuUnit: (_, actions) => {
       return actions.payload;
