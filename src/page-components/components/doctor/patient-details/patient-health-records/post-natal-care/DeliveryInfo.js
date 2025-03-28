@@ -223,6 +223,7 @@ const DeliveryInfo = ({
           <input
             type="number"
             name="babyWeightInKg"
+            min={0}
             value={postNatalCare.babyWeightInKg}
             onChange={handlePostNatalCare}
             placeholder={t("Weight of baby (in Kg)")}

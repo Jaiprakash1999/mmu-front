@@ -376,6 +376,7 @@ const CreateUserModal = ({
                 <input
                   type="number"
                   name="age"
+                  min={0}
                   value={userInfo.age}
                   onChange={handleInputChange}
                   placeholder={t("Age")}

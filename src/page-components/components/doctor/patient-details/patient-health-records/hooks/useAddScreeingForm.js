@@ -80,6 +80,7 @@ const useAddScreeingForm = ({
         {
           diagnosis: diagnosis,
           labInvestigations: labTest,
+          notes: notes,
         },
         {
           headers: {

@@ -104,6 +104,7 @@ const AddWellnessRecord = ({
                         disabled={!isEditable}
                         type="number"
                         name="height"
+                        min={0}
                         value={wellnessRecordInfo.height}
                         onChange={handleWellnessChange}
                         placeholder={t("Height")}
@@ -126,6 +127,7 @@ const AddWellnessRecord = ({
                         value={wellnessRecordInfo.weight}
                         onChange={handleWellnessChange}
                         type="number"
+                        min={0}
                         placeholder={t("Weight")}
                         className="border border-r-0 rounded-r-none w-full bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
                       />
@@ -145,6 +147,7 @@ const AddWellnessRecord = ({
                       <input
                         disabled={!isEditable}
                         type="number"
+                        min={0}
                         name="temperature"
                         placeholder={t("Temperature")}
                         onChange={handleWellnessChange}

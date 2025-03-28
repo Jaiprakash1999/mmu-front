@@ -9,9 +9,19 @@ import { GENDER, PERGNANCY_HIGH_RISK } from "../../../../../constants/Constant";
 import useAddBaseLine from "./hooks/useAddBaseLine";
 import { formatArray } from "../../../../../utils/formateArray";
 import Select from "../../../../../common-components/Select";
+import { useSelector } from "react-redux";
+import moment from "moment";
 
 const validateField = (name, value) => {
   switch (name) {
+    case "motherName":
+      return /^[A-Za-z\s]+$/.test(value)
+        ? null
+        : "Only alphabetic characters allowed";
+    case "motherAge":
+      return value >= 10 && value <= 150
+        ? null
+        : "Age must be between 10 and 150";
     case "fatherName":
       return /^[A-Za-z\s]+$/.test(value)
         ? null
@@ -24,6 +34,20 @@ const validateField = (name, value) => {
       return /^[6-9]\d{9}$/.test(value)
         ? null
         : "Mobile number must be 10 digits starting with 6, 7, 8, or 9";
+    case "motherMobileNumber":
+      return /^[6-9]\d{9}$/.test(value)
+        ? null
+        : "Mobile number must be 10 digits starting with 6, 7, 8, or 9";
+    case "anmContact":
+      return /^[6-9]\d{9}$/.test(value)
+        ? null
+        : "contact number must be 10 digits starting with 6, 7, 8, or 9";
+
+    case "chwContact":
+      return /^[6-9]\d{9}$/.test(value)
+        ? null
+        : "contact number must be 10 digits starting with 6, 7, 8, or 9";
+
     case "accountNumber":
       return /^\d{11,16}$/.test(value)
         ? null
@@ -47,7 +71,10 @@ const AddBaseLinePergnancy = ({
   setIsEditable = () => {},
 }) => {
   const { t } = useTranslation();
+  const patientData = useSelector((state) => state.patientDetails);
   const [validationErrors, setValidationErrors] = useState({});
+
+  const { createdAt } = patientData || {};
 
   const [pregnancyRecord, setPergnancyRecord] = useState(
     selectedRecord.birthRecord === undefined
@@ -272,6 +299,8 @@ const AddBaseLinePergnancy = ({
               <div>
                 <input
                   name=""
+                  disabled
+                  value={moment(createdAt).format("YYYY-MM-DD")}
                   type="date"
                   className="border w-full bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
                 />
@@ -354,12 +383,18 @@ const AddBaseLinePergnancy = ({
                   placeholder={t("Mother's Name")}
                   className="border w-full bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
                 />
+                {validationErrors.motherName && (
+                  <div className="text-red-500 text-xs mt-1">
+                    {t(validationErrors.motherName)}
+                  </div>
+                )}
               </div>
               <div>
                 <div className="mb-1">{t("Mother's Age")}</div>
                 <input
                   type="number"
                   name="motherAge"
+                  min={0}
                   value={pregnancyRecord.familyIdentification.motherAge}
                   onChange={(e) =>
                     handlePergnancyChange(e, "familyIdentification")
@@ -367,6 +402,11 @@ const AddBaseLinePergnancy = ({
                   placeholder={t("Mother's age")}
                   className="border w-full bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
                 />
+                {validationErrors.motherAge && (
+                  <div className="text-red-500 text-xs mt-1">
+                    {t(validationErrors.motherAge)}
+                  </div>
+                )}
               </div>
 
               <div>
@@ -374,6 +414,8 @@ const AddBaseLinePergnancy = ({
                 <input
                   type="text"
                   name="motherMobileNumber"
+                  min={0}
+                  maxLength={10}
                   value={
                     pregnancyRecord.familyIdentification.motherMobileNumber
                   }
@@ -383,6 +425,11 @@ const AddBaseLinePergnancy = ({
                   placeholder={t("Mother's Mobile number")}
                   className="border w-full bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
                 />
+                {validationErrors.motherMobileNumber && (
+                  <div className="text-red-500 text-xs mt-1">
+                    {t(validationErrors.motherMobileNumber)}
+                  </div>
+                )}
               </div>
 
               <div>
@@ -411,6 +458,7 @@ const AddBaseLinePergnancy = ({
                 <input
                   type="number"
                   name="fatherAge"
+                  min={0}
                   value={pregnancyRecord.familyIdentification.fatherAge}
                   onChange={(e) =>
                     handlePergnancyChange(e, "familyIdentification")
@@ -431,6 +479,8 @@ const AddBaseLinePergnancy = ({
                 <input
                   type="text"
                   name="fatherMobileNumber"
+                  min={0}
+                  maxLength={10}
                   value={
                     pregnancyRecord.familyIdentification.fatherMobileNumber
                   }
@@ -585,54 +635,6 @@ const AddBaseLinePergnancy = ({
                   className="border w-full bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
                 />
               </div>
-              {/* <div className="">
-                <div className="mb-1 flex items-center gap-2 ">
-                  {t("GPLAD")}
-                  <Tooltip
-                    placement="right"
-                    maxWidth={500}
-                    content={
-                      <ul className="ps-2 list-disc">
-                        <li>
-                          {t(
-                            "G (Gravida) - Total number of pregnancies, including current."
-                          )}
-                        </li>
-                        <li>
-                          {t(
-                            "P (Para) - Number of past deliveries after 20 weeks (live or stillborn)."
-                          )}
-                        </li>
-                        <li>
-                          {t(
-                            "L (Live Births) - Number of children born alive and survived."
-                          )}
-                        </li>
-                        <li>
-                          {t(
-                            "A (Abortions) - Number of pregnancies lost before 20 weeks (spontaneous or induced)."
-                          )}
-                        </li>
-                        <li>
-                          {t(
-                            "D (Deaths) - Number of children who died after birth"
-                          )}
-                        </li>
-                      </ul>
-                    }
-                  >
-                    <img src={info} alt="info" />
-                  </Tooltip>
-                </div>
-                <input
-                  type="number"
-                  name="gplad"
-                  value={pregnancyRecord.pregnancyPeriod.gplad}
-                  onChange={(e) => handlePergnancyChange(e, "pregnancyPeriod")}
-                  placeholder={t("GPLAD")}
-                  className="border w-full bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
-                />
-              </div> */}
             </div>
 
             <div className="text-base uppercase font-medium mt-3 mb-1">
@@ -659,6 +661,7 @@ const AddBaseLinePergnancy = ({
                   name="dateOfBirth"
                   value={pregnancyRecord.birthRecord.dateOfBirth}
                   onChange={(e) => handlePergnancyChange(e, "birthRecord")}
+                  max={new Date().toISOString().split("T")[0]}
                   placeholder="Date of Birth"
                   className="border w-full bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
                 />
@@ -671,6 +674,8 @@ const AddBaseLinePergnancy = ({
                     name="birthWeightInKg"
                     onChange={(e) => handlePergnancyChange(e, "birthRecord")}
                     type="number"
+                    min={0}
+                    max={200}
                     value={pregnancyRecord.birthRecord.birthWeightInKg}
                     placeholder={t("Weight")}
                     className="border border-r-0 rounded-r-none w-[90%] bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
@@ -756,6 +761,11 @@ const AddBaseLinePergnancy = ({
                   placeholder={t("ANM Contact")}
                   className="border  w-full bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
                 />
+                {validationErrors.anmContact && (
+                  <div className="text-red-500 text-xs mt-1">
+                    {t(validationErrors.anmContact)}
+                  </div>
+                )}
               </div>
 
               <div className="">
@@ -783,6 +793,11 @@ const AddBaseLinePergnancy = ({
                   placeholder={t("CHW Contact")}
                   className="border w-full bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
                 />
+                {validationErrors.chwContact && (
+                  <div className="text-red-500 text-xs mt-1">
+                    {t(validationErrors.chwContact)}
+                  </div>
+                )}
               </div>
 
               <div>

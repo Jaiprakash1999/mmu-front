@@ -165,6 +165,7 @@ const AntenatalVisitsForm = ({
                       }
                       value={item.pogWeeks}
                       type="number"
+                      min={0}
                       className="w-full p-2.5 outline-none  bg-[#F9FAFB] focus:bg-[#ffff]"
                     />
                   </div>
@@ -176,6 +177,7 @@ const AntenatalVisitsForm = ({
                       }
                       value={item.weightInKg}
                       type="number"
+                      min={0}
                       className="w-full p-2.5 outline-none  bg-[#F9FAFB] focus:bg-[#ffff]"
                     />
                   </div>
@@ -187,6 +189,7 @@ const AntenatalVisitsForm = ({
                       }
                       value={item.pulseRateInBpm}
                       type="number"
+                      min={0}
                       className="w-full p-2.5 outline-none  bg-[#F9FAFB] focus:bg-[#ffff]"
                     />
                   </div>
@@ -305,6 +308,7 @@ const AntenatalVisitsForm = ({
                       }
                       value={item.fetalHeartRatePerMin}
                       type="number"
+                      min={0}
                       className="w-full p-2.5 outline-none  bg-[#F9FAFB] focus:bg-[#ffff]"
                     />
                   </div>{" "}

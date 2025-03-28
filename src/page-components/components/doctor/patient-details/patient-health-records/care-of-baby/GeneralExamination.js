@@ -137,6 +137,7 @@ const GeneralExamination = ({
                       onChange={(e) => handleBabyCare(e, index)}
                       value={item.weightInKg}
                       type="number"
+                      min={0}
                       className="w-full p-2.5 outline-none  bg-[#F9FAFB] focus:bg-[#ffff]"
                     />
                   </div>
