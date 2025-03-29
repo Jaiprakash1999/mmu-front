@@ -1,6 +1,6 @@
 import axios from "axios";
 import { useState } from "react";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { toast } from "react-toastify";
 import { setDashboardDrawer } from "../../../../../../../redux-store/slice/checkInDrawerSlice";
 import { useNavigate } from "react-router-dom";
@@ -14,6 +14,7 @@ const useAddPatientWithoutAbha = ({
 }) => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
+  const mmuUnitName = useSelector((state) => state.mmuUnitName);
   const [isAddPatientLoading, setIsAddPatientLoading] = useState(false);
   const [existingPatientList, setExistingPatientList] = useState({});
 
@@ -41,7 +42,7 @@ const useAddPatientWithoutAbha = ({
           gender: patientInfo?.gender,
           address: patientInfo?.address === "" ? null : patientInfo?.address,
           habitat: patientInfo?.habitatId,
-
+          mmuUnit: mmuUnitName,
           district: patientInfo?.district,
           state: patientInfo?.state,
           pincode: patientInfo?.pincode,
