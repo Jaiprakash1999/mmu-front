@@ -30,8 +30,7 @@ const Filter = ({
       state: "",
       district: "",
       tehshil: "",
-      startDate: "",
-      endDate: "",
+      endDate: new Date().toISOString().split("T")[0],
       mandalName: "",
       gramPanchayatName: "",
       habitatName: "",
@@ -126,7 +125,7 @@ const Filter = ({
           </div>
           <div className="grid grid-cols-2 w-[30%] gap-5">
             <div>
-              <div className="mb-1">{t("Start Date")}</div>
+              {/* <div className="mb-1">{t("Start Date")}</div>
               <div>
                 <input
                   name="startDate"
@@ -140,7 +139,7 @@ const Filter = ({
                   value={selectedFilter.startDate}
                   className="border w-full focus:border-[#2D2E33] border-[#D1D5DB] text-sm text-gray-800 py-1.5 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-2"
                 />
-              </div>
+              </div> */}
             </div>
             <div>
               <div className="mb-1">{t("End Date")}</div>
@@ -227,7 +226,7 @@ const Filter = ({
           </div>
           <div className="grid grid-cols-2 w-[30%] gap-5">
             <div>
-              <div className="mb-1">{t("Start Date")}</div>
+              {/* <div className="mb-1">{t("Start Date")}</div>
               <div>
                 <input
                   name="startDate"
@@ -241,7 +240,7 @@ const Filter = ({
                   value={selectedFilter.startDate}
                   className="border w-full focus:border-[#2D2E33] border-[#D1D5DB] text-sm text-gray-800 py-1.5 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-2"
                 />
-              </div>
+              </div> */}
             </div>
             <div>
               <div className="mb-1">{t("End Date")}</div>

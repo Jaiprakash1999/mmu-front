@@ -275,7 +275,7 @@ const AddNewPatientWithoutAbha = ({ setPatient = () => {} }) => {
         />
       </div>
       <div className="flex mt-2 text-sm text-[#2D2E33] flex-col">
-        <label className="mb-1">{t("Patient's Father Name")}</label>
+        <label className="mb-1">{t("Patient's Father Name")}*</label>
         <input
           type="text"
           name="fatherName"

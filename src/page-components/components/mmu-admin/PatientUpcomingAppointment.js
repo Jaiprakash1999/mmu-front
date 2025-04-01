@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import Pagination from "../../common-components/Pagination";
 import ListLoader from "../../common-components/ListLoader";
 import { useTranslation } from "react-i18next";
+import { FORMAT_VISIT_TAGS } from "../../utils/userType";
 
 const PatientUpcomingAppointment = ({
   pregnantLadies = {},
@@ -44,7 +45,7 @@ const PatientUpcomingAppointment = ({
             const {
               edd,
               id,
-              latestTags,
+              latestTags = [],
               latestVisitDate,
               lmp,
               name,
@@ -70,7 +71,14 @@ const PatientUpcomingAppointment = ({
                     {edd || "--"}
                   </div>
                   <div className="px-2 flex-shrink-0 justify-center items-center py-3">
-                    {latestTags || "--"}
+                    {latestTags.map((tagName, index) => {
+                      return (
+                        <div key={index} className="">
+                          {FORMAT_VISIT_TAGS[tagName]}
+                          {index === latestTags.length - 1 ? null : ","}
+                        </div>
+                      );
+                    })}
                   </div>
                   <div className="px-2 flex-shrink-0 justify-center items-center py-3">
                     {latestVisitDate || "--"}

@@ -106,49 +106,52 @@ const Navbar = () => {
             />
           </Tooltip>
         </li>
-
-        <li
-          onClick={() => handleActiveNavbar("location")}
-          className={`m-3 p-2 flex items-center justify-center rounded-lg ${
-            activeNavbar === "location" ? "bg-[#E1EFFE]" : ""
-          }`}
-        >
-          <Tooltip
-            content={t("Geo-Visit Analytics")}
-            placement="left"
-            width="w-40"
+        {REACT_APP_IS_ONLINE === "true" ? (
+          <li
+            onClick={() => handleActiveNavbar("location")}
+            className={`m-3 p-2 flex items-center justify-center rounded-lg ${
+              activeNavbar === "location" ? "bg-[#E1EFFE]" : ""
+            }`}
           >
-            <img
-              alt="geo"
-              src={
-                activeNavbar === "location"
-                  ? blueGeoAnalytics
-                  : grayGeoAnalytics
-              }
-            />
-          </Tooltip>
-        </li>
-        <li
-          onClick={() => handleActiveNavbar("mainDashboard")}
-          className={`m-3 pe-2 ps-3 py-2 flex items-center rounded-lg ${
-            activeNavbar === "mainDashboard"
-              ? "bg-[#E1EFFE] text-[#4C6AF7]"
-              : "text-[#6B7280]"
-          }`}
-        >
-          <Tooltip
-            content={t("Analytics Dashboard")}
-            placement="left"
-            width="w-40"
+            <Tooltip
+              content={t("Geo-Visit Analytics")}
+              placement="left"
+              width="w-40"
+            >
+              <img
+                alt="geo"
+                src={
+                  activeNavbar === "location"
+                    ? blueGeoAnalytics
+                    : grayGeoAnalytics
+                }
+              />
+            </Tooltip>
+          </li>
+        ) : null}
+        {REACT_APP_IS_ONLINE === "true" ? (
+          <li
+            onClick={() => handleActiveNavbar("mainDashboard")}
+            className={`m-3 pe-2 ps-3 py-2 flex items-center rounded-lg ${
+              activeNavbar === "mainDashboard"
+                ? "bg-[#E1EFFE] text-[#4C6AF7]"
+                : "text-[#6B7280]"
+            }`}
           >
-            <img
-              alt="main-dashboard"
-              src={
-                activeNavbar === "mainDashboard" ? blueMainDash : grayMainDash
-              }
-            />
-          </Tooltip>
-        </li>
+            <Tooltip
+              content={t("Analytics Dashboard")}
+              placement="left"
+              width="w-40"
+            >
+              <img
+                alt="main-dashboard"
+                src={
+                  activeNavbar === "mainDashboard" ? blueMainDash : grayMainDash
+                }
+              />
+            </Tooltip>
+          </li>
+        ) : null}
 
         {userType === "ADMIN" && (
           <li
