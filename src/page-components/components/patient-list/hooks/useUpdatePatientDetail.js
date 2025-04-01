@@ -33,7 +33,7 @@ const useUpdatePatientDetail = ({
         address: address === "" ? null : address,
         gender,
         bloodGroup,
-        patientTag,
+        patientTag: patientTag === "ANC/PNC" ? "Pregnancy" : patientTag,
         habitat: habitatId === undefined ? undefined : +habitatId,
         yearOfBirth: +year,
         monthOfBirth: +month,
