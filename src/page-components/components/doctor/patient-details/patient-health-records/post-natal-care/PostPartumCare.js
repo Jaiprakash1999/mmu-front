@@ -310,9 +310,9 @@ const PostPartumCare = ({
                   </div>
                   <div className="border border-[#D1D5DB]">
                     <input
-                      name="familyPlanningCounseling"
+                      name="familyPlanningCounselling"
                       onChange={(e) => handlePostNatalCare(e, index)}
-                      value={item.familyPlanningCounseling}
+                      value={item.familyPlanningCounselling}
                       type="text"
                       className="w-full p-2.5 outline-none  bg-[#F9FAFB] focus:bg-[#ffff]"
                     />
