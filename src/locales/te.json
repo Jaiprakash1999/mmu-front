@@ -670,5 +670,8 @@
   "Add any additional instructions or special notes here (e.g., take with food, avoid alcohol, etc.) ...": "ఏమైనా అదనపు సూచనలు లేదా ప్రత్యేక గమనికలు ఇక్కడ చేర్చండి (ఉదా: ఆహారంతో తీసుకోండి, మద్యం నివారించండి, మొదలైనవి).",
   "Hemoglobin Percentage (Hb %)": "హీమోగ్లోబిన్ శాతం (Hb %)",
   "Patient with same details already exists": "అదే వివరాలతో రోగి ఇప్పటికే ఉంది",
-  "Select to continue with existing patient": "ఇప్పటికే ఉన్న రోగితో కొనసాగించడానికి ఎంచుకోండి"
+  "Select to continue with existing patient": "ఇప్పటికే ఉన్న రోగితో కొనసాగించడానికి ఎంచుకోండి",
+  "Patient First Name": "రోగి పేరు",
+  "Patient Last Name": "రోగి చివరి పేరు",
+  "Patient Middle Name": "రోగి మధ్య పేరు"
 }
