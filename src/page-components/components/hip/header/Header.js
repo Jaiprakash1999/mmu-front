@@ -21,7 +21,7 @@ import { MMU_UNIT } from "../../../constants/Constant";
 import { faAngleDown, faAngleUp } from "@fortawesome/free-solid-svg-icons";
 import { formatTime } from "../../../utils/formatDateTime";
 import { setSelectedUser } from "../../../../redux-store/slice/selectedUserSlice";
-const { REACT_APP_MMU_UNIT } = process.env || {};
+const { REACT_APP_IS_ONLINE } = process.env || {};
 
 const Header = () => {
   const dispatch = useDispatch();
@@ -93,11 +93,11 @@ const Header = () => {
                 onChange={handleMMUunitChange}
                 defaultOption={{ label: mmuUnitName, value: mmuUnitName }}
                 readOnly
-                disabled={REACT_APP_MMU_UNIT === undefined ? false : true}
+                disabled={REACT_APP_IS_ONLINE === "false"}
                 required={false}
                 upIcon={faAngleUp}
                 openTopPosition="top-2"
-                showIcon={REACT_APP_MMU_UNIT === undefined ? true : false}
+                showIcon={REACT_APP_IS_ONLINE === "true" ? true : false}
                 closeTopPosition="top-2"
                 downIcon={faAngleDown}
                 className="border w-fit bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2.5 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"

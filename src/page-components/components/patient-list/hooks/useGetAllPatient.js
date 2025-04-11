@@ -40,8 +40,17 @@ const useGetAllPatient = ({
       }
     };
 
-    appendArrayToParams("patientTag", patientTag);
-    appendArrayToParams("gender", gender);
+    if (gender.length > 1) {
+      searchParams.append("gender", "");
+    } else {
+      appendArrayToParams("gender", gender);
+    }
+    if (patientTag.length > 1) {
+      searchParams.append("patientTag", "");
+    } else {
+      appendArrayToParams("patientTag", patientTag);
+    }
+
     appendParam("minAge", minAge);
     appendParam("maxAge", maxAge);
     appendParam("registrationStartDate", registrationStartDate);

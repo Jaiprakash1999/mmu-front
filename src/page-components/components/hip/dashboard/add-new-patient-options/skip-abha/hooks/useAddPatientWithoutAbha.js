@@ -26,7 +26,7 @@ const useAddPatientWithoutAbha = ({
       const res = await axios.post(
         `${REACT_APP_API_KEY}/api/v1/mmu/patient`,
         {
-          name: patientInfo?.name,
+          name: `${patientInfo?.firstName} ${patientInfo?.middleName} ${patientInfo?.lastName}`,
           fatherName: patientInfo?.fatherName,
           bloodGroup:
             patientInfo?.bloodGroup === `Don't Know` ||

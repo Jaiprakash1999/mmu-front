@@ -42,14 +42,23 @@ const ExistingPatient = ({
       >
         <div className="p-5">
           <div className="text-center">
-            Patient with same details already exists
+            {t("Patient with same details already exists")}
           </div>
           <div className="text-xs text-center my-2">
-            Select to continue with existing patient
+            {t("Select to continue with existing patient")}
           </div>
           <div className="mt-3">
             {existingPatients.reverse().map((item, index) => {
-              const { name, age, thumbnail, address, gender } = item || {};
+              const {
+                name,
+                age,
+                thumbnail,
+                address,
+                gender,
+                dateOfBirth,
+                monthOfBirth,
+                yearOfBirth,
+              } = item || {};
               return (
                 <div
                   key={index}
@@ -76,7 +85,15 @@ const ExistingPatient = ({
                     <div className="text-[#192739F0] flex hover:text-[#233876] text-xs">
                       <span className="me-1 flex-shrink-0">{name}</span>|{" "}
                       <span className="mx-1">{startCase(gender)} </span> |{" "}
-                      <span className="ms-1"> {age}</span>
+                      <span className="ms-1">
+                        {" "}
+                        {age ||
+                          `${dateOfBirth
+                            .toString()
+                            .padStart(2, "0")}-${monthOfBirth
+                            .toString()
+                            .padStart(2, "0")}-${yearOfBirth}`}
+                      </span>
                     </div>
                     <div className="text-[#1B2B41B0] hover:text[#006AF5] text-xs">
                       {address}

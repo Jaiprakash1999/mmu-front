@@ -66,6 +66,8 @@ const AddWellnessRecord = ({
       respiratoryRate: "",
       spo2: "",
       heart: "",
+      hemoglobinInPercent: "",
+      notes: "",
     });
   };
 

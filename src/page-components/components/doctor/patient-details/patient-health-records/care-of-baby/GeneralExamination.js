@@ -395,8 +395,8 @@ const GeneralExamination = ({
                         name="abdomenCondition"
                         type="checkbox"
                         onChange={(e) => handleBabyCare(e, index)}
-                        value="BABY_VOMITS_OFTEN"
-                        checked={item.abdomenCondition === "BABY_VOMITS_OFTEN"}
+                        value="BABY_VOMIT_OFTEN"
+                        checked={item.abdomenCondition === "BABY_VOMIT_OFTEN"}
                       />
                       {t("Baby Vomits often")}
                     </label>

@@ -56,9 +56,7 @@ const PostPartumCare = ({
               {" "}
               {t("Pedal Edema")}
             </div>
-            <div className="p-2.5 border-[#D1D5DB] border">
-              {t("Family planning counselling")}
-            </div>
+
             <div className="p-2.5 border-[#D1D5DB] border">
               {t("Any other complications and referral")}
             </div>
@@ -308,15 +306,6 @@ const PostPartumCare = ({
                       {t("No")}
                     </label>
                   </div>
-                  <div className="border border-[#D1D5DB]">
-                    <input
-                      name="familyPlanningCounselling"
-                      onChange={(e) => handlePostNatalCare(e, index)}
-                      value={item.familyPlanningCounselling}
-                      type="text"
-                      className="w-full p-2.5 outline-none  bg-[#F9FAFB] focus:bg-[#ffff]"
-                    />
-                  </div>{" "}
                   <div className="border border-[#D1D5DB]">
                     <input
                       name="otherComplications"

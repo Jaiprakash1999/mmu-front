@@ -154,6 +154,7 @@ const Filter = ({
                   openTopPosition="top-1.5"
                   closeTopPosition="top-1.5"
                   placeholder="End Date"
+                  min={new Date().toISOString().split("T")[0]}
                   className="border w-full focus:border-[#2D2E33] border-[#D1D5DB] text-sm text-gray-800 py-1.5 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-2"
                 />
               </div>
@@ -255,6 +256,7 @@ const Filter = ({
                   openTopPosition="top-1.5"
                   closeTopPosition="top-1.5"
                   placeholder="End Date"
+                  min={new Date().toISOString().split("T")[0]}
                   className="border w-full focus:border-[#2D2E33] border-[#D1D5DB] text-sm text-gray-800 py-1.5 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-2"
                 />
               </div>

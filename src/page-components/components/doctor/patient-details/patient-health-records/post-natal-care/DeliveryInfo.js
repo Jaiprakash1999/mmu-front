@@ -166,6 +166,19 @@ const DeliveryInfo = ({
             </Tooltip>
           </label>
         </div>
+        <div className="mt-2">
+          <div className="mb-1">{t("Pregnancy Outcome Note")}</div>
+          <div>
+            <input
+              type="text"
+              name="pregnancyOutcomeNote"
+              onChange={handlePostNatalCare}
+              value={postNatalCare.pregnancyOutcomeNote}
+              placeholder={t("Type here")}
+              className="border w-1/2 bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
+            />
+          </div>
+        </div>
       </div>
       <div className="mt-3">
         <div>{t("Type of Delivery")}</div>

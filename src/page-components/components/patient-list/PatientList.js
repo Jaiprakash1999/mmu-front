@@ -4,9 +4,9 @@ import useGetAllPatient from "./hooks/useGetAllPatient";
 import SearchInput from "../../common-components/SearchInput";
 import Pagination from "../../common-components/Pagination";
 import ListLoader from "../../common-components/ListLoader";
-import AlertButton from "../../common-components/Buttons/AlertButton";
+// import AlertButton from "../../common-components/Buttons/AlertButton";
 import { FaAngleDown, FaAngleUp, FaPen } from "react-icons/fa6";
-import useDeletePatient from "./hooks/useDeletePatient";
+// import useDeletePatient from "./hooks/useDeletePatient";
 import useUpdatePatientDetail from "./hooks/useUpdatePatientDetail";
 import { ToastContainer } from "react-toastify";
 import EditableForm from "./EditableForm";
@@ -69,6 +69,7 @@ const PatientList = () => {
     } else {
       setFilterName((prev) => ({ ...prev, [name]: parseFloatValue }));
     }
+    setIsAccordian([]);
   };
 
   const handleMultipleAccordian = async (id) => {
@@ -95,6 +96,7 @@ const PatientList = () => {
   const handleChange = (e) => {
     const { value } = e.target || {};
     setInputValue(value);
+    setIsAccordian([]);
   };
   const { patientList, onShowMore, isPatientListLoading, getPatientList } =
     useGetAllPatient({
@@ -104,7 +106,7 @@ const PatientList = () => {
     });
 
   const { patients = [], total } = patientList || {};
-  const { onDelete, isPatientDeleting } = useDeletePatient({ getPatientList });
+  // const { onDelete, isPatientDeleting } = useDeletePatient({ getPatientList });
   const { onUpdate, isUpdating } = useUpdatePatientDetail({
     editAbleForm,
     getPatientList,
@@ -195,7 +197,7 @@ const PatientList = () => {
                   address,
                   lastVisitCheifComplaint = [],
                   bloodGroup,
-                  registrationTag,
+
                   registeredAt,
                   registeredBy,
                   lastVisitDate,
@@ -227,13 +229,15 @@ const PatientList = () => {
                       <div className="p-3">{dob}</div>
                       <div className="p-3  ">{bloodGroup || "--"}</div>
                       <div className="p-3  ">
-                        {patientTag || registrationTag || "--"}
+                        {patientTag === "Pregnancy"
+                          ? "ANC/PNC"
+                          : patientTag || "--"}
                       </div>
                       <div className="p-3 flex  justify-between items-center">
                         <button onClick={() => onEdit(item)}>
                           <FaPen color="#4C6AF7" />
                         </button>
-                        <AlertButton
+                        {/* <AlertButton
                           disabled={isPatientDeleting && selectedId === id}
                           onClick={() => {
                             setSelectedId(id);
@@ -244,7 +248,7 @@ const PatientList = () => {
                               ? "Deleting..."
                               : `${t("Delete")}`
                           }
-                        />
+                        /> */}
 
                         <button
                           onClick={async () => {
@@ -313,7 +317,7 @@ const PatientList = () => {
                         </div>
                         <div className="px-2 gap-1 py-3">
                           <div className="text-sm text-secondary">
-                            {t("Upcoming")} {t("Visit Date")}
+                            {t("Upcoming")} {t("Appointment Date")}
                           </div>
                           <div className="">
                             {upcomingVisitDate === null ||

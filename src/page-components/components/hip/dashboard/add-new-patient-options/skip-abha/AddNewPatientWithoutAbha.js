@@ -49,7 +49,9 @@ const AddNewPatientWithoutAbha = ({ setPatient = () => {} }) => {
   const { latitude, longitude } = currentCoordinate || {};
   const { habitation, isHbaitaionLoading, getHabiations } = useGetHabitations();
   const [patientInfo, setPatientInfo] = useState({
-    name: "",
+    firstName: "",
+    middleName: "",
+    lastName: "",
     fatherName: null,
     photo: null,
     phoneNumber: "",
@@ -104,7 +106,11 @@ const AddNewPatientWithoutAbha = ({ setPatient = () => {} }) => {
       // Limit to maximum 10 characters
       const maxLengthValue = numericValue.slice(0, 10);
       setPatientInfo((prev) => ({ ...prev, [name]: maxLengthValue }));
-    } else if (name === "name") {
+    } else if (
+      name === "firstName" ||
+      name === "middleName" ||
+      name === "lastName"
+    ) {
       const textValue = value.replace(/[^A-Za-z ]/g, "");
       setPatientInfo((prev) => ({ ...prev, [name]: textValue }));
     } else if (name === "phoneNumber") {
@@ -150,7 +156,9 @@ const AddNewPatientWithoutAbha = ({ setPatient = () => {} }) => {
 
   const isFormValid = () => {
     const requiredFields = [
-      "name",
+      "firstName",
+      "lastName",
+      "fatherName",
       "age",
       "dob",
       "gender",
@@ -263,13 +271,37 @@ const AddNewPatientWithoutAbha = ({ setPatient = () => {} }) => {
       </div>
 
       <div className="flex mt-2 text-sm text-[#2D2E33] flex-col">
-        <label className="mb-1">{t("Patient Name")}*</label>
+        <label className="mb-1">{t("Patient First Name")}*</label>
         <input
           type="text"
-          name="name"
+          name="firstName"
           pattern="[A-Za-z]+"
-          placeholder={t("first name, middle name, last name")}
-          value={patientInfo.name}
+          placeholder={t("first name")}
+          value={patientInfo.firstName}
+          onChange={handleChange}
+          className="border  bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
+        />
+      </div>
+      <div className="flex mt-2 text-sm text-[#2D2E33] flex-col">
+        <label className="mb-1">{t("Patient Middle Name")}</label>
+        <input
+          type="text"
+          name="middleName"
+          pattern="[A-Za-z]+"
+          placeholder={t("middle name")}
+          value={patientInfo.middleName}
+          onChange={handleChange}
+          className="border  bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
+        />
+      </div>
+      <div className="flex mt-2 text-sm text-[#2D2E33] flex-col">
+        <label className="mb-1">{t("Patient Last Name")}*</label>
+        <input
+          type="text"
+          name="lastName"
+          pattern="[A-Za-z]+"
+          placeholder={t("last name")}
+          value={patientInfo.lastName}
           onChange={handleChange}
           className="border  bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
         />

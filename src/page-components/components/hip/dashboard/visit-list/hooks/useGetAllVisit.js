@@ -13,6 +13,7 @@ const useGetAllVisit = () => {
   const currentDate = useSelector((state) => state.patientVisitDate);
   const [isPatientVisitLoading, setIsPatientVisitLoading] = useState(true);
   const filterState = useContext(filterListContext);
+  const mmuUnitName = useSelector((state) => state.mmuUnitName);
   const {
     selectedFilters,
     currentPage = 1,
@@ -30,6 +31,7 @@ const useGetAllVisit = () => {
     };
     searchParams.append("visitDate", currentDate);
     searchParams.append("query", searchInput);
+    searchParams.append("mmuUnit", mmuUnitName);
     appendArrayToParams("visitStatus", visitStatus);
     appendArrayToParams("tags", tags);
     appendArrayToParams("gender", gender);
@@ -44,7 +46,15 @@ const useGetAllVisit = () => {
     }
 
     return searchParams;
-  }, [currentDate, visitStatus, searchInput, tags, gender, currentPage]);
+  }, [
+    currentDate,
+    visitStatus,
+    searchInput,
+    tags,
+    gender,
+    mmuUnitName,
+    currentPage,
+  ]);
 
   const getAllPatientVisit = useCallback(async () => {
     try {

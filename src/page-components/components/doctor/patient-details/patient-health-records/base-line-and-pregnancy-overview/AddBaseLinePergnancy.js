@@ -82,7 +82,7 @@ const AddBaseLinePergnancy = ({
           tubectomyDate: null,
           isTubectomyCompleted: false,
           isPregnancyRiskHigh: [],
-          pregnancyOutcomeNote: null,
+
           notes: null,
           familyIdentification: {
             motherName: null,
@@ -169,7 +169,7 @@ const AddBaseLinePergnancy = ({
             tubectomyDate: null,
             isTubectomyCompleted: false,
             isPregnancyRiskHigh: [],
-            pregnancyOutcomeNote: null,
+
             familyIdentification: {
               motherName: null,
               motherAge: null,
@@ -303,18 +303,6 @@ const AddBaseLinePergnancy = ({
               </div>
             </div>
 
-            <div className="mt-2">
-              <div className="mb-1">{t("Pregnancy Outcome Note")}</div>
-              <div>
-                <input
-                  type="text"
-                  name="pregnancyOutcomeNote"
-                  onChange={handlePergnancyChange}
-                  value={pregnancyRecord.pregnancyOutcomeNote}
-                  className="border w-full bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-2 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
-                />
-              </div>
-            </div>
             <div className="text-base uppercase font-medium mt-3 mb-1">
               {t("Family Identification")}
             </div>
