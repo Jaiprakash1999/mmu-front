@@ -56,7 +56,7 @@ const Doctor = () => {
       }}
     >
       <div className="w-full relative">
-        <div className="w-full shadow border-b border-[#D8E3FF] bg-white fixed">
+        <div className="w-full shadow border-b z-50 border-[#D8E3FF] bg-white fixed">
           <DoctorHeader setReferalModal={setReferalModal} />
           <PatientDetails
             activePatientDetailsTab={activePatientDetailsTab}
