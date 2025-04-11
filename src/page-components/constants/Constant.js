@@ -310,6 +310,13 @@ export const USER_TYPE_OPTIONS = [
   { label: "Admin", value: "ADMIN" },
 ];
 
+export const ANC_VISIT_DAYS = {
+  "Ninth Month": "8 - 9 Months",
+  "Eight Month": "6 - 8 Months",
+  "Six Month": "3 - 6 Months",
+  "Third Month": "0 - 3 Months",
+};
+
 export const ANS_VISIT_DETAILS_KEYS = {
   visitDate: "",
   ancCheckup: "",

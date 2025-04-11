@@ -66,7 +66,7 @@ const AddAntenatalPeriodicCare = ({
           notes: null,
           antenatalVisits: [
             {
-              day: "0 - 3 Months",
+              day: "Third Month",
               date: null,
               complaints: null,
               pogWeeks: null,
@@ -91,7 +91,7 @@ const AddAntenatalPeriodicCare = ({
               ultraSonography: null,
             },
             {
-              day: "3 - 6 Months",
+              day: "Six Month",
               date: null,
               complaints: null,
               pogWeeks: null,
@@ -116,7 +116,7 @@ const AddAntenatalPeriodicCare = ({
               ultraSonography: null,
             },
             {
-              day: "6 - 8 Months",
+              day: "Eight Month",
               date: null,
               complaints: null,
               pogWeeks: null,
@@ -142,7 +142,7 @@ const AddAntenatalPeriodicCare = ({
               ultraSonography: null,
             },
             {
-              day: "8 - 9 Months",
+              day: "Ninth Month",
               date: null,
               complaints: null,
               pogWeeks: null,

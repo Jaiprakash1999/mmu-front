@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { CiCirclePlus } from "react-icons/ci";
 import { MdDelete } from "react-icons/md";
+import { ANC_VISIT_DAYS } from "../../../../../constants/Constant";
 
 const AntenatalVisitsForm = ({
   antenatalCare = {},
@@ -108,15 +109,15 @@ const AntenatalVisitsForm = ({
                     <input
                       name="day"
                       disabled={[
-                        "0 - 3 Months",
-                        "3 - 6 Months",
-                        "6 - 8 Months",
-                        "8 - 9 Months",
+                        "Third Month",
+                        "Six Month",
+                        "Eight Month",
+                        "Ninth Month",
                       ].includes(item.day)}
                       onChange={(e) =>
                         handleAntenatalCare(e, index, "antenatalVisits")
                       }
-                      value={item.day}
+                      value={ANC_VISIT_DAYS[item.day]}
                       type="text"
                       className="w-full disabled:text-secondary p-2.5 outline-none  bg-[#F9FAFB] focus:bg-[#ffff]"
                     />
