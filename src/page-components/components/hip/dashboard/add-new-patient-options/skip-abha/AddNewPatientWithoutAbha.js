@@ -52,7 +52,7 @@ const AddNewPatientWithoutAbha = ({ setPatient = () => {} }) => {
     firstName: "",
     middleName: "",
     lastName: "",
-    fatherName: null,
+    fatherName: "",
     photo: null,
     phoneNumber: "",
     age: "",
