@@ -197,7 +197,7 @@ const PatientList = () => {
                   address,
                   lastVisitCheifComplaint = [],
                   bloodGroup,
-
+                  mmuUnit,
                   registeredAt,
                   registeredBy,
                   lastVisitDate,
@@ -265,7 +265,7 @@ const PatientList = () => {
                       </div>
                     </div>
                     {isAccordian.includes(id) ? (
-                      <div className="grid grid-cols-7">
+                      <div className="grid grid-cols-8">
                         <div className="px-2 py-3">
                           {thumbnail === undefined ||
                           thumbnail === "" ||
@@ -296,6 +296,12 @@ const PatientList = () => {
                             {t("Registered By")}
                           </div>
                           <div className="">{registeredBy || "--"}</div>
+                        </div>
+                        <div className="px-2 py-3">
+                          <div className="text-sm text-secondary">
+                            {t("MMU Unit")}
+                          </div>
+                          <div className="">{mmuUnit || "--"}</div>
                         </div>
                         <div className="px-2 py-3">
                           <div className="text-sm text-secondary">

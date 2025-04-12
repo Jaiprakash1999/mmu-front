@@ -13,7 +13,7 @@ const FilterModal = ({
       <div>
         <div className="font-medium mb-1">{t("Gender")}</div>
         <div className="flex items-center gap-5">
-          <button
+          {/* <button
             onClick={() =>
               handleFilterChange({
                 target: { name: "gender", value: "" },
@@ -26,7 +26,7 @@ const FilterModal = ({
             } w-16 py-2 rounded-lg`}
           >
             {t("All")}
-          </button>
+          </button> */}
           <button
             onClick={() =>
               handleFilterChange({ target: { name: "gender", value: "Male" } })
@@ -88,7 +88,7 @@ const FilterModal = ({
       <div className="mt-3">
         <div className="mb-1 font-medium">{t("Patient Tag")}</div>
         <div className="flex items-center gap-5">
-          <button
+          {/* <button
             onClick={() =>
               handleFilterChange({
                 target: { name: "patientTag", value: "" },
@@ -101,7 +101,7 @@ const FilterModal = ({
             } w-16 py-2 rounded-lg`}
           >
             {t("All")}
-          </button>
+          </button> */}
           <button
             onClick={() =>
               handleFilterChange({
