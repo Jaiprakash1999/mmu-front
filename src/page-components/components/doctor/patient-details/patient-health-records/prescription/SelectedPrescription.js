@@ -44,8 +44,8 @@ const SelectedPrescription = ({
         modalWidth="w-[70%]"
       >
         <div className="bg-white mt-4  mb-20 px-6">
-          <div className="flex justify-between w-[58%]">
-            <img src={backArrow} alt="backArrow" />
+          <div className="flex justify-center">
+            {/* <img src={backArrow} alt="backArrow" /> */}
             <div>{`${t("prescription")}.${moment(cretedAt).format(
               "DD.MM.YYYY"
             )}`}</div>

@@ -15,8 +15,8 @@ import moment from "moment";
 import useSavePrescription from "./hooks/useSavePrescription";
 import { ToastContainer } from "react-toastify";
 import useGetAllHandoubt from "./hooks/useGetAllHandoubt";
-import stampIcon from "../../../../images/stamp.svg";
-import signatureIcon from "../../../../images/doctor_signature.svg";
+// import stampIcon from "../../../../images/stamp.svg";
+// import signatureIcon from "../../../../images/doctor_signature.svg";
 import Skeleton from "react-loading-skeleton";
 import { useTranslation } from "react-i18next";
 import { USER_TYPE } from "../../../utils/userType";
@@ -40,6 +40,8 @@ const TemplatePreview = () => {
     signature = false,
     medicalHandoubts = [],
   } = prescriptionData || {};
+
+  console.log("prescriptionData", prescriptionData);
 
   const patientData = useSelector((state) => state.patientDetails);
 
@@ -269,12 +271,22 @@ const TemplatePreview = () => {
           <div className=" flex justify-end">
             {stamp ? (
               <div className="flex relative justify-end">
-                <img src={stampIcon} alt="stamp" height={100} width={100} />
+                <img
+                  src={`data:image/jpeg;base64,${userDetails?.stamp}`}
+                  alt="stamp"
+                  height={100}
+                  width={100}
+                />
               </div>
             ) : null}
             {signature ? (
               <div className="flex absolute bottom-0 justify-end">
-                <img src={signatureIcon} alt="signature" />
+                <img
+                  src={`data:image/jpeg;base64,${userDetails?.signature}`}
+                  alt="signature"
+                  height={100}
+                  width={100}
+                />
               </div>
             ) : null}
           </div>
