@@ -277,7 +277,12 @@ const NewBornCare = ({ careOfBabyInfo = {}, handleBabyCare = () => {} }) => {
               name="unusualFindings"
               type="text"
               onChange={handleBabyCare}
-              value={careOfBabyInfo.unusualFindings}
+              value={
+                careOfBabyInfo.unusualFindings === "Cleft lip" ||
+                careOfBabyInfo.unusualFindings === "Curved limbs"
+                  ? ""
+                  : careOfBabyInfo.unusualFindings
+              }
               className="border w-full bg-[#F9FAFB] focus:border-[#2D2E33] text-sm text-gray-800 py-1.5 focus:outline-none rounded-lg placeholder:text-[#D1D5DB] px-3"
             />
           </label>
