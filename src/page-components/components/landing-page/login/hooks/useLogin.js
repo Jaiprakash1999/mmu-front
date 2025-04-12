@@ -4,11 +4,14 @@ import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { initializeSocket } from "../../../../utils/socket";
+import { useDispatch } from "react-redux";
+import { setActiveNavbarTab } from "../../../../../redux-store/slice/activeNavbarSlice";
 const { REACT_APP_API_KEY } = process.env || {};
 
 const useLogin = ({ formData }) => {
   const [loginData, setLoginData] = useState({});
   const [isLoginLoading, setIsLoginLoading] = useState(false);
+  const dispatch = useDispatch();
 
   const navigate = useNavigate();
 
@@ -64,6 +67,8 @@ const useLogin = ({ formData }) => {
       sessionStorage.setItem("userDetails", JSON.stringify(userData)); // Store user data as a string
 
       navigate("/welcome");
+      dispatch(setActiveNavbarTab("home"));
+
       // setTimeout(() => {
       //   navigate("/welcome");
       // }, 300);
